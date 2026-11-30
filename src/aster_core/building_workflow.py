@@ -14,6 +14,7 @@ from typing import Any
 
 from .construction import ConstructionEvent, build_stair_sequence
 from .slab_sequences import build_slab_construction_sequence
+from .foundation_sequences import build_foundation_construction_sequence, select_foundation_system
 from .dxf_io import import_dxf
 from .dxf_mapping import DxfLayerRule, map_dxf_layers
 from .engine import PrintPlan, plan_print
@@ -153,37 +154,6 @@ def _build_project_from_config(
     return ProjectDefinition.from_dict(normalized), tuple(imports)
 
 
-def _foundation_events(
-    project_id: str,
-    config: dict[str, Any],
-) -> tuple[ConstructionEvent, ...]:
-    durations = config.get("durations_hours", {})
-    definitions = (
-        ("set_out", "survey", "Set out the approved building footprint"),
-        ("excavate", "earthworks", "Excavate to the approved formation level"),
-        ("prepare", "ground_preparation", "Prepare and inspect the foundation formation"),
-        ("construct", "foundation", "Construct the selected foundation system"),
-        ("cure", "curing", "Wait for specified foundation concrete acceptance criteria"),
-        ("accept", "quality_control", "Record foundation inspection and engineer acceptance"),
-    )
-    events: list[ConstructionEvent] = []
-    previous: str | None = None
-    for key, phase, action in definitions:
-        event_id = f"{project_id}:foundation:{key}"
-        events.append(ConstructionEvent(
-            event_id=event_id,
-            phase=phase,
-            element_id=f"{project_id}:foundation",
-            action=action,
-            start_offset_hours=None,
-            duration_hours=_duration_for(durations, key),
-            prerequisites=(previous,) if previous else (),
-            evidence_reference=config.get("duration_evidence_reference"),
-        ))
-        previous = event_id
-    return tuple(events)
-
-
 def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
     """Import a local building job and generate its evidence-aware 4D preview."""
     source = Path(config_path).resolve()
@@ -268,10 +238,31 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
                     f"{floor_id}/{option_id} durations are recorded as {basis}; they are planning inputs until supported by project method statements and test evidence."
                 )
 
-    all_events: list[ConstructionEvent] = list(
-        _foundation_events(project.project_id, foundation_config)
-    )
-    foundation_ready = f"{project.project_id}:foundation:accept"
+    foundation_system_id = foundation_config.get("foundation_system_id")
+    if foundation_system_id:
+        foundation_system = select_foundation_system(str(foundation_system_id))
+        foundation_sequence = build_foundation_construction_sequence(
+            project_id=project.project_id,
+            system=foundation_system,
+            durations_hours=foundation_durations,
+            duration_evidence_reference=foundation_config.get("duration_evidence_reference"),
+        )
+        all_events: list[ConstructionEvent] = list(foundation_sequence.events)
+        if foundation_sequence.issues:
+            issues.extend(f"foundation: {item}" for item in foundation_sequence.issues)
+        foundation_ready = foundation_sequence.events[-1].event_id
+    else:
+        foundation_ready = f"{project.project_id}:foundation:system-selection-required"
+        all_events = [ConstructionEvent(
+            event_id=foundation_ready,
+            phase="design_gate",
+            element_id=f"{project.project_id}:foundation",
+            action="Select a foundation system and provide site investigation/design evidence before construction scheduling",
+            start_offset_hours=None,
+            duration_hours=None,
+            prerequisites=(),
+        )]
+        issues.append("No foundation system selected; foundation and dependent building work remain behind an explicit design gate.")
 
     # Convert every machine-neutral layer move into one identifiable event.
     # The printer is an exclusive resource, so different walls cannot print
