@@ -428,13 +428,22 @@ def test_load_bearing_wall_needs_engineering_reference():
     assert validate_event_dependencies(sequence.events) == ()
 
 
-def test_engine_orders_multistorey_wall_paths_by_absolute_z(profiles):
-    from aster_core.engine import WallPath
-    request = sample_request(wall_paths=(
-        WallPath(((0, 0), (1000, 0)), 50, 0),
-        WallPath(((0, 0), (1000, 0)), 50, 3000),
-    ), layer_height_mm=25)
-    plan = plan_print(request, profiles["cobod-bod2-standard"])
+def test_engine_orders_multistorey_wall_paths_by_absolute_z():
+    from pathlib import Path
+    from aster_core.engine import PlanRequest, WallPath, plan_print
+    from aster_core.profiles import load_printer_profiles
+    catalogue = Path(__file__).resolve().parents[1] / "data" / "printers" / "printer_profiles.json"
+    printer = load_printer_profiles(catalogue)["cobod-bod2-standard"]
+    request = PlanRequest(
+        job_id="multi-level-wall",
+        wall_paths=(
+            WallPath(((0, 0), (1000, 0)), 50, 0),
+            WallPath(((0, 0), (1000, 0)), 50, 3000),
+        ),
+        layer_height_mm=25, bead_width_mm=100,
+        requested_speed_mm_s=200, floor_count=2
+    )
+    plan = plan_print(request, printer)
     assert [move.z_mm for move in plan.moves] == [25, 50, 3025, 3050]
     assert plan.moves[0].end_time_seconds < plan.moves[2].start_time_seconds
     assert plan.moves[0].deposit_height_mm == 25
