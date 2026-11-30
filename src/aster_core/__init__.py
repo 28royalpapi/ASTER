@@ -24,6 +24,7 @@ from .research_models import ResearchEstimate, estimate_interlayer_bond_from_202
 from .models import PrinterProfile
 from .building_workflow import BuildingWorkflowResult, FloorImportSummary, build_local_4d_workflow
 from .slab_sequences import SlabProcessTemplate, SLAB_PROCESS_TEMPLATES, build_slab_construction_sequence
+from .foundation_sequences import FoundationProcessTemplate, FOUNDATION_PROCESS_TEMPLATES, build_foundation_construction_sequence, select_foundation_system
 
 __all__ = [
     "PlanRequest",
@@ -35,6 +36,10 @@ __all__ = [
     "SlabProcessTemplate",
     "SLAB_PROCESS_TEMPLATES",
     "build_slab_construction_sequence",
+    "FoundationProcessTemplate",
+    "FOUNDATION_PROCESS_TEMPLATES",
+    "build_foundation_construction_sequence",
+    "select_foundation_system",
     "WallPath",
     "load_printer_profiles",
     "ProjectDefinition",
