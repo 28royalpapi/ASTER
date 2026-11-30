@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from aster_core.cli import main as cli_main
 from aster_core.engine import PlanRequest, PlanningError, WallPath, plan_print
 from aster_core.profiles import load_printer_profiles
 
@@ -94,3 +95,12 @@ def test_catalogue_rejects_duplicate_ids(tmp_path):
 
     with pytest.raises(ValueError, match="Duplicate printer profile id"):
         load_printer_profiles(path)
+
+
+def test_cli_emits_timestamped_plan(capsys):
+    code = cli_main(["--job", str(ROOT / "examples" / "demo_wall.json"), "--catalogue", str(CATALOGUE)])
+    output = json.loads(capsys.readouterr().out)
+    assert code == 0
+    assert output["status"] == "simulation_candidate"
+    assert output["moves"][0]["start_time_seconds"] == 0
+    assert output["moves"][-1]["end_time_seconds"] == pytest.approx(output["estimated_motion_time_seconds"])
