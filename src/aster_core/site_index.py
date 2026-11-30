@@ -41,14 +41,52 @@ class OfflineStreetIndex:
             raise ValueError("Street index must contain a records array")
         version = str(raw.get("dataset_version", "unknown"))
         dataset_source = str(raw.get("source", "unknown"))
+        if raw.get("type") == "FeatureCollection":
+            source_crs = raw.get("crs", {}).get("properties", {}).get("name", "EPSG:4326")
+            if "4326" not in str(source_crs) and "CRS84" not in str(source_crs):
+                raise ValueError("Offline road GeoJSON must use WGS84/EPSG:4326 coordinates")
+            parsed_records = []
+            for index, feature in enumerate(raw.get("features", [])):
+                props = feature.get("properties", {})
+                name = props.get("name") or props.get("name:en") or props.get("street")
+                if not name:
+                    continue
+                geometry = feature.get("geometry") or {}
+                coords = geometry.get("coordinates")
+                points: list[tuple[float, float]] = []
+                def collect(value: Any) -> None:
+                    if isinstance(value, list) and len(value) >= 2 and all(isinstance(x, (int, float)) for x in value[:2]):
+                        points.append((float(value[0]), float(value[1])))
+                    elif isinstance(value, list):
+                        for child in value:
+                            collect(child)
+                if coords is not None:
+                    collect(coords)
+                lon = sum(p[0] for p in points) / len(points) if points else None
+                lat = sum(p[1] for p in points) / len(points) if points else None
+                parsed_records.append({
+                    "street_id": feature.get("id", props.get("osm_id", f"feature-{index}")),
+                    "name": name,
+                    "state_or_region": props.get("state") or props.get("addr:state") or props.get("region"),
+                    "local_government_area": props.get("local_government_area") or props.get("lga") or props.get("addr:district"),
+                    "locality": props.get("locality") or props.get("place") or props.get("addr:suburb"),
+                    "latitude": lat, "longitude": lon,
+                    "source": dataset_source, "dataset_version": version
+                })
+            source_records = parsed_records
+        elif isinstance(raw.get("records"), list):
+            source_records = raw["records"]
+        else:
+            raise ValueError("Street index must be a records array or a WGS84 GeoJSON FeatureCollection")
+
         records: list[StreetRecord] = []
-        for item in raw["records"]:
-            if not item.get("name"):
+        for index, item in enumerate(source_records):
+            if not item.get("name") or not item.get("state_or_region"):
                 continue
             lat = item.get("latitude")
             lon = item.get("longitude")
             records.append(StreetRecord(
-                street_id=str(item["street_id"]),
+                street_id=str(item.get("street_id", f"record-{index}")),
                 name=str(item["name"]),
                 state_or_region=str(item["state_or_region"]),
                 local_government_area=item.get("local_government_area"),
