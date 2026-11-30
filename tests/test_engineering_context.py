@@ -179,7 +179,7 @@ def test_foundation_threshold_compares_matching_tested_inputs():
     scenario = FoundationScenario(
         scenario_id="shallow-2", foundation_type="raft",
         founding_depth_m=2.0, loaded_area_m2=100,
-        service_load_kN=10000, design_contact_pressure_kPa=150,
+        service_load_kN=15000, design_contact_pressure_kPa=150,
         design_pressure_basis="gross", allowable_bearing_pressure_kPa=200,
         allowable_pressure_basis="gross", allowable_pressure_evidence="independently_tested",
         settlement_mm=15, settlement_limit_mm=25,
@@ -498,3 +498,61 @@ def test_duplicate_construction_event_ids_are_rejected():
         ConstructionEvent("same", "build", "wall", "second", 1, 1, ()),
     )
     assert any("IDs must be unique" in issue for issue in validate_event_dependencies(events))
+
+
+def test_foundation_pressure_mismatch_is_flagged_for_review():
+    scenario = FoundationScenario(
+        scenario_id="pad-mismatch", foundation_type="pad",
+        founding_depth_m=1.2, loaded_area_m2=2, service_load_kN=300,
+        design_contact_pressure_kPa=100, design_pressure_basis="gross",
+        allowable_bearing_pressure_kPa=200, allowable_pressure_basis="gross",
+        allowable_pressure_evidence="independently_tested",
+        settlement_mm=None, settlement_limit_mm=None, settlement_evidence="unknown"
+    )
+    result = evaluate_foundation_scenario(scenario)
+    assert result["bearing_status"] == "within_input_limit"
+    assert result["pressure_from_load_and_area_kPa"] == 150
+    assert any("does not reconcile" in item for item in result["issues"])
+
+
+def test_foundation_settlement_is_compared_at_15_50_and_70_years():
+    from aster_core.soil import evaluate_settlement_horizons
+    scenario = FoundationScenario(
+        scenario_id="raft-long-term", foundation_type="raft",
+        founding_depth_m=2, loaded_area_m2=100, service_load_kN=15000,
+        design_contact_pressure_kPa=150, design_pressure_basis="gross",
+        allowable_bearing_pressure_kPa=200, allowable_pressure_basis="gross",
+        allowable_pressure_evidence="independently_tested",
+        settlement_mm=None, settlement_limit_mm=None, settlement_evidence="unknown",
+        assessment_horizon_years=70,
+        settlement_predictions_mm=(
+            (15, 12, "engineer_checked"),
+            (50, 18, "engineer_checked"),
+            (70, 23, "research_reported"),
+        ),
+        settlement_limits_mm=((15, 25), (50, 30), (70, 35))
+    )
+    results = evaluate_settlement_horizons(scenario)
+    assert [item["horizon_years"] for item in results] == [15, 50, 70]
+    assert results[0]["status"] == "within_input_limit"
+    assert results[1]["status"] == "within_input_limit"
+    assert results[2]["status"] == "not_assessable"
+
+
+def test_slab_and_foundation_catalogues_load_and_instantiate_options():
+    from aster_core.slabs import load_slab_system_catalogue, instantiate_slab_option
+    from aster_core.foundations import load_foundation_system_catalogue
+    slabs = load_slab_system_catalogue()
+    foundations = load_foundation_system_catalogue()
+    assert len(slabs) >= 25
+    assert len(foundations) == 25
+    printed = instantiate_slab_option(
+        "printed-ribbed-formwork",
+        span_x_m=5, span_y_m=4, overall_depth_mm=300,
+        design_status="concept_only",
+        catalogue=slabs
+    )
+    assert printed.printed_formwork is True
+    assert printed.design_status == "concept_only"
+    assert foundations["raft-mat"].family == "shallow"
+    assert "geotechnical investigation" in " ".join(foundations["raft-mat"].evidence_requirements).lower()
