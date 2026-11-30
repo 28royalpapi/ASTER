@@ -105,6 +105,14 @@ def build_foundation_construction_sequence(
     element_id = f"{project_id}:foundation:{system.system_id}"
     for key, phase, action in template.stage_keys:
         event_id = f"{element_id}:{key}"
+        if key == "construct":
+            action = f"Construct the selected {system.name} to the approved design details"
+        elif key == "prepare_bore":
+            action = f"Prepare and drill/bore for the selected {system.name} using the approved installation method"
+        elif key == "construct_piles":
+            action = f"Install the designed piles for the selected {system.name} system"
+        elif key == "construct_pilecap":
+            action = f"Construct pile caps or connecting ground beams for the selected {system.name} system"
         duration = float(durations[key]) if key in durations and durations[key] is not None else None
         start = elapsed if time_known else None
         if duration is None:
