@@ -30,6 +30,8 @@ class FoundationScenario:
     settlement_evidence: str
     assessment_horizon_years: int = 50
     settlement_assessment_horizon_years: int | None = None
+    settlement_predictions_mm: tuple[tuple[int, float, str], ...] = ()
+    settlement_limits_mm: tuple[tuple[int, float], ...] = ()
 
     def __post_init__(self) -> None:
         if self.founding_depth_m < 0 or self.loaded_area_m2 <= 0:
@@ -152,3 +154,49 @@ def evaluate_foundation_on_site_profile(
         "settlement_status": "not_assessed_by_this_stratum_check",
         "note": "Reported pressure comparison only. This does not calculate capacity, settlement, groundwater effects, global stability or foundation design approval.",
     }
+
+
+def evaluate_settlement_horizons(
+    scenario: FoundationScenario,
+    horizons_years: tuple[int, ...] = (15, 50, 70),
+) -> tuple[dict[str, object], ...]:
+    """Compare engineer-provided settlement predictions at requested time horizons.
+
+    ASTER does not extrapolate between horizons or create a time-settlement
+    curve from soil names. Missing predictions stay not_assessable.
+    """
+    if any(year <= 0 for year in horizons_years):
+        raise ValueError("Settlement horizons must be positive years")
+    predictions = {year: (value, evidence) for year, value, evidence in scenario.settlement_predictions_mm}
+    limits = {year: value for year, value in scenario.settlement_limits_mm}
+    results = []
+    for year in horizons_years:
+        if year not in predictions or year not in limits:
+            results.append({
+                "horizon_years": year,
+                "status": "not_assessable",
+                "predicted_settlement_mm": predictions.get(year, (None, None))[0],
+                "allowable_settlement_mm": limits.get(year),
+                "reason": "A prediction or project settlement limit is missing for this time horizon."
+            })
+            continue
+        predicted, evidence = predictions[year]
+        limit = limits[year]
+        if predicted < 0 or limit <= 0:
+            raise ValueError("Settlement prediction must be non-negative and allowable settlement positive")
+        if evidence not in {"independently_tested", "engineer_checked"}:
+            status = "not_assessable"
+            reason = "Prediction is not marked engineer-checked or independently tested."
+        else:
+            status = "within_input_limit" if predicted <= limit else "exceeds_input_limit"
+            reason = "Comparison of supplied prediction with supplied project limit only."
+        results.append({
+            "horizon_years": year,
+            "status": status,
+            "predicted_settlement_mm": predicted,
+            "allowable_settlement_mm": limit,
+            "utilisation": predicted / limit if limit else None,
+            "evidence_status": evidence,
+            "reason": reason,
+        })
+    return tuple(results)
