@@ -1,8 +1,8 @@
 """Local DXF-to-building-to-4D workflow.
 
-This module joins ASTER's existing site, DXF, wall, slab, printer and scheduling
-modules into one reproducible offline project run. It does not infer structural
-designs or fill unknown construction durations.
+This joins site evidence, DXF floor plans, typed building elements, slab choices,
+printer capabilities and a project-wide dependency scheduler. It runs entirely
+from local files and never invents structural capacity or process durations.
 """
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .construction import ConstructionEvent, build_hybrid_slab_sequence
+from .construction import ConstructionEvent, build_hybrid_slab_sequence, build_stair_sequence
 from .dxf_io import import_dxf
 from .dxf_mapping import DxfLayerRule, map_dxf_layers
 from .engine import PrintPlan, plan_print
 from .profiles import load_printer_profiles
 from .project import ProjectDefinition
 from .schedule_4d import Project4DSchedule, schedule_construction_events
-from .site import SiteIssue, assess_site_context
+from .site import SiteIssue, assess_site_context, select_weather_forecast
 
 
 @dataclass(frozen=True)
@@ -68,6 +68,24 @@ def _duration_for(durations: dict[str, Any], key: str) -> float | None:
     return number
 
 
+def _copy_with_prerequisites(
+    event: ConstructionEvent,
+    prerequisites: tuple[str, ...],
+) -> ConstructionEvent:
+    return ConstructionEvent(
+        event_id=event.event_id,
+        phase=event.phase,
+        element_id=event.element_id,
+        action=event.action,
+        start_offset_hours=event.start_offset_hours,
+        duration_hours=event.duration_hours,
+        prerequisites=prerequisites,
+        geometry_layer_start=event.geometry_layer_start,
+        geometry_layer_end=event.geometry_layer_end,
+        evidence_reference=event.evidence_reference,
+    )
+
+
 def _build_project_from_config(
     raw: dict[str, Any],
     *,
@@ -104,15 +122,12 @@ def _build_project_from_config(
         mapped = map_dxf_layers(drawing, rules)
         floor["wall_paths"] = [
             {
-                "element_id": f"{floor['level_id']}:{curve_id}",
+                "element_id": str(path.element_id or f"wall-{index}"),
                 "points_mm": [list(point) for point in path.points_mm],
                 "height_mm": path.height_mm,
                 "base_elevation_mm": path.base_elevation_mm,
             }
-            for curve_id, path in (
-                (path.element_id or f"wall-{index}", path)
-                for index, path in enumerate(mapped.wall_paths)
-            )
+            for index, path in enumerate(mapped.wall_paths)
         ]
         imports.append(FloorImportSummary(
             level_id=str(floor["level_id"]),
@@ -134,8 +149,7 @@ def _build_project_from_config(
         })
 
     normalized["imported_plans"] = plan_references
-    project = ProjectDefinition.from_dict(normalized)
-    return project, tuple(imports)
+    return ProjectDefinition.from_dict(normalized), tuple(imports)
 
 
 def _foundation_events(
@@ -143,7 +157,7 @@ def _foundation_events(
     config: dict[str, Any],
 ) -> tuple[ConstructionEvent, ...]:
     durations = config.get("durations_hours", {})
-    ids = (
+    definitions = (
         ("set_out", "survey", "Set out the approved building footprint"),
         ("excavate", "earthworks", "Excavate to the approved formation level"),
         ("prepare", "ground_preparation", "Prepare and inspect the foundation formation"),
@@ -153,9 +167,8 @@ def _foundation_events(
     )
     events: list[ConstructionEvent] = []
     previous: str | None = None
-    for key, phase, action in ids:
+    for key, phase, action in definitions:
         event_id = f"{project_id}:foundation:{key}"
-        prerequisites = (previous,) if previous else ()
         events.append(ConstructionEvent(
             event_id=event_id,
             phase=phase,
@@ -163,40 +176,15 @@ def _foundation_events(
             action=action,
             start_offset_hours=None,
             duration_hours=_duration_for(durations, key),
-            prerequisites=prerequisites,
+            prerequisites=(previous,) if previous else (),
             evidence_reference=config.get("geotechnical_reference"),
         ))
         previous = event_id
     return tuple(events)
 
 
-def _slab_events(
-    project: ProjectDefinition,
-    durations_by_floor: dict[str, Any],
-) -> tuple[ConstructionEvent, ...]:
-    events: list[ConstructionEvent] = []
-    for expanded in project.flattened_slab_options():
-        option = expanded.option
-        local = durations_by_floor.get(expanded.floor_level_id, {})
-        sequence = build_hybrid_slab_sequence(
-            slab_id=f"{project.project_id}:{expanded.floor_level_id}:{option.option_id}",
-            printed_formwork=option.printed_formwork,
-            reinforcement_required=bool(option.reinforcement_layers),
-            cast_topping_required=True,
-            event_durations_hours={
-                key: float(value)
-                for key, value in local.items()
-                if value is not None
-            },
-        )
-        events.extend(sequence.events)
-    return tuple(events)
-
-
-def build_local_4d_workflow(
-    config_path: str | Path,
-) -> BuildingWorkflowResult:
-    """Build a local site-aware project, machine plan and dependency schedule."""
+def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
+    """Import a local building job and generate its evidence-aware 4D preview."""
     source = Path(config_path).resolve()
     try:
         raw = json.loads(source.read_text(encoding="utf-8"))
@@ -221,14 +209,32 @@ def build_local_4d_workflow(
     )
     plan = plan_print(request, profiles[profile_id])
 
-    assessment_time_raw = raw.get("assessment_time")
-    if assessment_time_raw:
-        assessment_time = datetime.fromisoformat(str(assessment_time_raw).replace("Z", "+00:00"))
+    assessment_raw = raw.get("assessment_time")
+    if assessment_raw:
+        assessment_time = datetime.fromisoformat(str(assessment_raw).replace("Z", "+00:00"))
         if assessment_time.tzinfo is None:
             raise ValueError("assessment_time must include a timezone")
     else:
         assessment_time = datetime.now(timezone.utc)
-    site_issues = assess_site_context(project.site, as_of=assessment_time)
+    site_issues = list(assess_site_context(project.site, as_of=assessment_time))
+
+    planned_time = raw.get("planned_construction_time")
+    if planned_time and project.site.weather_forecasts:
+        target_time = datetime.fromisoformat(str(planned_time).replace("Z", "+00:00"))
+        if target_time.tzinfo is None:
+            raise ValueError("planned_construction_time must include a timezone")
+        selection = select_weather_forecast(
+            project.site.site,
+            project.site.weather_forecasts,
+            target_time=target_time,
+        )
+        if selection.status != "matched":
+            site_issues.append(SiteIssue(
+                "planned_weather_not_matched",
+                "warning",
+                "; ".join(selection.issues) if selection.issues
+                else "Forecast selection requires review before weather-dependent decisions.",
+            ))
 
     issues: list[str] = []
     for item in imports:
@@ -245,98 +251,163 @@ def build_local_4d_workflow(
     all_events: list[ConstructionEvent] = list(
         _foundation_events(project.project_id, raw.get("foundation", {}))
     )
-    all_events.extend(_slab_events(
-        project,
-        raw.get("slab_durations_by_floor", {}),
-    ))
-
     foundation_ready = f"{project.project_id}:foundation:accept"
+
+    # Convert every machine-neutral layer move into one identifiable event.
+    # The printer is an exclusive resource, so different walls cannot print
+    # simultaneously on the same machine.
+    path_floor: dict[str, str] = {}
+    for floor in project.floors:
+        for wall in project._resolve_floor(floor):
+            path_floor[f"{floor.level_id}:{wall.element_id or 'wall'}"] = floor.level_id
+
+    wall_events_by_floor: dict[str, list[str]] = {}
+    wall_last_event_by_id: dict[str, str] = {}
+    first_event_by_wall: dict[str, str] = {}
     wall_paths = request.wall_paths
-    last_layer_by_wall: dict[str, str] = {}
-    move_events_by_wall: dict[str, list[str]] = {}
     printer_resource = str(raw.get("printer_resource_id", f"printer:{profile_id}"))
     resource_assignments: dict[str, str] = {}
 
     for move in plan.moves:
         wall = wall_paths[move.path_index]
         wall_id = wall.element_id or f"{project.project_id}:wall-{move.path_index}"
+        floor_id = path_floor.get(wall_id, "unassigned-floor")
         event_id = f"{project.project_id}:print:{wall_id}:layer:{move.layer_index}"
-        prerequisites: list[str] = []
-        previous = last_layer_by_wall.get(wall_id)
-        if previous:
-            prerequisites.append(previous)
-        else:
-            prerequisites.append(foundation_ready)
-
-        duration = move.end_time_seconds - move.start_time_seconds
+        prerequisites = (wall_last_event_by_id[wall_id],) if wall_id in wall_last_event_by_id else (foundation_ready,)
+        duration = (move.end_time_seconds - move.start_time_seconds) / 3600.0
         all_events.append(ConstructionEvent(
             event_id=event_id,
             phase="concrete_deposition",
             element_id=wall_id,
             action=f"Deposit wall layer at absolute elevation {move.z_mm:g} mm",
             start_offset_hours=None,
-            duration_hours=duration / 3600.0,
-            prerequisites=tuple(prerequisites),
+            duration_hours=duration,
+            prerequisites=prerequisites,
             geometry_layer_start=move.layer_index,
             geometry_layer_end=move.layer_index,
             evidence_reference=profile_id,
         ))
-        last_layer_by_wall[wall_id] = event_id
-        move_events_by_wall.setdefault(wall_id, []).append(event_id)
+        first_event_by_wall.setdefault(wall_id, event_id)
+        wall_last_event_by_id[wall_id] = event_id
+        wall_events_by_floor.setdefault(floor_id, []).append(event_id)
         resource_assignments[event_id] = printer_resource
 
-    # Each selected slab is a separate construction sequence. An upper-floor
-    # slab waits for the walls below it; its own floor walls wait for this slab.
+    # Slab entries are alternatives. ASTER only schedules the explicitly
+    # selected option for a floor; it never constructs every alternative.
+    selected_slabs = raw.get("selected_slab_option_by_floor", {})
     slab_acceptance_by_floor: dict[str, str] = {}
+    slab_sequence_start_by_floor: dict[str, list[str]] = {}
+    available_by_floor: dict[str, dict[str, Any]] = {}
     for expanded in project.flattened_slab_options():
-        slab_prefix = f"{project.project_id}:{expanded.floor_level_id}:{expanded.option.option_id}"
-        slab_acceptance_by_floor[expanded.floor_level_id] = f"{slab_prefix}:remove_temporary_supports"
+        available_by_floor.setdefault(expanded.floor_level_id, {})[expanded.option.option_id] = expanded.option
 
-    # Add a dependency from every first-layer wall on an elevated floor to its
-    # floor slab acceptance when a slab option has been selected.
-    wall_floor: dict[str, str] = {}
-    for floor in project.floors:
-        for wall in project._resolve_floor(floor):
-            wall_floor[f"{floor.level_id}:{wall.element_id or 'wall'}"] = floor.level_id
-
-    event_index = {event.event_id: index for index, event in enumerate(all_events)}
-    for wall_id, event_ids in move_events_by_wall.items():
-        floor_id = next(
-            (key for key in wall_floor if key.endswith(wall_id.split(":")[-1])),
-            None,
-        )
-        if not floor_id:
-            continue
-        level_id = wall_floor[floor_id]
-        floor = next(item for item in project.floors if item.level_id == level_id)
-        if floor.elevation_mm > 0:
-            slab_acceptance = slab_acceptance_by_floor.get(level_id)
-            if slab_acceptance:
-                first_event_id = event_ids[0]
-                index = event_index[first_event_id]
-                prior = all_events[index]
-                all_events[index] = ConstructionEvent(
-                    event_id=prior.event_id,
-                    phase=prior.phase,
-                    element_id=prior.element_id,
-                    action=prior.action,
-                    start_offset_hours=prior.start_offset_hours,
-                    duration_hours=prior.duration_hours,
-                    prerequisites=(slab_acceptance,),
-                    geometry_layer_start=prior.geometry_layer_start,
-                    geometry_layer_end=prior.geometry_layer_end,
-                    evidence_reference=prior.evidence_reference,
-                )
-            else:
+    floor_by_id = {floor.level_id: floor for floor in project.floors}
+    for floor_id, options in available_by_floor.items():
+        chosen_id = selected_slabs.get(floor_id)
+        if not chosen_id:
+            if floor_by_id[floor_id].elevation_mm > 0:
+                gate_id = f"{project.project_id}:{floor_id}:slab-selection-required"
+                all_events.append(ConstructionEvent(
+                    event_id=gate_id,
+                    phase="design_gate",
+                    element_id=f"{project.project_id}:{floor_id}:slab",
+                    action="Select one slab alternative and provide its reviewed construction sequence",
+                    start_offset_hours=None,
+                    duration_hours=None,
+                    prerequisites=(foundation_ready,),
+                ))
+                slab_acceptance_by_floor[floor_id] = gate_id
                 issues.append(
-                    f"{level_id}: elevated walls have no selected supporting slab option; the model remains conceptual."
+                    f"{floor_id}: several slab alternatives may exist; explicitly select one before upper-floor wall scheduling."
                 )
+            continue
+        if chosen_id not in options:
+            raise ValueError(f"Selected slab option {chosen_id!r} is not present on floor {floor_id}")
+        option = options[chosen_id]
+        local_durations = raw.get("slab_durations_by_floor", {}).get(floor_id, {}).get(chosen_id, {})
+        sequence = build_hybrid_slab_sequence(
+            slab_id=f"{project.project_id}:{floor_id}:{chosen_id}",
+            printed_formwork=option.printed_formwork,
+            reinforcement_required=bool(option.reinforcement_layers),
+            cast_topping_required=True,
+            event_durations_hours={
+                key: float(value) for key, value in local_durations.items()
+                if value is not None
+            },
+        )
+        slab_sequence_start_by_floor[floor_id] = [sequence.events[0].event_id]
+        slab_acceptance_by_floor[floor_id] = sequence.events[-1].event_id
 
-    # Stairs are optional process objects. The configured stair system is never
-    # converted into fabricated geometry by this workflow.
+        elevation = floor_by_id[floor_id].elevation_mm
+        supporting_walls = []
+        for path_index, wall in enumerate(wall_paths):
+            wall_floor_id = path_floor.get(wall.element_id or "", "")
+            supporting_floor = floor_by_id.get(wall_floor_id)
+            if supporting_floor and supporting_floor.elevation_mm < elevation:
+                wall_top = wall.base_elevation_mm + wall.height_mm
+                if wall_top <= elevation + 1e-6:
+                    last_id = wall_last_event_by_id.get(wall.element_id or "")
+                    if last_id:
+                        supporting_walls.append(last_id)
+        prerequisites = tuple(dict.fromkeys(supporting_walls)) or (foundation_ready,)
+        all_events.extend(
+            _copy_with_prerequisites(event, prerequisites)
+            if index == 0 else event
+            for index, event in enumerate(sequence.events)
+        )
+
+    # A missing slab selection is an explicit, untimed gate. It is not silently
+    # replaced by an assumed slab or by an invented completion duration.
+    for floor in project.floors:
+        if floor.elevation_mm <= 0:
+            continue
+        slab_acceptance = slab_acceptance_by_floor.get(floor.level_id)
+        for wall in wall_paths:
+            wall_id = wall.element_id or ""
+            if path_floor.get(wall_id) != floor.level_id:
+                continue
+            first_id = first_event_by_wall.get(wall_id)
+            if not first_id:
+                continue
+            index = next(i for i, event in enumerate(all_events) if event.event_id == first_id)
+            event = all_events[index]
+            if slab_acceptance:
+                all_events[index] = _copy_with_prerequisites(event, (slab_acceptance,))
+            else:
+                gate_id = f"{project.project_id}:{floor.level_id}:supporting-slab-not-selected"
+                all_events.append(ConstructionEvent(
+                    event_id=gate_id,
+                    phase="design_gate",
+                    element_id=f"{project.project_id}:{floor.level_id}:support",
+                    action="Select and verify a supporting slab system before upper-floor printing",
+                    start_offset_hours=None,
+                    duration_hours=None,
+                    prerequisites=(foundation_ready,),
+                ))
+                all_events[index] = _copy_with_prerequisites(event, (gate_id,))
+                issues.append(f"{floor.level_id}: upper-floor wall cannot be time-scheduled without a selected supporting slab.")
+
+    # Stair sequences are scheduled only when the process method is specified.
+    # Geometry modelling remains separate and is clearly reported.
     for stair in raw.get("stairs", []):
+        sequence = build_stair_sequence(
+            stair_id=f"{project.project_id}:{stair['stair_id']}",
+            method=str(stair["method"]),
+            reinforcement_required=bool(stair.get("reinforcement_required", True)),
+            event_durations_hours={
+                key: float(value) for key, value in stair.get("durations_hours", {}).items()
+                if value is not None
+            },
+        )
+        floor_id = stair.get("floor_id")
+        prereq = slab_acceptance_by_floor.get(floor_id, foundation_ready)
+        all_events.extend(
+            _copy_with_prerequisites(event, (prereq,))
+            if index == 0 else event
+            for index, event in enumerate(sequence.events)
+        )
         issues.append(
-            f"{stair.get('stair_id', 'stair')}: stair system recorded as a construction option; 3D stair geometry is not yet generated from this workflow."
+            f"{stair['stair_id']}: stair process sequence included; stair solid geometry and reinforcement detailing are not generated by this workflow."
         )
 
     schedule = schedule_construction_events(
@@ -346,6 +417,8 @@ def build_local_4d_workflow(
     )
     if plan.status == "blocked" or schedule.status == "invalid":
         status = "blocked"
+    elif any(item.severity == "blocking" for item in site_issues):
+        status = "concept_only"
     elif issues or schedule.status != "scheduled":
         status = "needs_review"
     else:
@@ -360,7 +433,7 @@ def build_local_4d_workflow(
         print_plan=plan,
         schedule=schedule,
         floor_imports=imports,
-        site_issues=site_issues,
+        site_issues=tuple(site_issues),
         issues=tuple(dict.fromkeys(issues)),
         generated_at=datetime.now(timezone.utc).isoformat(),
     )
