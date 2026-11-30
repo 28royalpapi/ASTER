@@ -81,7 +81,7 @@ def plan_mesh_for_simulation(
     for axis, extent, capability in (
         ("X", extents["X"], printer.envelope_x_mm),
         ("Y", extents["Y"], printer.envelope_y_mm),
-        ("Z", upper[2], printer.envelope_z_mm),
+        ("Z", extents["Z"], printer.envelope_z_mm),
     ):
         limit = _verified_number(capability)
         if limit is None:
@@ -136,6 +136,10 @@ def plan_mesh_for_simulation(
             "severity": "warning", "code": "empty_slice_layers",
             "message": "One or more requested planes produced no section contours."
         })
+    issues.append({
+        "severity": "warning", "code": "perimeter_only_no_infill",
+        "message": "This preview currently follows section contours only; it does not generate infill, double-shell wall logic, reinforcement channels or slab ribs."
+    })
     issues.append({
         "severity": "warning", "code": "nozzle_offset_not_applied",
         "message": "Paths follow raw mesh section contours; nozzle-centreline offset, bead overlap and corner compensation are not applied."
