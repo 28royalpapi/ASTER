@@ -1,0 +1,356 @@
+{
+  "catalogue_version": "0.1.0",
+  "notice": "Concept options only; not structural recommendations or verified printer capabilities.",
+  "systems": [
+    {
+      "id": "printed-single-shell",
+      "name": "Single printed concrete shell",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion",
+      "family": "load_bearing_concept",
+      "description": "A single extruded shell; structural behaviour depends on geometry, interfaces, mix and reinforcement evidence.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-double-shell",
+      "name": "Double-shell printed wall",
+      "discipline": "wall",
+      "construction_method": "double_shell",
+      "family": "load_bearing_or_formwork",
+      "description": "Two printed faces with cavity; core filling and reinforcement access require detailing.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-triple-shell",
+      "name": "Multi-shell printed wall",
+      "discipline": "wall",
+      "construction_method": "multi_shell",
+      "family": "load_bearing_or_formwork",
+      "description": "Multiple printed webs/shells create cavities; flow, voids and connections need validation.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "double-shell-reinforced-core",
+      "name": "Double shell with reinforced concrete core",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "load_bearing_hybrid",
+      "description": "Printed shells act as permanent formwork around a designed reinforced core.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-formwork-rc-core",
+      "name": "Printed permanent formwork with cast reinforced concrete core",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "load_bearing_hybrid",
+      "description": "Printed formwork contains conventional reinforced concrete core.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-lattice-core",
+      "name": "Printed lattice wall with grout or concrete infill",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "research_or_engineer_checked",
+      "description": "Lattice geometry controls core volume; infill continuity and composite action require testing.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-infill-rc-frame",
+      "name": "Printed infill within reinforced concrete frame",
+      "discipline": "wall",
+      "construction_method": "hybrid_frame_infill",
+      "family": "non_loadbearing_or_lateral_system_defined",
+      "description": "Frame carries specified loads; printed infill requires interface and out-of-plane design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-infill-steel-frame",
+      "name": "Printed infill within structural steel frame",
+      "discipline": "wall",
+      "construction_method": "hybrid_frame_infill",
+      "family": "non_loadbearing_or_lateral_system_defined",
+      "description": "Steel frame and printed infill need designed anchors, drift compatibility and fire details.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-shear-wall",
+      "name": "Printed reinforced shear wall",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion",
+      "family": "shear_wall_concept",
+      "description": "Shear wall action requires engineered vertical/horizontal reinforcement and validated interfaces.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-wall-post-tensioned",
+      "name": "Printed wall with post-tensioning",
+      "discipline": "wall",
+      "construction_method": "hybrid_post_tensioned",
+      "family": "specialist_structural_system",
+      "description": "Tendon path, anchorage zones, duct protection and construction stages require specialist design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-wall-horizontal-rebar",
+      "name": "Printed wall with horizontal reinforcement insertion",
+      "discipline": "wall",
+      "construction_method": "reinforced_extrusion",
+      "family": "load_bearing_concept",
+      "description": "Horizontal bars/ladder reinforcement are installed at defined print pauses or integrated in the deposition process.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-wall-vertical-rebar",
+      "name": "Printed wall with vertical bar insertion",
+      "discipline": "wall",
+      "construction_method": "reinforced_extrusion",
+      "family": "load_bearing_concept",
+      "description": "Vertical reinforcement may be placed during or after printing; anchorage and bar stability are critical.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-wall-cage",
+      "name": "Printed wall with prefabricated reinforcement cage",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "load_bearing_hybrid",
+      "description": "Cage positioning, cover, concrete flow and shell closure need coordination.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-wall-steel-fibre",
+      "name": "Steel-fibre-reinforced printed wall",
+      "discipline": "wall",
+      "construction_method": "fibre_reinforced",
+      "family": "research_or_engineer_checked",
+      "description": "Fibre dosage and orientation do not automatically replace conventional reinforcement.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-nonbearing-partition",
+      "name": "Non-load-bearing printed partition",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion",
+      "family": "non_loadbearing",
+      "description": "Partition design still considers stability, impact, connections, fire and acoustic performance.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-thermal-cavity-wall",
+      "name": "Printed thermal cavity wall",
+      "discipline": "wall",
+      "construction_method": "multi_shell",
+      "family": "enclosure_system",
+      "description": "Thermal infill, moisture management, ties and cavity closure need design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-facade-panel",
+      "name": "Printed facade or cladding panel",
+      "discipline": "wall",
+      "construction_method": "precast_or_printed_panel",
+      "family": "cladding",
+      "description": "Panel lifting, anchors, thermal movement, water management and fire performance require verification.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-retaining-wall",
+      "name": "Printed retaining wall",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion_or_hybrid",
+      "family": "retaining_structure_concept",
+      "description": "Lateral earth and water pressures, drainage, sliding, overturning and global stability require geotechnical/structural design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-foundation-wall",
+      "name": "Printed basement/foundation wall",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion_or_hybrid",
+      "family": "below_grade_structure_concept",
+      "description": "Waterproofing, earth/water pressure, soil contact and durability are project-specific.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-column-formwork",
+      "name": "Printed column permanent formwork",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "formwork_system",
+      "description": "Printed shell contains a designed concrete/reinforced column core.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-beam-formwork",
+      "name": "Printed beam permanent formwork",
+      "discipline": "wall",
+      "construction_method": "hybrid_print_cast",
+      "family": "formwork_system",
+      "description": "Beam formwork must handle wet concrete, reinforcement cage placement and temporary support.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-corrugated-wall",
+      "name": "Corrugated printed wall",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion",
+      "family": "structural_or_architectural_concept",
+      "description": "Corrugation changes stiffness and material distribution; verify structural action.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-curved-wall",
+      "name": "Curved printed wall",
+      "discipline": "wall",
+      "construction_method": "direct_extrusion",
+      "family": "structural_or_architectural_concept",
+      "description": "Curvature affects nozzle access, path continuity, stability and reinforcement detailing.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-graded-wall",
+      "name": "Functionally graded printed wall",
+      "discipline": "wall",
+      "construction_method": "multi_material",
+      "family": "research_or_engineer_checked",
+      "description": "Material properties vary spatially; interfaces, dosing and quality control require testing.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-composite-wall",
+      "name": "Printed concrete and insulation composite wall",
+      "discipline": "wall",
+      "construction_method": "multi_material",
+      "family": "enclosure_system",
+      "description": "Layer bonding, differential movement, fire, thermal and moisture performance require testing.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    }
+  ]
+}
