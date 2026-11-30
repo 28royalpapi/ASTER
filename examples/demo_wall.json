@@ -1,0 +1,20 @@
+{
+  "job_id": "aster-demo-single-wall",
+  "printer_profile_id": "cobod-bod2-standard",
+  "floor_count": 1,
+  "layer_height_mm": 25,
+  "bead_width_mm": 100,
+  "requested_speed_mm_s": 200,
+  "wall_paths": [
+    {
+      "height_mm": 3000,
+      "points_mm": [
+        [0, 0],
+        [4000, 0],
+        [4000, 200],
+        [0, 200],
+        [0, 0]
+      ]
+    }
+  ]
+}
