@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from .site import WeatherObservation
+from .site import WeatherForecast, WeatherObservation
 
 
 @dataclass(frozen=True)
@@ -120,7 +120,7 @@ def validate_mix_dosages(mix: MixQualification) -> tuple[str, ...]:
 
 def evaluate_print_exposure(
     mix: MixQualification,
-    weather: WeatherObservation | None,
+    weather: WeatherObservation | WeatherForecast | None,
     *,
     interlayer_interval_minutes: float | None,
     printer_profile_id: str,
