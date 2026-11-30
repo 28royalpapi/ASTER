@@ -26,6 +26,8 @@ class FoundationScenario:
     settlement_mm: float | None
     settlement_limit_mm: float | None
     settlement_evidence: str
+    assessment_horizon_years: int = 50
+    settlement_assessment_horizon_years: int | None = None
 
     def __post_init__(self) -> None:
         if self.founding_depth_m < 0 or self.loaded_area_m2 <= 0:
@@ -34,6 +36,10 @@ class FoundationScenario:
             raise ValueError("Loads and pressures cannot be negative")
         if self.allowable_bearing_pressure_kPa is not None and self.allowable_bearing_pressure_kPa < 0:
             raise ValueError("Allowable bearing pressure cannot be negative")
+        if self.assessment_horizon_years <= 0:
+            raise ValueError("Assessment horizon must be a positive number of years")
+        if self.settlement_assessment_horizon_years is not None and self.settlement_assessment_horizon_years <= 0:
+            raise ValueError("Settlement assessment horizon must be positive")
 
 
 def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, object]:
@@ -52,6 +58,8 @@ def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, obje
         bearing_status = "within_input_limit" if utilisation <= 1.0 else "exceeds_input_limit"
 
     settlement_status = "not_assessable"
+    if scenario.settlement_assessment_horizon_years is not None and scenario.settlement_assessment_horizon_years != scenario.assessment_horizon_years:
+        issues.append("Settlement prediction horizon differs from the selected foundation assessment horizon.")
     if scenario.settlement_mm is None or scenario.settlement_limit_mm is None:
         issues.append("Settlement prediction or project settlement limit is missing.")
     elif scenario.settlement_evidence not in {"independently_tested", "engineer_checked"}:
@@ -66,6 +74,7 @@ def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, obje
         "bearing_utilisation": utilisation,
         "settlement_status": settlement_status,
         "issues": tuple(issues),
+        "assessment_horizon_years": scenario.assessment_horizon_years,
         "design_approval": "not_provided",
         "note": "This is an input consistency and threshold comparison, not a geotechnical design or foundation recommendation.",
     }
