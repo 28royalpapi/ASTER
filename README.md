@@ -21,6 +21,7 @@ This repository was empty when work began on 30 November 2026. The initial commi
 - an initial source-backed printer profile catalogue;
 - a bounded layer/path planning kernel;
 - explicit blockers and warnings for unknown or exceeded capabilities;
+- a command-line demonstration that emits a timestamped layer sequence;
 - automated tests and CI.
 
 This is a foundation, **not** a complete CAD/BIM application, structural design package, machine controller or construction approval system.
@@ -38,6 +39,7 @@ Requires Python 3.11 or newer.
 ```bash
 python -m pip install -e ".[dev]"
 pytest
+python -m aster_core.cli --job examples/demo_wall.json --profile cobod-bod2-standard
 ```
 
 ## Repository map
