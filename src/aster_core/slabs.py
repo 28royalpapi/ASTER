@@ -118,3 +118,91 @@ def compare_slab_options(options: tuple[SlabOption, ...]) -> tuple[dict[str, obj
             "structural_capacity_status": "not_calculated",
         })
     return tuple(summaries)
+
+
+"""Slab system catalogue loader and project-option construction helpers."""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+
+DEFAULT_SLAB_CATALOGUE = Path(__file__).resolve().parents[2] / "data" / "catalogues" / "slab_systems.json"
+
+
+@dataclass(frozen=True)
+class SlabSystemDefinition:
+    system_id: str
+    name: str
+    discipline: str
+    family: str
+    construction_method: str
+    description: str
+    evidence_requirements: tuple[str, ...]
+    engineering_status: str
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> "SlabSystemDefinition":
+        return cls(
+            system_id=str(raw["id"]),
+            name=str(raw["name"]),
+            discipline=str(raw["discipline"]),
+            family=str(raw["family"]),
+            construction_method=str(raw["construction_method"]),
+            description=str(raw["description"]),
+            evidence_requirements=tuple(raw.get("evidence_requirements", [])),
+            engineering_status=str(raw.get("engineering_status", "concept_catalogue_only")),
+        )
+
+
+def load_slab_system_catalogue(
+    path: str | Path = DEFAULT_SLAB_CATALOGUE,
+) -> dict[str, SlabSystemDefinition]:
+    source = Path(path)
+    try:
+        raw = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot load slab system catalogue: {exc}") from exc
+    if raw.get("notice") is None or not isinstance(raw.get("systems"), list):
+        raise ValueError("Slab catalogue requires a notice and systems array")
+    result: dict[str, SlabSystemDefinition] = {}
+    for item in raw["systems"]:
+        system = SlabSystemDefinition.from_dict(item)
+        if system.discipline != "slab":
+            raise ValueError(f"Non-slab option in slab catalogue: {system.system_id}")
+        if system.system_id in result:
+            raise ValueError(f"Duplicate slab system ID: {system.system_id}")
+        result[system.system_id] = system
+    return result
+
+
+def instantiate_slab_option(
+    system_id: str,
+    *,
+    span_x_m: float,
+    span_y_m: float,
+    overall_depth_mm: float,
+    reinforcement_layers: tuple[ReinforcementLayer, ...] = (),
+    structural_design_reference: str | None = None,
+    design_status: str = "concept_only",
+    catalogue: dict[str, SlabSystemDefinition] | None = None,
+) -> SlabOption:
+    systems = catalogue if catalogue is not None else load_slab_system_catalogue()
+    if system_id not in systems:
+        raise ValueError(f"Unknown slab system: {system_id}")
+    system = systems[system_id]
+    printed = system.family == "printed_formwork_hybrid" or system.family == "direct_print_research"
+    return SlabOption(
+        option_id=system.system_id,
+        slab_system=system.name,
+        construction_method=system.construction_method,
+        span_x_m=span_x_m,
+        span_y_m=span_y_m,
+        overall_depth_mm=overall_depth_mm,
+        printed_formwork=printed,
+        reinforcement_layers=reinforcement_layers,
+        structural_design_reference=structural_design_reference,
+        design_status=design_status,
+    )
