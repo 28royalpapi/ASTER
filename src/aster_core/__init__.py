@@ -23,6 +23,7 @@ from .soil import evaluate_foundation_on_site_profile, evaluate_settlement_horiz
 from .research_models import ResearchEstimate, estimate_interlayer_bond_from_2026_study
 from .models import PrinterProfile
 from .building_workflow import BuildingWorkflowResult, FloorImportSummary, build_local_4d_workflow
+from .slab_sequences import SlabProcessTemplate, SLAB_PROCESS_TEMPLATES, build_slab_construction_sequence
 
 __all__ = [
     "PlanRequest",
@@ -31,6 +32,9 @@ __all__ = [
     "BuildingWorkflowResult",
     "FloorImportSummary",
     "build_local_4d_workflow",
+    "SlabProcessTemplate",
+    "SLAB_PROCESS_TEMPLATES",
+    "build_slab_construction_sequence",
     "WallPath",
     "load_printer_profiles",
     "ProjectDefinition",
