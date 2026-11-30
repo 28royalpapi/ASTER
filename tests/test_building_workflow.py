@@ -44,6 +44,8 @@ def test_upper_floor_wall_waits_at_explicit_slab_selection_gate(tmp_path):
     config = json.loads(EXAMPLE_CONFIG.read_text(encoding="utf-8"))
     config.pop("selected_slab_option_by_floor")
     config["printer_catalogue"] = str(ROOT / "data" / "printers" / "printer_profiles.json")
+    for floor in config["building"]["floors"]:
+        floor["floor_plan_dxf"] = str(ROOT / "examples" / "minimal_wall_plan.dxf")
     config["building"]["floors"][1]["slab_options"] = []
     config_path = tmp_path / "unselected-slab.json"
     config_path.write_text(json.dumps(config), encoding="utf-8")
@@ -74,6 +76,8 @@ def test_workflow_does_not_schedule_every_slab_alternative_simultaneously(tmp_pa
         "structural_design_reference": None, "design_status": "concept_only"
     })
     config["printer_catalogue"] = str(ROOT / "data" / "printers" / "printer_profiles.json")
+    for floor in config["building"]["floors"]:
+        floor["floor_plan_dxf"] = str(ROOT / "examples" / "minimal_wall_plan.dxf")
     path = tmp_path / "two-options.json"
     path.write_text(json.dumps(config), encoding="utf-8")
     result = build_local_4d_workflow(path)
