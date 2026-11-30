@@ -8,6 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
+from .site import SiteContext
+
 PressureBasis = Literal["gross", "net"]
 
 
@@ -77,4 +79,66 @@ def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, obje
         "assessment_horizon_years": scenario.assessment_horizon_years,
         "design_approval": "not_provided",
         "note": "This is an input consistency and threshold comparison, not a geotechnical design or foundation recommendation.",
+    }
+
+
+def evaluate_foundation_on_site_profile(
+    scenario: FoundationScenario,
+    site_context: SiteContext,
+) -> dict[str, object]:
+    """Resolve the soil stratum at founding depth and compare reported limits.
+
+    This consumes values already present in a site investigation; it does not
+    derive allowable pressure from a soil classification or SPT value.
+    """
+    if site_context.soil_investigation_status not in {"field_investigation", "laboratory_tested"}:
+        return {
+            "scenario_id": scenario.scenario_id,
+            "status": "not_assessable",
+            "founding_stratum": None,
+            "issues": ("A site-specific field geotechnical investigation is not recorded.",),
+        }
+    layer = next((item for item in site_context.soil_layers
+                  if item.top_depth_m <= scenario.founding_depth_m < item.bottom_depth_m), None)
+    if layer is None:
+        return {
+            "scenario_id": scenario.scenario_id,
+            "status": "not_assessable",
+            "founding_stratum": None,
+            "issues": ("No characterised soil layer covers the selected founding depth.",),
+        }
+    if layer.allowable_bearing_pressure_kPa is None or layer.allowable_pressure_basis is None:
+        return {
+            "scenario_id": scenario.scenario_id,
+            "status": "not_assessable",
+            "founding_stratum": layer.description,
+            "issues": ("The investigation record contains no allowable bearing pressure for the founding stratum.",),
+        }
+    if layer.evidence_status != "independently_tested":
+        return {
+            "scenario_id": scenario.scenario_id,
+            "status": "not_assessable",
+            "founding_stratum": layer.description,
+            "issues": ("The founding-stratum capacity is not marked as independently tested.",),
+        }
+    if scenario.design_pressure_basis != layer.allowable_pressure_basis:
+        return {
+            "scenario_id": scenario.scenario_id,
+            "status": "not_assessable",
+            "founding_stratum": layer.description,
+            "issues": ("Foundation demand and reported allowable pressure use different gross/net bases.",),
+        }
+    allowable = layer.allowable_bearing_pressure_kPa
+    utilisation = scenario.design_contact_pressure_kPa / allowable if allowable else float("inf")
+    return {
+        "scenario_id": scenario.scenario_id,
+        "status": "within_reported_limit" if utilisation <= 1 else "exceeds_reported_limit",
+        "founding_stratum": layer.description,
+        "founding_depth_m": scenario.founding_depth_m,
+        "allowable_bearing_pressure_kPa": allowable,
+        "design_contact_pressure_kPa": scenario.design_contact_pressure_kPa,
+        "utilisation": utilisation,
+        "assessment_horizon_years": scenario.assessment_horizon_years,
+        "settlement_status": "not_assessed_by_this_stratum_check",
+        "note": "Reported pressure comparison only. This does not calculate capacity, settlement, groundwater effects, global stability or foundation design approval.",
     }
