@@ -447,3 +447,54 @@ def test_engine_orders_multistorey_wall_paths_by_absolute_z():
     assert [move.z_mm for move in plan.moves] == [25, 50, 3025, 3050]
     assert plan.moves[0].end_time_seconds < plan.moves[2].start_time_seconds
     assert plan.moves[0].deposit_height_mm == 25
+
+def test_repeated_floor_expands_slab_alternatives_to_each_elevation():
+    from aster_core.project import ProjectDefinition
+    raw = {
+        "project_id": "slab-repeat", "project_name": "Repeated slab option test",
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": None, "locality": None, "street": None,
+            "latitude": None, "longitude": None, "geospatial_source": None,
+            "geospatial_dataset_version": None
+        },
+        "weather_observations": [],
+        "geotechnical": {"investigation_status": "not_provided", "layers": []},
+        "building": {"floors": [
+            {"level_id": "ground", "name": "Ground", "elevation_mm": 0,
+             "wall_paths": [], "slab_options": [{
+                 "option_id": "slab-rib", "slab_system": "ribbed",
+                 "construction_method": "printed_permanent_formwork_and_cast_topping",
+                 "span_x_m": 5, "span_y_m": 4, "overall_depth_mm": 250,
+                 "printed_formwork": True, "reinforcement_layers": [],
+                 "design_status": "concept_only"
+             }]},
+            {"level_id": "first", "name": "First", "elevation_mm": 3200,
+             "repeated_from_level_id": "ground", "wall_paths": [], "slab_options": []}
+        ]}
+    }
+    project = ProjectDefinition.from_dict(raw)
+    options = project.flattened_slab_options()
+    assert len(options) == 2
+    assert [item.floor_level_id for item in options] == ["ground", "first"]
+    assert [item.slab_elevation_mm for item in options] == [0, 3200]
+    assert options[0].option.option_id == options[1].option.option_id
+
+
+def test_reinforced_stair_method_rejects_missing_reinforcement():
+    import pytest
+    with pytest.raises(ValueError, match="requires a reinforcement process"):
+        build_stair_sequence(
+            stair_id="stair-no-steel",
+            method="conventional_reinforced_cast",
+            reinforcement_required=False
+        )
+
+
+def test_duplicate_construction_event_ids_are_rejected():
+    from aster_core.construction import ConstructionEvent
+    events = (
+        ConstructionEvent("same", "build", "wall", "first", 0, 1, ()),
+        ConstructionEvent("same", "build", "wall", "second", 1, 1, ()),
+    )
+    assert any("IDs must be unique" in issue for issue in validate_event_dependencies(events))
