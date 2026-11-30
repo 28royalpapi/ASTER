@@ -18,6 +18,17 @@ class ReinforcementLayer:
     effective_length_m: float
     distribution_width_m: float
 
+    @classmethod
+    def from_dict(cls, raw: dict[str, object]) -> "ReinforcementLayer":
+        return cls(
+            bar_designation=str(raw["bar_designation"]),
+            bar_diameter_mm=float(raw["bar_diameter_mm"]),
+            spacing_mm=float(raw["spacing_mm"]),
+            direction=str(raw["direction"]),
+            effective_length_m=float(raw["effective_length_m"]),
+            distribution_width_m=float(raw["distribution_width_m"]),
+        )
+
     def __post_init__(self) -> None:
         if self.bar_diameter_mm <= 0 or self.spacing_mm <= 0:
             raise ValueError("Bar diameter and spacing must be positive")
@@ -66,6 +77,21 @@ class SlabOption:
     reinforcement_layers: tuple[ReinforcementLayer, ...]
     structural_design_reference: str | None
     design_status: str
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, object]) -> "SlabOption":
+        return cls(
+            option_id=str(raw["option_id"]),
+            slab_system=str(raw["slab_system"]),
+            construction_method=str(raw["construction_method"]),
+            span_x_m=float(raw["span_x_m"]),
+            span_y_m=float(raw["span_y_m"]),
+            overall_depth_mm=float(raw["overall_depth_mm"]),
+            printed_formwork=bool(raw.get("printed_formwork", False)),
+            reinforcement_layers=tuple(ReinforcementLayer.from_dict(x) for x in raw.get("reinforcement_layers", [])),
+            structural_design_reference=raw.get("structural_design_reference"),
+            design_status=str(raw.get("design_status", "concept_only")),
+        )
 
     def __post_init__(self) -> None:
         if self.span_x_m <= 0 or self.span_y_m <= 0 or self.overall_depth_mm <= 0:
