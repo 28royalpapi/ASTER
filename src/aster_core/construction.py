@@ -97,15 +97,32 @@ def build_hybrid_slab_sequence(
 
 
 def validate_event_dependencies(events: Iterable[ConstructionEvent]) -> tuple[str, ...]:
-    """Check missing dependencies and ordering cycles for a constructed event list."""
+    """Check missing predecessor references and dependency cycles."""
     items = tuple(events)
     ids = {item.event_id for item in items}
     issues: list[str] = []
+    graph = {item.event_id: item.prerequisites for item in items}
     for item in items:
         for dependency in item.prerequisites:
             if dependency not in ids:
                 issues.append(f"{item.event_id} depends on missing event {dependency}")
-    return tuple(issues)
+    visiting: set[str] = set()
+    visited: set[str] = set()
+    def visit(node: str) -> None:
+        if node in visiting:
+            issues.append(f"Dependency cycle detected at {node}")
+            return
+        if node in visited:
+            return
+        visiting.add(node)
+        for dependency in graph.get(node, ()):
+            if dependency in graph:
+                visit(dependency)
+        visiting.remove(node)
+        visited.add(node)
+    for event_id in graph:
+        visit(event_id)
+    return tuple(dict.fromkeys(issues))
 
 
 
