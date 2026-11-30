@@ -41,3 +41,22 @@ def test_mesh_simulation_blocks_deposition_speed_beyond_profile():
     )
     assert plan.status == "blocked"
     assert any(issue["code"] == "deposition_speed_exceeded" for issue in plan.issues)
+
+
+def test_mesh_preview_generates_time_ordered_infill_when_requested():
+    mesh = load_obj(ROOT / "examples" / "massing_block.obj", unit_scale_to_mm=1)
+    plan = plan_mesh_for_simulation(
+        job_id="massing-with-infill",
+        mesh=mesh,
+        printer=PROFILES["cobod-bod2-standard"],
+        layer_height_mm=25,
+        bead_width_mm=100,
+        deposition_speed_mm_s=200,
+        infill_spacing_mm=250,
+        infill_angle_degrees=0,
+    )
+    infill = [move for move in plan.moves if move.path_kind == "infill"]
+    assert infill
+    assert all(move.end_time_seconds > move.start_time_seconds for move in infill)
+    assert any(issue["code"] == "infill_not_engineered" for issue in plan.issues)
+    assert not any(issue["code"] == "perimeter_only_no_infill" for issue in plan.issues)
