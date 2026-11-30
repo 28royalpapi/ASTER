@@ -322,7 +322,7 @@ def assess_site_context(
     if not context.weather_observations and not context.weather_forecasts:
         issues.append(SiteIssue("weather_data_missing", "warning",
             "No local weather observation or cached forecast is loaded. Do not infer weather from the state name."))
-    else:
+    if context.weather_observations:
         latest = max(context.weather_observations, key=lambda item: item.observed_at)
         age_hours = (as_of.astimezone(timezone.utc) - latest.observed_at).total_seconds() / 3600
         if age_hours < 0:
@@ -331,6 +331,9 @@ def assess_site_context(
         elif age_hours > weather_max_age_hours:
             issues.append(SiteIssue("weather_observation_stale", "warning",
                 f"The latest site weather observation is {age_hours:.1f} hours old; the configured freshness limit is {weather_max_age_hours:g} hours."))
+    if context.weather_forecasts and not context.weather_observations:
+        issues.append(SiteIssue("weather_forecast_not_selected", "info",
+            "Cached forecasts are available. Select a forecast for the planned construction time before making a weather-dependent decision."))
     if context.soil_investigation_status == "not_provided" or not context.soil_layers:
         issues.append(SiteIssue("geotechnical_data_missing", "blocking",
             "No site-specific soil investigation is available. Foundation and bearing-capacity design cannot be verified."))
