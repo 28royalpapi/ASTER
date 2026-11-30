@@ -12,6 +12,9 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "ASTER contributors" }]
 dependencies = []
 
+[project.scripts]
+aster-plan = "aster_core.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
