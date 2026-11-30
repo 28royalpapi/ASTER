@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .mesh_slicer import MeshSlice, TriangleMesh, slice_mesh
+from .infill import generate_scanline_infill
 from .models import PrinterProfile
 
 
@@ -64,11 +65,15 @@ def plan_mesh_for_simulation(
     bead_width_mm: float,
     deposition_speed_mm_s: float,
     first_layer_height_mm: float | None = None,
+    infill_spacing_mm: float | None = None,
+    infill_angle_degrees: float = 0.0,
 ) -> MeshPrintPlan:
     if not job_id.strip():
         raise ValueError("job_id must not be empty")
     if layer_height_mm <= 0 or bead_width_mm <= 0 or deposition_speed_mm_s <= 0:
         raise ValueError("Layer height, bead width and deposition speed must be positive")
+    if infill_spacing_mm is not None and infill_spacing_mm <= 0:
+        raise ValueError("Infill spacing must be positive when enabled")
 
     issues: list[dict[str, str]] = []
     blockers = False
@@ -136,10 +141,16 @@ def plan_mesh_for_simulation(
             "severity": "warning", "code": "empty_slice_layers",
             "message": "One or more requested planes produced no section contours."
         })
-    issues.append({
-        "severity": "warning", "code": "perimeter_only_no_infill",
-        "message": "This preview currently follows section contours only; it does not generate infill, double-shell wall logic, reinforcement channels or slab ribs."
-    })
+    if infill_spacing_mm is None:
+        issues.append({
+            "severity": "warning", "code": "perimeter_only_no_infill",
+            "message": "This preview follows section contours only. Supply an infill spacing to generate geometric scanline infill; structural reinforcement and shell design are separate."
+        })
+    else:
+        issues.append({
+            "severity": "warning", "code": "infill_not_engineered",
+            "message": "Scanline infill is geometric only. It is not a structural lattice design, shell strategy or validated concrete-printing infill pattern."
+        })
     issues.append({
         "severity": "warning", "code": "nozzle_offset_not_applied",
         "message": "Paths follow raw mesh section contours; nozzle-centreline offset, bead overlap and corner compensation are not applied."
@@ -163,6 +174,14 @@ def plan_mesh_for_simulation(
         ] + [
             ("open_path", path) for path in layer.open_paths
         ]
+        if infill_spacing_mm is not None and layer.closed_contours:
+            infill_paths = generate_scanline_infill(
+                layer.closed_contours,
+                spacing_mm=infill_spacing_mm,
+                angle_degrees=infill_angle_degrees if layer.layer_index % 2 == 0
+                else infill_angle_degrees + 90.0,
+            )
+            paths.extend(("infill", path) for path in infill_paths)
         for path_kind, path in paths:
             length = _path_length(path)
             duration = length / deposition_speed_mm_s
