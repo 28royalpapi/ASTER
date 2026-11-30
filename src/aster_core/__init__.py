@@ -3,7 +3,7 @@
 from .engine import PlanRequest, PrintPlan, WallPath, plan_print
 from .profiles import load_printer_profiles
 from .project import ProjectDefinition
-from .site import SiteContext, assess_site_context
+from .site import SiteContext, WeatherObservation, WeatherForecast, ForecastSelection, assess_site_context, select_weather_forecast
 from .slabs import SlabOption, ReinforcementLayer, schedule_reinforcement
 from .soil import FoundationScenario, evaluate_foundation_scenario
 from .mixes import MixQualification, evaluate_print_exposure
@@ -29,6 +29,10 @@ __all__ = [
     "ProjectDefinition",
     "SiteContext",
     "assess_site_context",
+    "WeatherObservation",
+    "WeatherForecast",
+    "ForecastSelection",
+    "select_weather_forecast",
     "SlabOption",
     "ReinforcementLayer",
     "schedule_reinforcement",
