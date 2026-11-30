@@ -1,0 +1,264 @@
+import json
+from datetime import datetime, timezone
+
+from aster_core.construction import (
+    build_hybrid_slab_sequence,
+    build_stair_sequence,
+    validate_event_dependencies,
+)
+from aster_core.local_store import LocalProjectStore
+from aster_core.mixes import MixQualification, evaluate_print_exposure
+from aster_core.site import SiteContext, WeatherObservation, assess_site_context
+from aster_core.site_index import OfflineStreetIndex
+from aster_core.slabs import ReinforcementLayer, schedule_reinforcement
+from aster_core.soil import FoundationScenario, evaluate_foundation_scenario
+
+
+def _weather():
+    return WeatherObservation.from_dict({
+        "observed_at": "2026-11-30T10:00:00+01:00",
+        "source": "local-site-station",
+        "temperature_c": 29,
+        "relative_humidity_pct": 65,
+        "wind_speed_m_s": 2.2,
+        "wind_gust_m_s": 3.0,
+        "rainfall_mm_h": 0,
+        "solar_radiation_w_m2": 600,
+        "station_or_grid_id": "SITE-01",
+        "spatial_resolution_m": 10
+    })
+
+
+def _qualified_mix():
+    return MixQualification.from_dict({
+        "qualification_id": "LAB-TRIAL-001",
+        "mix_name": "Project test mix A",
+        "binder_content_kg_m3": 500,
+        "water_content_kg_m3": 175,
+        "maximum_aggregate_size_mm": 4,
+        "admixtures": [{
+            "product_name": "Trial admixture",
+            "admixture_type": "superplasticiser",
+            "manufacturer": "Example supplier",
+            "dosage_pct_of_binder": 1.2,
+            "supplier_min_pct": 0.8,
+            "supplier_max_pct": 1.5,
+            "trial_validated_min_pct": 1.0,
+            "trial_validated_max_pct": 1.3,
+            "technical_data_sheet": "TDS-001"
+        }],
+        "qualified_temperature_min_c": 20,
+        "qualified_temperature_max_c": 35,
+        "qualified_relative_humidity_min_pct": 40,
+        "qualified_relative_humidity_max_pct": 85,
+        "qualified_wind_max_m_s": 5,
+        "maximum_interlayer_interval_minutes": 15,
+        "measured_static_yield_stress_pa": 1000,
+        "measured_dynamic_yield_stress_pa": 200,
+        "measured_open_time_minutes": 30,
+        "measured_interlayer_bond_mpa": 1.1,
+        "qualification_evidence_status": "independently_tested",
+        "laboratory_report_reference": "LAB-TRIAL-001",
+        "tested_printer_profile_ids": ["cobod-bod2-standard"]
+    })
+
+
+def test_missing_lagos_site_evidence_is_not_guessed():
+    context = SiteContext.from_dict({
+        "site": {
+            "country": "Nigeria",
+            "state_or_region": "Lagos State",
+            "local_government_area": "Eti-Osa",
+            "locality": "Lekki",
+            "street": None,
+            "latitude": None,
+            "longitude": None,
+            "geospatial_source": None,
+            "geospatial_dataset_version": None
+        },
+        "weather_observations": [],
+        "geotechnical": {"investigation_status": "not_provided", "layers": []}
+    })
+    issues = assess_site_context(
+        context, as_of=datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+    )
+    codes = {item.code for item in issues}
+    assert "weather_data_missing" in codes
+    assert "geotechnical_data_missing" in codes
+    assert "site_coordinates_missing" in codes
+
+
+def test_weather_age_is_reported():
+    context = SiteContext.from_dict({
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": "Eti-Osa", "locality": "Lekki",
+            "street": "Example Road", "latitude": 6.4, "longitude": 3.5,
+            "geospatial_source": "survey", "geospatial_dataset_version": "1"
+        },
+        "weather_observations": [{
+            "observed_at": "2026-11-30T00:00:00Z",
+            "source": "station", "temperature_c": 29,
+            "relative_humidity_pct": 70, "wind_speed_m_s": 1.5
+        }],
+        "geotechnical": {"investigation_status": "not_provided", "layers": []}
+    })
+    issues = assess_site_context(
+        context, as_of=datetime(2026, 11, 30, 12, tzinfo=timezone.utc),
+        weather_max_age_hours=6
+    )
+    assert any(item.code == "weather_observation_stale" for item in issues)
+
+
+def test_offline_street_index_exact_match_only(tmp_path):
+    source = tmp_path / "streets.json"
+    source.write_text(json.dumps({
+        "dataset_version": "2026-11",
+        "source": "test road extract",
+        "records": [{
+            "street_id": "r-1", "name": "Admiralty Way",
+            "state_or_region": "Lagos State",
+            "local_government_area": "Eti-Osa", "locality": "Lekki",
+            "latitude": 6.4, "longitude": 3.5
+        }]
+    }), encoding="utf-8")
+    index = OfflineStreetIndex.load(source)
+    matches = index.search(
+        street_name="ADMIRALTY-WAY", state_or_region="lagos state",
+        local_government_area="Eti-Osa", locality="Lekki"
+    )
+    assert len(matches) == 1
+    assert matches[0].dataset_version == "2026-11"
+    assert index.search(
+        street_name="Admiralty Road", state_or_region="Lagos State"
+    ) == ()
+
+
+def test_local_store_round_trip_and_dataset_version(tmp_path):
+    store = LocalProjectStore(tmp_path / "aster.sqlite")
+    store.save_project("p-1", {"site": {"state": "Lagos"}, "design": {"floors": 2}})
+    assert store.load_project("p-1") == {
+        "site": {"state": "Lagos"}, "design": {"floors": 2}
+    }
+    store.import_dataset(
+        dataset_id="roads-lagos", dataset_kind="street_index",
+        dataset_version="2026-11", source="local import",
+        payload={"records": []}
+    )
+    metadata = store.list_datasets()
+    assert metadata[0]["dataset_version"] == "2026-11"
+
+
+def test_reinforcement_schedule_is_quantity_only():
+    layer = ReinforcementLayer(
+        bar_designation="Y12", bar_diameter_mm=12, spacing_mm=250,
+        direction="x", effective_length_m=4, distribution_width_m=3
+    )
+    schedule = schedule_reinforcement(layer)
+    assert schedule.bar_count == 13
+    assert schedule.total_length_m == 52
+    assert schedule.approximate_mass_kg > 46
+    assert "excludes laps" in schedule.mass_basis
+
+
+def test_foundation_threshold_requires_evidence():
+    scenario = FoundationScenario(
+        scenario_id="shallow-1", foundation_type="isolated_footing",
+        founding_depth_m=1.5, loaded_area_m2=2.0, service_load_kN=300,
+        design_contact_pressure_kPa=150, design_pressure_basis="gross",
+        allowable_bearing_pressure_kPa=None, allowable_pressure_basis=None,
+        allowable_pressure_evidence="unknown", settlement_mm=None,
+        settlement_limit_mm=None, settlement_evidence="unknown"
+    )
+    result = evaluate_foundation_scenario(scenario)
+    assert result["bearing_status"] == "not_assessable"
+    assert result["design_approval"] == "not_provided"
+
+
+def test_foundation_threshold_compares_matching_tested_inputs():
+    scenario = FoundationScenario(
+        scenario_id="shallow-2", foundation_type="raft",
+        founding_depth_m=2.0, loaded_area_m2=100,
+        service_load_kN=10000, design_contact_pressure_kPa=150,
+        design_pressure_basis="gross", allowable_bearing_pressure_kPa=200,
+        allowable_pressure_basis="gross", allowable_pressure_evidence="independently_tested",
+        settlement_mm=15, settlement_limit_mm=25,
+        settlement_evidence="engineer_checked", assessment_horizon_years=70,
+        settlement_assessment_horizon_years=70
+    )
+    result = evaluate_foundation_scenario(scenario)
+    assert result["bearing_status"] == "within_input_limit"
+    assert result["bearing_utilisation"] == 0.75
+    assert result["settlement_status"] == "within_input_limit"
+    assert result["assessment_horizon_years"] == 70
+
+
+def test_mix_is_checked_against_project_trial_envelope():
+    result = evaluate_print_exposure(
+        _qualified_mix(), _weather(), interlayer_interval_minutes=10,
+        printer_profile_id="cobod-bod2-standard"
+    )
+    assert result["status"] == "inside_recorded_qualification_envelope"
+    assert result["water_binder_ratio"] == 0.35
+
+
+def test_mix_outside_qualified_weather_or_layer_interval_blocks():
+    result = evaluate_print_exposure(
+        _qualified_mix(), _weather(), interlayer_interval_minutes=20,
+        printer_profile_id="cobod-bod2-standard"
+    )
+    assert result["status"] == "outside_qualified_envelope"
+    assert any(x["code"] == "interlayer_interval_exceeded" for x in result["issues"])
+
+
+def test_unqualified_mix_cannot_be_treated_as_print_ready():
+    raw = {
+        "qualification_id": "draft", "mix_name": "Unqualified",
+        "binder_content_kg_m3": 500, "water_content_kg_m3": 180,
+        "maximum_aggregate_size_mm": 5, "qualification_evidence_status": "unqualified",
+        "tested_printer_profile_ids": []
+    }
+    result = evaluate_print_exposure(
+        MixQualification.from_dict(raw), _weather(),
+        interlayer_interval_minutes=10, printer_profile_id="cobod-bod2-standard"
+    )
+    assert result["status"] == "outside_qualified_envelope"
+    assert any(x["code"] == "mix_not_qualified" for x in result["issues"])
+
+
+def test_hybrid_slab_process_has_prerequisite_chain():
+    sequence = build_hybrid_slab_sequence(
+        slab_id="slab-A", printed_formwork=True, reinforcement_required=True,
+        cast_topping_required=True,
+        event_durations_hours={
+            "print_formwork": 3, "maturation_before_loading": 12,
+            "place_reinforcement": 2, "cast_topping": 1,
+            "curing_before_striking": 72, "remove_temporary_supports": 1
+        }
+    )
+    assert sequence.status == "time_scheduled"
+    assert len(sequence.events) == 6
+    assert sequence.events[0].start_offset_hours == 0
+    assert sequence.events[-1].start_offset_hours == 90
+    assert validate_event_dependencies(sequence.events) == ()
+
+
+def test_unknown_slab_curing_duration_does_not_invent_timestamps():
+    sequence = build_hybrid_slab_sequence(
+        slab_id="slab-B", printed_formwork=True, reinforcement_required=True,
+        cast_topping_required=True
+    )
+    assert sequence.status == "sequence_only"
+    assert sequence.events[0].start_offset_hours == 0
+    assert sequence.events[1].start_offset_hours is None
+    assert sequence.events[-1].start_offset_hours is None
+
+
+def test_stair_sequence_covers_printed_formwork_and_inspection():
+    sequence = build_stair_sequence(
+        stair_id="stair-1", method="printed_formwork_cast_infill",
+        reinforcement_required=True
+    )
+    assert sequence.events[0].action.startswith("Print stair")
+    assert sequence.events[-1].phase == "quality_control"
+    assert validate_event_dependencies(sequence.events) == ()
