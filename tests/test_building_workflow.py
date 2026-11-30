@@ -22,7 +22,7 @@ def test_local_dxf_to_two_storey_4d_workflow_links_wall_slab_and_printer():
     foundation_accept = "lagos-two-storey-demo:foundation:accept"
     ground_last = "lagos-two-storey-demo:print:ground:wall-0:layer:119"
     slab_first = "lagos-two-storey-demo:first:printed-ribbed-formwork:print_formwork"
-    slab_last = "lagos-two-storey-demo:first:printed-ribbed-formwork:remove_temporary_supports"
+    slab_last = "lagos-two-storey-demo:first:printed-ribbed-formwork:inspect_accept"
     upper_first = "lagos-two-storey-demo:print:first:wall-0:layer:0"
 
     assert foundation_accept in scheduled
@@ -80,7 +80,7 @@ def test_workflow_does_not_schedule_every_slab_alternative_simultaneously(tmp_pa
 
     slab_events = [
         event for event in result.schedule.events
-        if ":first:" in event.event_id and "remove_temporary_supports" in event.event_id
+        if ":first:" in event.event_id and "inspect_accept" in event.event_id
     ]
     assert len(slab_events) == 1
-    assert slab_events[0].event_id.endswith("printed-ribbed-formwork:remove_temporary_supports")
+    assert slab_events[0].event_id.endswith("printed-ribbed-formwork:inspect_accept")
