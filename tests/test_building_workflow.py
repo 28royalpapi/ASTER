@@ -88,3 +88,20 @@ def test_workflow_does_not_schedule_every_slab_alternative_simultaneously(tmp_pa
     ]
     assert len(slab_events) == 1
     assert slab_events[0].event_id.endswith("printed-ribbed-formwork:inspect_accept")
+
+
+def test_aster_build_cli_writes_local_4d_json_report(tmp_path):
+    from aster_core.building_cli import main
+
+    output = tmp_path / "local-4d-report.json"
+    exit_code = main([
+        "--config", str(EXAMPLE_CONFIG),
+        "--output", str(output),
+    ])
+    assert exit_code == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["project_id"] == "lagos-two-storey-demo"
+    assert report["status"] == "concept_only"
+    assert report["schedule"]["status"] == "scheduled"
+    assert report["print_plan"]["printer_profile_id"] == "cobod-bod2-standard"
+    assert report["floor_imports"][0]["wall_count"] == 1
