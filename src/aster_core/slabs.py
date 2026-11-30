@@ -80,6 +80,7 @@ class SlabOption:
     reinforcement_layers: tuple[ReinforcementLayer, ...]
     structural_design_reference: str | None
     design_status: str
+    construction_family: str | None = None
 
     @classmethod
     def from_dict(cls, raw: dict[str, object]) -> "SlabOption":
@@ -94,6 +95,7 @@ class SlabOption:
             reinforcement_layers=tuple(ReinforcementLayer.from_dict(x) for x in raw.get("reinforcement_layers", [])),
             structural_design_reference=raw.get("structural_design_reference"),
             design_status=str(raw.get("design_status", "concept_only")),
+            construction_family=str(raw["construction_family"]) if raw.get("construction_family") else None,
         )
 
     def __post_init__(self) -> None:
@@ -187,7 +189,7 @@ def instantiate_slab_option(
     if system_id not in systems:
         raise ValueError(f"Unknown slab system: {system_id}")
     system = systems[system_id]
-    printed = system.family == "printed_formwork_hybrid" or system.family == "direct_print_research"
+    printed = system.family == "printed_formwork_hybrid"
     return SlabOption(
         option_id=system.system_id,
         slab_system=system.name,
@@ -199,4 +201,5 @@ def instantiate_slab_option(
         reinforcement_layers=reinforcement_layers,
         structural_design_reference=structural_design_reference,
         design_status=design_status,
+        construction_family=system.family,
     )
