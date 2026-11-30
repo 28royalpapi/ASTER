@@ -23,6 +23,7 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **Slab alternatives:** slab-system records and bar-quantity schedules.
 - **Construction sequences:** explicit process outlines for printed-formwork or conventional slabs, printed/conventional stairs and selected wall systems.
 - **Foundation scenarios:** checks supplied pressure against a supplied allowable value with matching gross/net basis, resolves founding depth against an entered soil stratum, and compares stated settlement values at selected horizons.
+- **Foundation-specific 4D sequences:** shallow footings/rafts, deep piles, piled rafts and ground-improvement systems have distinct process stages; an unselected foundation remains behind a design gate.
 - **Concrete mix qualification records:** admixture supplier and trial dosage ranges, qualified printer identity, rheology/open-time/interlayer data and tested weather envelopes.
 - **Research-data registry:** metadata-only records of candidate 3DCP datasets and schema references. No third-party experimental data has been copied into this repository.
 
@@ -36,7 +37,7 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - IFC/Revit/BIM ingestion is not implemented.
 - Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
-- Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable.
+- Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable. Foundation process templates are sequence aids, not geotechnical calculations, pile design, load-test approval or ground-improvement acceptance.
 - Mix qualification checks compare a job with recorded test envelopes; they do not invent admixture dosages or calculate a universal printable recipe.
 - Local road, weather, geotechnical and printer data packs are not bundled. Users must import properly licensed, versioned local datasets or project test records.
 - The local model weights, retrieval engine and fine-tuning pipeline are not implemented yet.
