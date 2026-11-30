@@ -279,7 +279,7 @@ def test_building_project_expands_repeated_floor_into_absolute_z():
         "geotechnical": {"investigation_status": "not_provided", "layers": []},
         "building": {"floors": [
             {"level_id": "ground", "name": "Ground floor", "elevation_mm": 0,
-             "wall_paths": [{"height_mm": 3000, "points_mm": [[0, 0], [4000, 0], [4000, 200], [0, 200], [0, 0]}]},
+             "wall_paths": [{"height_mm": 3000, "points_mm": [[0, 0], [4000, 0], [4000, 200], [0, 200], [0, 0]]}],
              "slab_options": []},
             {"level_id": "first", "name": "First floor", "elevation_mm": 3000,
              "repeated_from_level_id": "ground", "wall_paths": [], "slab_options": []}
