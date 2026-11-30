@@ -297,7 +297,7 @@
     "manufacturer": "COBOD",
     "model": "BOD XL",
     "machine_type": "large_modular_gantry",
-    "configuration_note": "Official overview describes this system as suitable for up to seven floors. The dimensions below are the published maximum printable area for the standard product page; project configuration and structural design still require verification.",
+    "configuration_note": "Official overview describes this system as suitable for up to five floors. The dimensions below are the published maximum printable area for the standard product page; project configuration and structural design still require verification.",
     "source_reviewed_at": "2026-11-30",
     "capabilities": {
       "envelope_x_mm": {
