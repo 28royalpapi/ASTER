@@ -8,6 +8,10 @@ from .slabs import SlabOption, ReinforcementLayer, schedule_reinforcement
 from .soil import FoundationScenario, evaluate_foundation_scenario
 from .mixes import MixQualification, evaluate_print_exposure
 from .local_store import LocalProjectStore
+from .wall_systems import WallSystemOption, assess_wall_system, build_wall_construction_sequence
+from .construction import build_hybrid_slab_sequence, build_stair_sequence, validate_event_dependencies
+from .site_index import OfflineStreetIndex
+from .soil import evaluate_foundation_on_site_profile
 from .models import PrinterProfile
 
 __all__ = [
@@ -27,5 +31,13 @@ __all__ = [
     "MixQualification",
     "evaluate_print_exposure",
     "LocalProjectStore",
+    "OfflineStreetIndex",
+    "evaluate_foundation_on_site_profile",
+    "WallSystemOption",
+    "assess_wall_system",
+    "build_wall_construction_sequence",
+    "build_hybrid_slab_sequence",
+    "build_stair_sequence",
+    "validate_event_dependencies",
     "plan_print",
 ]
