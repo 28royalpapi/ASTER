@@ -5,8 +5,11 @@ verify flexure, shear, punching, deflection, crack control or fire performance.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
-from math import ceil, pi
+from math import ceil
+from pathlib import Path
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -118,15 +121,6 @@ def compare_slab_options(options: tuple[SlabOption, ...]) -> tuple[dict[str, obj
             "structural_capacity_status": "not_calculated",
         })
     return tuple(summaries)
-
-
-"""Slab system catalogue loader and project-option construction helpers."""
-from __future__ import annotations
-
-import json
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
 
 
 DEFAULT_SLAB_CATALOGUE = Path(__file__).resolve().parents[2] / "data" / "catalogues" / "slab_systems.json"
