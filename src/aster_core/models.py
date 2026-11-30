@@ -40,6 +40,7 @@ class PrinterProfile:
     model: str
     machine_type: str
     configuration_note: str
+    source_reviewed_at: str
     envelope_x_mm: Capability
     envelope_y_mm: Capability
     envelope_z_mm: Capability
@@ -67,6 +68,7 @@ class PrinterProfile:
             model=raw["model"],
             machine_type=raw["machine_type"],
             configuration_note=raw.get("configuration_note", ""),
+            source_reviewed_at=raw.get("source_reviewed_at", "not_recorded"),
             envelope_x_mm=cap("envelope_x_mm"),
             envelope_y_mm=cap("envelope_y_mm"),
             envelope_z_mm=cap("envelope_z_mm"),
