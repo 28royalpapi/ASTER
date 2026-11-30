@@ -1,0 +1,370 @@
+{
+  "catalogue_version": "0.1.0",
+  "notice": "Concept catalogue only. It is not a design code, load table or recommendation.",
+  "systems": [
+    {
+      "id": "rc-one-way-solid",
+      "name": "One-way solid reinforced concrete slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Designed primarily for one-way spanning; verify support and reinforcement detailing.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "rc-two-way-solid",
+      "name": "Two-way solid reinforced concrete slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Two-way action depends on support conditions, aspect ratio and continuity.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "flat-plate",
+      "name": "Flat plate",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Flat slab without drops; punching shear and deflection require explicit checks.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "flat-slab-drops",
+      "name": "Flat slab with drop panels",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Drop panels alter punching resistance and stiffness; column geometry is required.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "one-way-ribbed",
+      "name": "One-way ribbed slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Rib spacing, flange thickness, shear and vibration require design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "two-way-waffle",
+      "name": "Two-way waffle slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Two-way ribs and topping; void formers/coffers and punching zones need coordination.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "beam-and-slab",
+      "name": "Beam-and-slab system",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Beam/slab interaction and support continuity must be designed.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "joist-block",
+      "name": "Concrete joist and infill-block slab",
+      "discipline": "slab",
+      "family": "conventional_or_hybrid",
+      "construction_method": "conventional",
+      "description": "Infill units may be permanent or removable; their structural role must be explicit.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-hollowcore",
+      "name": "Precast prestressed hollowcore plank with topping",
+      "discipline": "slab",
+      "family": "precast_assembly",
+      "construction_method": "precast",
+      "description": "Requires supplier span/load tables, bearing details, diaphragm and topping connection design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-solid-panel",
+      "name": "Precast solid slab panel with topping",
+      "discipline": "slab",
+      "family": "precast_assembly",
+      "construction_method": "precast",
+      "description": "Panel lifting, temporary stability, joints and diaphragm transfer require design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-double-tee",
+      "name": "Precast double-tee slab",
+      "discipline": "slab",
+      "family": "precast_assembly",
+      "construction_method": "precast",
+      "description": "Long-span prestressed system; bearing, camber, diaphragm and lifting design required.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-ribbed-panel",
+      "name": "Precast ribbed panel with topping",
+      "discipline": "slab",
+      "family": "precast_assembly",
+      "construction_method": "precast",
+      "description": "Panel joints, reinforcement continuity and topping composite action require verification.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "composite-steel-deck",
+      "name": "Composite profiled steel deck with concrete topping",
+      "discipline": "slab",
+      "family": "hybrid_steel_concrete",
+      "construction_method": "hybrid",
+      "description": "Deck direction, shear connectors, propping and fire design are project-specific.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "pt-flat-plate",
+      "name": "Post-tensioned flat plate",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Tendon profile, stressing sequence, anchor zones and punching checks require specialist design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "pt-banded-beam",
+      "name": "Post-tensioned banded-beam slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Band beams and tendon layout create concentrated forces and anchorage demands.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "pt-ribbed",
+      "name": "Post-tensioned ribbed slab",
+      "discipline": "slab",
+      "family": "conventional_cast_in_place",
+      "construction_method": "conventional",
+      "description": "Rib geometry, tendon drape, anchorage and local bursting reinforcement require design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "steel-joist-deck",
+      "name": "Steel joists with concrete deck/topping",
+      "discipline": "slab",
+      "family": "hybrid_steel_concrete",
+      "construction_method": "hybrid",
+      "description": "Joist stability, shear connections, deck diaphragm and fire performance require design.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-stay-in-place-formwork",
+      "name": "3D-printed permanent slab formwork with cast topping",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Printed material forms stay-in-place geometry; structural topping/reinforcement carries defined design actions.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-ribbed-formwork",
+      "name": "3D-printed ribbed permanent formwork with cast topping",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Ribs, temporary supports, reinforcement placement and cast topping sequence must be engineered.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-waffle-formwork",
+      "name": "3D-printed waffle/coffer formwork with cast topping",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Printed coffer geometry is a formwork system until composite structural action is validated.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-lattice-ribs",
+      "name": "3D-printed lattice/rib form with reinforced concrete topping",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Lattice geometry, reinforcement anchorage, shear transfer and topping thickness require tests.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-shell-ribs",
+      "name": "Printed thin shell with reinforced concrete ribs",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Shell stability during printing and construction stages must be evaluated separately.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-permanent-shell-infill",
+      "name": "Printed permanent shell with reinforced core/infill",
+      "discipline": "slab",
+      "family": "printed_formwork_hybrid",
+      "construction_method": "hybrid_printed",
+      "description": "Core filling, void control, reinforcement access and interface transfer require validation.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "direct-printed-reinforced-slab",
+      "name": "Directly extruded reinforced concrete slab",
+      "discipline": "slab",
+      "family": "direct_print_research",
+      "construction_method": "research_only",
+      "description": "Research concept; reinforcement integration and anisotropic structural behaviour require full validation.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "multi-material-printed-slab",
+      "name": "Multi-material printed slab",
+      "discipline": "slab",
+      "family": "direct_print_research",
+      "construction_method": "research_only",
+      "description": "Material grading and interface compatibility require project-specific material trials.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "cable-reinforced-printed-slab",
+      "name": "Printed slab with embedded cable/tendon reinforcement",
+      "discipline": "slab",
+      "family": "direct_print_research",
+      "construction_method": "research_only",
+      "description": "Cable path, bond, anchorage, tolerances and construction-stage stability require specialist validation.",
+      "evidence_requirements": [
+        "Define support conditions, spans, loads, continuity and materials.",
+        "Provide design calculations for flexure, shear/punching, deflection, crack control and robustness.",
+        "For printed/hybrid systems, supply process and material qualification plus construction-stage analysis."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    }
+  ]
+}
