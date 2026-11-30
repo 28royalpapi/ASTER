@@ -45,7 +45,8 @@ class PrinterProfile:
     envelope_y_mm: Capability
     envelope_z_mm: Capability
     max_stories: Capability
-    max_print_speed_mm_s: Capability
+    max_deposition_speed_mm_s: Capability
+    max_travel_speed_mm_s: Capability
     min_layer_height_mm: Capability
     max_layer_height_mm: Capability
     min_bead_width_mm: Capability
