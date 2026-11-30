@@ -262,3 +262,54 @@ def test_stair_sequence_covers_printed_formwork_and_inspection():
     assert sequence.events[0].action.startswith("Print stair")
     assert sequence.events[-1].phase == "quality_control"
     assert validate_event_dependencies(sequence.events) == ()
+
+
+def test_building_project_expands_repeated_floor_into_absolute_z():
+    from aster_core.project import ProjectDefinition
+    raw = {
+        "project_id": "multi-floor", "project_name": "Two level test",
+        "design_service_life_years": 70, "assessment_horizons_years": [15, 50, 70],
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": "Eti-Osa", "locality": "Lekki",
+            "street": None, "latitude": None, "longitude": None,
+            "geospatial_source": None, "geospatial_dataset_version": None
+        },
+        "weather_observations": [],
+        "geotechnical": {"investigation_status": "not_provided", "layers": []},
+        "building": {"floors": [
+            {"level_id": "ground", "name": "Ground floor", "elevation_mm": 0,
+             "wall_paths": [{"height_mm": 3000, "points_mm": [[0, 0], [4000, 0], [4000, 200], [0, 200], [0, 0]}]},
+             "slab_options": []},
+            {"level_id": "first", "name": "First floor", "elevation_mm": 3000,
+             "repeated_from_level_id": "ground", "wall_paths": [], "slab_options": []}
+        ]}
+    }
+    project = ProjectDefinition.from_dict(raw)
+    request = project.make_plan_request(layer_height_mm=25, bead_width_mm=100, requested_speed_mm_s=200)
+    assert request.floor_count == 2
+    assert len(request.wall_paths) == 2
+    assert request.wall_paths[0].base_elevation_mm == 0
+    assert request.wall_paths[1].base_elevation_mm == 3000
+
+
+def test_project_rejects_forward_reference_to_a_floor_not_yet_defined():
+    from aster_core.project import ProjectDefinition
+    raw = {
+        "project_id": "bad-repeat", "project_name": "Bad floor reference",
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": None, "locality": None, "street": None,
+            "latitude": None, "longitude": None, "geospatial_source": None,
+            "geospatial_dataset_version": None
+        },
+        "weather_observations": [],
+        "geotechnical": {"investigation_status": "not_provided", "layers": []},
+        "building": {"floors": [
+            {"level_id": "first", "name": "First", "elevation_mm": 3000,
+             "repeated_from_level_id": "ground", "wall_paths": [], "slab_options": []}
+        ]}
+    }
+    import pytest
+    with pytest.raises(ValueError, match="earlier existing floor"):
+        ProjectDefinition.from_dict(raw)
