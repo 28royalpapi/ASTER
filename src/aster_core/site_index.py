@@ -37,8 +37,11 @@ class OfflineStreetIndex:
     def load(cls, path: str | Path) -> "OfflineStreetIndex":
         source = Path(path)
         raw = json.loads(source.read_text(encoding="utf-8"))
-        if not isinstance(raw, dict) or not isinstance(raw.get("records"), list):
-            raise ValueError("Street index must contain a records array")
+        if not isinstance(raw, dict) or not (
+            isinstance(raw.get("records"), list)
+            or (raw.get("type") == "FeatureCollection" and isinstance(raw.get("features"), list))
+        ):
+            raise ValueError("Street index must contain a records array or a GeoJSON FeatureCollection")
         version = str(raw.get("dataset_version", "unknown"))
         dataset_source = str(raw.get("source", "unknown"))
         if raw.get("type") == "FeatureCollection":
