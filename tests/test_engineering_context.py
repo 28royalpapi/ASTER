@@ -313,3 +313,128 @@ def test_project_rejects_forward_reference_to_a_floor_not_yet_defined():
     import pytest
     with pytest.raises(ValueError, match="earlier existing floor"):
         ProjectDefinition.from_dict(raw)
+
+
+def test_offline_geojson_imports_osm_style_road_features(tmp_path):
+    source = tmp_path / "roads.geojson"
+    source.write_text(json.dumps({
+        "type": "FeatureCollection",
+        "features": [{
+            "type": "Feature", "id": "way/123",
+            "properties": {
+                "name": "Admiralty Way", "state": "Lagos State",
+                "lga": "Eti-Osa", "locality": "Lekki"
+            },
+            "geometry": {"type": "LineString", "coordinates": [[3.5, 6.4], [3.51, 6.41]]}
+        }]
+    }), encoding="utf-8")
+    index = OfflineStreetIndex.load(source)
+    found = index.search(
+        street_name="Admiralty Way", state_or_region="Lagos State",
+        local_government_area="Eti-Osa", locality="Lekki"
+    )
+    assert len(found) == 1
+    assert found[0].latitude is not None and found[0].longitude is not None
+
+
+def test_foundation_depth_uses_matching_tested_soil_stratum():
+    from aster_core.soil import evaluate_foundation_on_site_profile
+    context = SiteContext.from_dict({
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": "Eti-Osa", "locality": "Lekki",
+            "street": "Test Street", "latitude": 6.4, "longitude": 3.5,
+            "geospatial_source": "survey", "geospatial_dataset_version": "1"
+        },
+        "weather_observations": [],
+        "geotechnical": {
+            "investigation_status": "field_investigation",
+            "investigation_reference": "GEO-REPORT-01",
+            "layers": [{
+                "top_depth_m": 0, "bottom_depth_m": 3,
+                "description": "Tested founding stratum",
+                "soil_classification": "site-specific classification",
+                "unit_weight_kN_m3": 19,
+                "undrained_shear_strength_kPa": None,
+                "effective_cohesion_kPa": 0,
+                "effective_friction_angle_deg": 32,
+                "spt_n_value": 20, "groundwater_depth_m": 4,
+                "allowable_bearing_pressure_kPa": 200,
+                "allowable_pressure_basis": "gross",
+                "evidence_status": "independently_tested",
+                "investigation_reference": "GEO-REPORT-01"
+            }]
+        }
+    })
+    scenario = FoundationScenario(
+        scenario_id="pad-1", foundation_type="pad",
+        founding_depth_m=1.5, loaded_area_m2=2, service_load_kN=300,
+        design_contact_pressure_kPa=150, design_pressure_basis="gross",
+        allowable_bearing_pressure_kPa=None, allowable_pressure_basis=None,
+        allowable_pressure_evidence="unknown", settlement_mm=None,
+        settlement_limit_mm=None, settlement_evidence="unknown",
+        assessment_horizon_years=70
+    )
+    result = evaluate_foundation_on_site_profile(scenario, context)
+    assert result["status"] == "within_reported_limit"
+    assert result["founding_stratum"] == "Tested founding stratum"
+    assert result["utilisation"] == 0.75
+
+
+def test_foundation_depth_without_profile_coverage_is_not_assessed():
+    from aster_core.soil import evaluate_foundation_on_site_profile
+    context = SiteContext.from_dict({
+        "site": {
+            "country": "Nigeria", "state_or_region": "Lagos State",
+            "local_government_area": None, "locality": None, "street": None,
+            "latitude": None, "longitude": None, "geospatial_source": None,
+            "geospatial_dataset_version": None
+        },
+        "weather_observations": [],
+        "geotechnical": {
+            "investigation_status": "field_investigation",
+            "layers": [{
+                "top_depth_m": 0, "bottom_depth_m": 1,
+                "description": "Upper stratum", "evidence_status": "independently_tested"
+            }]
+        }
+    })
+    scenario = FoundationScenario(
+        scenario_id="deep-1", foundation_type="pad",
+        founding_depth_m=2, loaded_area_m2=3, service_load_kN=100,
+        design_contact_pressure_kPa=33, design_pressure_basis="gross",
+        allowable_bearing_pressure_kPa=None, allowable_pressure_basis=None,
+        allowable_pressure_evidence="unknown", settlement_mm=None,
+        settlement_limit_mm=None, settlement_evidence="unknown"
+    )
+    result = evaluate_foundation_on_site_profile(scenario, context)
+    assert result["status"] == "not_assessable"
+
+
+def test_load_bearing_wall_needs_engineering_reference():
+    from aster_core.wall_systems import WallSystemOption, assess_wall_system, build_wall_construction_sequence
+    option = WallSystemOption(
+        option_id="wall-1", wall_system="double_shell_reinforced_infill",
+        structural_role="load_bearing", reinforcement_method="manually_inserted_vertical_bars",
+        printed_shell_count=2, core_infill_required=True,
+        structural_design_reference=None, reinforcement_detail_reference=None,
+        design_status="concept_only"
+    )
+    assessment = assess_wall_system(option)
+    assert assessment["status"] == "blocked_for_design"
+    sequence = build_wall_construction_sequence(option=option)
+    assert sequence.events[0].phase == "fabrication"
+    assert sequence.events[-1].phase == "quality_control"
+    assert validate_event_dependencies(sequence.events) == ()
+
+
+def test_engine_orders_multistorey_wall_paths_by_absolute_z(profiles):
+    from aster_core.engine import WallPath
+    request = sample_request(wall_paths=(
+        WallPath(((0, 0), (1000, 0)), 50, 0),
+        WallPath(((0, 0), (1000, 0)), 50, 3000),
+    ), layer_height_mm=25)
+    plan = plan_print(request, profiles["cobod-bod2-standard"])
+    assert [move.z_mm for move in plan.moves] == [25, 50, 3025, 3050]
+    assert plan.moves[0].end_time_seconds < plan.moves[2].start_time_seconds
+    assert plan.moves[0].deposit_height_mm == 25
