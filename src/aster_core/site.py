@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from math import asin, cos, radians, sin, sqrt
 from typing import Any
 
 
@@ -66,6 +67,8 @@ class WeatherObservation:
     solar_radiation_w_m2: float | None
     station_or_grid_id: str | None
     spatial_resolution_m: float | None
+    latitude: float | None = None
+    longitude: float | None = None
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "WeatherObservation":
@@ -93,7 +96,116 @@ class WeatherObservation:
             solar_radiation_w_m2=optional_number("solar_radiation_w_m2"),
             station_or_grid_id=raw.get("station_or_grid_id"),
             spatial_resolution_m=optional_number("spatial_resolution_m"),
+            latitude=optional_number("latitude"),
+            longitude=optional_number("longitude"),
         )
+
+
+@dataclass(frozen=True)
+class WeatherForecast:
+    issued_at: datetime
+    valid_from: datetime
+    valid_until: datetime
+    source: str
+    temperature_c: float | None
+    relative_humidity_pct: float | None
+    wind_speed_m_s: float | None
+    wind_gust_m_s: float | None
+    rainfall_mm_h: float | None
+    solar_radiation_w_m2: float | None
+    station_or_grid_id: str | None
+    spatial_resolution_m: float | None
+    latitude: float | None
+    longitude: float | None
+    dataset_version: str | None
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> "WeatherForecast":
+        issued = _parse_time(raw.get("issued_at"))
+        start = _parse_time(raw.get("valid_from"))
+        end = _parse_time(raw.get("valid_until"))
+        if issued is None or start is None or end is None or end <= start:
+            raise ValueError("Forecast needs timezone-aware issue, valid-from and valid-until times")
+        def optional_number(name: str) -> float | None:
+            value = raw.get(name)
+            return float(value) if value is not None else None
+        humidity = optional_number("relative_humidity_pct")
+        if humidity is not None and not (0 <= humidity <= 100):
+            raise ValueError("Forecast relative humidity must be between 0 and 100 percent")
+        for name in ("wind_speed_m_s", "wind_gust_m_s", "rainfall_mm_h", "solar_radiation_w_m2", "spatial_resolution_m"):
+            value = optional_number(name)
+            if value is not None and value < 0:
+                raise ValueError(f"Forecast {name} cannot be negative")
+        lat, lon = optional_number("latitude"), optional_number("longitude")
+        if (lat is None) != (lon is None):
+            raise ValueError("Forecast grid coordinates must be supplied together")
+        if lat is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ValueError("Forecast grid coordinates are invalid")
+        return cls(
+            issued_at=issued, valid_from=start, valid_until=end, source=str(raw["source"]),
+            temperature_c=optional_number("temperature_c"), relative_humidity_pct=humidity,
+            wind_speed_m_s=optional_number("wind_speed_m_s"), wind_gust_m_s=optional_number("wind_gust_m_s"),
+            rainfall_mm_h=optional_number("rainfall_mm_h"), solar_radiation_w_m2=optional_number("solar_radiation_w_m2"),
+            station_or_grid_id=raw.get("station_or_grid_id"),
+            spatial_resolution_m=optional_number("spatial_resolution_m"),
+            latitude=lat, longitude=lon, dataset_version=raw.get("dataset_version"),
+        )
+
+
+@dataclass(frozen=True)
+class ForecastSelection:
+    forecast: WeatherForecast | None
+    status: str
+    site_distance_m: float | None
+    issues: tuple[str, ...]
+
+
+def _haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    radius = 6371000.0
+    dlat, dlon = radians(lat2-lat1), radians(lon2-lon1)
+    a = sin(dlat/2)**2 + cos(radians(lat1))*cos(radians(lat2))*sin(dlon/2)**2
+    return 2 * radius * asin(sqrt(a))
+
+
+def select_weather_forecast(
+    site: "SiteIdentity",
+    forecasts: tuple[WeatherForecast, ...],
+    *,
+    target_time: datetime,
+    max_issue_age_hours: float = 72.0,
+) -> ForecastSelection:
+    """Select a cached forecast valid for the construction time and site location."""
+    if target_time.tzinfo is None:
+        raise ValueError("target_time must include a timezone")
+    if max_issue_age_hours <= 0:
+        raise ValueError("max_issue_age_hours must be positive")
+    if site.latitude is None or site.longitude is None:
+        return ForecastSelection(None, "not_assessable", None, ("Site coordinates are required to spatially match a weather grid or station.",))
+    target = target_time.astimezone(timezone.utc)
+    candidates = [item for item in forecasts if item.valid_from <= target <= item.valid_until]
+    if not candidates:
+        return ForecastSelection(None, "not_assessable", None, ("No imported forecast covers the requested construction time.",))
+    spatial = []
+    for item in candidates:
+        if item.latitude is None or item.longitude is None:
+            continue
+        distance = _haversine_m(site.latitude, site.longitude, item.latitude, item.longitude)
+        resolution = item.spatial_resolution_m
+        if resolution is not None and distance <= max(resolution * 1.5, 250):
+            age = (target - item.issued_at).total_seconds() / 3600
+            spatial.append((distance, age, item))
+    if not spatial:
+        return ForecastSelection(None, "not_assessable", None, ("No forecast grid/station has coordinates and spatial resolution adequate to match this site.",))
+    spatial.sort(key=lambda row: (row[0], row[1]))
+    distance, age, selected = spatial[0]
+    issues = []
+    if age < 0:
+        return ForecastSelection(None, "not_assessable", distance, ("Selected forecast issue time is after the target construction time.",))
+    if age > max_issue_age_hours:
+        issues.append(f"Forecast was issued {age:.1f} hours before construction; it exceeds the configured freshness limit.")
+    if selected.spatial_resolution_m and selected.spatial_resolution_m > 10000:
+        issues.append("Forecast spatial resolution is coarser than 10 km; do not describe it as street-level weather.")
+    return ForecastSelection(selected, "review_required" if issues else "matched", distance, tuple(issues))
 
 
 @dataclass(frozen=True)
@@ -158,6 +270,7 @@ class SoilLayer:
 class SiteContext:
     site: SiteIdentity
     weather_observations: tuple[WeatherObservation, ...]
+    weather_forecasts: tuple[WeatherForecast, ...]
     soil_layers: tuple[SoilLayer, ...]
     soil_investigation_status: str
     soil_investigation_reference: str | None
@@ -166,6 +279,7 @@ class SiteContext:
     def from_dict(cls, raw: dict[str, Any]) -> "SiteContext":
         soil = raw.get("geotechnical", {})
         weather = tuple(WeatherObservation.from_dict(x) for x in raw.get("weather_observations", []))
+        forecasts = tuple(WeatherForecast.from_dict(x) for x in raw.get("weather_forecasts", []))
         layers = tuple(SoilLayer.from_dict(x) for x in soil.get("layers", []))
         status = soil.get("investigation_status", "not_provided")
         if status not in {"not_provided", "desktop_only", "field_investigation", "laboratory_tested"}:
@@ -173,6 +287,7 @@ class SiteContext:
         return cls(
             site=SiteIdentity.from_dict(raw["site"]),
             weather_observations=weather,
+            weather_forecasts=forecasts,
             soil_layers=layers,
             soil_investigation_status=status,
             soil_investigation_reference=soil.get("investigation_reference"),
@@ -204,9 +319,9 @@ def assess_site_context(
     if context.site.latitude is None:
         issues.append(SiteIssue("site_coordinates_missing", "warning",
             "No coordinates are recorded; ASTER cannot make a street-level spatial match yet."))
-    if not context.weather_observations:
+    if not context.weather_observations and not context.weather_forecasts:
         issues.append(SiteIssue("weather_data_missing", "warning",
-            "No local weather observation is loaded. Do not infer today's temperature, humidity or wind from the state name."))
+            "No local weather observation or cached forecast is loaded. Do not infer weather from the state name."))
     else:
         latest = max(context.weather_observations, key=lambda item: item.observed_at)
         age_hours = (as_of.astimezone(timezone.utc) - latest.observed_at).total_seconds() / 3600
