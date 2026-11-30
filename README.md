@@ -39,7 +39,7 @@ Requires Python 3.11 or newer.
 ```bash
 python -m pip install -e ".[dev]"
 pytest
-python -m aster_core.cli --job examples/demo_wall.json --profile cobod-bod2-standard
+python -m aster_core.cli --job examples/demo_wall.json
 ```
 
 ## Repository map
