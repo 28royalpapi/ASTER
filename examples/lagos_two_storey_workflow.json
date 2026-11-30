@@ -107,7 +107,8 @@
         "place_reinforcement": 3,
         "cast_topping": 2,
         "curing_before_striking": 168,
-        "remove_temporary_supports": 2
+        "remove_temporary_supports": 2,
+        "inspect_accept": 1
       }
     }
   },
