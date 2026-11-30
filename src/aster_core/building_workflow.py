@@ -178,7 +178,7 @@ def _foundation_events(
             start_offset_hours=None,
             duration_hours=_duration_for(durations, key),
             prerequisites=(previous,) if previous else (),
-            evidence_reference=config.get("geotechnical_reference"),
+            evidence_reference=config.get("duration_evidence_reference"),
         ))
         previous = event_id
     return tuple(events)
@@ -248,9 +248,28 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
         issues.append(f"{item.severity}:{item.code}: {item.message}")
     for item in plan.issues:
         issues.append(f"{item.severity}:{item.code}: {item.message}")
+    issues.extend(plan.estimate_limits)
+
+    foundation_config = raw.get("foundation", {})
+    foundation_durations = foundation_config.get("durations_hours", {})
+    if any(value is not None for value in foundation_durations.values()):
+        basis = foundation_config.get("duration_basis", "not_recorded")
+        if not foundation_config.get("duration_evidence_reference"):
+            issues.append(
+                f"Foundation durations are recorded as {basis}; no verified method-statement or site productivity reference is attached."
+            )
+
+    slab_duration_evidence = raw.get("slab_duration_evidence_by_floor", {})
+    for floor_id, options in raw.get("slab_durations_by_floor", {}).items():
+        for option_id, duration_values in options.items():
+            if any(value is not None for value in duration_values.values()):
+                basis = slab_duration_evidence.get(floor_id, {}).get(option_id, "not_recorded")
+                issues.append(
+                    f"{floor_id}/{option_id} durations are recorded as {basis}; they are planning inputs until supported by project method statements and test evidence."
+                )
 
     all_events: list[ConstructionEvent] = list(
-        _foundation_events(project.project_id, raw.get("foundation", {}))
+        _foundation_events(project.project_id, foundation_config)
     )
     foundation_ready = f"{project.project_id}:foundation:accept"
 
