@@ -1,0 +1,27 @@
+{
+  "project_id": "lagos-demo-project",
+  "project_name": "ASTER Lagos Demonstration",
+  "design_service_life_years": 50,
+  "assessment_horizons_years": [15, 50, 70],
+  "site": {
+    "country": "Nigeria",
+    "state_or_region": "Lagos State",
+    "local_government_area": "Eti-Osa",
+    "locality": "Lekki",
+    "street": null,
+    "latitude": null,
+    "longitude": null,
+    "geospatial_source": null,
+    "geospatial_dataset_version": null
+  },
+  "weather_observations": [],
+  "geotechnical": {
+    "investigation_status": "not_provided",
+    "investigation_reference": null,
+    "layers": []
+  },
+  "notes": [
+    "Demonstration context only. No exact street, coordinates, site weather or soil investigation has been supplied.",
+    "Foundation, settlement and structural suitability must remain unverified until project-specific evidence is entered."
+  ]
+}
