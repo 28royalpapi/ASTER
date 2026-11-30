@@ -22,11 +22,15 @@ from .dxf_mapping import DxfLayerRule, DxfFloorPlanMapping, map_dxf_layers
 from .soil import evaluate_foundation_on_site_profile, evaluate_settlement_horizons
 from .research_models import ResearchEstimate, estimate_interlayer_bond_from_2026_study
 from .models import PrinterProfile
+from .building_workflow import BuildingWorkflowResult, FloorImportSummary, build_local_4d_workflow
 
 __all__ = [
     "PlanRequest",
     "PrintPlan",
     "PrinterProfile",
+    "BuildingWorkflowResult",
+    "FloorImportSummary",
+    "build_local_4d_workflow",
     "WallPath",
     "load_printer_profiles",
     "ProjectDefinition",
