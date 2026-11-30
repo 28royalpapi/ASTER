@@ -22,11 +22,24 @@ from .dxf_mapping import DxfLayerRule, DxfFloorPlanMapping, map_dxf_layers
 from .soil import evaluate_foundation_on_site_profile, evaluate_settlement_horizons
 from .research_models import ResearchEstimate, estimate_interlayer_bond_from_2026_study
 from .models import PrinterProfile
+from .building_workflow import BuildingWorkflowResult, FloorImportSummary, build_local_4d_workflow
+from .slab_sequences import SlabProcessTemplate, SLAB_PROCESS_TEMPLATES, build_slab_construction_sequence
+from .foundation_sequences import FoundationProcessTemplate, FOUNDATION_PROCESS_TEMPLATES, build_foundation_construction_sequence, select_foundation_system
 
 __all__ = [
     "PlanRequest",
     "PrintPlan",
     "PrinterProfile",
+    "BuildingWorkflowResult",
+    "FloorImportSummary",
+    "build_local_4d_workflow",
+    "SlabProcessTemplate",
+    "SLAB_PROCESS_TEMPLATES",
+    "build_slab_construction_sequence",
+    "FoundationProcessTemplate",
+    "FOUNDATION_PROCESS_TEMPLATES",
+    "build_foundation_construction_sequence",
+    "select_foundation_system",
     "WallPath",
     "load_printer_profiles",
     "ProjectDefinition",

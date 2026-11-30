@@ -1,0 +1,125 @@
+{
+  "project_id": "lagos-two-storey-demo",
+  "project_name": "ASTER Lekki Two-Storey Demonstration",
+  "design_service_life_years": 50,
+  "assessment_horizons_years": [
+    15,
+    50,
+    70
+  ],
+  "assessment_time": "2026-11-30T16:00:00+01:00",
+  "planned_construction_time": "2026-12-02T08:00:00+01:00",
+  "printer_catalogue": "../data/printers/printer_profiles.json",
+  "printer_profile_id": "cobod-bod2-standard",
+  "printer_resource_id": "site-printer-01",
+  "site": {
+    "country": "Nigeria",
+    "state_or_region": "Lagos State",
+    "local_government_area": "Eti-Osa",
+    "locality": "Lekki",
+    "street": null,
+    "latitude": null,
+    "longitude": null,
+    "geospatial_source": null,
+    "geospatial_dataset_version": null
+  },
+  "weather_observations": [],
+  "geotechnical": {
+    "investigation_status": "not_provided",
+    "investigation_reference": null,
+    "layers": []
+  },
+  "building": {
+    "floors": [
+      {
+        "level_id": "ground",
+        "name": "Ground Floor",
+        "elevation_mm": 0,
+        "floor_plan_dxf": "minimal_wall_plan.dxf",
+        "layer_rules": [
+          {
+            "layer_name": "A-WALL-CENTRE",
+            "element_kind": "wall_centerline",
+            "wall_height_mm": 3000
+          }
+        ],
+        "slab_options": []
+      },
+      {
+        "level_id": "first",
+        "name": "First Floor",
+        "elevation_mm": 3000,
+        "floor_plan_dxf": "minimal_wall_plan.dxf",
+        "layer_rules": [
+          {
+            "layer_name": "A-WALL-CENTRE",
+            "element_kind": "wall_centerline",
+            "wall_height_mm": 3000
+          }
+        ],
+        "slab_options": [
+          {
+            "option_id": "printed-ribbed-formwork",
+            "slab_system": "3D-printed ribbed permanent formwork with cast topping",
+            "construction_method": "printed_permanent_formwork_and_cast_topping",
+            "span_x_m": 4,
+            "span_y_m": 4,
+            "overall_depth_mm": 300,
+            "printed_formwork": true,
+            "reinforcement_layers": [
+              {
+                "bar_designation": "Y12",
+                "bar_diameter_mm": 12,
+                "spacing_mm": 200,
+                "direction": "x",
+                "effective_length_m": 4,
+                "distribution_width_m": 4
+              }
+            ],
+            "structural_design_reference": null,
+            "design_status": "concept_only"
+          }
+        ]
+      }
+    ]
+  },
+  "selected_slab_option_by_floor": {
+    "first": "printed-ribbed-formwork"
+  },
+  "foundation": {
+    "foundation_system_id": "raft-mat",
+    "geotechnical_reference": null,
+    "durations_hours": {
+      "set_out": 2,
+      "excavate": 8,
+      "prepare": 4,
+      "construct": 8,
+      "cure": 168,
+      "accept": 2
+    },
+    "duration_basis": "illustrative planning assumptions only; replace with project method-statement durations"
+  },
+  "slab_durations_by_floor": {
+    "first": {
+      "printed-ribbed-formwork": {
+        "print_formwork": 4,
+        "maturation_before_loading": 24,
+        "place_reinforcement": 3,
+        "cast_topping": 2,
+        "curing_before_striking": 168,
+        "remove_temporary_supports": 2,
+        "inspect_accept": 1
+      }
+    }
+  },
+  "printing": {
+    "layer_height_mm": 25,
+    "bead_width_mm": 100,
+    "requested_speed_mm_s": 200
+  },
+  "slab_duration_evidence_by_floor": {
+    "first": {
+      "printed-ribbed-formwork": "illustrative planning assumptions only"
+    }
+  }
+}

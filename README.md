@@ -17,6 +17,9 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **Local mesh import:** OBJ and ASCII/binary STL with explicit unit conversion to millimetres.
 - **Mesh-to-4D preview:** compiles mesh sections into timestamped perimeter-deposition events and checks known printer constraints.
 - **DXF floor-plan intake:** local ASCII DXF LINE and LWPOLYLINE import, layer preservation and unit conversion; explicit layer mapping can turn selected centreline layers into wall paths.
+- **End-to-end local building workflow:** `aster-build` loads a local JSON job, imports DXF floor plans, builds the multi-storey project, selects one slab alternative per floor, generates printer-layer events and emits a dependency/resource-aware 4D schedule.
+- **Slab-specific sequencing:** conventional cast-in-place, precast, steel/concrete hybrid and printed permanent-formwork slabs use distinct process templates. Direct-print research concepts remain behind a validation gate.
+- **Foundation-specific sequencing:** shallow footings/rafts, deep piles, piled rafts and ground-improvement systems have different 4D process stages. An unselected foundation stays behind an explicit design gate.
 - **Slab alternatives:** slab-system records and bar-quantity schedules.
 - **Construction sequences:** explicit process outlines for printed-formwork or conventional slabs, printed/conventional stairs and selected wall systems.
 - **Foundation scenarios:** checks supplied pressure against a supplied allowable value with matching gross/net basis, resolves founding depth against an entered soil stratum, and compares stated settlement values at selected horizons.
@@ -27,10 +30,11 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 
 This is an engineering foundation, not a finished CAD/BIM application or a construction approval system.
 
-- Mesh slicing is an early planar triangle-mesh kernel. Robust mesh repair, holes/booleans, nozzle offsets, infill, wall-shell strategy, path optimisation, collision checks and non-planar slicing remain unfinished.
-- The current mesh-to-4D plan is perimeter-only and simulation-only. It does not produce executable G-code or robot commands.
+- Mesh slicing is an early planar triangle-mesh kernel. Robust mesh repair, booleans, true offsetting, support generation, advanced path optimisation, collision checks and non-planar slicing remain unfinished. The optional scanline infill is geometric only, not a structural lattice design.
+- Mesh-to-4D and building-to-4D plans are simulation-only. They do not produce executable G-code or robot commands. Print time uses idealised constant deposition speed and excludes travel, acceleration, pump response, setup and cleaning.
 - DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
 - IFC/Revit/BIM ingestion is not implemented.
+- Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
 - Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable.
 - Mix qualification checks compare a job with recorded test envelopes; they do not invent admixture dosages or calculate a universal printable recipe.
@@ -58,6 +62,17 @@ Local OBJ/STL mesh-to-4D preview (the mesh example is authored in millimetres):
 aster-mesh-plan --mesh examples/massing_block.obj --profile cobod-bod2-standard --unit-scale-to-mm 1 --layer-height-mm 25 --bead-width-mm 100 --deposition-speed-mm-s 200
 ```
 
+
+End-to-end local building workflow (two-storey Lagos demonstration):
+
+```bash
+aster-build --config examples/lagos_two_storey_workflow.json --output /tmp/aster-lagos-4d.json
+```
+
+The example imports two local DXF floor plans, maps the `A-WALL-CENTRE` layer explicitly, selects a printed-ribbed-formwork slab on the upper level, checks the COBOD BOD2 profile and creates a project-wide dependency schedule. The supplied construction durations are labelled illustrative assumptions. The sample intentionally has no geotechnical investigation, precise street coordinates or street-level weather data, so its result remains conceptual and must not be treated as a construction approval.
+
+For another project, copy the JSON example, replace the local DXF paths, set site coordinates and imported local datasets, map the drawing layers, select one slab alternative per floor, choose the actual printer profile and provide project-specific process durations with evidence references.
+
 DXF import and explicit layer mapping are currently available through the Python API:
 
 ```python
@@ -79,7 +94,7 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - data/research/ — metadata registry for candidate research datasets and licences.
 - data/sites/ — offline road/weather/geotechnical data-pack guidance.
 - data/mixes/ — concrete-mix evidence and qualification guidance.
-- examples/ — sample wall, local site and mesh jobs.
+- examples/ — sample wall, local site, mesh and two-storey DXF-to-4D jobs.
 - docs/ — system architecture, engineering evidence policy, research-data policy and open-source audit.
 - tests/ — regression tests for the current software contracts.
 

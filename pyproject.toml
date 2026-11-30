@@ -15,6 +15,7 @@ dependencies = []
 [project.scripts]
 aster-plan = "aster_core.cli:main"
 aster-mesh-plan = "aster_core.mesh_cli:main"
+aster-build = "aster_core.building_cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

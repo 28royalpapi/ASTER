@@ -27,8 +27,9 @@ class FloorLevel:
                 points_mm=tuple((float(point[0]), float(point[1])) for point in wall["points_mm"]),
                 height_mm=float(wall["height_mm"]),
                 base_elevation_mm=float(wall.get("base_elevation_mm", 0)),
+                element_id=str(wall.get("element_id", f"{raw['level_id']}:wall-{wall_index}")),
             )
-            for wall in raw.get("wall_paths", [])
+            for wall_index, wall in enumerate(raw.get("wall_paths", []))
         )
         repeated = raw.get("repeated_from_level_id")
         slab_options = tuple(SlabOption.from_dict(x) for x in raw.get("slab_options", []))
@@ -127,6 +128,7 @@ class ProjectDefinition:
                     points_mm=wall.points_mm,
                     height_mm=wall.height_mm,
                     base_elevation_mm=floor.elevation_mm + wall.base_elevation_mm,
+                    element_id=f"{floor.level_id}:{wall.element_id or 'wall'}",
                 ))
         return tuple(result)
 

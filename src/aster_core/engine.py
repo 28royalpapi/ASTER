@@ -18,6 +18,7 @@ class WallPath:
     points_mm: tuple[tuple[float, float], ...]
     height_mm: float
     base_elevation_mm: float = 0.0
+    element_id: str | None = None
 
 
 @dataclass(frozen=True)
