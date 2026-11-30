@@ -106,3 +106,64 @@ def validate_event_dependencies(events: Iterable[ConstructionEvent]) -> tuple[st
             if dependency not in ids:
                 issues.append(f"{item.event_id} depends on missing event {dependency}")
     return tuple(issues)
+
+
+
+def build_stair_sequence(
+    *,
+    stair_id: str,
+    method: str,
+    reinforcement_required: bool,
+    event_durations_hours: dict[str, float] | None = None,
+) -> ConstructionSequence:
+    """Create a construction-time sequence for a stair concept.
+
+    Supported methods are explicit process families, not structural designs.
+    """
+    if method not in {"printed_formwork_cast_infill", "conventional_reinforced_cast", "printed_segmental"}:
+        raise ValueError("Unsupported stair construction method")
+    durations = event_durations_hours or {}
+    allowed = {"print_formwork", "assemble_segments", "install_reinforcement", "cast_concrete", "curing", "inspect_and_accept"}
+    if set(durations) - allowed:
+        raise ValueError("Unknown stair event duration supplied")
+    if any(value < 0 for value in durations.values()):
+        raise ValueError("Event durations cannot be negative")
+
+    if method == "printed_formwork_cast_infill":
+        definitions = [("print_formwork", "fabrication", "Print stair soffit/stringer formwork", ())]
+        if reinforcement_required:
+            definitions.append(("install_reinforcement", "assembly", "Install the engineer-designed stair reinforcement", ("print_formwork",)))
+        previous = "install_reinforcement" if reinforcement_required else "print_formwork"
+        definitions.extend([
+            ("cast_concrete", "casting", "Cast the stair concrete/infill", (previous,)),
+            ("curing", "curing", "Cure until measured acceptance criteria are met", ("cast_concrete",)),
+        ])
+    elif method == "conventional_reinforced_cast":
+        definitions = [("install_reinforcement", "assembly", "Install engineer-designed reinforcement and conventional formwork", ())]
+        definitions.append(("cast_concrete", "casting", "Cast the reinforced concrete stair", ("install_reinforcement",)))
+        definitions.append(("curing", "curing", "Cure until measured acceptance criteria are met", ("cast_concrete",)))
+    else:
+        definitions = [("assemble_segments", "assembly", "Lift, position and connect prefabricated printed stair segments", ())]
+
+    definitions.append(("inspect_and_accept", "quality_control", "Inspect geometry, connections and project acceptance criteria", (definitions[-1][0],)))
+    elapsed = 0.0
+    time_known = True
+    events: list[ConstructionEvent] = []
+    issues: list[str] = []
+    for event_id, phase, action, prerequisites in definitions:
+        duration = durations.get(event_id)
+        start = elapsed if time_known else None
+        if duration is None:
+            time_known = False
+            issues.append(f"Duration for {event_id} is unknown; later absolute times are omitted.")
+        elif time_known:
+            elapsed += duration
+        events.append(ConstructionEvent(
+            event_id=f"{stair_id}:{event_id}", phase=phase, element_id=stair_id,
+            action=action, start_offset_hours=start, duration_hours=duration,
+            prerequisites=tuple(f"{stair_id}:{item}" for item in prerequisites),
+        ))
+    return ConstructionSequence(
+        sequence_id=f"{stair_id}:stair-sequence", events=tuple(events),
+        status="time_scheduled" if not issues else "sequence_only", issues=tuple(issues),
+    )
