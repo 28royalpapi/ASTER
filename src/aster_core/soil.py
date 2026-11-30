@@ -47,6 +47,12 @@ class FoundationScenario:
 def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, object]:
     """Compare explicit pressure/settlement values without deriving soil capacity."""
     issues: list[str] = []
+    expected_pressure = scenario.service_load_kN / scenario.loaded_area_m2
+    pressure_difference = abs(expected_pressure - scenario.design_contact_pressure_kPa)
+    if pressure_difference > max(1.0, 0.02 * max(expected_pressure, scenario.design_contact_pressure_kPa)):
+        issues.append(
+            f"Entered contact pressure ({scenario.design_contact_pressure_kPa:g} kPa) does not reconcile with service load divided by loaded area ({expected_pressure:g} kPa); confirm gross/net effects and additional footing loads."
+        )
     bearing_status = "not_assessable"
     utilisation = None
     if scenario.allowable_bearing_pressure_kPa is None:
@@ -77,6 +83,10 @@ def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, obje
         "settlement_status": settlement_status,
         "issues": tuple(issues),
         "assessment_horizon_years": scenario.assessment_horizon_years,
+        "service_load_kN": scenario.service_load_kN,
+        "loaded_area_m2": scenario.loaded_area_m2,
+        "pressure_from_load_and_area_kPa": expected_pressure,
+        "entered_pressure_difference_kPa": pressure_difference,
         "design_approval": "not_provided",
         "note": "This is an input consistency and threshold comparison, not a geotechnical design or foundation recommendation.",
     }
@@ -114,7 +124,7 @@ def evaluate_foundation_on_site_profile(
             "founding_stratum": layer.description,
             "issues": ("The investigation record contains no allowable bearing pressure for the founding stratum.",),
         }
-    if layer.evidence_status != "independently_tested":
+    if layer.evidence_status != "independently_tested" or not layer.investigation_reference or not site_context.soil_investigation_reference:
         return {
             "scenario_id": scenario.scenario_id,
             "status": "not_assessable",
