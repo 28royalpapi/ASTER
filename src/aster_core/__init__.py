@@ -17,6 +17,7 @@ from .mesh_io import load_mesh, load_obj, load_stl
 from .dxf_io import PlanImport, PlanCurve, import_dxf
 from .dxf_mapping import DxfLayerRule, DxfFloorPlanMapping, map_dxf_layers
 from .soil import evaluate_foundation_on_site_profile, evaluate_settlement_horizons
+from .research_models import ResearchEstimate, estimate_interlayer_bond_from_2026_study
 from .models import PrinterProfile
 
 __all__ = [
@@ -54,6 +55,8 @@ __all__ = [
     "map_dxf_layers",
     "evaluate_foundation_on_site_profile",
     "evaluate_settlement_horizons",
+    "ResearchEstimate",
+    "estimate_interlayer_bond_from_2026_study",
     "WallSystemOption",
     "assess_wall_system",
     "build_wall_construction_sequence",
