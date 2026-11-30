@@ -33,6 +33,8 @@ def test_catalogue_contains_machine_specific_profiles(profiles):
     assert "cobod-bod2-standard" in profiles
     assert "icon-titan-current" in profiles
     assert profiles["icon-titan-current"].max_stories.value is None
+    assert "cobod-bod3" in profiles
+    assert "cobod-bod-xl-standard" in profiles
 
 
 def test_basic_layer_plan_is_deterministic(profiles):
@@ -47,6 +49,10 @@ def test_basic_layer_plan_is_deterministic(profiles):
     assert len(first.moves) == 120
     assert first.total_path_length_mm > 0
     assert first.estimated_material_m3 > 0
+    assert first.moves[0].start_time_seconds == 0
+    assert first.moves[0].end_time_seconds > first.moves[0].start_time_seconds
+    assert first.moves[1].start_time_seconds == pytest.approx(first.moves[0].end_time_seconds)
+    assert first.moves[-1].end_time_seconds == pytest.approx(first.estimated_motion_time_seconds)
 
 
 def test_story_limit_is_enforced_when_source_backed(profiles):
@@ -70,7 +76,7 @@ def test_speed_above_published_limit_blocks_plan(profiles):
     plan = plan_print(request, profiles["cobod-bod2-standard"])
 
     assert plan.status == "blocked"
-    assert any(issue.code == "print_speed_exceeded" for issue in plan.issues)
+    assert any(issue.code == "deposition_speed_exceeded" for issue in plan.issues)
 
 
 def test_invalid_empty_geometry_is_rejected(profiles):
