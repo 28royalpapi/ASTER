@@ -142,11 +142,11 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
             f"Requested bead width {request.bead_width_mm:g} mm exceeds verified limit {max_width:g} mm."
         ))
 
-    max_speed = _verified_limit(printer.max_print_speed_mm_s)
+    max_speed = _verified_limit(printer.max_deposition_speed_mm_s)
     if max_speed is None:
         issues.append(PlanIssue(
             "print_speed_limit_unknown", "warning",
-            "Maximum print speed is not verified; requested speed must be confirmed against the exact machine configuration."
+            "Maximum deposition speed is not verified; requested speed must be confirmed against the exact machine configuration."
         ))
     elif request.requested_speed_mm_s > max_speed:
         blockers = True
