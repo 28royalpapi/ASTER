@@ -11,6 +11,9 @@ from .local_store import LocalProjectStore
 from .wall_systems import WallSystemOption, assess_wall_system, build_wall_construction_sequence
 from .construction import build_hybrid_slab_sequence, build_stair_sequence, validate_event_dependencies
 from .site_index import OfflineStreetIndex
+from .mesh_slicer import TriangleMesh, MeshSlice, slice_mesh, slice_mesh_at_planes
+from .mesh_toolpath import MeshPrintPlan, plan_mesh_for_simulation
+from .mesh_io import load_mesh, load_obj, load_stl
 from .soil import evaluate_foundation_on_site_profile
 from .models import PrinterProfile
 
@@ -32,6 +35,15 @@ __all__ = [
     "evaluate_print_exposure",
     "LocalProjectStore",
     "OfflineStreetIndex",
+    "TriangleMesh",
+    "MeshSlice",
+    "slice_mesh",
+    "slice_mesh_at_planes",
+    "MeshPrintPlan",
+    "plan_mesh_for_simulation",
+    "load_mesh",
+    "load_obj",
+    "load_stl",
     "evaluate_foundation_on_site_profile",
     "WallSystemOption",
     "assess_wall_system",
