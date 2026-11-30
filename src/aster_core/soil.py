@@ -1,0 +1,71 @@
+"""Transparent foundation demand checks using explicit geotechnical inputs.
+
+No soil bearing capacity is inferred from a soil name. The module only compares
+a stated design pressure with a stated, basis-compatible project input.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Literal
+
+PressureBasis = Literal["gross", "net"]
+
+
+@dataclass(frozen=True)
+class FoundationScenario:
+    scenario_id: str
+    foundation_type: str
+    founding_depth_m: float
+    loaded_area_m2: float
+    service_load_kN: float
+    design_contact_pressure_kPa: float
+    design_pressure_basis: PressureBasis
+    allowable_bearing_pressure_kPa: float | None
+    allowable_pressure_basis: PressureBasis | None
+    allowable_pressure_evidence: str
+    settlement_mm: float | None
+    settlement_limit_mm: float | None
+    settlement_evidence: str
+
+    def __post_init__(self) -> None:
+        if self.founding_depth_m < 0 or self.loaded_area_m2 <= 0:
+            raise ValueError("Foundation depth and loaded area are invalid")
+        if self.service_load_kN < 0 or self.design_contact_pressure_kPa < 0:
+            raise ValueError("Loads and pressures cannot be negative")
+        if self.allowable_bearing_pressure_kPa is not None and self.allowable_bearing_pressure_kPa < 0:
+            raise ValueError("Allowable bearing pressure cannot be negative")
+
+
+def evaluate_foundation_scenario(scenario: FoundationScenario) -> dict[str, object]:
+    """Compare explicit pressure/settlement values without deriving soil capacity."""
+    issues: list[str] = []
+    bearing_status = "not_assessable"
+    utilisation = None
+    if scenario.allowable_bearing_pressure_kPa is None:
+        issues.append("Allowable bearing pressure is missing; soil resistance cannot be checked.")
+    elif scenario.allowable_pressure_basis != scenario.design_pressure_basis:
+        issues.append("Gross/net pressure bases differ; comparison is invalid until made consistent.")
+    elif scenario.allowable_pressure_evidence not in {"verified_official", "independently_tested"}:
+        issues.append("Allowable bearing pressure lacks accepted project evidence.")
+    else:
+        utilisation = scenario.design_contact_pressure_kPa / scenario.allowable_bearing_pressure_kPa if scenario.allowable_bearing_pressure_kPa else float("inf")
+        bearing_status = "within_input_limit" if utilisation <= 1.0 else "exceeds_input_limit"
+
+    settlement_status = "not_assessable"
+    if scenario.settlement_mm is None or scenario.settlement_limit_mm is None:
+        issues.append("Settlement prediction or project settlement limit is missing.")
+    elif scenario.settlement_evidence not in {"independently_tested", "engineer_checked"}:
+        issues.append("Settlement result is not marked as engineer-checked or independently tested.")
+    else:
+        settlement_status = "within_input_limit" if scenario.settlement_mm <= scenario.settlement_limit_mm else "exceeds_input_limit"
+
+    return {
+        "scenario_id": scenario.scenario_id,
+        "foundation_type": scenario.foundation_type,
+        "bearing_status": bearing_status,
+        "bearing_utilisation": utilisation,
+        "settlement_status": settlement_status,
+        "issues": tuple(issues),
+        "design_approval": "not_provided",
+        "note": "This is an input consistency and threshold comparison, not a geotechnical design or foundation recommendation.",
+    }
