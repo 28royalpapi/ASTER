@@ -19,7 +19,7 @@ def test_local_dxf_to_two_storey_4d_workflow_links_wall_slab_and_printer():
     assert result.print_plan.status != "blocked"
 
     scheduled = {event.event_id: event for event in result.schedule.events}
-    foundation_accept = "lagos-two-storey-demo:foundation:accept"
+    foundation_accept = "lagos-two-storey-demo:foundation:raft-mat:accept"
     ground_last = "lagos-two-storey-demo:print:ground:wall-0:layer:119"
     slab_first = "lagos-two-storey-demo:first:printed-ribbed-formwork:print_formwork"
     slab_last = "lagos-two-storey-demo:first:printed-ribbed-formwork:inspect_accept"
