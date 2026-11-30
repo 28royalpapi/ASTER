@@ -17,6 +17,7 @@ class WallPath:
     """A wall centreline represented by XY points in millimetres."""
     points_mm: tuple[tuple[float, float], ...]
     height_mm: float
+    base_elevation_mm: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ class LayerMove:
     start_time_seconds: float
     end_time_seconds: float
     operation: str = "deposit"
+    deposit_height_mm: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -102,8 +104,8 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
     blockers = False
 
     for index, wall in enumerate(request.wall_paths):
-        if wall.height_mm <= 0 or len(wall.points_mm) < 2:
-            raise PlanningError(f"Wall path {index} needs positive height and at least two points")
+        if wall.height_mm <= 0 or len(wall.points_mm) < 2 or wall.base_elevation_mm < 0:
+            raise PlanningError(f"Wall path {index} needs positive height, non-negative base elevation and at least two points")
         if any(not (isinstance(x, (int, float)) and isinstance(y, (int, float)))
                for x, y in wall.points_mm):
             raise PlanningError(f"Wall path {index} contains non-numeric coordinates")
@@ -171,7 +173,7 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
     all_points = [point for wall in request.wall_paths for point in wall.points_mm]
     width = max(x for x, _ in all_points) - min(x for x, _ in all_points)
     depth = max(y for _, y in all_points) - min(y for _, y in all_points)
-    height = max(wall.height_mm for wall in request.wall_paths)
+    height = max(wall.base_elevation_mm + wall.height_mm for wall in request.wall_paths)
 
     for axis, actual, cap in (
         ("X", width, printer.envelope_x_mm),
@@ -191,34 +193,41 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
                 f"Requested {axis}-extent {actual:g} mm exceeds verified envelope {maximum:g} mm."
             ))
 
-    max_wall_height = max(wall.height_mm for wall in request.wall_paths)
-    layer_count = ceil(max_wall_height / request.layer_height_mm)
+    # Build candidates per wall, then sort by absolute elevation. This lets
+    # ground-floor walls finish before upper-floor walls whose bases are higher.
+    candidates: list[tuple[float, int, int, float, WallPath]] = []
+    for path_index, wall in enumerate(request.wall_paths):
+        wall_layers = ceil(wall.height_mm / request.layer_height_mm)
+        for layer_index in range(wall_layers):
+            local_top = min((layer_index + 1) * request.layer_height_mm, wall.height_mm)
+            deposit_height = local_top - layer_index * request.layer_height_mm
+            absolute_z = wall.base_elevation_mm + local_top
+            candidates.append((absolute_z, path_index, layer_index, deposit_height, wall))
+    candidates.sort(key=lambda item: (item[0], item[1]))
+
     total_length = 0.0
+    material_volume_mm3 = 0.0
     elapsed = 0.0
     moves: list[LayerMove] = []
+    for absolute_z, path_index, layer_index, deposit_height, wall in candidates:
+        path_length = _polyline_length(wall.points_mm)
+        duration = path_length / request.requested_speed_mm_s
+        xyz = tuple((x, y, absolute_z) for x, y in wall.points_mm)
+        moves.append(LayerMove(
+            layer_index=layer_index,
+            z_mm=absolute_z,
+            path_index=path_index,
+            points_xyz_mm=xyz,
+            start_time_seconds=elapsed,
+            end_time_seconds=elapsed + duration,
+            deposit_height_mm=deposit_height,
+        ))
+        elapsed += duration
+        total_length += path_length
+        material_volume_mm3 += path_length * request.bead_width_mm * deposit_height
 
-    for layer_index in range(layer_count):
-        z = min((layer_index + 1) * request.layer_height_mm, max_wall_height)
-        for path_index, wall in enumerate(request.wall_paths):
-            if z > wall.height_mm:
-                continue
-            path_length = _polyline_length(wall.points_mm)
-            duration = path_length / request.requested_speed_mm_s
-            xyz = tuple((x, y, z) for x, y in wall.points_mm)
-            moves.append(LayerMove(
-                layer_index=layer_index,
-                z_mm=z,
-                path_index=path_index,
-                points_xyz_mm=xyz,
-                start_time_seconds=elapsed,
-                end_time_seconds=elapsed + duration,
-            ))
-            elapsed += duration
-            total_length += path_length
-
-    material_m3 = (
-        total_length * request.bead_width_mm * request.layer_height_mm / 1_000_000_000
-    )
+    layer_count = len({move.z_mm for move in moves})
+    material_m3 = material_volume_mm3 / 1_000_000_000
     status = "blocked" if blockers else ("needs_review" if issues else "simulation_candidate")
     limits = (
         "Time estimate excludes acceleration, cornering, travel moves, priming, pauses, pump response, setup and cleaning.",
