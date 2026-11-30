@@ -105,8 +105,11 @@ def build_hybrid_slab_sequence(
 def validate_event_dependencies(events: Iterable[ConstructionEvent]) -> tuple[str, ...]:
     """Check missing predecessor references and dependency cycles."""
     items = tuple(events)
-    ids = {item.event_id for item in items}
+    id_list = [item.event_id for item in items]
+    ids = set(id_list)
     issues: list[str] = []
+    if len(id_list) != len(ids):
+        issues.append("Construction event IDs must be unique.")
     graph = {item.event_id: item.prerequisites for item in items}
     for item in items:
         for dependency in item.prerequisites:
@@ -162,6 +165,8 @@ def build_stair_sequence(
             ("curing", "curing", "Cure until measured acceptance criteria are met", ("cast_concrete",)),
         ])
     elif method == "conventional_reinforced_cast":
+        if not reinforcement_required:
+            raise ValueError("A conventional reinforced-concrete stair requires a reinforcement process")
         definitions = [("install_reinforcement", "assembly", "Install engineer-designed reinforcement and conventional formwork", ())]
         definitions.append(("cast_concrete", "casting", "Cast the reinforced concrete stair", ("install_reinforcement",)))
         definitions.append(("curing", "curing", "Cure until measured acceptance criteria are met", ("cast_concrete",)))
