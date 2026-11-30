@@ -1,0 +1,53 @@
+[
+  {
+    "profile_id": "cobod-bod2-standard",
+    "manufacturer": "COBOD",
+    "model": "BOD2",
+    "machine_type": "modular_gantry",
+    "configuration_note": "Standard configuration values from COBOD's published product page. Printable area varies by project and configured machine; verify the exact ordered configuration before using this profile for production planning.",
+    "capabilities": {
+      "envelope_x_mm": {"value": 14620, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "envelope_y_mm": {"value": 49410, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "envelope_z_mm": {"value": 8530, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "max_stories": {"value": 3, "unit": "stories", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/", "note": "COBOD describes BOD2 as suitable for buildings up to three stories. This is a manufacturer capability statement, not a project-specific structural approval."},
+      "max_print_speed_mm_s": {"value": 500, "unit": "mm/s", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "min_layer_height_mm": {"value": null, "unit": "mm", "evidence_status": "unknown", "note": "The currently referenced product page specifies a maximum but no minimum."},
+      "max_layer_height_mm": {"value": 75, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "min_bead_width_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "max_bead_width_mm": {"value": 500, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "max_aggregate_size_mm": {"value": 8, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "min_operating_temp_c": {"value": 5, "unit": "°C", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "max_operating_temp_c": {"value": 45, "unit": "°C", "evidence_status": "verified_official", "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"},
+      "max_sustained_wind_kmh": {"value": null, "unit": "km/h", "evidence_status": "unknown"},
+      "max_wind_gust_kmh": {"value": null, "unit": "km/h", "evidence_status": "unknown"}
+    },
+    "source_urls": [
+      "https://cobod.com/technology/3d-construction-printers/bod2/",
+      "https://cobod.com/technology/3d-construction-printers/"
+    ]
+  },
+  {
+    "profile_id": "icon-titan-current",
+    "manufacturer": "ICON",
+    "model": "Titan Print Suite",
+    "machine_type": "tracked_robotic_arm",
+    "configuration_note": "Current ICON Titan specifications, not legacy ICON Vulcan specifications. The published 27 ft print height is recorded as a height capability only; ASTER does not infer a floor count from it.",
+    "capabilities": {
+      "envelope_x_mm": {"value": null, "unit": "mm", "evidence_status": "unknown", "note": "The published 40 ft × 100 ft × 27 ft dimensions describe a print envelope; this profile does not assume the complete footprint is reachable as a simple rectangular Cartesian volume."},
+      "envelope_y_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "envelope_z_mm": {"value": 8229.6, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs", "note": "Manufacturer maximum print height: 27 ft. Converted to millimetres."},
+      "max_stories": {"value": null, "unit": "stories", "evidence_status": "unknown", "note": "No maximum storey count is asserted from the 27 ft height specification."},
+      "max_print_speed_mm_s": {"value": 406.4, "unit": "mm/s", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs", "note": "Converted from 16 inches per second; manufacturer specifies maximum extrusion speed."},
+      "min_layer_height_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "max_layer_height_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "min_bead_width_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "max_bead_width_mm": {"value": null, "unit": "mm", "evidence_status": "unknown"},
+      "max_aggregate_size_mm": {"value": 4.75, "unit": "mm", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs"},
+      "min_operating_temp_c": {"value": 0, "unit": "°C", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs"},
+      "max_operating_temp_c": {"value": 45, "unit": "°C", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs"},
+      "max_sustained_wind_kmh": {"value": 29, "unit": "km/h", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs"},
+      "max_wind_gust_kmh": {"value": 49.9, "unit": "km/h", "evidence_status": "verified_official", "source_url": "https://www.iconbuild.com/technology/specs"}
+    },
+    "source_urls": ["https://www.iconbuild.com/technology/specs"]
+  }
+]
