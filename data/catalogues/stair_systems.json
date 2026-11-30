@@ -1,0 +1,216 @@
+{
+  "catalogue_version": "0.1.0",
+  "notice": "Concept options only; structural stair design and connection verification are required.",
+  "systems": [
+    {
+      "id": "cast-in-situ-stair",
+      "name": "Cast-in-situ reinforced concrete stair",
+      "discipline": "stair",
+      "construction_method": "conventional_cast",
+      "family": "conventional",
+      "description": "Conventional formwork, reinforcement fixing, casting and curing sequence.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-straight-flight",
+      "name": "Precast reinforced concrete straight flight",
+      "discipline": "stair",
+      "construction_method": "precast_lift",
+      "family": "precast",
+      "description": "Factory-made stair flight; lifting, bearings and connections need design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-half-landing",
+      "name": "Precast flight with half-landing units",
+      "discipline": "stair",
+      "construction_method": "precast_lift",
+      "family": "precast",
+      "description": "Separate flights and landing units; connection and temporary stability need design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "precast-single-piece",
+      "name": "Single-piece precast stair",
+      "discipline": "stair",
+      "construction_method": "precast_lift",
+      "family": "precast",
+      "description": "Large unit; transport, lifting points and bearing supports may govern.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "steel-stringer-stair",
+      "name": "Steel stringer stair with discrete treads",
+      "discipline": "stair",
+      "construction_method": "steel_fabrication",
+      "family": "steel_hybrid",
+      "description": "Steel stringers, connections, treads and vibration/fire checks.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "steel-pan-concrete-stair",
+      "name": "Steel pan stair with concrete fill",
+      "discipline": "stair",
+      "construction_method": "steel_formwork_cast",
+      "family": "steel_hybrid",
+      "description": "Steel pans form the tread/riser geometry and receive concrete infill.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "timber-stair",
+      "name": "Timber stair",
+      "discipline": "stair",
+      "construction_method": "timber_fabrication",
+      "family": "non_concrete",
+      "description": "Timber member design, connections, moisture and fire requirements.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-permanent-formwork-stair",
+      "name": "3D printed permanent formwork with cast reinforced concrete stair",
+      "discipline": "stair",
+      "construction_method": "printed_formwork_cast",
+      "family": "hybrid_printed",
+      "description": "Print formwork/stringers, install reinforcement, cast concrete, cure and inspect.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-shell-cast-core-stair",
+      "name": "Printed stair shell with reinforced concrete core",
+      "discipline": "stair",
+      "construction_method": "printed_formwork_cast",
+      "family": "hybrid_printed",
+      "description": "Printed shell contains a designed reinforced core; verify shell stability and infill.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "direct-printed-stair",
+      "name": "Directly printed concrete stair",
+      "discipline": "stair",
+      "construction_method": "direct_extrusion",
+      "family": "research_only",
+      "description": "Complex path and support problem; reinforcement and structural validation remain research/engineering tasks.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_or_research_requires_validation"
+    },
+    {
+      "id": "printed-tread-riser",
+      "name": "Printed tread and riser modules",
+      "discipline": "stair",
+      "construction_method": "printed_segmental",
+      "family": "research_or_precast",
+      "description": "Segmental modules require designed support, anchorage and connection details.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "printed-flight-precast",
+      "name": "Printed permanent formwork for precast stair flight",
+      "discipline": "stair",
+      "construction_method": "printed_formwork_cast",
+      "family": "hybrid_printed",
+      "description": "Printed mould or stay-in-place shell forms a precast reinforced flight.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "cantilevered-stair",
+      "name": "Cantilevered reinforced concrete stair",
+      "discipline": "stair",
+      "construction_method": "conventional_cast",
+      "family": "specialist_structural",
+      "description": "Fixity and anchorage into support structure govern; specialist analysis needed.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "folded-plate-stair",
+      "name": "Folded plate reinforced concrete stair",
+      "discipline": "stair",
+      "construction_method": "conventional_cast",
+      "family": "specialist_structural",
+      "description": "Folded plate action, support and reinforcement detailing need plate/shell analysis.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "spiral-precast-stair",
+      "name": "Precast spiral stair",
+      "discipline": "stair",
+      "construction_method": "precast_lift",
+      "family": "precast",
+      "description": "Curved geometry, transport/lifting and central support or edge support need design.",
+      "evidence_requirements": [
+        "Define the structural role, supports, connections, geometry and actions.",
+        "Provide calculations and detailing for strength, stability, serviceability, durability and fire as applicable.",
+        "For printed or hybrid methods, include process-specific material tests, reinforcement integration and construction-stage verification."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    }
+  ]
+}
