@@ -31,16 +31,25 @@ class FloorLevel:
             for wall in raw.get("wall_paths", [])
         )
         repeated = raw.get("repeated_from_level_id")
-        if repeated and walls:
-            raise ValueError("A repeated floor must reference source geometry instead of duplicating it")
+        slab_options = tuple(SlabOption.from_dict(x) for x in raw.get("slab_options", []))
+        if repeated and (walls or slab_options):
+            raise ValueError("A repeated floor must reference source geometry instead of duplicating walls or slabs")
         return cls(
             level_id=str(raw["level_id"]),
             name=str(raw["name"]),
             elevation_mm=float(raw["elevation_mm"]),
             wall_paths=walls,
-            slab_options=tuple(SlabOption.from_dict(x) for x in raw.get("slab_options", [])),
+            slab_options=slab_options,
             repeated_from_level_id=str(repeated) if repeated else None,
         )
+
+
+@dataclass(frozen=True)
+class ExpandedSlabOption:
+    floor_level_id: str
+    floor_name: str
+    slab_elevation_mm: float
+    option: SlabOption
 
 
 @dataclass(frozen=True)
@@ -120,6 +129,29 @@ class ProjectDefinition:
                     base_elevation_mm=floor.elevation_mm + wall.base_elevation_mm,
                 ))
         return tuple(result)
+
+
+    def _resolve_floor_record(self, floor: FloorLevel) -> FloorLevel:
+        if floor.repeated_from_level_id is None:
+            return floor
+        source = next((x for x in self.floors if x.level_id == floor.repeated_from_level_id), None)
+        if source is None:
+            raise ValueError(f"Unknown repeated floor source: {floor.repeated_from_level_id}")
+        return self._resolve_floor_record(source)
+
+    def flattened_slab_options(self) -> tuple[ExpandedSlabOption, ...]:
+        """Expand source slab alternatives onto every repeated storey elevation."""
+        expanded: list[ExpandedSlabOption] = []
+        for floor in self.floors:
+            source = self._resolve_floor_record(floor)
+            for option in source.slab_options:
+                expanded.append(ExpandedSlabOption(
+                    floor_level_id=floor.level_id,
+                    floor_name=floor.name,
+                    slab_elevation_mm=floor.elevation_mm,
+                    option=option,
+                ))
+        return tuple(expanded)
 
     def make_plan_request(
         self,
