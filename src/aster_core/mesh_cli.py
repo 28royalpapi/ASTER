@@ -26,6 +26,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--first-layer-height-mm", type=float)
     parser.add_argument("--bead-width-mm", type=float, required=True)
     parser.add_argument("--deposition-speed-mm-s", type=float, required=True)
+    parser.add_argument("--infill-spacing-mm", type=float, help="Enable geometric scanline infill at this spacing")
+    parser.add_argument("--infill-angle-degrees", type=float, default=0.0)
     args = parser.parse_args(argv)
 
     try:
@@ -41,6 +43,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             first_layer_height_mm=args.first_layer_height_mm,
             bead_width_mm=args.bead_width_mm,
             deposition_speed_mm_s=args.deposition_speed_mm_s,
+            infill_spacing_mm=args.infill_spacing_mm,
+            infill_angle_degrees=args.infill_angle_degrees,
         )
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
