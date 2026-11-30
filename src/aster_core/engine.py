@@ -31,10 +31,14 @@ class PlanRequest:
 
 @dataclass(frozen=True)
 class LayerMove:
+    """One deposition event in the 4D sequence (geometry + time)."""
     layer_index: int
     z_mm: float
     path_index: int
     points_xyz_mm: tuple[tuple[float, float, float], ...]
+    start_time_seconds: float
+    end_time_seconds: float
+    operation: str = "deposit"
 
 
 @dataclass(frozen=True)
@@ -78,7 +82,7 @@ def _verified_limit(value: object) -> float | None:
 
 
 def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
-    """Create a first-pass layer schedule and machine-neutral path candidates.
+    """Create a first-pass 4D deposition schedule and machine-neutral paths.
 
     A plan with a blocking issue is returned as blocked for review, not silently
     clamped to printer limits. Unknown capabilities generate warnings.
@@ -189,22 +193,32 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
 
     max_wall_height = max(wall.height_mm for wall in request.wall_paths)
     layer_count = ceil(max_wall_height / request.layer_height_mm)
-    base_length = sum(_polyline_length(wall.points_mm) for wall in request.wall_paths)
-    total_length = base_length * layer_count
-    material_m3 = (
-        total_length * request.bead_width_mm * request.layer_height_mm / 1_000_000_000
-    )
-    motion_time = total_length / request.requested_speed_mm_s
-
+    total_length = 0.0
+    elapsed = 0.0
     moves: list[LayerMove] = []
+
     for layer_index in range(layer_count):
         z = min((layer_index + 1) * request.layer_height_mm, max_wall_height)
         for path_index, wall in enumerate(request.wall_paths):
             if z > wall.height_mm:
                 continue
+            path_length = _polyline_length(wall.points_mm)
+            duration = path_length / request.requested_speed_mm_s
             xyz = tuple((x, y, z) for x, y in wall.points_mm)
-            moves.append(LayerMove(layer_index, z, path_index, xyz))
+            moves.append(LayerMove(
+                layer_index=layer_index,
+                z_mm=z,
+                path_index=path_index,
+                points_xyz_mm=xyz,
+                start_time_seconds=elapsed,
+                end_time_seconds=elapsed + duration,
+            ))
+            elapsed += duration
+            total_length += path_length
 
+    material_m3 = (
+        total_length * request.bead_width_mm * request.layer_height_mm / 1_000_000_000
+    )
     status = "blocked" if blockers else ("needs_review" if issues else "simulation_candidate")
     limits = (
         "Time estimate excludes acceleration, cornering, travel moves, priming, pauses, pump response, setup and cleaning.",
@@ -221,7 +235,7 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
         moves=tuple(moves),
         total_path_length_mm=total_length,
         estimated_material_m3=material_m3,
-        estimated_motion_time_seconds=motion_time,
+        estimated_motion_time_seconds=elapsed,
         issues=tuple(issues),
         estimate_limits=limits,
     )
