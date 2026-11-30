@@ -1,0 +1,331 @@
+{
+  "catalogue_version": "0.1.0",
+  "notice": "Concept catalogue only. It does not rank or recommend foundation systems; project-specific investigation and design are required.",
+  "systems": [
+    {
+      "id": "strip-footing",
+      "name": "Strip footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Cast-in-place continuous reinforced concrete footing under wall or line support.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "isolated-pad",
+      "name": "Isolated pad footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Individual footing under a column or concentrated support.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "combined-footing",
+      "name": "Combined footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Shared footing supporting two or more columns.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "strap-footing",
+      "name": "Strap/cantilever footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Two pads connected by a structural strap beam.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "raft-mat",
+      "name": "Raft or mat foundation",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Continuous foundation distributing loads over a large plan area.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "ring-footing",
+      "name": "Ring footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Continuous ring support for circular or annular structures.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "stepped-footing",
+      "name": "Stepped footing",
+      "discipline": "foundation",
+      "family": "shallow",
+      "description": "Stepped geometry for changing levels or slope; bearing and stability still require checks.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "piled-raft",
+      "name": "Piled raft foundation",
+      "discipline": "foundation",
+      "family": "deep_hybrid",
+      "description": "Raft and piles share load; interaction and settlement require specialist analysis.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "bored-pile",
+      "name": "Bored cast-in-place pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Drilled shaft with cast-in-place reinforced concrete.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "driven-precast-pile",
+      "name": "Driven precast concrete pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Driven factory-made pile; installation effects and load tests are important.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "driven-steel-pile",
+      "name": "Driven steel pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Steel H-pile or tubular pile; corrosion and drivability require assessment.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "cfa-pile",
+      "name": "Continuous flight auger pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Continuous-flight-auger installation; construction records and integrity tests matter.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "micropile",
+      "name": "Micropile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Small-diameter drilled and grouted pile, often used in restricted access or underpinning.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "helical-pile",
+      "name": "Helical/screw pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Torque-installed pile; torque correlation must be established for the system and soil.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "drilled-shaft",
+      "name": "Large-diameter drilled shaft",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Large cast-in-place shaft with excavation support and base/shaft verification.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "underreamed-pile",
+      "name": "Under-reamed pile",
+      "discipline": "foundation",
+      "family": "deep",
+      "description": "Bored pile with enlarged base; suitability depends on soil behaviour and groundwater.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "stone-columns",
+      "name": "Stone column ground improvement",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Granular columns improve drainage and composite ground response; not a footing by themselves.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "vibro-replacement",
+      "name": "Vibro-replacement ground improvement",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Vibro-installed granular columns; design depends on soil, loading and installation.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "deep-soil-mixing",
+      "name": "Deep soil mixing",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "In-situ soil-binder columns or panels; binder compatibility and strength gain require testing.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "jet-grouting",
+      "name": "Jet grouting",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "High-energy grout columns/panels; geometry, spoil and strength must be verified.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "compaction-grouting",
+      "name": "Compaction grouting",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Low-mobility grout densification/displacement; settlement and heave control matter.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "dynamic-compaction",
+      "name": "Dynamic compaction",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Densification using repeated impact; depth of influence and vibration constraints matter.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "pvd-preload",
+      "name": "Prefabricated vertical drains with preload",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Accelerates consolidation; requires settlement monitoring and time-dependent analysis.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "soil-cement-columns",
+      "name": "Soil-cement columns",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "In-situ cement-treated columns; mix trials, uniformity and durability require testing.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    },
+    {
+      "id": "geogrid-platform",
+      "name": "Geogrid-reinforced granular platform",
+      "discipline": "foundation",
+      "family": "ground_improvement",
+      "description": "Load-transfer platform over weak soil; basal reinforcement and deformation require design.",
+      "evidence_requirements": [
+        "Provide site-specific geotechnical investigation, groundwater, stratigraphy and design parameters.",
+        "Provide structural loads, settlement criteria and the relevant design standard.",
+        "For deep systems or ground improvement, provide installation/test records and project-specific design."
+      ],
+      "engineering_status": "concept_catalogue_only"
+    }
+  ]
+}
