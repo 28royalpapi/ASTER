@@ -83,10 +83,11 @@
         "evidence_status": "unknown"
       },
       "max_deposition_speed_mm_s": {
-        "value": 500,
+        "value": 250,
         "unit": "mm/s",
         "evidence_status": "verified_official",
-        "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/"
+        "source_url": "https://cobod.com/technology/3d-construction-printers/bod2/",
+        "note": "Current COBOD product page specifies maximum printing speed of 250 mm/s."
       },
       "max_travel_speed_mm_s": {
         "value": null,
@@ -318,11 +319,11 @@
         "source_url": "https://cobod.com/technology/3d-construction-printers/bod-xl/"
       },
       "max_stories": {
-        "value": 7,
+        "value": 5,
         "unit": "floors",
         "evidence_status": "verified_official",
         "source_url": "https://cobod.com/technology/3d-construction-printers/",
-        "note": "Manufacturer overview states up to seven floors."
+        "note": "Current COBOD product overview states up to five floors; this is a manufacturer capability claim, not project structural approval."
       },
       "max_deposition_speed_mm_s": {
         "value": 500,
