@@ -15,6 +15,7 @@ from .mesh_slicer import TriangleMesh, MeshSlice, slice_mesh, slice_mesh_at_plan
 from .mesh_toolpath import MeshPrintPlan, plan_mesh_for_simulation
 from .mesh_io import load_mesh, load_obj, load_stl
 from .dxf_io import PlanImport, PlanCurve, import_dxf
+from .dxf_mapping import DxfLayerRule, DxfFloorPlanMapping, map_dxf_layers
 from .soil import evaluate_foundation_on_site_profile, evaluate_settlement_horizons
 from .models import PrinterProfile
 
@@ -48,6 +49,9 @@ __all__ = [
     "PlanImport",
     "PlanCurve",
     "import_dxf",
+    "DxfLayerRule",
+    "DxfFloorPlanMapping",
+    "map_dxf_layers",
     "evaluate_foundation_on_site_profile",
     "evaluate_settlement_horizons",
     "WallSystemOption",
