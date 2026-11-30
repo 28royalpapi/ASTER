@@ -48,7 +48,7 @@ def build_hybrid_slab_sequence(
     """
     durations = event_durations_hours or {}
     allowed = {
-        "print_formwork", "maturation_before_loading", "place_reinforcement",
+        "print_formwork", "install_conventional_formwork", "maturation_before_loading", "place_reinforcement",
         "cast_topping", "curing_before_striking", "remove_temporary_supports",
     }
     unknown = set(durations) - allowed
@@ -57,11 +57,17 @@ def build_hybrid_slab_sequence(
     if any(value < 0 for value in durations.values()):
         raise ValueError("Event durations cannot be negative")
 
-    definitions: list[tuple[str, str, str, tuple[str, ...]]] = [
-        ("print_formwork", "fabrication", "Print slab ribs or permanent formwork", ()),
-        ("maturation_before_loading", "hold", "Wait for project-specific acceptance before loading printed formwork", ("print_formwork",)),
-    ]
-    previous = "maturation_before_loading"
+    if printed_formwork:
+        definitions: list[tuple[str, str, str, tuple[str, ...]]] = [
+            ("print_formwork", "fabrication", "Print slab ribs or permanent formwork", ()),
+            ("maturation_before_loading", "hold", "Wait for project-specific acceptance before loading printed formwork", ("print_formwork",)),
+        ]
+        previous = "maturation_before_loading"
+    else:
+        definitions = [
+            ("install_conventional_formwork", "temporary_works", "Install conventional slab formwork and temporary supports", ()),
+        ]
+        previous = "install_conventional_formwork"
     if reinforcement_required:
         definitions.append(("place_reinforcement", "assembly", "Place designed reinforcement or post-tensioning system", (previous,)))
         previous = "place_reinforcement"
