@@ -145,13 +145,13 @@ def plan_print(request: PlanRequest, printer: PrinterProfile) -> PrintPlan:
     max_speed = _verified_limit(printer.max_deposition_speed_mm_s)
     if max_speed is None:
         issues.append(PlanIssue(
-            "print_speed_limit_unknown", "warning",
+            "deposition_speed_limit_unknown", "warning",
             "Maximum deposition speed is not verified; requested speed must be confirmed against the exact machine configuration."
         ))
     elif request.requested_speed_mm_s > max_speed:
         blockers = True
         issues.append(PlanIssue(
-            "print_speed_exceeded", "blocking",
+            "deposition_speed_exceeded", "blocking",
             f"Requested speed {request.requested_speed_mm_s:g} mm/s exceeds verified limit {max_speed:g} mm/s."
         ))
 
