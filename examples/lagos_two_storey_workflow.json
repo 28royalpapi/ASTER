@@ -96,7 +96,8 @@
       "construct": 8,
       "cure": 168,
       "accept": 2
-    }
+    },
+    "duration_basis": "illustrative planning assumptions only; replace with project method-statement durations"
   },
   "slab_durations_by_floor": {
     "first": {
@@ -114,5 +115,10 @@
     "layer_height_mm": 25,
     "bead_width_mm": 100,
     "requested_speed_mm_s": 200
+  },
+  "slab_duration_evidence_by_floor": {
+    "first": {
+      "printed-ribbed-formwork": "illustrative planning assumptions only"
+    }
   }
 }
