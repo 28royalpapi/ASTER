@@ -1,36 +1,41 @@
-# ASTER — 4D Construction Intelligence
+# ASTER — Local 4D Construction Intelligence
 
-ASTER is an engineering-first platform for designing, preparing, simulating and evaluating additive construction workflows. Its defining view is **3D geometry across time**: the user should be able to inspect not only the finished building, but also the layer-by-layer deposition process, machine movement, material use, constraints and construction sequence.
+ASTER is an engineering-first, local-first platform for designing and preparing additive-construction projects. It aims to connect building geometry, site context, structural concepts, material qualification, printer capabilities and a time-based construction process.
 
-ASTER is not intended to be a chat window attached to a CAD viewer. Its intelligence must be grounded in executable engineering code, typed domain models, traceable evidence, machine-specific capabilities and repeatable validation.
+The distinctive goal is not only to show a finished 3D building. ASTER must make the construction process inspectable over time: what is printed or assembled, in what order, by which machine, with which material, and under which verified constraints.
 
-## Product direction
+ASTER is not a chat window attached to a 3D viewer. Its model must operate the engineering application through code and validated tools. Calculations, geometry processing and checks live in versioned software; the model coordinates these tools, explains results and exposes evidence.
 
-- **Design input:** create native geometry or import conventional building designs and floor plans.
-- **Engineering model:** represent building elements, materials, structural systems, openings, reinforcement assumptions and construction constraints.
-- **Printer intelligence:** select a specific printer model/configuration and use sourced capability data rather than generic brand assumptions.
-- **Process planning:** transform printable geometry into layers, deposition paths and a time-based construction plan.
-- **4D simulation:** replay the planned process, layer by layer, with machine position, material deposition and process state.
-- **Engineering intelligence:** explain constraints and propose alternatives through validated application tools—not unsupported free-form claims.
+## Implemented foundations
 
-## Current implementation status
+- **Local project/site model:** country, state, LGA, locality, street and optional coordinates; time-stamped weather observations; layered geotechnical records and investigation provenance.
+- **Offline street lookup:** import a local JSON road index or WGS84 GeoJSON FeatureCollection; exact matching preserves source and dataset version.
+- **Local persistence:** embedded SQLite project and dataset store. It does not sync to a cloud service. Database encryption is not implemented.
+- **Printer profiles:** separate records for COBOD BOD2, BOD3, BOD XL and ICON Titan; capabilities carry units, official source URLs and explicit unknown values.
+- **Wall and multi-storey process planning:** a basic machine-neutral layer schedule with timestamps, including repeated wall geometry at upper-floor elevations.
+- **Mesh slicing:** native pure-Python horizontal triangle-mesh sectioning; returns closed contours and open section paths.
+- **Local mesh import:** OBJ and ASCII/binary STL with explicit unit conversion to millimetres.
+- **Mesh-to-4D preview:** compiles mesh sections into timestamped perimeter-deposition events and checks known printer constraints.
+- **DXF floor-plan intake:** local ASCII DXF LINE and LWPOLYLINE import, layer preservation and unit conversion; explicit layer mapping can turn selected centreline layers into wall paths.
+- **Slab alternatives:** slab-system records and bar-quantity schedules.
+- **Construction sequences:** explicit process outlines for printed-formwork or conventional slabs, printed/conventional stairs and selected wall systems.
+- **Foundation scenarios:** checks supplied pressure against a supplied allowable value with matching gross/net basis, resolves founding depth against an entered soil stratum, and compares stated settlement values at selected horizons.
+- **Concrete mix qualification records:** admixture supplier and trial dosage ranges, qualified printer identity, rheology/open-time/interlayer data and tested weather envelopes.
+- **Research-data registry:** metadata-only records of candidate 3DCP datasets and schema references. No third-party experimental data has been copied into this repository.
 
-This repository was empty when work began on 30 November 2026. The initial commit establishes a small, dependency-free Python engineering core:
+## Important current limitations
 
-- typed printer capability and evidence models;
-- an initial source-backed printer profile catalogue;
-- a bounded layer/path planning kernel;
-- explicit blockers and warnings for unknown or exceeded capabilities;
-- a command-line demonstration that emits a timestamped layer sequence;
-- automated tests and CI.
+This is an engineering foundation, not a finished CAD/BIM application or a construction approval system.
 
-This is a foundation, **not** a complete CAD/BIM application, structural design package, machine controller or construction approval system.
-
-## Important engineering boundary
-
-A successful software simulation does not establish that a concrete mixture is printable, that interlayer bond strength is adequate, or that a building is structurally safe. ASTER must keep geometric/process feasibility separate from material qualification, structural verification, code compliance and approval by qualified professionals.
-
-The first planner produces normalized motion candidates for simulation. It does not emit executable machine-specific G-code or robot commands.
+- Mesh slicing is an early planar triangle-mesh kernel. Robust mesh repair, holes/booleans, nozzle offsets, infill, wall-shell strategy, path optimisation, collision checks and non-planar slicing remain unfinished.
+- The current mesh-to-4D plan is perimeter-only and simulation-only. It does not produce executable G-code or robot commands.
+- DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
+- IFC/Revit/BIM ingestion is not implemented.
+- A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
+- Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable.
+- Mix qualification checks compare a job with recorded test envelopes; they do not invent admixture dosages or calculate a universal printable recipe.
+- Local road, weather, geotechnical and printer data packs are not bundled. Users must import properly licensed, versioned local datasets or project test records.
+- The local model weights, retrieval engine and fine-tuning pipeline are not implemented yet.
 
 ## Quick start
 
@@ -39,24 +44,52 @@ Requires Python 3.11 or newer.
 ```bash
 python -m pip install -e ".[dev]"
 pytest
-python -m aster_core.cli --job examples/demo_wall.json
+```
+
+Basic wall-plan preview:
+
+```bash
+aster-plan --job examples/demo_wall.json
+```
+
+Local OBJ/STL mesh-to-4D preview (the mesh example is authored in millimetres):
+
+```bash
+aster-mesh-plan --mesh examples/massing_block.obj --profile cobod-bod2-standard --unit-scale-to-mm 1 --layer-height-mm 25 --bead-width-mm 100 --deposition-speed-mm-s 200
+```
+
+DXF import and explicit layer mapping are currently available through the Python API:
+
+```python
+from aster_core.dxf_io import import_dxf
+from aster_core.dxf_mapping import DxfLayerRule, map_dxf_layers
+
+drawing = import_dxf("floor-plan.dxf")
+mapped = map_dxf_layers(drawing, (
+    DxfLayerRule("A-WALL-CENTRE", "wall_centerline", wall_height_mm=3000),
+    DxfLayerRule("A-DOOR", "reference"),
+))
+print(len(mapped.wall_paths), mapped.unmapped_layers)
 ```
 
 ## Repository map
 
-- `src/aster_core/` — deterministic engineering and process-planning kernel.
-- `data/printers/` — machine-specific profiles with source evidence and unknowns.
-- `docs/` — product architecture, engineering evidence policy and open-source audit.
-- `tests/` — regression tests for constraints and planning behaviour.
+- src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
+- data/printers/ — source-backed machine profile catalogue.
+- data/research/ — metadata registry for candidate research datasets and licences.
+- data/sites/ — offline road/weather/geotechnical data-pack guidance.
+- data/mixes/ — concrete-mix evidence and qualification guidance.
+- examples/ — sample wall, local site and mesh jobs.
+- docs/ — system architecture, engineering evidence policy, research-data policy and open-source audit.
+- tests/ — regression tests for the current software contracts.
 
-## Near-term roadmap
+## Safety and evidence
 
-1. Import a conventional floor plan and preserve its geometry/units.
-2. Build wall/opening/structural-element representations.
-3. Add robust slicing and path generation, evaluating open-source research implementations.
-4. Add a 4D viewer that replays normalized moves and material deposition.
-5. Add validated material/process models and Nigeria-relevant environmental conditions.
-6. Add specific machine post-processors only after protocol and safety constraints are verified.
-7. Establish physical-print validation datasets and engineering review gates.
+A successful geometry preview does not prove concrete printability, interlayer bond strength, structural adequacy, durability, code compliance or safe construction. Machine limits are tied to identified product/configuration records. Unknown limits stay unknown. A site without a geotechnical investigation can be modelled conceptually, but foundation checks must remain not assessable.
 
-See [Engineering Intelligence](docs/ENGINEERING_INTELLIGENCE.md), [Evidence Policy](docs/ENGINEERING_EVIDENCE_POLICY.md) and [Open-Source Audit](docs/OPEN_SOURCE_AUDIT.md).
+See:
+- docs/LOCAL_FIRST_ARCHITECTURE.md
+- docs/ENGINEERING_INTELLIGENCE.md
+- docs/ENGINEERING_EVIDENCE_POLICY.md
+- docs/RESEARCH_DATA_AND_MODEL_KNOWLEDGE.md
+- docs/OPEN_SOURCE_AUDIT.md
