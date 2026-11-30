@@ -108,6 +108,8 @@ class SoilLayer:
     effective_friction_angle_deg: float | None
     spt_n_value: int | None
     groundwater_depth_m: float | None
+    allowable_bearing_pressure_kPa: float | None
+    allowable_pressure_basis: str | None
     evidence_status: str
     investigation_reference: str | None
 
@@ -125,6 +127,12 @@ class SoilLayer:
         phi = optional("effective_friction_angle_deg")
         if phi is not None and not (0 <= phi < 60):
             raise ValueError("Effective friction angle is outside the supported input range")
+        allowable = optional("allowable_bearing_pressure_kPa")
+        pressure_basis = raw.get("allowable_pressure_basis")
+        if pressure_basis not in {None, "gross", "net"}:
+            raise ValueError("Allowable pressure basis must be gross or net")
+        if allowable is not None and allowable < 0:
+            raise ValueError("Allowable bearing pressure cannot be negative")
         spt = raw.get("spt_n_value")
         if spt is not None and int(spt) < 0:
             raise ValueError("SPT N-value cannot be negative")
@@ -139,6 +147,8 @@ class SoilLayer:
             effective_friction_angle_deg=phi,
             spt_n_value=int(spt) if spt is not None else None,
             groundwater_depth_m=optional("groundwater_depth_m"),
+            allowable_bearing_pressure_kPa=allowable,
+            allowable_pressure_basis=pressure_basis,
             evidence_status=evidence,
             investigation_reference=raw.get("investigation_reference"),
         )
