@@ -12,7 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .construction import ConstructionEvent, build_hybrid_slab_sequence, build_stair_sequence
+from .construction import ConstructionEvent, build_stair_sequence
+from .slab_sequences import build_slab_construction_sequence
 from .dxf_io import import_dxf
 from .dxf_mapping import DxfLayerRule, map_dxf_layers
 from .engine import PrintPlan, plan_print
@@ -325,16 +326,17 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
             raise ValueError(f"Selected slab option {chosen_id!r} is not present on floor {floor_id}")
         option = options[chosen_id]
         local_durations = raw.get("slab_durations_by_floor", {}).get(floor_id, {}).get(chosen_id, {})
-        sequence = build_hybrid_slab_sequence(
+        sequence = build_slab_construction_sequence(
             slab_id=f"{project.project_id}:{floor_id}:{chosen_id}",
-            printed_formwork=option.printed_formwork,
-            reinforcement_required=bool(option.reinforcement_layers),
-            cast_topping_required=True,
+            option=option,
+            cast_topping_required=bool(local_durations.get("cast_topping_required", True)),
             event_durations_hours={
                 key: float(value) for key, value in local_durations.items()
-                if value is not None
+                if key != "cast_topping_required" and value is not None
             },
         )
+        if sequence.issues:
+            issues.extend(f"{floor_id}:{chosen_id}: {issue}" for issue in sequence.issues)
         slab_sequence_start_by_floor[floor_id] = [sequence.events[0].event_id]
         slab_acceptance_by_floor[floor_id] = sequence.events[-1].event_id
 
