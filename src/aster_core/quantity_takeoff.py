@@ -805,13 +805,13 @@ def link_takeoff_to_schedule(
     takeoff: QuantityTakeoffReport,
     schedule: Project4DSchedule,
 ) -> tuple[ActivityMaterialLink, ...]:
-    """Link BOQ lines and material rows to scheduled activities without double counting.
+    """Link BOQ and materials to Gantt activities, applying only explicit fractions.
 
-    Explicit activity_ids take precedence. If absent, a direct exact match between
-    schedule element_id and a BOQ source_element_id is included as an element-level
-    reference. The link points to project totals; it does not imply that the full
-    quantity is consumed by each event. Stage-level consumption needs an explicit
-    future allocation model.
+    `activity_ids` links an item for inspection. `activity_allocations` may
+    assign an explicit fraction of that BOQ item to one or more activity IDs.
+    Allocations across all activities for an item may not exceed 100 percent.
+    If only an element-ID match exists, the link is a project-total reference;
+    no per-stage quantity is fabricated.
     """
     links: list[ActivityMaterialLink] = []
     for event in schedule.events:
@@ -821,20 +821,64 @@ def link_takeoff_to_schedule(
         )
         fallback = tuple(
             line for line in takeoff.lines
-            if event.element_id in line.source_element_ids
-            and line not in explicit
+            if event.element_id in line.source_element_ids and line not in explicit
         )
         matched = explicit or fallback
         if not matched:
             continue
-        item_ids = tuple(line.item_id for line in matched)
-        materials = tuple(
-            material for material in takeoff.materials
-            if any(
-                source_id == line.item_id or line.item_id.startswith(source_id + ":")
-                for line in matched
-                for source_id in material.source_item_ids
+
+        allocated_boq: list[AllocatedQuantity] = []
+        allocated_materials: list[AllocatedMaterialQuantity] = []
+        allocated_line_ids: set[str] = set()
+        linked_material_ids: set[str] = set()
+
+        for line in matched:
+            fraction = next(
+                (item.fraction for item in line.activity_allocations if item.activity_id == event.event_id),
+                None,
             )
+            if fraction is None:
+                continue
+            allocated_line_ids.add(line.item_id)
+            allocated_boq.append(AllocatedQuantity(
+                item_id=line.item_id,
+                quantity=line.quantity * fraction,
+                unit=line.unit,
+                fraction=fraction,
+                basis=f"{fraction:.6g} of the BOQ item explicitly allocated to {event.event_id}",
+            ))
+
+            for material in takeoff.materials:
+                source_quantity = (material.source_quantities or {}).get(line.item_id)
+                if source_quantity is None:
+                    continue
+                source_procurement = (material.source_procurement_quantities or {}).get(line.item_id, 0.0)
+                allocated_materials.append(AllocatedMaterialQuantity(
+                    material_id=material.material_id,
+                    description=material.description,
+                    quantity=source_quantity * fraction,
+                    unit=material.unit,
+                    procurement_quantity=source_procurement * fraction,
+                    procurement_unit=material.procurement_unit,
+                    basis=f"{fraction:.6g} of source-item material quantity explicitly allocated to {event.event_id}",
+                ))
+                linked_material_ids.add(material.material_id)
+
+        # Project-total references remain available even when no allocation was
+        # supplied. Allocated quantities are shown only for items with explicit
+        # fractions; totals are never repeated and presented as consumed twice.
+        reference_materials = tuple(
+            material for material in takeoff.materials
+            if any(line.item_id in (material.source_item_ids or ()) for line in matched)
+        )
+        material_ids = tuple(sorted({item.material_id for item in reference_materials} | linked_material_ids))
+        all_allocated = len(allocated_line_ids) == len(matched)
+        scope = (
+            "explicit_stage_allocations"
+            if all_allocated
+            else "partial_stage_allocations"
+            if allocated_line_ids
+            else "project_total_reference_only"
         )
         links.append(ActivityMaterialLink(
             activity_id=event.event_id,
@@ -843,9 +887,11 @@ def link_takeoff_to_schedule(
             schedule_status=event.schedule_status,
             start_offset_hours=event.start_offset_hours,
             end_offset_hours=event.end_offset_hours,
-            boq_item_ids=item_ids,
-            material_ids=tuple(item.material_id for item in materials),
+            boq_item_ids=tuple(line.item_id for line in matched),
+            material_ids=material_ids,
             link_basis="explicit_activity_id" if explicit else "element_id_exact_match",
-            quantity_scope="project_total_reference_only",
+            quantity_scope=scope,
+            allocated_boq_quantities=tuple(allocated_boq),
+            allocated_material_quantities=tuple(allocated_materials),
         ))
     return tuple(links)
