@@ -103,6 +103,12 @@ The exporter preserves ASTER's exact event-hour offsets, resources, dependencies
 
 See [the 4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) and [the pinned upstream source revision](docs/4DBIM_SOURCE_PIN.md).
 
+## Product and integration source of truth
+
+- [ASTER product requirements](docs/ASTER_PRODUCT_REQUIREMENTS.md) — desktop-only scope, drawing-set ingestion, engineering, geotechnical, conventional/additive/hybrid construction and 4D simulation acceptance requirements.
+- [4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) — what the uploaded source provides, what must be adapted, offline caveats and desktop workspace structure.
+- [Pinned 4DBIM upstream revision](docs/4DBIM_SOURCE_PIN.md) — exact public source repository and commit, so future sessions can recover it without another upload.
+
 ## Repository map
 
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
