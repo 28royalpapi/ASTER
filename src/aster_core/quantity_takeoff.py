@@ -284,7 +284,7 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
         raw = {}
     if not isinstance(raw, dict):
         raise ValueError("quantity_takeoff must be a JSON object")
-    allowed = {"concrete", "reinforcement", "blockwork", "excavations", "placed_fill"}
+    allowed = {"concrete", "reinforcement", "bar_groups", "blockwork", "excavations", "placed_fill", "formwork"}
     unknown = set(raw) - allowed
     if unknown:
         raise ValueError(f"Unsupported quantity_takeoff groups: {sorted(unknown)}")
@@ -358,6 +358,69 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
             f"Bar count and length from explicit layout; {wastage:g}% procurement allowance",
             evidence, item_id,
         )
+
+    for index, item in enumerate(raw.get("bar_groups", [])):
+        item_id = str(item.get("item_id", f"bar-group-{index + 1}"))
+        designation = str(item["bar_designation"])
+        diameter = float(item["bar_diameter_mm"])
+        count = int(item["bar_count"])
+        cut_length = float(item["cut_length_m"])
+        if diameter <= 0 or count <= 0 or cut_length <= 0:
+            raise ValueError(f"{item_id}: bar diameter, bar count and cut length must be positive")
+        if count != float(item["bar_count"]):
+            raise ValueError(f"{item_id}: bar_count must be an integer")
+        mass_per_m = float(item.get("mass_per_m_kg", diameter ** 2 / 162))
+        if mass_per_m <= 0:
+            raise ValueError(f"{item_id}: mass_per_m_kg must be positive")
+        total_length = count * cut_length
+        mass = total_length * mass_per_m
+        wastage = float(item.get("procurement_wastage_percent", 0))
+        gross_mass = _apply_wastage(mass, wastage)
+        evidence = _evidence(item)
+        sources = _source_ids(item, item_id)
+        shape = str(item.get("shape_or_function", "bar group"))
+        lines.append(BOQLine(
+            item_id=item_id,
+            work_section=str(item.get("work_section", "Reinforcement")),
+            description=f"{designation} {shape} — {item.get('member_type', 'structural member')}",
+            quantity=mass,
+            unit="kg",
+            measurement_basis=(
+                f"{count} bars × {cut_length:g} m cut length; "
+                f"{mass_per_m:g} kg/m nominal mass basis; total length {total_length:g} m"
+            ),
+            evidence_status=evidence,
+            source_element_ids=sources,
+            notes=(
+                "Cut length must come from the structural detailing/bar-bending schedule. "
+                "ASTER does not infer bends, hooks, laps, anchorage, couplers or cutting optimisation.",
+            ),
+        ))
+        materials.add(
+            f"reinforcement:{designation}",
+            f"Reinforcement steel {designation}",
+            mass, "kg", gross_mass, "kg",
+            f"Explicit bar count × detailed cut length; {wastage:g}% procurement allowance",
+            evidence, item_id,
+        )
+
+    for index, item in enumerate(raw.get("formwork", [])):
+        item_id = str(item.get("item_id", f"formwork-{index + 1}"))
+        area = float(item["area_m2"])
+        if area <= 0:
+            raise ValueError(f"{item_id}: formwork area must be positive")
+        evidence = _evidence(item)
+        lines.append(BOQLine(
+            item_id=item_id,
+            work_section=str(item.get("work_section", "Formwork and temporary works")),
+            description=str(item.get("description", "Formwork contact area")),
+            quantity=area,
+            unit="m²",
+            measurement_basis=str(item.get("measurement_basis", "Explicit model/drawing contact surface area")),
+            evidence_status=evidence,
+            source_element_ids=_source_ids(item, item_id),
+            notes=("Quantity is contact area, not a purchase quantity for reusable formwork panels or timber.",),
+        ))
 
     for index, item in enumerate(raw.get("blockwork", [])):
         item_id = str(item.get("item_id", f"blockwork-{index + 1}"))
