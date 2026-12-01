@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from math import ceil
-from typing import Any, Iterable
+from typing import Any
 
 from .slabs import ReinforcementLayer, schedule_reinforcement
 
@@ -119,19 +119,6 @@ class MixSpecification:
     @property
     def total_parts(self) -> float:
         return self.cement_parts + self.fine_aggregate_parts + self.coarse_aggregate_parts
-
-
-@dataclass(frozen=True)
-class _MaterialAccumulator:
-    material_id: str
-    description: str
-    quantity: float
-    unit: str
-    procurement_quantity: float
-    procurement_unit: str
-    basis: str
-    evidence_status: str
-    source_item_ids: tuple[str, ...]
 
 
 class _Materials:
