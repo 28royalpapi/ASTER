@@ -87,3 +87,23 @@ Structural drawing generation is a downstream engineering deliverable, not a cos
 6. Calculate labour/equipment demand from explicit quantities, crew/productivity evidence, calendars and constraints; do not populate scenes arbitrarily.
 7. Join structural/geotechnical calculation engines to reinforcement/foundation geometry and 4D work packages.
 8. Validate conventional, additive and hybrid workflows separately. A simulation is not an engineering approval.
+
+
+## Run the schedule bridge
+
+After installing ASTER locally, run the existing workflow first:
+
+```bash
+aster-build --config examples/lagos_two_storey_workflow.json --output /tmp/aster-lagos-4d.json
+```
+
+Then export its schedule for the 4DBIM viewer:
+
+```bash
+aster-export-4dbim \
+  --workflow /tmp/aster-lagos-4d.json \
+  --project-start 2026-12-01 \
+  --output /tmp/aster-lagos-4dbim.json
+```
+
+Optionally supply an explicit JSON mapping from ASTER element IDs to IFC GlobalIds using `--element-global-ids mapping.json`. The exporter intentionally emits no IFC element link when a matching valid GlobalId has not been supplied.
