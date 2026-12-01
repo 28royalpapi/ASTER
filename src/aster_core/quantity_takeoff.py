@@ -557,6 +557,7 @@ def build_quantity_takeoff(
             measurement_basis=str(item.get("measurement_basis", "Explicit model/drawing contact surface area")),
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
+            activity_ids=_activity_ids(item),
             notes=("Quantity is contact area, not a purchase quantity for reusable formwork panels or timber.",),
         ))
 
