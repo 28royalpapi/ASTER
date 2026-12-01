@@ -26,6 +26,32 @@ VALID_EVIDENCE = {
 
 
 @dataclass(frozen=True)
+class ActivityQuantityAllocation:
+    activity_id: str
+    fraction: float
+
+
+@dataclass(frozen=True)
+class AllocatedQuantity:
+    item_id: str
+    quantity: float
+    unit: str
+    fraction: float
+    basis: str
+
+
+@dataclass(frozen=True)
+class AllocatedMaterialQuantity:
+    material_id: str
+    description: str
+    quantity: float
+    unit: str
+    procurement_quantity: float
+    procurement_unit: str
+    basis: str
+
+
+@dataclass(frozen=True)
 class BOQLine:
     item_id: str
     work_section: str
@@ -37,6 +63,7 @@ class BOQLine:
     source_element_ids: tuple[str, ...]
     notes: tuple[str, ...] = ()
     activity_ids: tuple[str, ...] = ()
+    activity_allocations: tuple[ActivityQuantityAllocation, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -51,6 +78,8 @@ class ActivityMaterialLink:
     material_ids: tuple[str, ...]
     link_basis: str
     quantity_scope: str
+    allocated_boq_quantities: tuple[AllocatedQuantity, ...] = ()
+    allocated_material_quantities: tuple[AllocatedMaterialQuantity, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,6 +93,8 @@ class MaterialRequirement:
     basis: str
     evidence_status: str
     source_item_ids: tuple[str, ...]
+    source_quantities: dict[str, float] | None = None
+    source_procurement_quantities: dict[str, float] | None = None
 
 
 @dataclass(frozen=True)
