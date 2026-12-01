@@ -65,11 +65,13 @@ No printable mix recipe is invented. The print-plan volume currently uses a simp
 
 ## Link BOQ entries to the Gantt chart
 
-Each BOQ input may include explicit `activity_ids` containing the exact ASTER construction event IDs to which the measured item belongs. The building workflow resolves those identifiers against its 4D schedule and emits `activity_material_links`. If there is no explicit activity mapping, it may use an exact match between a schedule element ID and the BOQ line's source element IDs.
+Each BOQ input may include explicit `activity_ids` containing ASTER construction event IDs. The building workflow resolves those identifiers against its 4D schedule and emits `activity_material_links`. If there is no explicit activity mapping, it may use an exact match between a schedule element ID and the BOQ line's source element IDs.
 
 The resulting link carries the event ID, phase, scheduled times/status, BOQ item IDs, and corresponding material requirement IDs. This allows the desktop Gantt/activity inspector to show the quantities and materials relevant to a selected construction event.
 
-**Important boundary:** these are project-total references, not a per-stage consumption allocation. The same beam's steel total may be referenced by multiple operations (for example fixing, inspection and concrete placement). ASTER must not show the entire quantity as consumed by each activity. A future activity-allocation model must use explicit stage-specific quantities or fractions from a method statement and reconcile them to the BOQ total before reporting materials consumed at each step.
+For controlled stage quantities, a BOQ input may additionally provide `activity_allocations`, an array of `{activity_id, fraction}` objects. Fractions must be positive, unique per activity and sum to no more than 1.0 for each BOQ item. The activity material link then scales the BOQ quantity and that source item's material contribution by the explicit fraction. For example, a 1.0 m³ concrete item allocated 0.75 to a placing activity and 0.25 to a finishing activity will report 0.75 m³ and 0.25 m³ respectively; concrete constituents are split using the same fractions. This is a user-/method-statement-supplied allocation, not an ASTER guess.
+
+**Important boundary:** where no allocation fractions are supplied, links remain project-total references. ASTER must not show the entire quantity as consumed by every linked activity. Rework, spillage, waste, curing holds, partial pours and other real operational quantities require explicit activity-level measurement or an approved method statement.
 
 ## Export
 
