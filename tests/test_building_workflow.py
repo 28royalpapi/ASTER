@@ -138,6 +138,17 @@ def test_building_workflow_attaches_quantity_takeoff_and_selected_design_basis(t
             "distribution_width_m": 2,
             "evidence_status": "calculated",
         }],
+        "printed_material": {
+            "item_id": "printed-walls",
+            "use_print_plan_volume": True,
+            "printer_profile_id": "cobod-bod2-standard",
+            "qualification_reference": "trial-mix-report-2026-014",
+            "wastage_percent": 5,
+            "constituents_per_m3": [
+                {"material_id": "binder", "quantity_per_m3": 450, "unit": "kg"},
+                {"material_id": "graded-aggregate", "quantity_per_m3": 1250, "unit": "kg"}
+            ]
+        }
     }
     config["design_basis"] = {
         "jurisdiction": "Nigeria",
@@ -158,4 +169,6 @@ def test_building_workflow_attaches_quantity_takeoff_and_selected_design_basis(t
     assert result.design_basis.status == "selected_reference_only"
     assert result.design_basis.code_calculations_implemented is False
     assert report["quantity_takeoff"]["prices_included"] is False
+    assert any(line["item_id"] == "printed-walls" for line in report["quantity_takeoff"]["lines"])
+    assert any(item["material_id"] == "printed:binder" for item in report["quantity_takeoff"]["materials"])
     assert any("project jurisdiction" in item for item in result.design_basis.warnings)
