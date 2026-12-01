@@ -272,7 +272,11 @@ def _add_mix_materials(
         )
 
 
-def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
+def build_quantity_takeoff(
+    raw: dict[str, Any] | None,
+    *,
+    print_plan_material_m3: float | None = None,
+) -> QuantityTakeoffReport:
     """Build an unpriced BOQ and material schedule from explicit take-off inputs.
 
     Supported input groups: concrete, reinforcement, blockwork, excavations,
@@ -284,14 +288,15 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
         raw = {}
     if not isinstance(raw, dict):
         raise ValueError("quantity_takeoff must be a JSON object")
-    allowed = {"concrete", "reinforcement", "bar_groups", "blockwork", "excavations", "placed_fill", "formwork"}
+    array_groups = {"concrete", "reinforcement", "bar_groups", "blockwork", "excavations", "placed_fill", "formwork"}
+    allowed = array_groups | {"printed_material"}
     unknown = set(raw) - allowed
     if unknown:
         raise ValueError(f"Unsupported quantity_takeoff groups: {sorted(unknown)}")
 
     lines: list[BOQLine] = []
     materials = _Materials()
-    for group in allowed:
+    for group in array_groups:
         value = raw.get(group, [])
         if not isinstance(value, list):
             raise ValueError(f"quantity_takeoff.{group} must be an array")
@@ -324,6 +329,67 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
             evidence_status=evidence, material_prefix="concrete",
             description_prefix="Concrete",
         )
+
+    printed = raw.get("printed_material")
+    if printed is not None:
+        if not isinstance(printed, dict):
+            raise ValueError("quantity_takeoff.printed_material must be an object")
+        item_id = str(printed.get("item_id", "printed-material"))
+        use_plan = bool(printed.get("use_print_plan_volume", False))
+        if use_plan:
+            if print_plan_material_m3 is None or print_plan_material_m3 <= 0:
+                raise ValueError(f"{item_id}: no positive print-plan material volume is available")
+            volume = float(print_plan_material_m3)
+            volume_basis = "ASTER print-plan geometric deposition estimate; rectangular bead approximation"
+        else:
+            volume = float(printed["volume_m3"])
+            volume_basis = str(printed.get("measurement_basis", "Explicit printed volume supplied to ASTER"))
+        if volume <= 0:
+            raise ValueError(f"{item_id}: printed material volume must be positive")
+        evidence = _evidence(printed)
+        wastage = float(printed.get("wastage_percent", 0))
+        gross_volume = _apply_wastage(volume, wastage)
+        lines.append(BOQLine(
+            item_id=item_id,
+            work_section="Additive construction",
+            description=str(printed.get("description", "3D-printed concrete/material deposition")),
+            quantity=volume,
+            unit="m³",
+            measurement_basis=volume_basis,
+            evidence_status=evidence,
+            source_element_ids=_source_ids(printed, item_id),
+            notes=("The deposition volume is a geometric estimate, not proof of pumpability, printability, interlayer performance or structural adequacy.",),
+        ))
+        constituents = printed.get("constituents_per_m3", [])
+        if constituents:
+            qualification = str(printed.get("qualification_reference", "")).strip()
+            printer_id = str(printed.get("printer_profile_id", "")).strip()
+            if not qualification or not printer_id:
+                raise ValueError(f"{item_id}: material constituents require a qualification_reference and printer_profile_id")
+            if not isinstance(constituents, list):
+                raise ValueError(f"{item_id}: constituents_per_m3 must be an array")
+            for constituent in constituents:
+                material_id = str(constituent["material_id"]).strip()
+                description = str(constituent.get("description", material_id))
+                rate = float(constituent["quantity_per_m3"])
+                unit = str(constituent["unit"])
+                if not material_id or rate < 0 or unit not in {"kg", "L"}:
+                    raise ValueError(f"{item_id}: constituents require a material ID, non-negative rate and kg or L unit")
+                required = rate * gross_volume
+                materials.add(
+                    f"printed:{material_id}",
+                    description,
+                    required,
+                    unit,
+                    required,
+                    unit,
+                    (
+                        f"{rate:g} {unit}/m³ from qualification {qualification}; "
+                        f"printer profile {printer_id}; {wastage:g}% material allowance"
+                    ),
+                    evidence,
+                    item_id,
+                )
 
     for index, item in enumerate(raw.get("reinforcement", [])):
         item_id = str(item.get("item_id", f"reinforcement-{index + 1}"))
@@ -562,6 +628,7 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
 
     limitations = (
         "The BOQ is unpriced. No labour rates, material rates, equipment rates, taxes or currency are inserted.",
+    "3D-printing constituent quantities are only calculated when an identified printer profile and project-qualified mix composition per cubic metre are supplied; no printable recipe is inferred."
         "Quantities are only as reliable as their source geometry, dimensions, units and evidence status.",
         "Concrete mix material quantities are arithmetic estimates from user-supplied volumetric ratios, dry-volume factor, cement bulk density, bag mass and optional water/cement ratio. They are not concrete mix designs or proof of strength, workability or durability.",
         "Aggregate moisture/bulking corrections, batching tolerances, transport loss and site-specific mix qualification are not inferred.",
