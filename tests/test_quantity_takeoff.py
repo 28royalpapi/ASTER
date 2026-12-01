@@ -489,3 +489,61 @@ def test_quantity_link_falls_back_to_exact_element_id_and_does_not_claim_stage_a
     assert links[0].boq_item_ids == ("excavation-pad-01",)
     assert links[0].link_basis == "element_id_exact_match"
     assert links[0].quantity_scope == "project_total_reference_only"
+
+
+
+def test_explicit_gantt_allocations_split_boq_and_material_quantities_by_stage():
+    takeoff = build_quantity_takeoff({
+        "concrete": [{
+            "item_id": "raft-concrete",
+            "volume_m3": 1,
+            "activity_allocations": [
+                {"activity_id": "raft:place-concrete", "fraction": 0.75},
+                {"activity_id": "raft:finish-concrete", "fraction": 0.25},
+            ],
+            "mix": concrete_mix(water_cement_ratio=None),
+        }]
+    })
+    schedule = Project4DSchedule(
+        "raft-programme",
+        (
+            ScheduledEvent(
+                "raft:place-concrete", "raft-01", "concrete_placement",
+                "Place and compact raft concrete", 0, 1, 1, (), "pump-01", "scheduled"
+            ),
+            ScheduledEvent(
+                "raft:finish-concrete", "raft-01", "finishing",
+                "Finish raft surface", 1, 2, 1, ("raft:place-concrete",), None, "scheduled"
+            ),
+        ),
+        "scheduled", (), 2,
+    )
+    links = {item.activity_id: item for item in link_takeoff_to_schedule(takeoff, schedule)}
+    place = links["raft:place-concrete"]
+    finish = links["raft:finish-concrete"]
+    place_boq = place.allocated_boq_quantities[0]
+    finish_boq = finish.allocated_boq_quantities[0]
+    assert place.quantity_scope == "explicit_stage_allocations"
+    assert place_boq.quantity == pytest.approx(0.75)
+    assert finish_boq.quantity == pytest.approx(0.25)
+    cement_place = next(x for x in place.allocated_material_quantities if x.material_id == "cement:50kg")
+    cement_finish = next(x for x in finish.allocated_material_quantities if x.material_id == "cement:50kg")
+    assert cement_place.quantity == pytest.approx(316.8 * 0.75)
+    assert cement_finish.quantity == pytest.approx(316.8 * 0.25)
+    assert cement_place.quantity + cement_finish.quantity == pytest.approx(316.8)
+
+
+def test_gantt_allocations_cannot_exceed_total_boq_quantity():
+    with pytest.raises(ValueError, match="cannot exceed 1.0"):
+        build_quantity_takeoff({
+            "excavations": [{
+                "item_id": "exc-01",
+                "length_m": 2,
+                "width_m": 2,
+                "depth_m": 1,
+                "activity_allocations": [
+                    {"activity_id": "excavate", "fraction": 0.7},
+                    {"activity_id": "cart-away", "fraction": 0.4},
+                ],
+            }]
+        })
