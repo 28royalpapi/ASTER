@@ -23,6 +23,19 @@ The archive does **not** contain an Android application, Electron/Tauri shell, n
 
 Linux/macOS/Windows can host the Node app or open it in a supported desktop browser, but that is not a packaged ASTER desktop application. There is no Android target in the archive; ASTER must not inherit one. Desktop packaging, native open/save dialogs, file-path handling, local data locations, offline startup and signed installers remain ASTER work.
 
+## Offline audit of 4DBIM
+
+The archive has useful local foundations, but its default demo path is not fully offline:
+
+- IFC conversion uses local `web-ifc` WASM copied into `public/wasm/` at install/build time.
+- Fragments and schedules can be cached in browser IndexedDB; projects persist in IndexedDB.
+- The shipped demo architecture/structure Fragments may be fetched from remote sample URLs unless local sample files / local configuration are used.
+- Geographic map tiles are requested from the OpenStreetMap tile service through a Next.js API route; that route still performs an internet request.
+- Uploaded map and remark image binaries are stored by Node file-system API routes. In a desktop package, these paths must be redirected to ASTER's app-data/project directory, not a deployment working directory.
+- Node API routes and the local Next.js server are part of the existing app; a static export alone is not a sufficient packaging strategy.
+
+For ASTER, bundle the required IFC WASM and viewer assets, keep model/schedule imports on local files, redirect all persisted binary files to the OS-specific ASTER data directory, make sample content local, and provide an offline site-plan/terrain option. Network-dependent map tiles must be disabled or replaced with a user-imported/licensed local map dataset when offline mode is active. There must be no silent remote fallback.
+
 ## Keep, adapt and exclude
 
 ### Keep and integrate
