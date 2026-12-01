@@ -34,7 +34,29 @@ def sample_workflow():
                 "source_item_ids": ["foundation-concrete"],
             }],
             "limitations": [],
-        }
+        },
+        "activity_material_links": [{
+            "activity_id": "foundation:cast",
+            "link_basis": "explicit_activity_id",
+            "quantity_scope": "explicit_stage_allocations",
+            "boq_item_ids": ["foundation-concrete"],
+            "allocated_boq_quantities": [{
+                "item_id": "foundation-concrete",
+                "quantity": 0.6,
+                "unit": "m3",
+                "fraction": 0.5,
+                "basis": "0.5 of BOQ item",
+            }],
+            "allocated_material_quantities": [{
+                "material_id": "cement:50kg",
+                "description": "Cement (50 kg bags)",
+                "quantity": 190,
+                "unit": "kg",
+                "procurement_quantity": 4,
+                "procurement_unit": "bags",
+                "basis": "0.5 of source material",
+            }],
+        }],
     }
 
 
