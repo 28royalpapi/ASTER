@@ -81,6 +81,10 @@ class MixSpecification:
         ratio = raw.get("ratio")
         if not isinstance(ratio, dict):
             raise ValueError("Mix requires a ratio object with cement, fine_aggregate and coarse_aggregate parts")
+        required = {"dry_volume_factor", "cement_bulk_density_kg_m3", "cement_bag_mass_kg"}
+        missing = required - set(raw)
+        if missing:
+            raise ValueError(f"Mix specification is missing required inputs: {', '.join(sorted(missing))}")
         result = cls(
             cement_parts=float(ratio.get("cement", 0)),
             fine_aggregate_parts=float(ratio.get("fine_aggregate", 0)),
