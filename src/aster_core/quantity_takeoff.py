@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass
 from math import ceil
 from typing import Any
 
+from .schedule_4d import Project4DSchedule
 from .slabs import ReinforcementLayer, schedule_reinforcement
 
 
@@ -35,6 +36,21 @@ class BOQLine:
     evidence_status: str
     source_element_ids: tuple[str, ...]
     notes: tuple[str, ...] = ()
+    activity_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ActivityMaterialLink:
+    activity_id: str
+    element_id: str
+    phase: str
+    schedule_status: str
+    start_offset_hours: float | None
+    end_offset_hours: float | None
+    boq_item_ids: tuple[str, ...]
+    material_ids: tuple[str, ...]
+    link_basis: str
+    quantity_scope: str
 
 
 @dataclass(frozen=True)
@@ -195,6 +211,13 @@ def _source_ids(raw: dict[str, Any], default: str) -> tuple[str, ...]:
     values = raw.get("source_element_ids", [raw.get("element_id", default)])
     if not isinstance(values, list) or not all(isinstance(x, str) and x.strip() for x in values):
         raise ValueError("source_element_ids must be a list of non-empty strings")
+    return tuple(dict.fromkeys(values))
+
+
+def _activity_ids(raw: dict[str, Any]) -> tuple[str, ...]:
+    values = raw.get("activity_ids", [])
+    if not isinstance(values, list) or not all(isinstance(x, str) and x.strip() for x in values):
+        raise ValueError("activity_ids must be a list of non-empty construction activity IDs")
     return tuple(dict.fromkeys(values))
 
 
@@ -367,6 +390,7 @@ def build_quantity_takeoff(
             measurement_basis=str(item.get("measurement_basis", geometry_basis)),
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
+            activity_ids=_activity_ids(item),
             notes=("Concrete quantity is the stated net geometric volume; mix wastage is applied only to constituent material quantities.",),
         ))
         _add_mix_materials(
@@ -502,6 +526,7 @@ def build_quantity_takeoff(
             ),
             evidence_status=evidence,
             source_element_ids=sources,
+            activity_ids=_activity_ids(item),
             notes=(
                 "Cut length must come from the structural detailing/bar-bending schedule. "
                 "ASTER does not infer bends, hooks, laps, anchorage, couplers or cutting optimisation.",
@@ -691,3 +716,49 @@ def build_quantity_takeoff(
         prices_included=False,
         limitations=limitations,
     )
+
+
+def link_takeoff_to_schedule(
+    takeoff: QuantityTakeoffReport,
+    schedule: Project4DSchedule,
+) -> tuple[ActivityMaterialLink, ...]:
+    """Link BOQ lines and material rows to scheduled activities without double counting.
+
+    Explicit activity_ids take precedence. If absent, a direct exact match between
+    schedule element_id and a BOQ source_element_id is included as an element-level
+    reference. The link points to project totals; it does not imply that the full
+    quantity is consumed by each event. Stage-level consumption needs an explicit
+    future allocation model.
+    """
+    links: list[ActivityMaterialLink] = []
+    for event in schedule.events:
+        explicit = tuple(
+            line for line in takeoff.lines
+            if event.event_id in line.activity_ids
+        )
+        fallback = tuple(
+            line for line in takeoff.lines
+            if event.element_id in line.source_element_ids
+            and line not in explicit
+        )
+        matched = explicit or fallback
+        if not matched:
+            continue
+        item_ids = tuple(line.item_id for line in matched)
+        materials = tuple(
+            material for material in takeoff.materials
+            if any(item_id in material.source_item_ids for item_id in item_ids)
+        )
+        links.append(ActivityMaterialLink(
+            activity_id=event.event_id,
+            element_id=event.element_id,
+            phase=event.phase,
+            schedule_status=event.schedule_status,
+            start_offset_hours=event.start_offset_hours,
+            end_offset_hours=event.end_offset_hours,
+            boq_item_ids=item_ids,
+            material_ids=tuple(item.material_id for item in materials),
+            link_basis="explicit_activity_id" if explicit else "element_id_exact_match",
+            quantity_scope="project_total_reference_only",
+        ))
+    return tuple(links)
