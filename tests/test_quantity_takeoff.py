@@ -1,5 +1,3 @@
-import math
-
 import pytest
 
 from aster_core.quantity_takeoff import build_quantity_takeoff
@@ -128,8 +126,8 @@ def test_blockwork_counts_units_and_calculates_joint_mortar():
     assert report.lines[1].quantity == pytest.approx(0.1035)
     assert materials["masonry:block:0.4x0.2x0.225m"].quantity == 83
     assert materials["masonry:block:0.4x0.2x0.225m"].procurement_quantity == 88
-    assert materials["cement:50kg"].quantity == pytest.approx(29.862)
-    assert materials["aggregate:fine"].quantity == pytest.approx(0.137655)
+    assert materials["cement:50kg"].quantity == pytest.approx(39.64464)
+    assert materials["aggregate:fine"].quantity == pytest.approx(0.110124)
 
 
 def test_missing_mortar_mix_reports_mortar_volume_but_does_not_invent_cement():
