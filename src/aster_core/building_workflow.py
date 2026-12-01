@@ -22,7 +22,7 @@ from .profiles import load_printer_profiles
 from .project import ProjectDefinition
 from .schedule_4d import Project4DSchedule, schedule_construction_events
 from .site import SiteIssue, assess_site_context, select_weather_forecast
-from .quantity_takeoff import QuantityTakeoffReport, build_quantity_takeoff
+from .quantity_takeoff import ActivityMaterialLink, QuantityTakeoffReport, build_quantity_takeoff, link_takeoff_to_schedule
 from .standards import DesignBasisSelection, resolve_design_basis
 
 
@@ -54,6 +54,7 @@ class BuildingWorkflowResult:
     generated_at: str
     quantity_takeoff: QuantityTakeoffReport | None = None
     design_basis: DesignBasisSelection | None = None
+    activity_material_links: tuple[ActivityMaterialLink, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -444,6 +445,10 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
     )
     if design_basis:
         issues.extend(f"design_basis: {warning}" for warning in design_basis.warnings)
+    activity_material_links = (
+        link_takeoff_to_schedule(quantity_takeoff, schedule)
+        if quantity_takeoff is not None else ()
+    )
     if plan.status == "blocked" or schedule.status == "invalid":
         status = "blocked"
     elif any(item.severity == "blocking" for item in site_issues):
@@ -467,4 +472,5 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
         generated_at=datetime.now(timezone.utc).isoformat(),
         quantity_takeoff=quantity_takeoff,
         design_basis=design_basis,
+        activity_material_links=activity_material_links,
     )
