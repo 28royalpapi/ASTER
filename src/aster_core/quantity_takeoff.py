@@ -628,7 +628,7 @@ def build_quantity_takeoff(
 
     limitations = (
         "The BOQ is unpriced. No labour rates, material rates, equipment rates, taxes or currency are inserted.",
-    "3D-printing constituent quantities are only calculated when an identified printer profile and project-qualified mix composition per cubic metre are supplied; no printable recipe is inferred."
+    "3D-printing constituent quantities are only calculated when an identified printer profile and project-qualified mix composition per cubic metre are supplied; no printable recipe is inferred.",
         "Quantities are only as reliable as their source geometry, dimensions, units and evidence status.",
         "Concrete mix material quantities are arithmetic estimates from user-supplied volumetric ratios, dry-volume factor, cement bulk density, bag mass and optional water/cement ratio. They are not concrete mix designs or proof of strength, workability or durability.",
         "Aggregate moisture/bulking corrections, batching tolerances, transport loss and site-specific mix qualification are not inferred.",
