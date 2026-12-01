@@ -103,10 +103,24 @@ The exporter preserves ASTER's exact event-hour offsets, resources, dependencies
 
 See [the 4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) and [the pinned upstream source revision](docs/4DBIM_SOURCE_PIN.md).
 
+## Quantity take-off and unpriced BOQ
+
+A workflow may include a `quantity_takeoff` section. ASTER calculates stated concrete volumes and constituent quantities from an explicit volumetric mix, reinforcement mass from explicit bar layouts or detailed bar-group cut lengths, block quantities and joint mortar, excavation, placed fill, formwork contact area, and qualified 3D-print constituent materials. BOQ and aggregated material totals are exported without prices or rates.
+
+```bash
+aster-export-boq --workflow /path/to/aster-workflow.json --output /path/to/aster-boq.json
+aster-export-boq --workflow /path/to/aster-workflow.json --output /path/to/aster-boq.csv
+```
+
+BOQ entries can include exact `activity_ids` to link them into the Gantt/activity inspector. The workflow emits `activity_material_links` connecting scheduled events to BOQ and material rows. These are project-total references; stage-specific consumption quantities require explicit allocations and are not invented.
+
+See [the quantity take-off and standards notes](docs/QUANTITY_TAKEOFF_AND_STANDARDS.md) and the [synthetic take-off fixture](examples/material_takeoff_demo.json). The fixture is for software demonstration only and is not a real building design or purchasing list. Mix factors, cement density, bag mass, bar cut lengths and material qualification must be project inputs. A BOQ is not a structural design or concrete mix approval.
+
 ## Product and integration source of truth
 
 - [ASTER product requirements](docs/ASTER_PRODUCT_REQUIREMENTS.md) — desktop-only scope, drawing-set ingestion, engineering, geotechnical, conventional/additive/hybrid construction and 4D simulation acceptance requirements.
 - [4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) — what the uploaded source provides, what must be adapted, offline caveats and desktop workspace structure.
+- [Structural code-engine candidate audit](docs/CODE_ENGINE_CANDIDATE_AUDIT.md) — reviews EC2/EC7 code-library candidates, their licences, edition coverage and adoption gates.
 - [Pinned 4DBIM upstream revision](docs/4DBIM_SOURCE_PIN.md) — exact public source repository and commit, so future sessions can recover it without another upload.
 
 ## Repository map

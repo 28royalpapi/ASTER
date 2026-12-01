@@ -164,6 +164,34 @@ Do not treat an ordinary nominal concrete mix as a qualified printable mix. A pr
 
 Hybrid sequences should combine printing, conventional reinforcement, casting, precast/assembly and curing where the chosen structural system requires it. ASTER must show exactly which elements use which process.
 
+## 11.1 Quantity take-off, bill of quantities and material procurement schedule
+
+ASTER must produce an unpriced BOQ and material take-off from the structured building model and approved design/detailing outputs. The user supplies or selects the pricing/rates externally; ASTER does not insert an amount or invent market prices.
+
+The BOQ should cover substructure, superstructure, finishes and the selected construction method, with work sections and source traceability. At minimum it should report:
+
+- Concrete volumes by element/member and grade/specification where approved: foundations, pile caps, ground beams, columns, beams, slabs, stairs, walls and other concrete components.
+- Cement, fine aggregate/sand, coarse aggregate, mixing water and other constituents calculated from the explicitly selected conventional mix specification and the geometric concrete volume.
+- Reinforcement by member, bar mark, diameter, type, shape, cut length, number, total length and nominal/theoretical or approved mass basis; separately list longitudinal bars, top/bottom bars, links/stirrups and other designed reinforcement.
+- Masonry units by type/size and area, plus mortar volume and mortar constituents when a project-approved mortar mix is specified.
+- Excavation by area/volume/depth and soil/stratum where supported; haul/disposal, working space, batter, groundwater control and support systems must be separate explicit items.
+- Engineered fill by placed/compacted volume and material class, with source/test basis; loose delivery quantity must not be inferred without project-specific bulking/shrinkage/compaction data.
+- Formwork contact areas and temporary works quantities where measurable.
+- For additive construction, printed element deposition volume and qualified constituent materials such as binder, graded aggregate, water and admixtures from a project-qualified recipe tied to the exact printer profile and trial/qualification record.
+- Materials, quantities, units, procurement rounding and wastage allowances should remain visible, with the calculation basis and source element IDs.
+
+Concrete constituent calculation must use a transparent, versioned mix specification. For a volumetric ratio, ASTER must identify the dry-volume factor, loose bulk density assumptions, cement bag mass, water/cement ratio if supplied, moisture/bulking correction basis and wastage. A 1:2:4 ratio is only a user-selected example, not a universal structural grade or an approved mix design. ASTER must not select a ratio or claim strength from the ratio alone.
+
+Reinforcement quantities must come from a validated structural design/bar-bending schedule or explicitly identified bar geometry. The system must not generate a generic column or slab and then invent its steel. Laps, hooks, bends, anchorage, development, couplers, chairs, spacers, congestion and cutting optimisation must be accounted for by the detailed bar shape/schedule or shown as unresolved; they must never be silently omitted from a construction-ready procurement list.
+
+The BOQ must remain linked to the 4D work packages. Each measured/design item may reference exact activity IDs and, where the approved method statement provides it, explicit activity-allocation fractions. The fractions for one BOQ item must not exceed 100 percent. ASTER should then show the allocated BOQ and material quantities inside the corresponding Gantt activity inspector. If no stage allocation exists, show a project-total reference only; never display the entire project quantity as consumed at every linked operation. The system should track what materials are required, where they are placed, when they are delivered and what remains, while separating measured/design quantities from estimates and procurement allowances.
+
+Prices, rates, taxes and currency are deliberately excluded from ASTER's core quantity BOQ; the user can apply them in their own procurement or estimating workflow.
+
+## 11.2 Local 4D video export
+
+The user must be able to render the complete construction programme as a video using the local desktop application, without uploading project geometry or frames to a cloud render service. The video should be downloadable/savable to a user-selected local path and include a controllable programme range, camera path, resolution, frame rate and visual overlays. A normal long programme should be compressible into a presentation video of up to ten minutes while preserving event order and configured hold points. The video must not change the underlying construction durations or hide blocked/unknown activities; those states should be visible in the schedule/legend or export metadata. Rendering must report the output file, frame count, render configuration and any unsupported/omitted agents or operations.
+
 ## 12. High-quality 4D simulation — a core product capability
 
 The simulation is one of ASTER's defining product features. It should be a high-quality, real-time 3D environment tied to actual construction operations and project data, not just a Gantt chart or building reveal.
