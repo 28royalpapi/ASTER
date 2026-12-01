@@ -432,7 +432,10 @@ def build_local_4d_workflow(config_path: str | Path) -> BuildingWorkflowResult:
         resource_assignments=resource_assignments,
     )
     quantity_takeoff = (
-        build_quantity_takeoff(raw.get("quantity_takeoff"))
+        build_quantity_takeoff(
+            raw.get("quantity_takeoff"),
+            print_plan_material_m3=plan.estimated_material_m3,
+        )
         if "quantity_takeoff" in raw else None
     )
     design_basis = (
