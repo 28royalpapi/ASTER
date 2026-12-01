@@ -105,3 +105,57 @@ def test_aster_build_cli_writes_local_4d_json_report(tmp_path):
     assert report["schedule"]["status"] == "scheduled"
     assert report["print_plan"]["printer_profile_id"] == "cobod-bod2-standard"
     assert report["floor_imports"][0]["wall_count"] == 1
+
+
+def test_building_workflow_attaches_quantity_takeoff_and_selected_design_basis(tmp_path):
+    config = json.loads(EXAMPLE_CONFIG.read_text(encoding="utf-8"))
+    config["printer_catalogue"] = str(ROOT / "data" / "printers" / "printer_profiles.json")
+    for floor in config["building"]["floors"]:
+        floor["floor_plan_dxf"] = str(ROOT / "examples" / "minimal_wall_plan.dxf")
+    config["quantity_takeoff"] = {
+        "concrete": [{
+            "item_id": "foundation-concrete",
+            "description": "Demonstration pad foundation concrete",
+            "volume_m3": 1.0,
+            "evidence_status": "estimated",
+            "source_element_ids": ["pad-01"],
+            "mix": {
+                "ratio": {"cement": 1, "fine_aggregate": 2, "coarse_aggregate": 4},
+                "dry_volume_factor": 1.54,
+                "cement_bulk_density_kg_m3": 1440,
+                "cement_bag_mass_kg": 50,
+                "water_cement_ratio": 0.5,
+                "wastage_percent": 0,
+            },
+        }],
+        "reinforcement": [{
+            "item_id": "pad-bottom-reinforcement",
+            "bar_designation": "Y12",
+            "bar_diameter_mm": 12,
+            "spacing_mm": 200,
+            "direction": "x",
+            "effective_length_m": 2,
+            "distribution_width_m": 2,
+            "evidence_status": "calculated",
+        }],
+    }
+    config["design_basis"] = {
+        "jurisdiction": "Nigeria",
+        "structural_standard_id": "BSEN1992-1-1:2004+A1:2014",
+        "geotechnical_standard_id": "BSEN1997-1:2004+A1:2013",
+        "concrete_specification_standard_ids": ["BS8500-1:2023"],
+        "additive_quality_standard_ids": ["ISOASTM52939:2023"],
+        "quantity_measurement_standard_id": "RICS-NRM2:2021",
+    }
+    path = tmp_path / "workflow-with-boq.json"
+    path.write_text(json.dumps(config), encoding="utf-8")
+
+    result = build_local_4d_workflow(path)
+    report = result.to_dict()
+    assert result.quantity_takeoff is not None
+    assert result.quantity_takeoff.status == "available"
+    assert result.design_basis is not None
+    assert result.design_basis.status == "selected_reference_only"
+    assert result.design_basis.code_calculations_implemented is False
+    assert report["quantity_takeoff"]["prices_included"] is False
+    assert any("project jurisdiction" in item for item in result.design_basis.warnings)
