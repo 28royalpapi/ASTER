@@ -1,0 +1,228 @@
+import math
+
+import pytest
+
+from aster_core.quantity_takeoff import build_quantity_takeoff
+
+
+def concrete_mix(*, water_cement_ratio=0.5, wastage_percent=0):
+    return {
+        "ratio": {"cement": 1, "fine_aggregate": 2, "coarse_aggregate": 4},
+        "dry_volume_factor": 1.54,
+        "cement_bulk_density_kg_m3": 1440,
+        "cement_bag_mass_kg": 50,
+        "water_cement_ratio": water_cement_ratio,
+        "wastage_percent": wastage_percent,
+    }
+
+
+def by_id(report):
+    return {item.material_id: item for item in report.materials}
+
+
+def test_concrete_takeoff_calculates_cement_bags_sand_stone_and_water():
+    report = build_quantity_takeoff({
+        "concrete": [{
+            "item_id": "foundation-concrete",
+            "description": "Pad foundation concrete",
+            "volume_m3": 1,
+            "evidence_status": "calculated",
+            "source_element_ids": ["F01", "F02"],
+            "mix": concrete_mix(),
+        }]
+    })
+
+    materials = by_id(report)
+    cement = materials["cement:50kg"]
+    sand = materials["aggregate:fine"]
+    stone = materials["aggregate:coarse"]
+    water = materials["water:mixing"]
+
+    assert report.status == "available"
+    assert report.lines[0].quantity == 1
+    assert cement.quantity == pytest.approx(316.8)
+    assert cement.procurement_quantity == 7
+    assert sand.quantity == pytest.approx(0.44)
+    assert stone.quantity == pytest.approx(0.88)
+    assert water.quantity == pytest.approx(158.4)
+    assert cement.source_item_ids == ("foundation-concrete",)
+    assert report.prices_included is False
+    assert report.currency is None
+
+
+def test_procurement_bags_are_rounded_after_aggregating_all_concrete_items():
+    report = build_quantity_takeoff({
+        "concrete": [
+            {"item_id": "a", "volume_m3": 1, "mix": concrete_mix(water_cement_ratio=None)},
+            {"item_id": "b", "volume_m3": 1, "mix": concrete_mix(water_cement_ratio=None)},
+        ]
+    })
+    cement = by_id(report)["cement:50kg"]
+    assert cement.quantity == pytest.approx(633.6)
+    assert cement.procurement_quantity == 13
+    assert set(cement.source_item_ids) == {"a", "b"}
+
+
+def test_concrete_wastage_applies_to_constituents_not_net_boq_volume():
+    report = build_quantity_takeoff({
+        "concrete": [{
+            "item_id": "slab",
+            "volume_m3": 10,
+            "mix": concrete_mix(water_cement_ratio=None, wastage_percent=5),
+        }]
+    })
+    materials = by_id(report)
+    assert report.lines[0].quantity == 10
+    assert materials["cement:50kg"].quantity == pytest.approx(3326.4)
+    assert materials["aggregate:fine"].quantity == pytest.approx(4.62)
+
+
+def test_reinforcement_uses_explicit_bar_spacing_and_lengths():
+    report = build_quantity_takeoff({
+        "reinforcement": [{
+            "item_id": "slab-bottom-x",
+            "bar_designation": "Y12",
+            "bar_diameter_mm": 12,
+            "spacing_mm": 200,
+            "direction": "x",
+            "effective_length_m": 4,
+            "distribution_width_m": 4,
+            "procurement_wastage_percent": 5,
+            "evidence_status": "calculated",
+        }]
+    })
+    steel = by_id(report)["reinforcement:Y12"]
+    assert report.lines[0].quantity == pytest.approx(74.6666666667)
+    assert steel.quantity == pytest.approx(74.6666666667)
+    assert steel.procurement_quantity == pytest.approx(78.4)
+    assert "lap" in report.lines[0].notes[1].lower()
+
+
+def test_blockwork_counts_units_and_calculates_joint_mortar():
+    report = build_quantity_takeoff({
+        "blockwork": [{
+            "item_id": "external-wall",
+            "wall_length_m": 3,
+            "wall_height_m": 2.7,
+            "wall_thickness_m": 0.225,
+            "opening_area_m2": 1,
+            "block_length_m": 0.4,
+            "block_height_m": 0.2,
+            "block_thickness_m": 0.225,
+            "horizontal_joint_m": 0.01,
+            "vertical_joint_m": 0.01,
+            "block_wastage_percent": 5,
+            "mortar_wastage_percent": 5,
+            "mortar_mix": {
+                "ratio": {"cement": 1, "fine_aggregate": 4, "coarse_aggregate": 0},
+                "dry_volume_factor": 1.33,
+                "cement_bulk_density_kg_m3": 1440,
+                "cement_bag_mass_kg": 50,
+                "water_cement_ratio": 0.6,
+                "wastage_percent": 0,
+            },
+        }]
+    })
+    materials = by_id(report)
+    assert report.lines[0].quantity == pytest.approx(7.1)
+    assert report.lines[1].quantity == pytest.approx(0.1035)
+    assert materials["masonry:block:0.4x0.2x0.225m"].quantity == 83
+    assert materials["masonry:block:0.4x0.2x0.225m"].procurement_quantity == 88
+    assert materials["cement:50kg"].quantity == pytest.approx(29.862)
+    assert materials["aggregate:fine"].quantity == pytest.approx(0.137655)
+
+
+def test_missing_mortar_mix_reports_mortar_volume_but_does_not_invent_cement():
+    report = build_quantity_takeoff({
+        "blockwork": [{
+            "item_id": "wall",
+            "wall_length_m": 2,
+            "wall_height_m": 2.4,
+            "wall_thickness_m": 0.15,
+            "block_length_m": 0.39,
+            "block_height_m": 0.19,
+            "block_thickness_m": 0.15,
+        }]
+    })
+    assert any("constituent mix not specified" in line.description for line in report.lines)
+    assert "cement:50kg" not in by_id(report)
+
+
+def test_excavation_and_fill_are_reported_without_guessing_swell_or_compaction():
+    report = build_quantity_takeoff({
+        "excavations": [{
+            "item_id": "strip-trench",
+            "length_m": 10,
+            "width_m": 0.75,
+            "depth_m": 1.2,
+            "overbreak_percent": 10,
+        }],
+        "placed_fill": [{
+            "item_id": "foundation-backfill",
+            "placed_volume_m3": 3.5,
+            "material_description": "Approved granular fill",
+        }],
+    })
+    materials = by_id(report)
+    assert report.lines[0].quantity == pytest.approx(9)
+    assert materials["earthworks:excavated_material"].procurement_quantity == pytest.approx(9.9)
+    assert report.lines[1].quantity == pytest.approx(3.5)
+    assert materials["earthworks:placed_fill"].procurement_quantity == pytest.approx(3.5)
+    assert any("bulking" in x for x in report.limitations)
+
+
+def test_empty_takeoff_is_valid_and_unpriced():
+    report = build_quantity_takeoff({})
+    assert report.status == "empty"
+    assert report.lines == ()
+    assert report.materials == ()
+    assert report.prices_included is False
+
+
+def test_invalid_mix_and_measurements_are_rejected():
+    with pytest.raises(ValueError, match="dry_volume_factor"):
+        build_quantity_takeoff({
+            "concrete": [{
+                "volume_m3": 1,
+                "mix": {
+                    "ratio": {"cement": 1, "fine_aggregate": 2, "coarse_aggregate": 4},
+                    "cement_bulk_density_kg_m3": 1440,
+                    "cement_bag_mass_kg": 50,
+                },
+            }]
+        })
+    with pytest.raises(ValueError, match="coarse aggregate"):
+        build_quantity_takeoff({
+            "concrete": [{
+                "volume_m3": 1,
+                "mix": {
+                    "ratio": {"cement": 1, "fine_aggregate": 4, "coarse_aggregate": 0},
+                    "dry_volume_factor": 1.33,
+                    "cement_bulk_density_kg_m3": 1440,
+                    "cement_bag_mass_kg": 50,
+                },
+            }]
+        })
+    with pytest.raises(ValueError, match="positive"):
+        build_quantity_takeoff({"placed_fill": [{"placed_volume_m3": 0}]})
+    with pytest.raises(ValueError, match="evidence status"):
+        build_quantity_takeoff({
+            "concrete": [{
+                "volume_m3": 1,
+                "evidence_status": "guessed",
+                "mix": concrete_mix(),
+            }]
+        })
+
+
+def test_report_serializes_to_json_compatible_data():
+    report = build_quantity_takeoff({"concrete": [{
+        "item_id": "pile-cap",
+        "volume_m3": 2,
+        "mix": concrete_mix(water_cement_ratio=None),
+    }]})
+    data = report.to_dict()
+    assert data["status"] == "available"
+    assert data["currency"] is None
+    assert data["prices_included"] is False
+    assert data["materials"][0]["quantity"] > 0
