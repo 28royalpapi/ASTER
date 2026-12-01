@@ -63,6 +63,14 @@ For printed work, ASTER can use the deposition volume from its current print-pla
 
 No printable mix recipe is invented. The print-plan volume currently uses a simplified geometric bead approximation; it excludes items such as travel moves, priming, purge, pumping losses, machine setup and cleaning. A qualified batch recipe and machine/process validation remain required.
 
+## Link BOQ entries to the Gantt chart
+
+Each BOQ input may include explicit `activity_ids` containing the exact ASTER construction event IDs to which the measured item belongs. The building workflow resolves those identifiers against its 4D schedule and emits `activity_material_links`. If there is no explicit activity mapping, it may use an exact match between a schedule element ID and the BOQ line's source element IDs.
+
+The resulting link carries the event ID, phase, scheduled times/status, BOQ item IDs, and corresponding material requirement IDs. This allows the desktop Gantt/activity inspector to show the quantities and materials relevant to a selected construction event.
+
+**Important boundary:** these are project-total references, not a per-stage consumption allocation. The same beam's steel total may be referenced by multiple operations (for example fixing, inspection and concrete placement). ASTER must not show the entire quantity as consumed by each activity. A future activity-allocation model must use explicit stage-specific quantities or fractions from a method statement and reconcile them to the BOQ total before reporting materials consumed at each step.
+
 ## Export
 
 After `aster-build` writes a workflow result containing a BOQ, use:
