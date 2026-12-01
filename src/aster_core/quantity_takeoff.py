@@ -158,7 +158,7 @@ class _Materials:
             "unit": unit,
             "procurement_quantity": 0.0,
             "procurement_unit": procurement_unit,
-            "basis": basis,
+            "bases": set(),
             "evidence_statuses": set(),
             "source_item_ids": set(),
         })
@@ -166,6 +166,7 @@ class _Materials:
             raise ValueError(f"Inconsistent units for material {material_id}")
         item["quantity"] += quantity
         item["procurement_quantity"] += procurement_quantity
+        item["bases"].add(basis)
         item["evidence_statuses"].add(evidence_status)
         item["source_item_ids"].add(source_item_id)
 
@@ -185,7 +186,7 @@ class _Materials:
                     else item["procurement_quantity"]
                 ),
                 procurement_unit=item["procurement_unit"],
-                basis=item["basis"],
+                basis="Aggregated from: " + " | ".join(sorted(item["bases"])),
                 evidence_status=status,
                 source_item_ids=tuple(sorted(item["source_item_ids"])),
             ))
