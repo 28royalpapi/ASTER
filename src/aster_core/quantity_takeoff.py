@@ -173,13 +173,17 @@ class _Materials:
         result = []
         for material_id, item in sorted(self._values.items()):
             statuses = item["evidence_statuses"]
-            status = statuses.pop() if len(statuses) == 1 else "estimated"
+            status = next(iter(statuses)) if len(statuses) == 1 else "estimated"
             result.append(MaterialRequirement(
                 material_id=material_id,
                 description=item["description"],
                 quantity=item["quantity"],
                 unit=item["unit"],
-                procurement_quantity=item["procurement_quantity"],
+                procurement_quantity=(
+                    float(ceil(item["procurement_quantity"] - 1e-12))
+                    if item["procurement_unit"] in {"bags", "pcs"}
+                    else item["procurement_quantity"]
+                ),
                 procurement_unit=item["procurement_unit"],
                 basis=item["basis"],
                 evidence_status=status,
@@ -226,10 +230,10 @@ def _add_mix_materials(
     cement_volume_m3 = dry_total_m3 * mix.cement_parts / mix.total_parts
     cement_mass_kg = cement_volume_m3 * mix.cement_bulk_density_kg_m3
     exact_bags = cement_mass_kg / mix.cement_bag_mass_kg
-    procurement_bags = float(ceil(exact_bags - 1e-12))
+    procurement_bags = exact_bags
     materials.add(
-        f"{material_prefix}:cement:{mix.cement_bag_mass_kg:g}kg",
-        f"{description_prefix} cement ({mix.cement_bag_mass_kg:g} kg bags)",
+        f"cement:{mix.cement_bag_mass_kg:g}kg",
+        f"Cement ({mix.cement_bag_mass_kg:g} kg bags)",
         cement_mass_kg, "kg", procurement_bags, "bags",
         (
             f"Volume ratio; dry volume factor {mix.dry_volume_factor:g}; "
@@ -241,8 +245,8 @@ def _add_mix_materials(
     )
     sand_m3 = dry_total_m3 * mix.fine_aggregate_parts / mix.total_parts
     materials.add(
-        f"{material_prefix}:fine_aggregate",
-        f"{description_prefix} fine aggregate / sand",
+        "aggregate:fine",
+        "Fine aggregate / sand",
         sand_m3, "m³", sand_m3, "m³",
         f"Volume ratio; dry volume factor {mix.dry_volume_factor:g}; {mix.wastage_percent:g}% mix wastage",
         "estimated", item_id,
@@ -250,8 +254,8 @@ def _add_mix_materials(
     if mix.coarse_aggregate_parts > 0:
         coarse_m3 = dry_total_m3 * mix.coarse_aggregate_parts / mix.total_parts
         materials.add(
-            f"{material_prefix}:coarse_aggregate",
-            f"{description_prefix} coarse aggregate",
+            "aggregate:coarse",
+            "Coarse aggregate",
             coarse_m3, "m³", coarse_m3, "m³",
             f"Volume ratio; dry volume factor {mix.dry_volume_factor:g}; {mix.wastage_percent:g}% mix wastage",
             "estimated", item_id,
@@ -259,8 +263,8 @@ def _add_mix_materials(
     if mix.water_cement_ratio is not None:
         water_l = cement_mass_kg * mix.water_cement_ratio
         materials.add(
-            f"{material_prefix}:water",
-            f"{description_prefix} water (approx. 1 kg/L conversion)",
+            "water:mixing",
+            "Mixing water (approx. 1 kg/L conversion)",
             water_l, "L", water_l, "L",
             f"Water/cement mass ratio {mix.water_cement_ratio:g}; water density approximated as 1 kg/L",
             "estimated", item_id,
@@ -408,8 +412,8 @@ def build_quantity_takeoff(raw: dict[str, Any] | None) -> QuantityTakeoffReport:
             notes=("Hollow cores are not assumed to be filled; special filled/block-reinforced cores require separate measurement.",),
         ))
         materials.add(
-            "masonry:block",
-            str(item.get("block_description", "Masonry blocks")),
+            f"masonry:block:{block_length:g}x{block_height:g}x{block_thickness:g}m",
+            str(item.get("block_description", f"Masonry blocks {block_length:g}×{block_height:g}×{block_thickness:g} m")),
             float(net_count), "pcs", float(purchase_count), "pcs",
             f"Net area / block face module; {wastage:g}% procurement allowance",
             evidence, item_id,
