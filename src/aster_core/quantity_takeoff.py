@@ -263,6 +263,62 @@ def _add_mix_materials(
         )
 
 
+def _measure_concrete_volume(item: dict[str, Any], item_id: str) -> tuple[float, str]:
+    """Resolve a supplied volume or derive it from an explicit primitive shape."""
+    if "volume_m3" in item and "shape" in item:
+        raise ValueError(f"{item_id}: supply volume_m3 or shape dimensions, not both")
+    if "volume_m3" in item:
+        volume = float(item["volume_m3"])
+        basis = str(item.get("measurement_basis", "Explicit model/drawing volume supplied to ASTER"))
+    else:
+        shape = str(item.get("shape", ""))
+        count_value = item.get("count", 1)
+        count = int(count_value)
+        if count <= 0 or count != float(count_value):
+            raise ValueError(f"{item_id}: concrete member count must be a positive integer")
+        if shape == "rectangular_prism":
+            length, width, depth = (
+                float(item["length_m"]), float(item["width_m"]), float(item["depth_m"])
+            )
+            if min(length, width, depth) <= 0:
+                raise ValueError(f"{item_id}: prism dimensions must be positive")
+            unit_volume = length * width * depth
+            basis = f"{count} rectangular prisms: {length:g} × {width:g} × {depth:g} m"
+        elif shape == "slab":
+            area, thickness = float(item["plan_area_m2"]), float(item["thickness_m"])
+            if area <= 0 or thickness <= 0:
+                raise ValueError(f"{item_id}: slab plan area and thickness must be positive")
+            unit_volume = area * thickness
+            basis = f"{count} slab panels: {area:g} m² × {thickness:g} m"
+        elif shape == "circular_cylinder":
+            diameter, height = float(item["diameter_m"]), float(item["height_m"])
+            if diameter <= 0 or height <= 0:
+                raise ValueError(f"{item_id}: cylinder diameter and height must be positive")
+            unit_volume = 3.141592653589793 * diameter ** 2 / 4 * height
+            basis = f"{count} circular cylinders: diameter {diameter:g} m × height {height:g} m"
+        elif shape == "wall_prism":
+            length, height, thickness = (
+                float(item["length_m"]), float(item["height_m"]), float(item["thickness_m"])
+            )
+            if min(length, height, thickness) <= 0:
+                raise ValueError(f"{item_id}: wall dimensions must be positive")
+            unit_volume = length * height * thickness
+            basis = f"{count} wall prisms: {length:g} × {height:g} × {thickness:g} m"
+        else:
+            raise ValueError(
+                f"{item_id}: supply volume_m3 or a supported shape "
+                "(rectangular_prism, slab, circular_cylinder, wall_prism)"
+            )
+        deductions = float(item.get("deductions_m3", 0))
+        if deductions < 0:
+            raise ValueError(f"{item_id}: deductions_m3 cannot be negative")
+        volume = unit_volume * count - deductions
+        basis += f"; total explicit deductions {deductions:g} m³"
+    if volume <= 0:
+        raise ValueError(f"{item_id}: net concrete volume must be positive")
+    return volume, basis
+
+
 def build_quantity_takeoff(
     raw: dict[str, Any] | None,
     *,
@@ -294,9 +350,7 @@ def build_quantity_takeoff(
 
     for index, item in enumerate(raw.get("concrete", [])):
         item_id = str(item.get("item_id", f"concrete-{index + 1}"))
-        volume = float(item["volume_m3"])
-        if volume <= 0:
-            raise ValueError(f"{item_id}: concrete volume must be positive")
+        volume, geometry_basis = _measure_concrete_volume(item, item_id)
         evidence = _evidence(item)
         mix_raw = item.get("mix")
         if not isinstance(mix_raw, dict):
@@ -310,7 +364,7 @@ def build_quantity_takeoff(
             description=str(item.get("description", "In-situ concrete")),
             quantity=volume,
             unit="m³",
-            measurement_basis=str(item.get("measurement_basis", "Explicit model/drawing volume supplied to ASTER")),
+            measurement_basis=str(item.get("measurement_basis", geometry_basis)),
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             notes=("Concrete quantity is the stated net geometric volume; mix wastage is applied only to constituent material quantities.",),
