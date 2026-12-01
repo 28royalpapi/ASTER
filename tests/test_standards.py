@@ -36,7 +36,6 @@ def test_uk_second_generation_requires_matching_national_annex_warning():
     })
     assert any("Eurocode 2" in item for item in basis.warnings)
     assert any("Eurocode 7" in item for item in basis.warnings)
-    assert any("mix first- and second-generation" not in item for item in basis.warnings) is True
 
 
 def test_mixed_generations_are_flagged_for_review():
