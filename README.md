@@ -1,8 +1,10 @@
 # ASTER — Local 4D Construction Intelligence
 
-ASTER is an engineering-first, local-first platform for designing and preparing additive-construction projects. It aims to connect building geometry, site context, structural concepts, material qualification, printer capabilities and a time-based construction process.
+ASTER is an engineering-first, local-first construction intelligence platform. Users bring an existing building design—such as a multi-sheet architectural drawing set, CAD drawing, IFC/BIM model or supported 3D model—into ASTER. ASTER interprets the available design and engineering evidence, identifies missing inputs, develops reviewable construction and engineering models, and turns the resulting plan into an inspectable 4D construction process.
 
-The distinctive goal is not only to show a finished 3D building. ASTER must make the construction process inspectable over time: what is printed or assembled, in what order, by which machine, with which material, and under which verified constraints.
+ASTER is method-neutral: it must support conventional construction, 3D concrete printing and hybrid construction workflows. The shared project, geometry, site, engineering-evidence and schedule foundations are common; construction methods contribute their own validated process templates, materials, machines, crews and acceptance gates.
+
+The distinctive goal is not only to show a finished 3D building. ASTER must let users inspect the building being constructed over time: excavation and filling levels, reinforcement placement, formwork, concrete operations, block laying, assembly, printing layers, material deliveries, human crews and machine actions—in the correct sequence and tied to quantities, dependencies and evidence. The user should be able to pause, replay, inspect and change simulation speed without losing the engineering traceability behind what is shown.
 
 ASTER is not a chat window attached to a 3D viewer. Its model must operate the engineering application through code and validated tools. Calculations, geometry processing and checks live in versioned software; the model coordinates these tools, explains results and exposes evidence.
 
