@@ -322,3 +322,68 @@ def test_print_plan_volume_is_required_when_selected():
                 ],
             }
         })
+
+
+
+def test_concrete_takeoff_derives_volumes_from_member_geometry():
+    mix = concrete_mix(water_cement_ratio=None)
+    report = build_quantity_takeoff({
+        "concrete": [
+            {
+                "item_id": "columns",
+                "description": "Four RC columns",
+                "shape": "rectangular_prism",
+                "length_m": 0.3,
+                "width_m": 0.3,
+                "depth_m": 3.0,
+                "count": 4,
+                "mix": mix,
+            },
+            {
+                "item_id": "slab",
+                "description": "RC slab",
+                "shape": "slab",
+                "plan_area_m2": 20,
+                "thickness_m": 0.15,
+                "mix": mix,
+            },
+            {
+                "item_id": "wall",
+                "description": "RC wall",
+                "shape": "wall_prism",
+                "length_m": 5,
+                "height_m": 3,
+                "thickness_m": 0.2,
+                "mix": mix,
+            },
+            {
+                "item_id": "circular-pedestal",
+                "description": "Circular pedestal",
+                "shape": "circular_cylinder",
+                "diameter_m": 0.6,
+                "height_m": 1.2,
+                "count": 2,
+                "mix": mix,
+            },
+        ]
+    })
+    quantities = {line.item_id: line.quantity for line in report.lines}
+    assert quantities["columns"] == pytest.approx(1.08)
+    assert quantities["slab"] == pytest.approx(3.0)
+    assert quantities["wall"] == pytest.approx(3.0)
+    assert quantities["circular-pedestal"] == pytest.approx(2 * 3.141592653589793 * 0.6**2 / 4 * 1.2)
+    assert "4 rectangular prisms" in report.lines[0].measurement_basis
+
+
+def test_concrete_geometry_rejects_conflicting_explicit_volume_and_shape():
+    with pytest.raises(ValueError, match="volume_m3 or shape dimensions"):
+        build_quantity_takeoff({
+            "concrete": [{
+                "item_id": "bad",
+                "volume_m3": 1,
+                "shape": "slab",
+                "plan_area_m2": 10,
+                "thickness_m": 0.1,
+                "mix": concrete_mix(),
+            }]
+        })
