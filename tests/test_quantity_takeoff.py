@@ -224,3 +224,50 @@ def test_report_serializes_to_json_compatible_data():
     assert data["currency"] is None
     assert data["prices_included"] is False
     assert data["materials"][0]["quantity"] > 0
+
+
+
+def test_detailed_bar_groups_cover_column_main_bars_and_beam_stirrups():
+    report = build_quantity_takeoff({
+        "bar_groups": [
+            {
+                "item_id": "column-main-bars",
+                "member_type": "C1 column",
+                "shape_or_function": "longitudinal main bars",
+                "bar_designation": "Y16",
+                "bar_diameter_mm": 16,
+                "bar_count": 8,
+                "cut_length_m": 3.8,
+                "procurement_wastage_percent": 3,
+                "evidence_status": "calculated",
+            },
+            {
+                "item_id": "beam-links",
+                "member_type": "B1 beam",
+                "shape_or_function": "closed stirrups/links",
+                "bar_designation": "R8",
+                "bar_diameter_mm": 8,
+                "bar_count": 42,
+                "cut_length_m": 1.25,
+                "procurement_wastage_percent": 5,
+                "evidence_status": "calculated",
+            },
+        ],
+        "formwork": [{
+            "item_id": "column-formwork",
+            "description": "Column shutter contact surface",
+            "area_m2": 5.4,
+        }],
+    })
+    materials = by_id(report)
+    column_length = 8 * 3.8
+    column_mass = column_length * (16 ** 2 / 162)
+    link_length = 42 * 1.25
+    link_mass = link_length * (8 ** 2 / 162)
+    assert materials["reinforcement:Y16"].quantity == pytest.approx(column_mass)
+    assert materials["reinforcement:Y16"].procurement_quantity == pytest.approx(column_mass * 1.03)
+    assert materials["reinforcement:R8"].quantity == pytest.approx(link_mass)
+    assert materials["reinforcement:R8"].procurement_quantity == pytest.approx(link_mass * 1.05)
+    assert report.lines[-1].quantity == pytest.approx(5.4)
+    assert report.lines[-1].unit == "m²"
+    assert "cut length must come from" in report.lines[0].notes[0].lower()
