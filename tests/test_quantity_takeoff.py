@@ -271,3 +271,54 @@ def test_detailed_bar_groups_cover_column_main_bars_and_beam_stirrups():
     assert report.lines[-1].quantity == pytest.approx(5.4)
     assert report.lines[-1].unit == "m²"
     assert "cut length must come from" in report.lines[0].notes[0].lower()
+
+
+
+def test_additive_materials_require_profile_and_qualified_constituent_composition():
+    report = build_quantity_takeoff({
+        "printed_material": {
+            "item_id": "printed-wall-system",
+            "use_print_plan_volume": True,
+            "printer_profile_id": "cobod-bod2-standard",
+            "qualification_reference": "trial-mix-report-2026-014",
+            "wastage_percent": 5,
+            "constituents_per_m3": [
+                {"material_id": "binder", "description": "Qualified binder blend", "quantity_per_m3": 450, "unit": "kg"},
+                {"material_id": "graded-aggregate", "description": "Qualified fine aggregate", "quantity_per_m3": 1250, "unit": "kg"},
+                {"material_id": "mixing-water", "description": "Qualified mixing water", "quantity_per_m3": 180, "unit": "L"},
+            ],
+        }
+    }, print_plan_material_m3=2.0)
+    materials = by_id(report)
+    assert report.lines[0].quantity == pytest.approx(2.0)
+    assert materials["printed:binder"].quantity == pytest.approx(945)
+    assert materials["printed:graded-aggregate"].quantity == pytest.approx(2625)
+    assert materials["printed:mixing-water"].quantity == pytest.approx(378)
+    assert "trial-mix-report-2026-014" in materials["printed:binder"].basis
+
+
+def test_additive_material_recipe_cannot_be_invented_without_qualification_reference():
+    with pytest.raises(ValueError, match="qualification_reference"):
+        build_quantity_takeoff({
+            "printed_material": {
+                "volume_m3": 1,
+                "printer_profile_id": "cobod-bod2-standard",
+                "constituents_per_m3": [
+                    {"material_id": "binder", "quantity_per_m3": 400, "unit": "kg"}
+                ],
+            }
+        })
+
+
+def test_print_plan_volume_is_required_when_selected():
+    with pytest.raises(ValueError, match="no positive print-plan material volume"):
+        build_quantity_takeoff({
+            "printed_material": {
+                "use_print_plan_volume": True,
+                "printer_profile_id": "cobod-bod2-standard",
+                "qualification_reference": "trial-mix",
+                "constituents_per_m3": [
+                    {"material_id": "binder", "quantity_per_m3": 400, "unit": "kg"}
+                ],
+            }
+        })
