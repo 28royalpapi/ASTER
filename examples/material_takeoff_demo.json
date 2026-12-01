@@ -1,0 +1,304 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION ONLY. Every geometry quantity, mix ratio, dry-volume factor, density, bag size, water/cement ratio and material qualification reference below is illustrative and is not an approved design, specification or purchasing list for a real building.",
+  "design_basis": {
+    "jurisdiction": "Nigeria",
+    "structural_standard_id": "BSEN1992-1-1:2004+A1:2014",
+    "geotechnical_standard_id": "BSEN1997-1:2004+A1:2013",
+    "concrete_specification_standard_ids": [
+      "BS8500-1:2023"
+    ],
+    "additive_quality_standard_ids": [
+      "ISOASTM52939:2023"
+    ],
+    "quantity_measurement_standard_id": "RICS-NRM2:2021"
+  },
+  "quantity_takeoff": {
+    "concrete": [
+      {
+        "item_id": "substructure-pad-footings",
+        "description": "Pad footing concrete — illustrative",
+        "work_section": "Substructure",
+        "volume_m3": 1.2,
+        "evidence_status": "estimated",
+        "measurement_basis": "Synthetic demonstration quantity; replace with approved model volume",
+        "source_element_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "mix": {
+          "ratio": {
+            "cement": 1,
+            "fine_aggregate": 2,
+            "coarse_aggregate": 4
+          },
+          "dry_volume_factor": 1.54,
+          "cement_bulk_density_kg_m3": 1440,
+          "cement_bag_mass_kg": 50,
+          "water_cement_ratio": 0.5,
+          "wastage_percent": 3
+        }
+      },
+      {
+        "item_id": "substructure-ground-beams",
+        "description": "Ground beam concrete — illustrative",
+        "work_section": "Substructure",
+        "volume_m3": 2.4,
+        "evidence_status": "estimated",
+        "measurement_basis": "Synthetic demonstration quantity; replace with approved model volume",
+        "source_element_ids": [
+          "GB-01",
+          "GB-02"
+        ],
+        "mix": {
+          "ratio": {
+            "cement": 1,
+            "fine_aggregate": 2,
+            "coarse_aggregate": 4
+          },
+          "dry_volume_factor": 1.54,
+          "cement_bulk_density_kg_m3": 1440,
+          "cement_bag_mass_kg": 50,
+          "water_cement_ratio": 0.5,
+          "wastage_percent": 3
+        }
+      },
+      {
+        "item_id": "superstructure-columns",
+        "description": "RC column concrete — illustrative",
+        "work_section": "Superstructure",
+        "volume_m3": 1,
+        "evidence_status": "estimated",
+        "measurement_basis": "Synthetic demonstration quantity; replace with approved model volume",
+        "source_element_ids": [
+          "C-01",
+          "C-02"
+        ],
+        "mix": {
+          "ratio": {
+            "cement": 1,
+            "fine_aggregate": 2,
+            "coarse_aggregate": 4
+          },
+          "dry_volume_factor": 1.54,
+          "cement_bulk_density_kg_m3": 1440,
+          "cement_bag_mass_kg": 50,
+          "water_cement_ratio": 0.5,
+          "wastage_percent": 3
+        }
+      },
+      {
+        "item_id": "superstructure-beams-slabs",
+        "description": "RC beam and slab concrete — illustrative",
+        "work_section": "Superstructure",
+        "volume_m3": 5.8,
+        "evidence_status": "estimated",
+        "measurement_basis": "Synthetic demonstration quantity; replace with approved model volume",
+        "source_element_ids": [
+          "B-01",
+          "S-01"
+        ],
+        "mix": {
+          "ratio": {
+            "cement": 1,
+            "fine_aggregate": 2,
+            "coarse_aggregate": 4
+          },
+          "dry_volume_factor": 1.54,
+          "cement_bulk_density_kg_m3": 1440,
+          "cement_bag_mass_kg": 50,
+          "water_cement_ratio": 0.5,
+          "wastage_percent": 3
+        }
+      }
+    ],
+    "bar_groups": [
+      {
+        "item_id": "column-main-bars",
+        "member_type": "Column C-01",
+        "shape_or_function": "longitudinal main bars",
+        "bar_designation": "Y16",
+        "bar_diameter_mm": 16,
+        "bar_count": 8,
+        "cut_length_m": 3.6,
+        "procurement_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "C-01"
+        ],
+        "work_section": "Reinforcement"
+      },
+      {
+        "item_id": "column-stirrups",
+        "member_type": "Column C-01",
+        "shape_or_function": "closed links / stirrups",
+        "bar_designation": "R8",
+        "bar_diameter_mm": 8,
+        "bar_count": 24,
+        "cut_length_m": 1.15,
+        "procurement_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "C-01"
+        ],
+        "work_section": "Reinforcement"
+      },
+      {
+        "item_id": "beam-main-bars",
+        "member_type": "Beam B-01",
+        "shape_or_function": "longitudinal top and bottom bars",
+        "bar_designation": "Y16",
+        "bar_diameter_mm": 16,
+        "bar_count": 4,
+        "cut_length_m": 5.8,
+        "procurement_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "B-01"
+        ],
+        "work_section": "Reinforcement"
+      },
+      {
+        "item_id": "beam-links",
+        "member_type": "Beam B-01",
+        "shape_or_function": "closed links / stirrups",
+        "bar_designation": "R8",
+        "bar_diameter_mm": 8,
+        "bar_count": 32,
+        "cut_length_m": 1.35,
+        "procurement_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "B-01"
+        ],
+        "work_section": "Reinforcement"
+      }
+    ],
+    "reinforcement": [
+      {
+        "item_id": "slab-main-bars",
+        "bar_designation": "Y12",
+        "bar_diameter_mm": 12,
+        "spacing_mm": 200,
+        "direction": "x",
+        "effective_length_m": 4,
+        "distribution_width_m": 4,
+        "procurement_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "S-01"
+        ]
+      }
+    ],
+    "blockwork": [
+      {
+        "item_id": "external-blockwork",
+        "description": "External blockwork — illustrative",
+        "wall_length_m": 20,
+        "wall_height_m": 3,
+        "wall_thickness_m": 0.225,
+        "opening_area_m2": 3,
+        "block_length_m": 0.44,
+        "block_height_m": 0.215,
+        "block_thickness_m": 0.225,
+        "horizontal_joint_m": 0.01,
+        "vertical_joint_m": 0.01,
+        "block_wastage_percent": 5,
+        "mortar_wastage_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "W-01",
+          "W-02"
+        ],
+        "mortar_mix": {
+          "ratio": {
+            "cement": 1,
+            "fine_aggregate": 4,
+            "coarse_aggregate": 0
+          },
+          "dry_volume_factor": 1.33,
+          "cement_bulk_density_kg_m3": 1440,
+          "cement_bag_mass_kg": 50,
+          "water_cement_ratio": 0.6,
+          "wastage_percent": 0
+        }
+      }
+    ],
+    "excavations": [
+      {
+        "item_id": "foundation-trenches",
+        "description": "Foundation trench excavation — illustrative",
+        "length_m": 12,
+        "width_m": 0.75,
+        "depth_m": 1.2,
+        "overbreak_percent": 5,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "EX-01"
+        ]
+      }
+    ],
+    "placed_fill": [
+      {
+        "item_id": "foundation-backfill",
+        "description": "Approved granular backfill — illustrative",
+        "placed_volume_m3": 7.5,
+        "material_description": "Approved compacted granular fill",
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "BF-01"
+        ]
+      }
+    ],
+    "formwork": [
+      {
+        "item_id": "column-formwork",
+        "description": "Column formwork contact area — illustrative",
+        "area_m2": 18,
+        "evidence_status": "estimated",
+        "source_element_ids": [
+          "C-01",
+          "C-02"
+        ]
+      }
+    ],
+    "printed_material": {
+      "item_id": "3d-printed-wall-material",
+      "description": "Qualified printable concrete deposition — illustrative",
+      "volume_m3": 3.2,
+      "measurement_basis": "Synthetic demonstration volume; replace with qualified toolpath/print-plan quantity",
+      "printer_profile_id": "cobod-bod2-standard",
+      "qualification_reference": "DEMO-TRIAL-MIX-NOT-FOR-CONSTRUCTION",
+      "wastage_percent": 5,
+      "evidence_status": "estimated",
+      "source_element_ids": [
+        "PRINT-WALL-01"
+      ],
+      "constituents_per_m3": [
+        {
+          "material_id": "binder-blend",
+          "description": "Qualified binder blend",
+          "quantity_per_m3": 500,
+          "unit": "kg"
+        },
+        {
+          "material_id": "graded-fine-aggregate",
+          "description": "Qualified fine graded aggregate",
+          "quantity_per_m3": 1300,
+          "unit": "kg"
+        },
+        {
+          "material_id": "mixing-water",
+          "description": "Qualified mixing water",
+          "quantity_per_m3": 190,
+          "unit": "L"
+        },
+        {
+          "material_id": "admixture-system",
+          "description": "Qualified admixture system",
+          "quantity_per_m3": 4,
+          "unit": "kg"
+        }
+      ]
+    }
+  }
+}
