@@ -456,6 +456,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=("Concrete quantity is the stated net geometric volume; mix wastage is applied only to constituent material quantities.",),
         ))
         _add_mix_materials(
@@ -493,6 +494,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(printed, item_id),
             activity_ids=_activity_ids(printed),
+            activity_allocations=_activity_allocations(printed),
             notes=("The deposition volume is a geometric estimate, not proof of pumpability, printability, interlayer performance or structural adequacy.",),
         ))
         constituents = printed.get("constituents_per_m3", [])
@@ -548,6 +550,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=(
                 schedule.mass_basis,
                 "No lap, anchorage, hook, coupler, chair, spacer or bar-bending-shape allowance is inferred.",
@@ -594,6 +597,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=sources,
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=(
                 "Cut length must come from the structural detailing/bar-bending schedule. "
                 "ASTER does not infer bends, hooks, laps, anchorage, couplers or cutting optimisation.",
@@ -623,6 +627,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=("Quantity is contact area, not a purchase quantity for reusable formwork panels or timber.",),
         ))
 
@@ -668,6 +673,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=sources,
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
         ))
         lines.append(BOQLine(
             item_id=f"{item_id}:mortar",
@@ -679,6 +685,7 @@ def build_quantity_takeoff(
             evidence_status="estimated",
             source_element_ids=sources,
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=("Hollow cores are not assumed to be filled; special filled/block-reinforced cores require separate measurement.",),
         ))
         materials.add(
@@ -686,7 +693,7 @@ def build_quantity_takeoff(
             str(item.get("block_description", f"Masonry blocks {block_length:g}×{block_height:g}×{block_thickness:g} m")),
             float(net_count), "pcs", float(purchase_count), "pcs",
             f"Net area / block face module; {wastage:g}% procurement allowance",
-            evidence, item_id,
+            evidence, f"{item_id}:area",
         )
         mortar_mix_raw = item.get("mortar_mix")
         if mortar_mix_raw is not None:
@@ -694,7 +701,7 @@ def build_quantity_takeoff(
             if mortar_mix.coarse_aggregate_parts != 0:
                 raise ValueError(f"{item_id}: mortar mix coarse_aggregate ratio must be zero")
             _add_mix_materials(
-                materials, item_id=item_id, wet_volume_m3=mortar_volume,
+                materials, item_id=f"{item_id}:mortar", wet_volume_m3=mortar_volume,
                 mix=mortar_mix, evidence_status=evidence,
                 material_prefix="mortar", description_prefix="Masonry mortar",
             )
@@ -709,6 +716,7 @@ def build_quantity_takeoff(
                 evidence_status="estimated",
                 source_element_ids=sources,
                 activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
                 notes=("Specify a project-approved mortar mix before cement and sand procurement quantities can be calculated.",),
             )
 
@@ -733,6 +741,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=(f"Overbreak allowance {overbreak:g}% is reported separately in gross excavation volume.",),
         ))
         materials.add(
@@ -759,6 +768,7 @@ def build_quantity_takeoff(
             evidence_status=evidence,
             source_element_ids=_source_ids(item, item_id),
             activity_ids=_activity_ids(item),
+            activity_allocations=_activity_allocations(item),
             notes=("Loose delivery volume, bulking, shrinkage and compaction conversion require project-specific material/test inputs and are not inferred.",),
         ))
         materials.add(
