@@ -47,8 +47,10 @@ def test_exports_boq_json(tmp_path, capsys):
     exported = json.loads(output.read_text(encoding="utf-8"))
     assert summary["boq_lines"] == 1
     assert summary["material_rows"] == 1
-    assert exported["prices_included"] is False
-    assert exported["materials"][0]["procurement_quantity"] == 8
+    assert summary["activity_links"] == 1
+    assert exported["quantity_takeoff"]["prices_included"] is False
+    assert exported["quantity_takeoff"]["materials"][0]["procurement_quantity"] == 8
+    assert exported["activity_material_links"][0]["allocated_boq_quantities"][0]["quantity"] == 0.6
 
 
 def test_exports_combined_boq_and_material_csv(tmp_path, capsys):
@@ -61,6 +63,9 @@ def test_exports_combined_boq_and_material_csv(tmp_path, capsys):
     assert "material_requirement" in csv_text
     assert "foundation-concrete" in csv_text
     assert "cement:50kg" in csv_text
+    assert "gantt_boq_allocation" in csv_text
+    assert "gantt_material_allocation" in csv_text
+    assert "foundation:cast" in csv_text
     assert "unit_rate" not in csv_text
 
 
