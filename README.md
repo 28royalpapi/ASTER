@@ -120,6 +120,7 @@ See [the quantity take-off and standards notes](docs/QUANTITY_TAKEOFF_AND_STANDA
 
 - [ASTER product requirements](docs/ASTER_PRODUCT_REQUIREMENTS.md) — desktop-only scope, drawing-set ingestion, engineering, geotechnical, conventional/additive/hybrid construction and 4D simulation acceptance requirements.
 - [4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) — what the uploaded source provides, what must be adapted, offline caveats and desktop workspace structure.
+- [Structural code-engine candidate audit](docs/CODE_ENGINE_CANDIDATE_AUDIT.md) — reviews EC2/EC7 code-library candidates, their licences, edition coverage and adoption gates.
 - [Pinned 4DBIM upstream revision](docs/4DBIM_SOURCE_PIN.md) — exact public source repository and commit, so future sessions can recover it without another upload.
 
 ## Repository map
