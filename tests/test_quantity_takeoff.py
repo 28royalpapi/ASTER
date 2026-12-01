@@ -387,3 +387,105 @@ def test_concrete_geometry_rejects_conflicting_explicit_volume_and_shape():
                 "mix": concrete_mix(),
             }]
         })
+
+from aster_core.quantity_takeoff import link_takeoff_to_schedule
+from aster_core.schedule_4d import Project4DSchedule, ScheduledEvent
+
+
+def test_quantity_takeoff_links_boq_and_material_rows_to_gantt_activity():
+    takeoff = build_quantity_takeoff({
+        "concrete": [{
+            "item_id": "pad-concrete",
+            "volume_m3": 1,
+            "activity_ids": ["foundation:cast-concrete"],
+            "source_element_ids": ["pad-01"],
+            "mix": concrete_mix(water_cement_ratio=None),
+        }],
+        "bar_groups": [{
+            "item_id": "pad-reinforcement",
+            "bar_designation": "Y12",
+            "bar_diameter_mm": 12,
+            "bar_count": 20,
+            "cut_length_m": 1.2,
+            "activity_ids": ["foundation:fix-reinforcement"],
+            "source_element_ids": ["pad-01"],
+        }],
+    })
+    schedule = Project4DSchedule(
+        schedule_id="foundation-4d",
+        events=(
+            ScheduledEvent(
+                event_id="foundation:cast-concrete",
+                element_id="pad-01",
+                phase="concrete_placement",
+                action="Place pad concrete",
+                start_offset_hours=3,
+                end_offset_hours=4,
+                duration_hours=1,
+                prerequisites=("foundation:fix-reinforcement",),
+                resource_id="mixer-01",
+                schedule_status="scheduled",
+            ),
+            ScheduledEvent(
+                event_id="foundation:fix-reinforcement",
+                element_id="pad-01",
+                phase="reinforcement",
+                action="Fix pad reinforcement",
+                start_offset_hours=1,
+                end_offset_hours=3,
+                duration_hours=2,
+                prerequisites=(),
+                resource_id="crew-steel-01",
+                schedule_status="scheduled",
+            ),
+        ),
+        status="scheduled",
+        issues=(),
+        makespan_hours=4,
+    )
+    links = {link.activity_id: link for link in link_takeoff_to_schedule(takeoff, schedule)}
+    concrete = links["foundation:cast-concrete"]
+    steel = links["foundation:fix-reinforcement"]
+    assert concrete.boq_item_ids == ("pad-concrete",)
+    assert "cement:50kg" in concrete.material_ids
+    assert steel.boq_item_ids == ("pad-reinforcement",)
+    assert "reinforcement:Y12" in steel.material_ids
+    assert concrete.quantity_scope == "project_total_reference_only"
+    assert concrete.link_basis == "explicit_activity_id"
+
+
+def test_quantity_link_falls_back_to_exact_element_id_and_does_not_claim_stage_allocation():
+    takeoff = build_quantity_takeoff({
+        "excavations": [{
+            "item_id": "excavation-pad-01",
+            "length_m": 2,
+            "width_m": 2,
+            "depth_m": 1,
+            "source_element_ids": ["pad-01"],
+        }]
+    })
+    schedule = Project4DSchedule(
+        "earthworks",
+        (
+            ScheduledEvent(
+                event_id="excavate-pad-01",
+                element_id="pad-01",
+                phase="earthworks",
+                action="Excavate pad footing",
+                start_offset_hours=0,
+                end_offset_hours=2,
+                duration_hours=2,
+                prerequisites=(),
+                resource_id="excavator-01",
+                schedule_status="scheduled",
+            ),
+        ),
+        "scheduled",
+        (),
+        2,
+    )
+    links = link_takeoff_to_schedule(takeoff, schedule)
+    assert len(links) == 1
+    assert links[0].boq_item_ids == ("excavation-pad-01",)
+    assert links[0].link_basis == "element_id_exact_match"
+    assert links[0].quantity_scope == "project_total_reference_only"
