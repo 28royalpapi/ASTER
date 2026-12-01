@@ -112,6 +112,8 @@ aster-export-boq --workflow /path/to/aster-workflow.json --output /path/to/aster
 aster-export-boq --workflow /path/to/aster-workflow.json --output /path/to/aster-boq.csv
 ```
 
+BOQ entries can include exact `activity_ids` to link them into the Gantt/activity inspector. The workflow emits `activity_material_links` connecting scheduled events to BOQ and material rows. These are project-total references; stage-specific consumption quantities require explicit allocations and are not invented.
+
 See [the quantity take-off and standards notes](docs/QUANTITY_TAKEOFF_AND_STANDARDS.md) and the [synthetic take-off fixture](examples/material_takeoff_demo.json). The fixture is for software demonstration only and is not a real building design or purchasing list. Mix factors, cement density, bag mass, bar cut lengths and material qualification must be project inputs. A BOQ is not a structural design or concrete mix approval.
 
 ## Product and integration source of truth
