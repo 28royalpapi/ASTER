@@ -716,7 +716,7 @@ def build_quantity_takeoff(
                 evidence_status="estimated",
                 source_element_ids=sources,
                 activity_ids=_activity_ids(item),
-            activity_allocations=_activity_allocations(item),
+                activity_allocations=_activity_allocations(item),
                 notes=("Specify a project-approved mortar mix before cement and sand procurement quantities can be calculated.",),
             )
 
