@@ -88,6 +88,19 @@ mapped = map_dxf_layers(drawing, (
 print(len(mapped.wall_paths), mapped.unmapped_layers)
 ```
 
+## 4DBIM schedule exchange
+
+ASTER can export its existing dependency-aware construction schedule to the JSON interchange format accepted by the open-source 4DBIM viewer. This is a first integration seam; it does not yet embed the 4DBIM graphical viewer or provide the final native desktop application.
+
+```bash
+aster-build --config examples/lagos_two_storey_workflow.json --output /tmp/aster-lagos-4d.json
+aster-export-4dbim --workflow /tmp/aster-lagos-4d.json --project-start 2026-12-01 --output /tmp/aster-lagos-4dbim.json
+```
+
+The exporter preserves ASTER's exact event-hour offsets, resources, dependencies, evidence-relevant status and untimed events in ASTER metadata. 4DBIM's present Gantt importer projects tasks to calendar dates; it does not yet offer ASTER's desired high-resolution operation playback. An IFC GlobalId crosswalk must be supplied explicitly before element links are generated.
+
+See [the 4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) and [the pinned upstream source revision](docs/4DBIM_SOURCE_PIN.md).
+
 ## Repository map
 
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
