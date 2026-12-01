@@ -199,6 +199,8 @@ class _Materials:
             "bases": set(),
             "evidence_statuses": set(),
             "source_item_ids": set(),
+            "source_quantities": {},
+            "source_procurement_quantities": {},
         })
         if item["unit"] != unit or item["procurement_unit"] != procurement_unit:
             raise ValueError(f"Inconsistent units for material {material_id}")
@@ -207,6 +209,13 @@ class _Materials:
         item["bases"].add(basis)
         item["evidence_statuses"].add(evidence_status)
         item["source_item_ids"].add(source_item_id)
+        item["source_quantities"][source_item_id] = (
+            item["source_quantities"].get(source_item_id, 0.0) + quantity
+        )
+        item["source_procurement_quantities"][source_item_id] = (
+            item["source_procurement_quantities"].get(source_item_id, 0.0)
+            + procurement_quantity
+        )
 
     def report(self) -> tuple[MaterialRequirement, ...]:
         result = []
@@ -227,6 +236,8 @@ class _Materials:
                 basis="Aggregated from: " + " | ".join(sorted(item["bases"])),
                 evidence_status=status,
                 source_item_ids=tuple(sorted(item["source_item_ids"])),
+                source_quantities=dict(sorted(item["source_quantities"].items())),
+                source_procurement_quantities=dict(sorted(item["source_procurement_quantities"].items())),
             ))
         return tuple(result)
 
@@ -245,11 +256,34 @@ def _source_ids(raw: dict[str, Any], default: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(values))
 
 
+def _activity_allocations(raw: dict[str, Any]) -> tuple[ActivityQuantityAllocation, ...]:
+    values = raw.get("activity_allocations", [])
+    if not isinstance(values, list):
+        raise ValueError("activity_allocations must be an array")
+    allocations: list[ActivityQuantityAllocation] = []
+    seen: set[str] = set()
+    for item in values:
+        if not isinstance(item, dict):
+            raise ValueError("Each activity allocation must be an object")
+        activity_id = str(item.get("activity_id", "")).strip()
+        fraction = float(item.get("fraction", 0))
+        if not activity_id or not 0 < fraction <= 1:
+            raise ValueError("Activity allocations need a non-empty activity_id and 0 < fraction <= 1")
+        if activity_id in seen:
+            raise ValueError(f"Duplicate activity allocation: {activity_id}")
+        seen.add(activity_id)
+        allocations.append(ActivityQuantityAllocation(activity_id, fraction))
+    if sum(item.fraction for item in allocations) > 1 + 1e-9:
+        raise ValueError("Activity allocation fractions cannot exceed 1.0 for a BOQ item")
+    return tuple(allocations)
+
+
 def _activity_ids(raw: dict[str, Any]) -> tuple[str, ...]:
     values = raw.get("activity_ids", [])
     if not isinstance(values, list) or not all(isinstance(x, str) and x.strip() for x in values):
         raise ValueError("activity_ids must be a list of non-empty construction activity IDs")
-    return tuple(dict.fromkeys(values))
+    allocated = [item.activity_id for item in _activity_allocations(raw)]
+    return tuple(dict.fromkeys([*values, *allocated]))
 
 
 def _apply_wastage(quantity: float, percent: float) -> float:
