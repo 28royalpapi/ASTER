@@ -53,6 +53,29 @@ It does not provide structural analysis, code-compliant reinforcement design, ba
 
 This is an interchange bridge, not yet a live shared runtime or a complete 4D integration. The next viewer milestone must add finer-grained playback and consume ASTER event metadata directly.
 
+## Desktop workspace structure derived from the source
+
+The uploaded `ViewerShell` already has a useful desktop composition using resizable panels:
+
+- Left dock: federated model tree / storeys and element hierarchy.
+- Optional adjacent dock: discipline and model filters plus schedule/task linking.
+- Centre: large 3D BIM viewport.
+- Right dock: selected-element properties.
+- Bottom dock: resizable Gantt / playback timeline.
+- Top: persistent viewer toolbar with file open, model tools, panel controls and playback actions.
+
+ASTER should retain that **desktop panel architecture**, not the entire mobile-responsive product shell. The archive also contains a mobile drawer branch and small-screen-specific UI; those are not part of ASTER's target experience and should not become its primary navigation.
+
+ASTER-specific workspace additions belong in engineering docks and inspectors, not a mobile-style home feed:
+
+- Engineering browser: structural system, element design state, standards and calculation evidence.
+- Geotechnical browser: investigation locations, boreholes, strata, groundwater and test results.
+- Construction operations: current activity, prerequisites, worker roles, equipment, work zone, materials and inspection hold points.
+- Quantity take-off: live quantities and material ledgers tied to selected elements and scheduled operations.
+- Detail inspector: reinforcement bars, stirrups, spacings, cover and bar marks when produced by an approved design model.
+
+The viewport must remain dominant. The bottom timeline should be resizable and switch between project-level programme, task-level operation and a future high-resolution simulation clock. Selection must be bidirectional: choosing a task focuses/highlights its geometry; choosing a model element reveals its engineering properties, source drawing references, quantities and associated construction activities.
+
 ## Desktop architecture gate
 
 ASTER targets **Windows, Linux and macOS only**. The Python engineering core remains local and authoritative. The 4D BIM interface is a desktop workspace; no phone layout or Android deliverable is part of this product.
