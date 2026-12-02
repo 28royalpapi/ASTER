@@ -131,3 +131,18 @@ def test_candidate_promotion_rejects_invalid_or_malformed_opening_data():
     }
     with pytest.raises(WallCandidateAcceptanceError,match="height_mm"):
         promote_wall_candidates(_project(),_candidate_report(),{"decisions":[decision]})
+
+
+
+def test_zero_offset_door_opening_is_valid_and_becomes_semantic_ifc_door():
+    decision={
+        "candidate_id":"WALL-PAIR-001","decision":"accept","confirmed_by_user":True,
+        "storey_id":"GF","wall_id":"GF-W-FRONT","wall_height_mm":2800,
+        "wall_thickness_mm":225,"exterior":True,"facade":"front",
+        "openings":[{"id":"D1","kind":"door","offset_mm":0,"width_mm":900,"height_mm":2100,"sill_mm":0}]
+    }
+    result=promote_wall_candidates(_project(),_candidate_report(),{"decisions":[decision]})
+    model=build_architectural_bim(result["project"])
+    door=next(item for item in model.elements if item.ifc_class=="IfcDoor")
+    assert door.element_id=="GF:GF-W-FRONT:D1"
+    assert door.properties["offset_mm"]==0
