@@ -31,6 +31,7 @@ aster-export-boq = "aster_core.boq_cli:main"
 aster-audit-curriculum = "aster_core.curriculum_cli:main"
 aster-audit-examples = "aster_core.training_examples_cli:main"
 aster-audit-structural-intelligence = "aster_core.structural_intelligence_cli:main"
+aster-report-frame2d = "aster_core.frame2d_report_cli:main"
 aster-review-package = "aster_core.agent_review_cli:main"
 
 [project.optional-dependencies]
