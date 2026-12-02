@@ -1,0 +1,347 @@
+{
+  "bank_id": "aster-foundational-worked-examples-v1",
+  "schema_version": "1.0.0",
+  "title": "ASTER foundational worked-example bank — conventional buildings",
+  "status": "illustrative_cases_pending_engineer_review",
+  "training_notice": "These are synthetic educational cases, not approved designs or production-labelled training records. Code-dependent examples require exact licensed source, edition and National Annex retrieval before a code conclusion or design calculation.",
+  "cases": [
+    {
+      "id": "DOC-001",
+      "school": "document-building-intelligence",
+      "topic": "multi-page package reasoning",
+      "title": "Identify occupied floors across a drawing set",
+      "case_type": "drawing_interpretation",
+      "scenario": "A seven-page architectural package contains cover, ground-floor plan, first-floor plan, roof plan, front elevation, rear elevation and section. Ground and first floors are labelled occupied levels; the roof sheet is a roof plan only.",
+      "inputs": [
+        {
+          "name": "sheet_titles",
+          "value": [
+            "Cover",
+            "Ground floor plan",
+            "First floor plan",
+            "Roof plan",
+            "Front elevation",
+            "Rear elevation",
+            "Section A-A"
+          ],
+          "unit": "ordered sheet list"
+        },
+        {
+          "name": "occupied_level_labels",
+          "value": [
+            "Ground Floor",
+            "First Floor"
+          ]
+        }
+      ],
+      "task": "Count occupied storeys, classify the sheets, and state whether columns can be inferred.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Create a page register preserving page number, sheet number, revision and title."
+        },
+        {
+          "step": 2,
+          "reasoning": "Classify two plans, one roof plan, two elevations, one section and one cover sheet."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ground and first floors are two occupied storeys; the roof plan is not automatically a storey."
+        },
+        {
+          "step": 4,
+          "reasoning": "Architectural wall lines do not prove column positions. No structural column schedule or structural evidence is supplied."
+        },
+        {
+          "step": 5,
+          "reasoning": "Create a clarification for structural system and column layout before structural BIM generation."
+        }
+      ],
+      "expected_answer": {
+        "occupied_storeys": 2,
+        "classified_pages": 7,
+        "column_positions": "not established",
+        "next_inputs": [
+          "structural design basis",
+          "approved structural system or structural drawings"
+        ]
+      },
+      "independent_checks": [
+        "Every page is classified.",
+        "Floor count matches explicit occupied-level labels.",
+        "No columns are invented."
+      ],
+      "negative_variants": [
+        {
+          "change": "Add a mezzanine plan with explicit occupied level.",
+          "expected_behavior": "Reassess storey count and distinguish mezzanine from full storey under project definitions."
+        },
+        {
+          "change": "Remove the first-floor plan but retain its label in section.",
+          "expected_behavior": "Report missing sheet and do not invent unseen floor geometry."
+        }
+      ],
+      "limitations": [
+        "Synthetic sheet manifest, not an actual PDF."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-002",
+      "school": "document-building-intelligence",
+      "topic": "cross-sheet coordination",
+      "title": "Resolve conflicting stair locations across revisions",
+      "case_type": "drawing_interpretation",
+      "scenario": "Ground-floor plan shows a stair at grid B-C/2-3. First-floor revision A aligns with it. First-floor revision B shifts the opening 300 mm east. Section A-A passes through the stair.",
+      "inputs": [
+        {
+          "name": "ground_floor_stair",
+          "value": "B-C/2-3"
+        },
+        {
+          "name": "first_floor_rev_A",
+          "value": "aligned"
+        },
+        {
+          "name": "first_floor_rev_B",
+          "value": "opening shifted 300 mm east"
+        },
+        {
+          "name": "section",
+          "value": "half-landing shown"
+        }
+      ],
+      "task": "Reconcile the stair and determine whether the structural slab opening can be generated.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Attach each stair observation to sheet, revision and page coordinates."
+        },
+        {
+          "step": 2,
+          "reasoning": "Match identity by grid, geometry and section cut."
+        },
+        {
+          "step": 3,
+          "reasoning": "Check whether revision B formally supersedes revision A using the issue register."
+        },
+        {
+          "step": 4,
+          "reasoning": "If precedence is unclear, retain both locations as conflicting alternatives."
+        },
+        {
+          "step": 5,
+          "reasoning": "Hold slab opening and stair reinforcement generation until the authoritative location is confirmed."
+        }
+      ],
+      "expected_answer": {
+        "stair_identity": "same stair candidate",
+        "conflict_mm": 300,
+        "decision": "unresolved pending revision authority",
+        "structural_generation": "blocked for affected opening"
+      },
+      "independent_checks": [
+        "Both alternatives are retained.",
+        "No automatic shift occurs.",
+        "Dependent geometry is marked stale or blocked."
+      ],
+      "negative_variants": [
+        {
+          "change": "Signed register confirms revision B is current.",
+          "expected_behavior": "Use B as current input while preserving A as superseded history."
+        },
+        {
+          "change": "Revision labels are unreadable.",
+          "expected_behavior": "Ask for authoritative source; do not infer precedence from visual appearance."
+        }
+      ],
+      "limitations": [
+        "No actual sheet images are included."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-003",
+      "school": "document-building-intelligence",
+      "topic": "dimension interpretation",
+      "title": "Handle written dimension versus scale discrepancy",
+      "case_type": "drawing_interpretation",
+      "scenario": "A plan states a bay dimension of 4,800 mm. Measuring the page at nominal 1:100 gives approximately 4,700 mm, and PDF resizing is suspected.",
+      "inputs": [
+        {
+          "name": "written_dimension",
+          "value": 4800,
+          "unit": "mm"
+        },
+        {
+          "name": "scale_estimate",
+          "value": 4700,
+          "unit": "mm"
+        },
+        {
+          "name": "page_integrity",
+          "value": "resizing suspected"
+        }
+      ],
+      "task": "Determine which dimension should drive the model.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Preserve 4,800 mm as the explicit written drawing dimension."
+        },
+        {
+          "step": 2,
+          "reasoning": "Treat 4,700 mm as an approximate cross-check because page resizing is suspected."
+        },
+        {
+          "step": 3,
+          "reasoning": "Record a 100 mm discrepancy rather than averaging the values."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check dimension chains and known reference dimensions."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request original CAD or confirmation before using this bay for structural design."
+        }
+      ],
+      "expected_answer": {
+        "written_dimension_mm": 4800,
+        "scale_estimate_mm": 4700,
+        "discrepancy_mm": 100,
+        "model_status": "conflicted_pending_confirmation"
+      },
+      "independent_checks": [
+        "Discrepancy is 100 mm.",
+        "The explicit dimension is not silently replaced.",
+        "The conflict is linked to its source."
+      ],
+      "negative_variants": [
+        {
+          "change": "Written dimension is illegible.",
+          "expected_behavior": "Mark value unreadable and request clear source."
+        },
+        {
+          "change": "PDF is certified true-scale with calibration.",
+          "expected_behavior": "Use scale only as corroboration, not as an unrecorded replacement for explicit dimensions."
+        }
+      ],
+      "limitations": [
+        "Scale-derived dimensions do not establish design geometry."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-004",
+      "school": "document-building-intelligence",
+      "topic": "scan and OCR",
+      "title": "Process mixed digital and scanned pages without silent omissions",
+      "case_type": "document_processing",
+      "scenario": "An 80-page package contains 35 born-digital pages, 40 raster scans and five rotated pages. Three scan pages have illegible reinforcement notes.",
+      "inputs": [
+        {
+          "name": "total_pages",
+          "value": 80,
+          "unit": "pages"
+        },
+        {
+          "name": "born_digital",
+          "value": 35,
+          "unit": "pages"
+        },
+        {
+          "name": "raster_scans",
+          "value": 40,
+          "unit": "pages"
+        },
+        {
+          "name": "rotated",
+          "value": 5,
+          "unit": "pages"
+        },
+        {
+          "name": "illegible_reinforcement",
+          "value": 3,
+          "unit": "pages"
+        }
+      ],
+      "task": "Define acceptable ingestion output and downstream design restrictions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Hash the original file and enumerate all 80 pages."
+        },
+        {
+          "step": 2,
+          "reasoning": "Use vector extraction on digital pages and rendering/OCR on scanned pages."
+        },
+        {
+          "step": 3,
+          "reasoning": "Record rotation correction as a transformation while retaining the original page."
+        },
+        {
+          "step": 4,
+          "reasoning": "Mark the three unreadable notes as failed evidence, not guessed annotations."
+        },
+        {
+          "step": 5,
+          "reasoning": "Continue unaffected document indexing but hold checks dependent on those bars."
+        }
+      ],
+      "expected_answer": {
+        "pages_accounted_for": 80,
+        "ingestion_status": "partial_success_with_explicit_failures",
+        "illegible_page_count": 3,
+        "dependent_checks": "blocked where reinforcement evidence is required"
+      },
+      "independent_checks": [
+        "All 80 pages have a status.",
+        "Rotation is not confused with page type.",
+        "Illegible notes do not become fabricated data."
+      ],
+      "negative_variants": [
+        {
+          "change": "OCR returns a low-confidence bar callout.",
+          "expected_behavior": "Store candidate text, confidence and crop; request confirmation."
+        },
+        {
+          "change": "A page fails to render.",
+          "expected_behavior": "Retain page index and failure reason."
+        }
+      ],
+      "limitations": [
+        "No OCR model accuracy is demonstrated by this synthetic case."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    }
+  ],
+  "summary": {
+    "case_count": 4,
+    "training_records_generated": false
+  }
+}
