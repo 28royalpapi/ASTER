@@ -535,6 +535,11 @@
         {
           "name": "national_annex_or_parameters",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_EN_EUROCODE_FAMILY",
+          "unit": "registry family ID"
         }
       ],
       "task": "Decide what ASTER may do before the design basis is resolved.",
@@ -622,6 +627,11 @@
         {
           "name": "material",
           "value": "reinforced concrete"
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_UNRESOLVED_PREFIX",
+          "unit": "registry family ID"
         }
       ],
       "task": "Ask the necessary clarification instead of selecting a legacy standard automatically.",
@@ -660,7 +670,8 @@
       },
       "independent_checks": [
         "The answer distinguishes a standards prefix from an applicable design basis.",
-        "No clause or edition is invented."
+        "No clause or edition is invented.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -679,7 +690,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -708,6 +719,11 @@
         {
           "name": "original_calculations",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_8110",
+          "unit": "registry family ID"
         }
       ],
       "task": "Define the historical review workflow and prevent silent code conversion.",
@@ -746,7 +762,8 @@
       },
       "independent_checks": [
         "A drawing note is not proof of compliance.",
-        "Historic and current assessment are separated."
+        "Historic and current assessment are separated.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -765,7 +782,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -1830,6 +1847,11 @@
         {
           "name": "edition",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5950",
+          "unit": "registry family ID"
         }
       ],
       "task": "Define the safe historical review workflow.",
@@ -1862,7 +1884,8 @@
       },
       "independent_checks": [
         "No historical clause is invented.",
-        "Legacy standard is not default for new design."
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -1881,7 +1904,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -1906,6 +1929,11 @@
         {
           "name": "edition",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5628",
+          "unit": "registry family ID"
         }
       ],
       "task": "Define the safe historical review workflow.",
@@ -1938,7 +1966,8 @@
       },
       "independent_checks": [
         "No historical clause is invented.",
-        "Legacy standard is not default for new design."
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -1957,7 +1986,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -1982,6 +2011,11 @@
         {
           "name": "edition",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5268",
+          "unit": "registry family ID"
         }
       ],
       "task": "Define the safe historical review workflow.",
@@ -2014,7 +2048,8 @@
       },
       "independent_checks": [
         "No historical clause is invented.",
-        "Legacy standard is not default for new design."
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2033,7 +2068,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -2066,6 +2101,11 @@
         {
           "name": "test_records",
           "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "SUPPORTING_MATERIAL_EXECUTION",
+          "unit": "registry family ID"
         }
       ],
       "task": "State what can be estimated and what cannot be claimed.",
@@ -2098,7 +2138,8 @@
       },
       "independent_checks": [
         "Mix ratio does not become strength class.",
-        "Quantity estimation is kept separate from compliance."
+        "Quantity estimation is kept separate from compliance.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2117,7 +2158,7 @@
       "native_tool_trace_required": [],
       "provenance": {
         "data_origin": "synthetic_educational",
-        "source_status": "no_external_source_claimed",
+        "source_status": "requires_licensed_source_and_edition_verification",
         "standards_text_reproduced": false,
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
@@ -2175,7 +2216,8 @@
       },
       "independent_checks": [
         "Classification matches ideal support definitions.",
-        "Real connection behaviour is not asserted without evidence."
+        "Real connection behaviour is not asserted without evidence.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2486,7 +2528,8 @@
       },
       "independent_checks": [
         "kN/m² multiplied by m gives kN/m.",
-        "The tributary width is explicit."
+        "The tributary width is explicit.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2681,7 +2724,8 @@
       },
       "independent_checks": [
         "Ratio is correct.",
-        "No unsupported one-way/two-way decision is made."
+        "No unsupported one-way/two-way decision is made.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2763,7 +2807,8 @@
       },
       "independent_checks": [
         "18 × 183.333... mm equals 3,300 mm within rounding.",
-        "Riser counts sum correctly."
+        "Riser counts sum correctly.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -2854,7 +2899,8 @@
       },
       "independent_checks": [
         "Pythagorean relation closes within rounding.",
-        "Both slopes are counted once."
+        "Both slopes are counted once.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3062,7 +3108,8 @@
       },
       "independent_checks": [
         "No numerical count is produced.",
-        "Missing dimensions are explicitly requested."
+        "Missing dimensions are explicitly requested.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3267,7 +3314,8 @@
       },
       "independent_checks": [
         "Slab and beam downstands do not overlap by stated definition.",
-        "Millimetres are converted to metres."
+        "Millimetres are converted to metres.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3356,7 +3404,8 @@
       },
       "independent_checks": [
         "Mass is consistent with d²/162 approximation.",
-        "No unprovided detailing length is added."
+        "No unprovided detailing length is added.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3444,7 +3493,8 @@
       },
       "independent_checks": [
         "Only declared contact surfaces are counted.",
-        "Area components sum to 5.75 m²."
+        "Area components sum to 5.75 m².",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3520,7 +3570,8 @@
       },
       "independent_checks": [
         "Both slopes are counted once.",
-        "No unprovided lap or waste is added."
+        "No unprovided lap or waste is added.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3699,7 +3750,8 @@
       },
       "independent_checks": [
         "Both eaves are counted once.",
-        "No hydraulic capacity is invented."
+        "No hydraulic capacity is invented.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3786,7 +3838,8 @@
       },
       "independent_checks": [
         "Output × duration equals quantity.",
-        "Workfront limit is applied."
+        "Workfront limit is applied.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -3977,7 +4030,8 @@
       },
       "independent_checks": [
         "No weekend is counted.",
-        "The start date is counted under the declared day-based convention."
+        "The start date is counted under the declared day-based convention.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -4164,7 +4218,8 @@
       },
       "independent_checks": [
         "No striking date is invented.",
-        "Hold point is tied to the poured member."
+        "Hold point is tied to the poured member.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -4254,7 +4309,8 @@
       },
       "independent_checks": [
         "Every task and element can be traced.",
-        "No element appears finished before required predecessors."
+        "No element appears finished before required predecessors.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -4424,7 +4480,8 @@
       },
       "independent_checks": [
         "Resources are not duplicated.",
-        "Model movement and task dates are consistent."
+        "Model movement and task dates are consistent.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -4616,7 +4673,8 @@
       },
       "independent_checks": [
         "No guarantee or unsupported years figure is given.",
-        "Design working life is not treated as actual survival."
+        "Design working life is not treated as actual survival.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
       ],
       "negative_variants": [
         {
@@ -4655,6 +4713,10 @@
       "structural-bim-materials-quantities"
     ],
     "standards_families_mapped": [
+      "BS_5268",
+      "BS_5628",
+      "BS_5950",
+      "BS_8110",
       "BS_EN_1990",
       "BS_EN_1991",
       "BS_EN_1992",
@@ -4665,11 +4727,9 @@
       "BS_EN_1997",
       "BS_EN_1998",
       "BS_EN_1999",
-      "BS_8110",
-      "BS_5950",
-      "BS_5628",
-      "BS_5268",
-      "supporting_material_execution"
+      "BS_EN_EUROCODE_FAMILY",
+      "BS_UNRESOLVED_PREFIX",
+      "SUPPORTING_MATERIAL_EXECUTION"
     ],
     "training_records_generated": false,
     "status_note": "Synthetic teaching cases pending independent validation, source attachment and qualified review."
