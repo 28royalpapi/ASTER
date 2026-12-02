@@ -125,7 +125,10 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     lifespan = raw.get("existing_structural_assessment", {}).get("lifespan", {})
     if not lifespan.get("design_working_life") or not lifespan.get("actual_service_life"):
         errors.append("Design working life and actual service life must be distinguished")
-    if "drawings alone" not in str(lifespan.get("remaining_life", "")).lower():
+    remaining_life_rule = str(lifespan.get("remaining_life", "")).lower()
+    if "drawings alone" not in remaining_life_rule or not any(
+        phrase in remaining_life_rule for phrase in ("must not", "cannot", "not reliably")
+    ):
         errors.append("Remaining service life must not be inferred from drawings alone")
     if not _nonempty_string_list(lifespan.get("required_evidence"), 5):
         errors.append("Structural lifespan assessment requires condition evidence inputs")
