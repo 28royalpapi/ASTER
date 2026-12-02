@@ -229,3 +229,15 @@ aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output bui
 ```
 
 Calibration and wall detection schemas are in `data/schemas/aster_pdf_scale_calibration_v1.schema.json` and `data/schemas/aster_pdf_wall_candidates_v1.schema.json`. The geometry remains provisional until user/reviewer acceptance and semantic BIM reconciliation.
+
+
+### Human-reviewed wall promotion into BIM
+
+A detected vector wall boundary pair remains a candidate until a reviewer accepts it. The acceptance command requires a confirmed storey, wall ID, height, thickness, exterior/facade classification and reviewer confirmation. It creates a semantic architectural wall while keeping load-bearing status unknown.
+
+\`\`\`bash
+aster-accept-pdf-walls --project build/architectural-project.json --candidates build/page-1-wall-candidates.json --decisions project/wall-decisions.json --output build/architectural-project-reviewed.json
+\`\`\`
+
+Only accepted candidates are added; rejected and unreviewed candidates are preserved in the decision report. Door/window opening records are validated and then checked against the host wall by the BIM generator.
+
