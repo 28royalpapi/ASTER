@@ -5,21 +5,27 @@ from aster_core.pdf_vector_geometry import extract_pdfium_vector_page
 
 
 class FakeMatrix:
+    def __init__(self, values=(1.0, 0.0, 0.0, 1.0, 100.0, 200.0)):
+        self.values = values
+
     def on_point(self, x, y):
-        return x + 100.0, y + 200.0
+        a, b, c, d, e, f = self.values
+        return a*x + c*y + e, b*x + d*y + f
 
     def get(self):
-        return (1.0, 0.0, 0.0, 1.0, 100.0, 200.0)
+        return self.values
 
 
 class FakePathObject:
     type = 2
 
-    def __init__(self, segments):
+    def __init__(self, segments, matrix=None, container=None):
         self.segments = segments
+        self.matrix = matrix or FakeMatrix()
+        self.container = container
 
     def get_matrix(self):
-        return FakeMatrix()
+        return self.matrix
 
     def get_bounds(self):
         return (0.0, 0.0, 10.0, 10.0)
@@ -129,3 +135,17 @@ def test_pdf_vector_extraction_is_fail_closed_when_raw_api_unavailable(tmp_path)
     )
     assert result["status"] == "unsupported_pdfium_api"
     assert result["paths"] == []
+
+
+
+def test_nested_form_xobject_transforms_are_composed_into_page_coordinates(tmp_path):
+    parent = FakePathObject([], matrix=FakeMatrix((2.0, 0.0, 0.0, 2.0, 100.0, 200.0)))
+    child = FakePathObject(
+        [(2, (1, 2), False), (0, (2, 2), False)],
+        matrix=FakeMatrix((1.0, 0.0, 0.0, 1.0, 10.0, 20.0)),
+        container=parent,
+    )
+    result = extract_pdfium_vector_page(FakePage([child]), FakePdfium, tmp_path / "nested.json", page_number=5)
+    points = result["paths"][0]["points_page_pt"]
+    assert points == [[122.0, 244.0], [124.0, 244.0]]
+    assert result["paths"][0]["source_transform"] == [2.0, 0.0, 0.0, 2.0, 120.0, 240.0]
