@@ -12,6 +12,7 @@ def test_master_curriculum_covers_all_five_schools_and_conventional_building_sco
     assert result.module_count == 29
     assert result.lesson_count == 58
     assert result.example_family_count >= 100
+    assert result.example_blueprint_count == 145
     assert result.practical_task_count >= 170
     assert raw["training_data_status"] == "not_generated"
     assert raw["model_contract"]["execution_authority"] == "deterministic_tools_only"
