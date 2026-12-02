@@ -479,6 +479,15 @@ def _add_element(
 
 def _inside_polygon(point: tuple[float, float], polygon: Sequence[tuple[float, float]]) -> bool:
     x, y = point
+    # Boundary points count as inside: structural grid nodes often lie on the perimeter.
+    for index, a in enumerate(polygon):
+        b = polygon[(index + 1) % len(polygon)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        cross = (x - a[0]) * dy - (y - a[1]) * dx
+        dot = (x - a[0]) * dx + (y - a[1]) * dy
+        length_sq = dx * dx + dy * dy
+        if abs(cross) <= 1e-7 and -1e-7 <= dot <= length_sq + 1e-7:
+            return True
     inside = False
     j = len(polygon) - 1
     for i in range(len(polygon)):
