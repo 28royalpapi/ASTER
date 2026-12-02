@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_frame2d_builder_scheme_v1.schema.json",
+  "title": "ASTER Frame2D Builder Scheme",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "frame_axis",
+    "grid_line_index",
+    "base_restraints",
+    "column_section",
+    "beam_section",
+    "load_cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "frame_axis": {
+      "enum": [
+        "x",
+        "y"
+      ]
+    },
+    "grid_line_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "base_restraints": {
+      "$ref": "#/$defs/restraints"
+    },
+    "column_section": {
+      "$ref": "#/$defs/section"
+    },
+    "beam_section": {
+      "$ref": "#/$defs/section"
+    },
+    "load_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/loadCase"
+      }
+    },
+    "load_combinations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/combination"
+      }
+    },
+    "node_loads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nodeLoad"
+      }
+    },
+    "member_loads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/memberLoad"
+      }
+    }
+  },
+  "$defs": {
+    "restraints": {
+      "type": "object",
+      "required": [
+        "ux",
+        "uy",
+        "rz"
+      ],
+      "properties": {
+        "ux": {
+          "type": "boolean"
+        },
+        "uy": {
+          "type": "boolean"
+        },
+        "rz": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "elastic_modulus_n_per_mm2",
+        "area_mm2",
+        "inertia_mm4",
+        "property_status",
+        "source_reference"
+      ],
+      "properties": {
+        "section_id": {
+          "type": "string"
+        },
+        "elastic_modulus_n_per_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "inertia_mm4": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "property_status": {
+          "enum": [
+            "verified",
+            "assumed",
+            "illustrative"
+          ]
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "loadCase": {
+      "type": "object",
+      "required": [
+        "load_case_id"
+      ],
+      "properties": {
+        "load_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "combination": {
+      "type": "object",
+      "required": [
+        "combination_id",
+        "factors"
+      ],
+      "properties": {
+        "combination_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "factors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "combination_basis": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodeLoad": {
+      "type": "object",
+      "required": [
+        "grid_index",
+        "level_index",
+        "load_case_id"
+      ],
+      "properties": {
+        "grid_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "level_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "load_case_id": {
+          "type": "string"
+        },
+        "fx_n": {
+          "type": "number"
+        },
+        "fy_n": {
+          "type": "number"
+        },
+        "mz_n_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "memberLoad": {
+      "type": "object",
+      "required": [
+        "member_id",
+        "load_case_id"
+      ],
+      "properties": {
+        "member_id": {
+          "type": "string"
+        },
+        "load_case_id": {
+          "type": "string"
+        },
+        "qx_n_per_mm": {
+          "type": "number"
+        },
+        "qy_n_per_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
