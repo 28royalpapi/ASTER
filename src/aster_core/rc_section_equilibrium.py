@@ -81,11 +81,16 @@ def solve_rc_section_equilibrium(
     max_iterations:int=50,
 )->dict[str,Any]:
     model=load_rc_section_model(raw_model)
-    target={
-        "N_n":float(target_actions.get("N_n")),
-        "Mx_n_mm":float(target_actions.get("Mx_n_mm",0.0)),
-        "My_n_mm":float(target_actions.get("My_n_mm",0.0)),
-    }
+    if not isinstance(target_actions,Mapping):
+        raise RCSectionEquilibriumError("target_actions must be an object")
+    try:
+        target={
+            "N_n":float(target_actions.get("N_n")),
+            "Mx_n_mm":float(target_actions.get("Mx_n_mm",0.0)),
+            "My_n_mm":float(target_actions.get("My_n_mm",0.0)),
+        }
+    except (TypeError,ValueError) as exc:
+        raise RCSectionEquilibriumError("target_actions requires numeric N_n and optional Mx_n_mm/My_n_mm") from exc
     if not all(math.isfinite(value) for value in target.values()):
         raise RCSectionEquilibriumError("Target N/Mx/My actions must be finite")
     if not 0<tolerance<1e-2:
@@ -101,6 +106,8 @@ def solve_rc_section_equilibrium(
     )
     scales=(force_scale,force_scale*model["depth_mm"],force_scale*model["width_mm"])
     initial=initial_strain_state or {}
+    if not isinstance(initial,Mapping):
+        raise RCSectionEquilibriumError("initial_strain_state must be an object")
     z=[
         float(initial.get("epsilon_0",0.0)),
         float(initial.get("curvature_x_per_mm",0.0))*model["depth_mm"],
