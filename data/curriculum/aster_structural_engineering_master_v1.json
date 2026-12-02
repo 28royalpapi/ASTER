@@ -20,7 +20,8 @@
       "iOS",
       "iPadOS",
       "mobile phones",
-      "tablets"
+      "tablets",
+      "phones"
     ],
     "desktop_only": true,
     "offline_required": true
@@ -55,7 +56,8 @@
         "correct tool selection and schema-conformant arguments",
         "manual calculation explanation that matches deterministic results",
         "uncertainty and refusal behaviour",
-        "offline latency, RAM/VRAM use and reliability on Windows, Linux and macOS"
+        "offline latency, RAM/VRAM use and reliability on Windows, Linux and macOS",
+        "floor-plan geometry reconstruction and elevation-to-plan discrepancy detection"
       ],
       "fine_tuning_gate": "Do not begin fine-tuning until the source-grounded corpus, deterministic solvers, independent oracles, leakage-safe project splits and evaluation suite are ready."
     }
