@@ -189,3 +189,21 @@ aster-dxf-model --config examples/dxf_architectural_import.json --output-json bu
 ```
 
 This currently covers LINE/LWPOLYLINE data through ASTER's conservative offline DXF reader. It does not automatically recognise conventional door-swing blocks, arbitrary PDF drawings or every CAD entity.
+
+### Multi-page architectural PDF intake
+
+ASTER now has an offline PDF intake command that enumerates every page, extracts layout text, classifies drawing clues (floor plans, elevations, sections, roof plans, details and structural sheets), records floor/facade/sheet/revision candidates, inspects PDFium text/path/image objects and renders page previews. Pages with little extractable text or large raster image content are explicitly queued for visual review/OCR; unclassified pages are not discarded. A single detected floor plan triggers a storey-confirmation question.
+
+Install the optional PDF dependency set:
+
+```bash
+python -m pip install -e ".[pdf]"
+```
+
+Run:
+
+```bash
+aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/drawing-intake --dpi 150
+```
+
+Outputs include a page-by-page `drawing-intake-manifest.json` and one PNG preview per successfully rendered page. This is not yet automatic PDF-to-BIM geometry recognition: arbitrary wall lines, doors/windows, room boundaries and dimensions must still be interpreted and validated in a later perception/vectorization stage. See `docs/ASTER_PDF_DRAWING_INTAKE.md` and `docs/ASTER_PDF_DEPENDENCY_LICENCE_AUDIT.md`.
