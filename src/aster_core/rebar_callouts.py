@@ -63,7 +63,7 @@ def _legend_rule(legend:Mapping[str,Any],name:str)->tuple[re.Pattern[str],dict[s
         compiled=re.compile(pattern)
     except re.error as exc:
         raise RebarCalloutError(f"Project legend {name}.pattern is invalid: {exc}") from exc
-    required={"count","diameter"} if name=="longitudinal_bars" else {"diameter","spacing"}
+    required={"count","diameter","bar_type"} if name=="longitudinal_bars" else {"diameter","spacing","bar_type"}
     if not required.issubset(set(compiled.groupindex)):
         raise RebarCalloutError(f"{name}.pattern must define named groups {sorted(required)}")
     bar_types=raw_rule.get("bar_types")
