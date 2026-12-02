@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "aster-dxf-one-storey-demo",
+  "project_name": "ASTER DXF Plan Import Demonstrator",
+  "elevation_cross_check_enabled": true,
+  "building": {
+    "storey_confirmation": "single_storey_confirmed",
+    "footprint_polygon_mm": [
+      [
+        0,
+        0
+      ],
+      [
+        4000,
+        0
+      ],
+      [
+        4000,
+        3000
+      ],
+      [
+        0,
+        3000
+      ]
+    ],
+    "storeys": [
+      {
+        "storey_id": "GF",
+        "name": "Ground Floor",
+        "elevation_mm": 0,
+        "height_mm": 3000,
+        "dxf_path": "minimal_architectural_plan.dxf",
+        "file_id": "DXF-GF-01",
+        "wall_layer_rules": [
+          {
+            "layer_name": "A-EXT-FRONT",
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "base_offset_mm": 150,
+            "exterior": true,
+            "facade": "front",
+            "material": "blockwork",
+            "load_bearing_status": "unknown"
+          },
+          {
+            "layer_name": "A-EXT-REAR",
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "base_offset_mm": 150,
+            "exterior": true,
+            "facade": "rear",
+            "material": "blockwork",
+            "load_bearing_status": "unknown"
+          },
+          {
+            "layer_name": "A-EXT-LEFT",
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "base_offset_mm": 150,
+            "exterior": true,
+            "facade": "left",
+            "material": "blockwork",
+            "load_bearing_status": "unknown"
+          },
+          {
+            "layer_name": "A-EXT-RIGHT",
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "base_offset_mm": 150,
+            "exterior": true,
+            "facade": "right",
+            "material": "blockwork",
+            "load_bearing_status": "unknown"
+          }
+        ],
+        "space_layer_rules": [
+          {
+            "layer_name": "A-SPACE-LIVING",
+            "name": "Living room",
+            "room_use": "living_room",
+            "base_offset_mm": 150,
+            "height_mm": 2800
+          }
+        ],
+        "slabs": [
+          {
+            "id": "GF-SLAB",
+            "name": "Ground slab",
+            "polygon_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                4000,
+                0
+              ],
+              [
+                4000,
+                3000
+              ],
+              [
+                0,
+                3000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 0
+          }
+        ],
+        "columns": [],
+        "beams": []
+      }
+    ]
+  },
+  "views": [
+    {
+      "view_id": "GF-PLAN",
+      "view_type": "floor_plan",
+      "title": "Ground floor plan",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "user_confirmed",
+      "source_reference": "minimal_architectural_plan.dxf",
+      "scope_evidence": [
+        {
+          "evidence_id": "DXF-LVL-GF",
+          "kind": "level_marker"
+        }
+      ]
+    },
+    {
+      "view_id": "GF-FRONT-ELEV",
+      "view_type": "elevation",
+      "title": "Ground floor front elevation",
+      "orientation": "front",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "user_confirmed",
+      "source_reference": "elevation-review-record",
+      "scope_evidence": [
+        {
+          "evidence_id": "front-level",
+          "kind": "level_marker"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        }
+      ]
+    },
+    {
+      "view_id": "GF-REAR-ELEV",
+      "view_type": "elevation",
+      "title": "Ground floor rear elevation",
+      "orientation": "rear",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "user_confirmed",
+      "source_reference": "elevation-review-record",
+      "scope_evidence": [
+        {
+          "evidence_id": "rear-level",
+          "kind": "level_marker"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        }
+      ]
+    },
+    {
+      "view_id": "GF-LEFT-ELEV",
+      "view_type": "elevation",
+      "title": "Ground floor left elevation",
+      "orientation": "left",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "user_confirmed",
+      "source_reference": "elevation-review-record",
+      "scope_evidence": [
+        {
+          "evidence_id": "left-level",
+          "kind": "level_marker"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        }
+      ]
+    },
+    {
+      "view_id": "GF-RIGHT-ELEV",
+      "view_type": "elevation",
+      "title": "Ground floor right elevation",
+      "orientation": "right",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "user_confirmed",
+      "source_reference": "elevation-review-record",
+      "scope_evidence": [
+        {
+          "evidence_id": "right-level",
+          "kind": "level_marker"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        }
+      ]
+    }
+  ],
+  "structural_grid": {
+    "x_axes_mm": [
+      0,
+      2000,
+      4000
+    ],
+    "y_axes_mm": [
+      0,
+      1500,
+      3000
+    ],
+    "storey_ids": [
+      "GF"
+    ],
+    "basis": "illustrative grid only; engineer review required"
+  }
+}
