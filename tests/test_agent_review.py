@@ -197,3 +197,40 @@ def test_required_roles_can_be_scoped_but_human_boundary_is_never_removed():
     assert result.status == "ready_for_human_review"
     assert result.human_review_required is True
     assert result.construction_approval_granted is False
+
+
+def test_verified_critical_finding_still_blocks_until_explicitly_resolved():
+    digest = canonical_artifact_sha256(ARTIFACT)
+    packets = full_panel(digest)
+    packets[0]["disposition"] = "issues_found"
+    packets[0]["findings"] = [{
+        "finding_id": "critical-load-path-gap",
+        "status": "verified",
+        "severity": "critical",
+        "summary": "A load path is missing from the model",
+        "evidence_refs": ["model:load-path-audit"],
+    }]
+
+    result = review_engineering_package(ARTIFACT, packets)
+
+    assert result.status == "hold_for_resolution"
+    assert result.unresolved_findings == ("structural_reviewer:critical-load-path-gap",)
+
+
+def test_resolved_critical_finding_still_requires_human_review():
+    digest = canonical_artifact_sha256(ARTIFACT)
+    packets = full_panel(digest)
+    packets[0]["findings"] = [{
+        "finding_id": "critical-load-path-gap",
+        "status": "resolved",
+        "severity": "critical",
+        "summary": "Previously identified load-path gap has been resolved",
+        "evidence_refs": ["model:load-path-audit", "calculation:revised-load-path"],
+        "proposed_action": "Resolution recorded in revised calculation package",
+    }]
+
+    result = review_engineering_package(ARTIFACT, packets)
+
+    assert result.status == "ready_for_human_review"
+    assert result.human_review_required is True
+    assert result.construction_approval_granted is False
