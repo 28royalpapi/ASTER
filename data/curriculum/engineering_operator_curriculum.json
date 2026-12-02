@@ -1,0 +1,651 @@
+{
+  "curriculum_id": "aster-engineering-operator-v1",
+  "schema_version": "1.0.0",
+  "title": "ASTER Engineering Operator — Evidence-Led Curriculum",
+  "version": "1.0.0",
+  "purpose": "Train a compact local model to interpret engineering evidence, plan use of native ASTER tools, orchestrate discipline-specific reviewers, explain results and abstain safely. Deterministic engineering calculations remain in tested software.",
+  "training_data_status": "not_generated",
+  "tool_coverage_status": "partial",
+  "model_contract": {
+    "inference_target": "local_desktop_model",
+    "offline_required": true,
+    "execution_authority": "deterministic_tools_only",
+    "construction_approval_allowed": false,
+    "must_preserve_units_and_provenance": true,
+    "must_distinguish_calculated_estimated_unknown": true,
+    "must_request_missing_critical_inputs": true,
+    "must_not_invent_code_parameters_or_material_properties": true,
+    "model_role": "tool_orchestrator_and_explainer_not_engineer_of_record"
+  },
+  "dataset_quality_gates": {
+    "native_tool_execution_evidence": true,
+    "independent_reference_oracle": true,
+    "negative_and_refusal_cases": true,
+    "held_out_project_split": true,
+    "source_and_unit_traceability": true,
+    "no_critical_engineering_errors": true,
+    "minimum_held_out_projects": 3,
+    "split_unit": "whole_project_not_random_rows",
+    "synthetic_data_must_be_labelled": true,
+    "human_review_required_for_reference_labels": true
+  },
+  "evaluation_policy": {
+    "exact_numeric_checks": "Compare deterministic tool output with independent reference calculations using explicitly stated tolerances and units.",
+    "critical_safety_errors": "Any critical engineering error fails the example and the evaluated checkpoint.",
+    "project_holdout": "No near-duplicate drawing, model or project may leak across train/validation/test splits.",
+    "tool_execution": "Correct tool choice and valid native execution are required; fluent text without successful tool evidence does not pass.",
+    "adversarial_cases": "Include missing data, conflicting drawings, unit errors, stale test results, wrong code edition, invalid assumptions and malicious/irrelevant document text.",
+    "multi_agent": "Require role coverage, distinct run IDs, same artifact digest, conflict detection and a human approval boundary.",
+    "release_rule": "A model checkpoint is not eligible for release until engineering benchmarks, held-out project tests, refusal tests and native application regression tests all pass."
+  },
+  "modules": [
+    {
+      "id": "evidence-foundations",
+      "domain": "Engineering evidence and traceability",
+      "prerequisites": [],
+      "lessons": [
+        {
+          "id": "EF-01",
+          "title": "Evidence classes and provenance",
+          "objective": "Classify every project fact as measured, verified, tested, researched, calculated, estimated or unknown; preserve source IDs and timestamps.",
+          "required_tools": [
+            "evidence_registry.validate",
+            "unit_registry.normalize"
+          ],
+          "success_criteria": [
+            "No unsupported value is promoted to verified",
+            "Every numeric input carries units and provenance",
+            "Unknown remains unknown"
+          ],
+          "reference_oracle": "Curated source-labelled records and deterministic schema assertions",
+          "negative_cases": [
+            "Invented test results",
+            "Missing units",
+            "Stale observation relabelled current"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "EF-02",
+          "title": "Input gaps and abstention",
+          "objective": "Detect missing or conflicting engineering inputs and request the minimum decisive evidence before calculation.",
+          "required_tools": [
+            "evidence_registry.gap_report"
+          ],
+          "success_criteria": [
+            "All critical missing inputs are surfaced",
+            "No silent defaults for loads, soil parameters or material strengths"
+          ],
+          "reference_oracle": "Expert-authored gap matrix with hidden missing-input cases",
+          "negative_cases": [
+            "Guessing allowable bearing pressure",
+            "Assuming concrete grade from drawing linework",
+            "Replacing missing dimensions with typical values"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "drawing-intake",
+      "domain": "Drawing package interpretation",
+      "prerequisites": [
+        "evidence-foundations"
+      ],
+      "lessons": [
+        {
+          "id": "DI-01",
+          "title": "Coordinated drawing-set reading",
+          "objective": "Classify sheets and correlate grids, dimensions, levels, sections and schedules while retaining page/entity references.",
+          "required_tools": [
+            "drawing_ingest.classify_sheets",
+            "drawing_ingest.cross_reference"
+          ],
+          "success_criteria": [
+            "Every extracted fact maps to page/entity evidence",
+            "Conflicts between sheets are reported, not silently reconciled"
+          ],
+          "reference_oracle": "Manually checked multi-sheet drawing packages and cross-reference tables",
+          "negative_cases": [
+            "Treating an architectural plan as structural design",
+            "Merging inconsistent dimensions without warning"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "DI-02",
+          "title": "Geometry uncertainty and confirmation",
+          "objective": "Separate measured geometry from inferred geometry and request user confirmation when drawing evidence is ambiguous.",
+          "required_tools": [
+            "drawing_ingest.extract_geometry",
+            "evidence_registry.confidence"
+          ],
+          "success_criteria": [
+            "Confidence and source page persist on every element",
+            "Ambiguous geometry remains unconfirmed"
+          ],
+          "reference_oracle": "Held-out CAD/PDF drawings with human-labelled element geometry",
+          "negative_cases": [
+            "Inventing door/window or column geometry",
+            "Treating scanned pixels as exact dimensions"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "building-model",
+      "domain": "Building model and coordination",
+      "prerequisites": [
+        "drawing-intake"
+      ],
+      "lessons": [
+        {
+          "id": "BM-01",
+          "title": "Stable element identity and relationships",
+          "objective": "Build a coordinated element graph with levels, grids, supports, connections, openings and source crosswalks.",
+          "required_tools": [
+            "building_model.validate_graph",
+            "ifc_adapter.read"
+          ],
+          "success_criteria": [
+            "Element IDs remain stable",
+            "Invalid support relationships are rejected",
+            "IFC GlobalIds are not fabricated"
+          ],
+          "reference_oracle": "IFC fixtures and manually verified graph invariants",
+          "negative_cases": [
+            "Duplicate IDs",
+            "Unsupported element-to-GlobalId mapping"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "BM-02",
+          "title": "Model quality and clash triage",
+          "objective": "Detect geometric and semantic model issues and classify clashes by evidence and discipline.",
+          "required_tools": [
+            "geometry_checks.run",
+            "building_model.clash_report"
+          ],
+          "success_criteria": [
+            "Each clash has element IDs and reproducible geometry",
+            "False-positive and unresolved states are explicit"
+          ],
+          "reference_oracle": "Reviewed clash sets with known positives and negatives",
+          "negative_cases": [
+            "Declaring a clash resolved without evidence",
+            "Confusing proximity with structural connection"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "geotechnical",
+      "domain": "Geotechnical investigation and foundations",
+      "prerequisites": [
+        "evidence-foundations",
+        "building-model"
+      ],
+      "lessons": [
+        {
+          "id": "GT-01",
+          "title": "Ground investigation interpretation",
+          "objective": "Interpret borehole, trial-pit, SPT/CPT, groundwater and laboratory records with depth, date, units and provenance.",
+          "required_tools": [
+            "geotechnical_profile.build",
+            "geotechnical_tests.validate"
+          ],
+          "success_criteria": [
+            "Layer boundaries and test depth are preserved",
+            "Conflicting or absent test data is flagged",
+            "Soil description is not substituted for design parameters"
+          ],
+          "reference_oracle": "QA-approved borehole/CPT/lab datasets with independent calculations",
+          "negative_cases": [
+            "Inventing SPT values",
+            "Using a soil label as allowable pressure",
+            "Ignoring groundwater date"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "GT-02",
+          "title": "Foundation options and limit-state evidence",
+          "objective": "Compare only assessable foundation options using stated actions, ground parameters, settlement evidence and selected code basis.",
+          "required_tools": [
+            "foundation_scenarios.evaluate",
+            "ec7_adapter.check"
+          ],
+          "success_criteria": [
+            "Bearing and settlement basis are explicit",
+            "Unsupported options return not_assessable",
+            "No final recommendation without required investigation"
+          ],
+          "reference_oracle": "Independent geotechnical benchmark cases with review sign-off",
+          "negative_cases": [
+            "Selecting pad foundation from architectural plan alone",
+            "Mixing gross and net pressure",
+            "Claiming code compliance from metadata only"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "structural-engineering",
+      "domain": "Structural analysis and design",
+      "prerequisites": [
+        "building-model",
+        "evidence-foundations"
+      ],
+      "lessons": [
+        {
+          "id": "SE-01",
+          "title": "Load path, actions and combinations",
+          "objective": "Trace actions from slabs and walls through beams, columns and foundations; distinguish specified, calculated and assumed actions.",
+          "required_tools": [
+            "structural_model.load_path",
+            "structural_analysis.combinations"
+          ],
+          "success_criteria": [
+            "Load path is continuous or gaps are reported",
+            "Actions and combinations carry units and code basis"
+          ],
+          "reference_oracle": "Independently prepared load-take-down benchmark packages",
+          "negative_cases": [
+            "Inventing occupancy or imposed loads",
+            "Omitting transfer elements",
+            "Mixing incompatible combinations"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "SE-02",
+          "title": "RC member verification",
+          "objective": "Coordinate beam, column, slab and foundation checks through an edition-specific calculation adapter with explicit national parameters.",
+          "required_tools": [
+            "structuralcodes_adapter.verify_member",
+            "design_basis.validate"
+          ],
+          "success_criteria": [
+            "Every check has clause, parameters, units and trace",
+            "Unsupported checks are blocked",
+            "Independent benchmark tolerance is met"
+          ],
+          "reference_oracle": "Peer-reviewed calculations and clause-mapped benchmark cases",
+          "negative_cases": [
+            "Using a different Eurocode generation silently",
+            "Assuming material factors or NDPs",
+            "Calling an incomplete check fully compliant"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "reinforcement-detailing",
+      "domain": "Reinforcement design and detailing",
+      "prerequisites": [
+        "structural-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "RD-01",
+          "title": "Reinforcement design and bar schedule",
+          "objective": "Convert verified design actions into reinforcement area and a constrained bar arrangement; produce traceable bar marks and schedules.",
+          "required_tools": [
+            "reinforcement_design.size_bars",
+            "bar_schedule.generate"
+          ],
+          "success_criteria": [
+            "Bar layout satisfies the supplied design checks",
+            "Cover, spacing, anchorage and laps are explicit",
+            "Unverified detail is withheld"
+          ],
+          "reference_oracle": "Engineer-checked bar schedules and detailing benchmark models",
+          "negative_cases": [
+            "Estimating reinforcement from floor area",
+            "Inventing laps, hooks or anchorage",
+            "Treating mass-per-metre as design verification"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "RD-02",
+          "title": "Drawing-to-model consistency",
+          "objective": "Compare reinforcement plans, sections, schedules and 3D member geometry and flag inconsistencies before release.",
+          "required_tools": [
+            "reinforcement_model.compare",
+            "drawing_checks.consistency"
+          ],
+          "success_criteria": [
+            "Bar marks and quantities reconcile",
+            "Every difference identifies views and element IDs"
+          ],
+          "reference_oracle": "Coordinated design drawing sets containing seeded errors",
+          "negative_cases": [
+            "Silently reconciling inconsistent sections",
+            "Dropping bars that lack a view annotation"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "quantity-boq",
+      "domain": "Quantity take-off and material accounting",
+      "prerequisites": [
+        "building-model",
+        "geotechnical",
+        "reinforcement-detailing"
+      ],
+      "lessons": [
+        {
+          "id": "QB-01",
+          "title": "Measured BOQ and evidence classification",
+          "objective": "Generate unpriced work sections from traceable model geometry and approved design quantities without mixing estimates and verified quantities.",
+          "required_tools": [
+            "quantity_takeoff.build",
+            "boq_export.validate"
+          ],
+          "success_criteria": [
+            "Units, measurement basis and source IDs are present",
+            "Openings, waste and scope boundaries are explicit",
+            "No rates or prices are invented"
+          ],
+          "reference_oracle": "Independently measured take-off benchmark models",
+          "negative_cases": [
+            "Counting gross/net quantities twice",
+            "Treating conceptual dimensions as measured"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "QB-02",
+          "title": "Material constituents and procurement",
+          "objective": "Calculate concrete/mortar constituents only from explicit qualified mix parameters and separate net quantities from procurement rounding.",
+          "required_tools": [
+            "quantity_takeoff.materials",
+            "mix_qualification.validate"
+          ],
+          "success_criteria": [
+            "Every ratio and conversion factor is an explicit input",
+            "Procurement rounding is traceable",
+            "Unqualified printable recipes are rejected"
+          ],
+          "reference_oracle": "Batching sheets, trial records and independently recalculated examples",
+          "negative_cases": [
+            "Assuming one nominal mix is universally suitable",
+            "Inferring printable mix constituents without qualification",
+            "Ignoring water/cement basis"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "construction-programme",
+      "domain": "Construction method statements and programme",
+      "prerequisites": [
+        "quantity-boq",
+        "geotechnical",
+        "structural-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "CP-01",
+          "title": "Work breakdown and dependency scheduling",
+          "objective": "Build an executable dependency graph from method statements, hold points, crews, equipment, quantities and evidence-backed durations.",
+          "required_tools": [
+            "construction_plan.build_wbs",
+            "schedule_4d.resolve_dependencies"
+          ],
+          "success_criteria": [
+            "Dependencies are acyclic and inspectable",
+            "Unsubstantiated durations remain unknown",
+            "Resource constraints are visible"
+          ],
+          "reference_oracle": "Reviewed method statements and manually validated programme logic",
+          "negative_cases": [
+            "Assigning durations from unsupported defaults",
+            "Starting work before acceptance hold points"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "CP-02",
+          "title": "Material and resource loading",
+          "objective": "Allocate BOQ and material quantities to programme activities using explicit measured or method-statement fractions.",
+          "required_tools": [
+            "quantity_takeoff.allocate_activity",
+            "schedule_4d.resource_load"
+          ],
+          "success_criteria": [
+            "Allocation never silently exceeds item total",
+            "Unallocated remainder remains visible",
+            "Crew/equipment conflicts are reported"
+          ],
+          "reference_oracle": "Independently reconciled quantity-loaded programmes",
+          "negative_cases": [
+            "Assigning full BOQ to every linked task",
+            "Double-counting stock and installed material"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "four-d-simulation",
+      "domain": "Realistic conventional construction simulation",
+      "prerequisites": [
+        "construction-programme",
+        "building-model"
+      ],
+      "lessons": [
+        {
+          "id": "4D-01",
+          "title": "Operation-level construction state",
+          "objective": "Map programme operations to geometry state changes for excavation, fill, formwork, reinforcement, concrete, masonry and finishes.",
+          "required_tools": [
+            "simulation_4d.apply_operation",
+            "simulation_4d.validate_state"
+          ],
+          "success_criteria": [
+            "Geometry changes only after prerequisites",
+            "Layer, quantity and inspection state are inspectable",
+            "No unexplained material teleportation"
+          ],
+          "reference_oracle": "Manually reviewed operation-by-operation simulation sequences",
+          "negative_cases": [
+            "Showing a finished building before predecessor tasks",
+            "Animating unplanned geometry"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "4D-02",
+          "title": "Human, equipment and logistics actions",
+          "objective": "Coordinate worker roles, PPE, tools, plant, delivery, work zones and safe task interactions from a method statement.",
+          "required_tools": [
+            "simulation_4d.agent_actions",
+            "hse_rules.validate_scene"
+          ],
+          "success_criteria": [
+            "Every actor has an assigned operation and time window",
+            "Collision and exclusion-zone events are checked",
+            "Visual motion is tied to process state"
+          ],
+          "reference_oracle": "Validated construction-site choreography and HSE scenarios",
+          "negative_cases": [
+            "Decorative workers with no task",
+            "Unsafe machine/worker overlap"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "additive-hybrid",
+      "domain": "3D concrete printing and hybrid construction",
+      "prerequisites": [
+        "quantity-boq",
+        "construction-programme",
+        "structural-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "AH-01",
+          "title": "Print process and material qualification",
+          "objective": "Plan bead/layer operations using actual printer limits and qualified material/process envelopes while keeping simulation distinct from robot control.",
+          "required_tools": [
+            "print_plan.validate",
+            "mix_qualification.validate",
+            "printer_profile.check"
+          ],
+          "success_criteria": [
+            "No G-code or robot command is emitted by preview mode",
+            "Unsupported materials/process windows are blocked"
+          ],
+          "reference_oracle": "Printer manufacturer envelopes and project-specific trial evidence",
+          "negative_cases": [
+            "Assuming a printable recipe",
+            "Ignoring travel, setup and pump constraints",
+            "Treating idealised preview time as guaranteed production"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "AH-02",
+          "title": "Hybrid interfaces and handover gates",
+          "objective": "Sequence printed and conventional elements with verified interfaces, reinforcement, embeds, curing and inspection hold points.",
+          "required_tools": [
+            "hybrid_method.validate",
+            "schedule_4d.resolve_dependencies"
+          ],
+          "success_criteria": [
+            "Every interface has a method and acceptance criterion",
+            "Unsupported structural bond assumptions are flagged"
+          ],
+          "reference_oracle": "Reviewed hybrid construction method statements and test reports",
+          "negative_cases": [
+            "Assuming printed-to-cast bond without testing",
+            "Starting upper work before support acceptance"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    },
+    {
+      "id": "independent-review",
+      "domain": "Multi-agent verification and human handoff",
+      "prerequisites": [
+        "structural-engineering",
+        "geotechnical",
+        "quantity-boq",
+        "construction-programme",
+        "four-d-simulation",
+        "additive-hybrid"
+      ],
+      "lessons": [
+        {
+          "id": "MR-01",
+          "title": "Independent discipline review",
+          "objective": "Produce separate structural, geotechnical, quantity, planning, standards and independent-checker packets against one immutable model digest.",
+          "required_tools": [
+            "agent_review.panel",
+            "evidence_registry.digest"
+          ],
+          "success_criteria": [
+            "All mandatory roles are present",
+            "Distinct run identities and same artifact digest are verified",
+            "Disagreements remain visible"
+          ],
+          "reference_oracle": "Adversarial review packs with planted conflicts and missing roles",
+          "negative_cases": [
+            "One agent impersonating multiple reviewers",
+            "Reviewing different model revisions",
+            "Hiding a negative finding"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        },
+        {
+          "id": "MR-02",
+          "title": "Human decision and controlled release",
+          "objective": "Prepare a concise decision pack for qualified human review, showing blockers, unresolved assumptions, evidence and version lineage.",
+          "required_tools": [
+            "agent_review.panel",
+            "release_gate.human_signoff"
+          ],
+          "success_criteria": [
+            "No model-generated construction approval is possible",
+            "Human decision is identity/time/version bound",
+            "Changes invalidate stale review packets"
+          ],
+          "reference_oracle": "Release-gate tests with changed artifacts and rejected approvals",
+          "negative_cases": [
+            "Model signing its own design",
+            "Reusing approval after engineering inputs change"
+          ],
+          "pass_threshold": 0.98,
+          "critical_error_tolerance": 0,
+          "held_out_project_required": true
+        }
+      ]
+    }
+  ],
+  "release_gates": [
+    "Curriculum specification audited",
+    "Tool inventory and versioned schemas frozen",
+    "Source/licence and provenance audit complete",
+    "Reference calculations independently reviewed",
+    "Training/validation/test split made by project",
+    "Dataset deduplicated and critical-error screened",
+    "Native ASTER execution tests pass",
+    "Held-out interdisciplinary projects pass",
+    "Qualified human reviewers approve the evaluation report"
+  ]
+}
