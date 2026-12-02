@@ -155,3 +155,23 @@ aster-audit-curriculum
 ```
 
 The JSON report includes school, module, lesson, example-family, example-blueprint and practical-task counts. The audit checks required scopes, safety contracts, example structure and prerequisite graph. It does not certify training readiness or construction fitness.
+
+
+## Standards-family learning map
+
+The machine-readable catalogue maps the following subject families to learning topics:
+
+- **Eurocode 0 (BS EN 1990):** basis, reliability, limit states, design situations, combinations and partial factors.
+- **Eurocode 1 (BS EN 1991):** permanent/imposed, wind, snow where applicable, thermal, accidental, execution and fire actions.
+- **Eurocode 2 (BS EN 1992):** concrete material rules, durability, analysis, bending, axial resistance, shear, punching, serviceability, detailing and fire.
+- **Eurocode 3 (BS EN 1993):** steel member resistance, section classification, buckling, connections, serviceability and fire.
+- **Eurocode 4 (BS EN 1994):** composite beams/slabs, shear connection and construction stages.
+- **Eurocode 5 (BS EN 1995):** timber material classes, member design, stability, connections and moisture/durability.
+- **Eurocode 6 (BS EN 1996):** masonry units/mortar, compression, shear, slenderness, stability, lintels and execution.
+- **Eurocode 7 (BS EN 1997):** ground models, bearing, settlement, retaining structures, groundwater and excavations; detailed design belongs to the later substructure phase.
+- **Eurocode 8 (BS EN 1998):** seismic hazard, regularity, lateral systems, ductility and seismic detailing where applicable.
+- **Eurocode 9 (BS EN 1999):** aluminium member resistance, stability, connections and serviceability.
+- **Legacy BS families:** BS 8110 (concrete), BS 5950 (steel), BS 5628 (masonry) and BS 5268 (timber) are mapped for historical drawing interpretation and legacy assessments. They are not silently selected as the default for new design.
+- **Supporting material/execution references:** BS EN 206, BS 8500, BS EN 13670, BS EN 10080 and BS EN 1090.
+
+This is a topic map, not a version/status determination. Before applying any provision, ASTER must verify the exact part, edition, amendments, jurisdictional adoption, applicable National Annex/NDPs, project contract requirements and lawful source access. Inclusion in the curriculum does not mean a corresponding calculation engine is implemented.
