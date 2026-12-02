@@ -334,6 +334,12 @@
           "items": {
             "type": "object"
           }
+        },
+        "spaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/space"
+          }
         }
       },
       "additionalProperties": true
@@ -446,6 +452,44 @@
           "exclusiveMinimum": 0
         },
         "roof_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "space": {
+      "type": "object",
+      "required": [
+        "id",
+        "polygon_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "room_use": {
+          "type": "string"
+        },
+        "polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          },
+          "minItems": 3
+        },
+        "base_offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source_reference": {
           "type": "string"
         }
       },
