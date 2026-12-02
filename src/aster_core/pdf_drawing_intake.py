@@ -319,14 +319,26 @@ def inspect_architectural_pdf(
             "PDF page rendering requires pypdfium2 from the optional 'pdf' extra"
         ) from exc
 
+    reader = None
+    pdfium_doc = None
     try:
         reader = PdfReader(str(source), strict=False)
         if reader.is_encrypted:
             raise PdfDrawingIntakeError("Encrypted PDF: unlock it locally before importing; ASTER does not log passwords.")
         pdfium_doc = pdfium.PdfDocument(str(source))
     except PdfDrawingIntakeError:
+        if reader is not None:
+            try:
+                reader.close()
+            except Exception:
+                pass
         raise
     except Exception as exc:
+        if reader is not None:
+            try:
+                reader.close()
+            except Exception:
+                pass
         raise PdfDrawingIntakeError(f"Cannot open PDF: {exc}") from exc
 
     source_hash = sha256_file(source)
@@ -454,7 +466,13 @@ def inspect_architectural_pdf(
             ))
     finally:
         try:
-            pdfium_doc.close()
+            if pdfium_doc is not None:
+                pdfium_doc.close()
+        except Exception:
+            pass
+        try:
+            if reader is not None:
+                reader.close()
         except Exception:
             pass
 
