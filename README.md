@@ -254,3 +254,14 @@ aster-accept-pdf-spaces --project build/architectural-project.json --candidates 
 
 This is candidate geometry, not automatic room naming, occupancy classification or code-load selection.
 
+
+## Deterministic 2D frame analysis (initial structural solver)
+
+ASTER now includes an initial linear-elastic 2D plane-frame stiffness solver. It takes explicit nodes, support restraints, E/A/I member properties, nodal actions, local uniform member loads, load cases and user-supplied linear combinations. It outputs node displacements, support reactions, member local end axial/shear/moment actions, equilibrium residuals and member calculation traces.
+
+```bash
+python -m pip install -e ".[dev]"
+aster-analyse-frame2d --input examples/frame2d_cantilever.json --output build/frame2d-results.json
+```
+
+The solver has closed-form regression fixtures for a cantilever, simply supported beam and axial bar. Its current boundary is linear-elastic, small-displacement Euler-Bernoulli 2D frame analysis. It does **not** implement Eurocode/BS design resistance checks, column/beam/slab reinforcement design, P-Delta, buckling, foundations or 3D frames. It is a numerical analysis foundation, not a construction-approval tool. Input schema: `data/schemas/aster_frame2d_model_v1.schema.json`. Details: `docs/ASTER_FRAME2D_ANALYSIS.md`.
