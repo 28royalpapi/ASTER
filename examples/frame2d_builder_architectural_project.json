@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ASTER-FRAME2D-GRID-DEMO",
+  "project_name": "Synthetic two-storey structural frame builder demonstration",
+  "units": "mm",
+  "building": {
+    "storey_confirmation": "multi_storey_confirmed",
+    "storeys": [
+      {
+        "storey_id": "GF",
+        "name": "Ground floor",
+        "elevation_mm": 0,
+        "height_mm": 3000
+      },
+      {
+        "storey_id": "FF",
+        "name": "First floor",
+        "elevation_mm": 3000,
+        "height_mm": 3000
+      }
+    ]
+  },
+  "structural_grid": {
+    "x_axes_mm": [
+      0,
+      4000,
+      8000
+    ],
+    "y_axes_mm": [
+      0,
+      5000
+    ],
+    "storey_ids": [
+      "GF",
+      "FF"
+    ],
+    "basis": "Synthetic, explicitly declared test grid; not taken from a real architectural drawing."
+  }
+}
