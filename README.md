@@ -144,3 +144,14 @@ See:
 - docs/ENGINEERING_EVIDENCE_POLICY.md
 - docs/RESEARCH_DATA_AND_MODEL_KNOWLEDGE.md
 - docs/OPEN_SOURCE_AUDIT.md
+
+
+## Engineering agent panel and local-model curriculum
+
+ASTER now defines an evidence-gated, six-role engineering review panel and an 11-module / 22-lesson curriculum for a future local engineering operator model. The review panel enforces reviewer coverage, unique run identities, same-artifact hashes, evidence references, conflict detection and an unconditional human-approval boundary. The curriculum is a specification only; its training data has **not** been generated and no model has been fine-tuned.
+
+Audit the curriculum with:
+
+    aster-audit-curriculum
+
+See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAINING.md) for architecture, training gates and current limitations.
