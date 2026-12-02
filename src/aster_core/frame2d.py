@@ -136,14 +136,35 @@ def _solve_linear_system(
     *,
     relative_pivot_tolerance: float = 1e-12,
 ) -> list[float]:
-    """Dense Gaussian elimination with partial pivoting and mechanism detection."""
+    """Solve with diagonal stiffness scaling and partial pivoting.
+
+    Scaling reduces numerical imbalance between translational and rotational
+    degrees of freedom. A zero/non-positive diagonal still signals an
+    unsupported or singular degree of freedom in this linear-elastic model.
+    """
     n = len(rhs)
     if n == 0:
         return []
     if len(matrix) != n or any(len(row) != n for row in matrix):
         raise FrameAnalysisError("Reduced stiffness matrix has inconsistent dimensions")
-    a = [list(row) for row in matrix]
-    b = list(rhs)
+
+    diagonal_scales = []
+    for index in range(n):
+        diagonal = float(matrix[index][index])
+        if not math.isfinite(diagonal) or diagonal <= 0:
+            raise FrameAnalysisError(
+                f"Frame stiffness is singular or unstable at reduced degree of freedom {index}; check supports, releases and connectivity"
+            )
+        diagonal_scales.append(math.sqrt(diagonal))
+
+    a = [
+        [
+            float(matrix[i][j]) / (diagonal_scales[i] * diagonal_scales[j])
+            for j in range(n)
+        ]
+        for i in range(n)
+    ]
+    b = [float(rhs[i]) / diagonal_scales[i] for i in range(n)]
     scale = max((abs(value) for row in a for value in row), default=0.0)
     if not math.isfinite(scale) or scale <= 0:
         raise FrameAnalysisError("Global stiffness matrix is zero or invalid; the frame is a mechanism")
@@ -169,12 +190,18 @@ def _solve_linear_system(
                 a[row][col] -= factor * a[pivot_col][col]
             b[row] -= factor * b[pivot_col]
 
-    solution = [0.0] * n
+    scaled_solution = [0.0] * n
     for row in range(n - 1, -1, -1):
-        residual = b[row] - sum(a[row][col] * solution[col] for col in range(row + 1, n))
-        solution[row] = residual / a[row][row]
-        if not math.isfinite(solution[row]):
+        residual = b[row] - sum(
+            a[row][col] * scaled_solution[col] for col in range(row + 1, n)
+        )
+        scaled_solution[row] = residual / a[row][row]
+        if not math.isfinite(scaled_solution[row]):
             raise FrameAnalysisError("Linear solver produced a non-finite displacement")
+    solution = [
+        scaled_solution[index] / diagonal_scales[index]
+        for index in range(n)
+    ]
     return solution
 
 
@@ -593,16 +620,25 @@ def _solve_case(
     equilibrium = _equilibrium(model, reactions, global_f)
     max_force_residual = max(abs(equilibrium["residual_fx_n"]), abs(equilibrium["residual_fy_n"]))
     max_moment_residual = abs(equilibrium["residual_mz_n_mm"])
-    load_scale = max(1.0, sum(abs(x) for x in global_f))
-    moment_scale = max(1.0, load_scale * max(
-        max(abs(node.x_mm), abs(node.y_mm)) for node in model.nodes
-    ))
+    force_scale = max(
+        1.0,
+        sum(abs(global_f[index * DOF_PER_NODE]) + abs(global_f[index * DOF_PER_NODE + 1]) for index in range(len(model.nodes))),
+    )
+    moment_scale = max(
+        1.0,
+        sum(
+            abs(global_f[index * DOF_PER_NODE + 2])
+            + abs(model.nodes[index].x_mm * global_f[index * DOF_PER_NODE + 1])
+            + abs(model.nodes[index].y_mm * global_f[index * DOF_PER_NODE])
+            for index in range(len(model.nodes))
+        ),
+    )
     equilibrium_check = {
-        "force_residual_ratio": max_force_residual / load_scale,
+        "force_residual_ratio": max_force_residual / force_scale,
         "moment_residual_ratio": max_moment_residual / moment_scale,
         "tolerance": 1e-8,
         "status": "pass" if (
-            max_force_residual / load_scale <= 1e-8
+            max_force_residual / force_scale <= 1e-8
             and max_moment_residual / moment_scale <= 1e-8
         ) else "fail",
     }
