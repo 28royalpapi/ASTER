@@ -18,6 +18,7 @@ aster-mesh-plan = "aster_core.mesh_cli:main"
 aster-build = "aster_core.building_cli:main"
 aster-model = "aster_core.architectural_bim_cli:main"
 aster-dxf-model = "aster_core.architectural_dxf_cli:main"
+aster-pdf-intake = "aster_core.pdf_drawing_intake_cli:main"
 aster-export-4dbim = "aster_core.fourdbim_cli:main"
 aster-export-boq = "aster_core.boq_cli:main"
 aster-audit-curriculum = "aster_core.curriculum_cli:main"
@@ -26,7 +27,8 @@ aster-audit-structural-intelligence = "aster_core.structural_intelligence_cli:ma
 aster-review-package = "aster_core.agent_review_cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
+dev = ["pytest>=8.0", "pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0", "reportlab>=4.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
