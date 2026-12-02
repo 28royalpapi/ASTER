@@ -1710,6 +1710,25 @@
           "worked_examples_status": "not_generated",
           "test_fixture_status": "synthetic_solver_test_fixtures_present_not_training_records",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "rc-section-mesh-convergence",
+          "title": "Fibre-section mesh refinement and convergence",
+          "competency": "Run progressively refined concrete fibre meshes for fixed strain cases and quantify changes in N, Mx and My resultants.",
+          "engineering_reason": "A section response may depend on numerical integration resolution. ASTER must show whether the reported resultants stabilise as the mesh is refined.",
+          "required_inputs": "Rectangular section, source-referenced material curves, reinforcement layout, fixed strain cases, ordered mesh levels and a stated relative tolerance.",
+          "explainable_outputs": "Resultants at each mesh, successive absolute/relative changes, fibre evaluation count, convergence status and limitations.",
+          "critical_failure_modes": [
+            "coarse mesh result presented as mesh-independent without refinement",
+            "fibre evaluation budget exceeded or mesh levels fail to refine",
+            "convergence is misrepresented as proof of material-law correctness or code resistance"
+          ],
+          "assessment_and_oracle": "Use analytical uniform-stress cases and mesh-refinement comparisons for nonlinear/piecewise stress-strain profiles; test convergence and resource caps.",
+          "source_clause_map_status": "numerical integration verification; code resistance parameters remain separately source-mapped",
+          "deterministic_engine_status": "implemented_initial_mesh_refinement_audit_pending_latest_ci_and_validation",
+          "worked_examples_status": "not_generated",
+          "test_fixture_status": "synthetic_mesh_refinement_fixtures_present_not_training_records",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -3096,5 +3115,5 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 151
+  "topic_count": 152
 }
