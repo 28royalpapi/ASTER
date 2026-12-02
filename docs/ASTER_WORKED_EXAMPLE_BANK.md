@@ -95,3 +95,10 @@ Before promotion to a training dataset:
 - Keep model fine-tuning readiness false until all required source, tool-execution and review gates pass.
 
 **Important:** a successful bank audit means the examples are sufficiently structured for review. It does not certify code coverage, model competence, structural safety or construction fitness.
+
+
+## Clause-grounded code and member-design matrix
+
+The separate `data/curriculum/aster_code_topic_assessment_matrix.json` defines **31 concrete engineering assessment topics** for the next source-backed dataset tranche. It breaks broad code-family coverage into actual checks such as slab flexure and SLS, beam flexure/shear/deflection, column axial-plus-moment and stability, punching shear, anchorage/laps, cover/durability/fire, stair slabs, steel buckling/connections, masonry walls/lintels and timber roof members. It also defines load-path, structural BIM reconciliation, structural drawing generation and independent QA cases.
+
+Each topic states a training scenario, required inputs, expected outputs and negative cases. The record contract requires exact lawfully accessible code clause/edition/NA references, a validated deterministic solver and version, an independent oracle, held-out project evidence and qualified reviewer sign-off. Source clauses, solvers and worked examples are not falsely marked as already acquired or implemented. The matrix is a specification for the next verified-data tranche, not proof of code-design capability.
