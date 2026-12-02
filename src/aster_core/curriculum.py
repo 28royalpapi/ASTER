@@ -82,7 +82,7 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     if not isinstance(chat, dict) or chat.get("required") is not True:
         errors.append("A contextual project assistant must be specified")
     elif chat.get("must_not_be_an_isolated_generic_chatbot") is not True:
-        errors.append("The assistant must remain bound to the project workspace")
+        errors.append("Contextual chat must not be an isolated generic chatbot; it must remain bound to the project workspace")
 
     for key in ("project_intake_contract", "design_basis_dialogue",
                 "editable_assumptions", "existing_structural_assessment"):
