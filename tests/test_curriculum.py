@@ -13,6 +13,9 @@ def test_master_curriculum_covers_all_five_schools_and_conventional_building_sco
     assert result.lesson_count == 58
     assert result.example_family_count >= 100
     assert result.example_blueprint_count == 145
+    assert result.eurocode_family_count == 10
+    assert result.legacy_bs_family_count == 4
+    assert result.supporting_standard_count == 5
     assert result.practical_task_count >= 170
     assert raw["training_data_status"] == "not_generated"
     assert raw["model_contract"]["execution_authority"] == "deterministic_tools_only"
@@ -101,3 +104,18 @@ def test_curriculum_requires_contextual_chat_and_dual_model_capability():
 
     assert result.specification_valid is False
     assert any("isolated generic chatbot" in item for item in result.errors)
+
+
+def test_curriculum_requires_all_eurocode_families_and_legacy_bs_status():
+    raw = deepcopy(load_curriculum_registry())
+    raw["standards_catalogue"]["eurocode_families"] = [
+        item for item in raw["standards_catalogue"]["eurocode_families"]
+        if item["id"] != "BS_EN_1992"
+    ]
+    raw["standards_catalogue"]["legacy_bs_families"][0]["new_design_default"] = True
+
+    result = audit_curriculum(raw)
+
+    assert result.specification_valid is False
+    assert any("EN 1990 through EN 1999" in item for item in result.errors)
+    assert any("BS 8110" in item for item in result.errors)
