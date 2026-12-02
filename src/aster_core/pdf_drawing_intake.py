@@ -47,6 +47,12 @@ class PdfPageRecord:
     pdfium_image_object_count: int
     pdfium_other_object_count: int
     dominant_page_content: str
+    vector_geometry_file: str | None
+    vector_extraction_status: str
+    vector_path_object_count: int
+    vector_subpath_count: int
+    vector_segment_count: int
+    vector_vertex_count: int
     extracted_text_sha256: str
     extracted_text_preview: str
     page_type: str
@@ -287,6 +293,10 @@ def inspect_architectural_pdf(
     max_page_pixels: int = 24_000_000,
     min_extractable_characters: int = 24,
     max_page_content_bytes: int = 64_000_000,
+    max_vector_path_objects: int = 20_000,
+    max_vector_segments_per_page: int = 200_000,
+    max_vector_vertices_per_page: int = 1_000_000,
+    bezier_subdivisions: int = 8,
 ) -> PdfDrawingIntakeReport:
     """Inspect every PDF page, extract layout text and render one preview per page.
 
@@ -300,6 +310,10 @@ def inspect_architectural_pdf(
         raise PdfDrawingIntakeError("max_page_pixels is too small for a useful drawing preview")
     if max_page_content_bytes < 1_000_000:
         raise PdfDrawingIntakeError("max_page_content_bytes must be at least 1,000,000 bytes")
+    if max_vector_path_objects < 1 or max_vector_segments_per_page < 1 or max_vector_vertices_per_page < 1:
+        raise PdfDrawingIntakeError("vector extraction caps must all be positive")
+    if not 1 <= bezier_subdivisions <= 32:
+        raise PdfDrawingIntakeError("bezier_subdivisions must be between 1 and 32")
     source = Path(pdf_path).resolve()
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
@@ -401,6 +415,9 @@ def inspect_architectural_pdf(
 
             preview_rel = None
             object_counts = (0, 0, 0, 0, "not_inspected", 0.0)
+            vector_rel = None
+            vector_status = "not_attempted"
+            vector_path_count = vector_subpath_count = vector_segment_count = vector_vertex_count = 0
             if index < render_page_count:
                 render_path = pages_dir / f"page-{page_number:04d}.png"
                 try:
@@ -409,6 +426,28 @@ def inspect_architectural_pdf(
                         object_counts = _inspect_pdfium_objects(pdf_page, pdfium)
                     except Exception as object_exc:
                         review_flags.append(f"pdfium_object_inspection_failed:{type(object_exc).__name__}")
+                    try:
+                        from .pdf_vector_geometry import extract_pdfium_vector_page
+                        vector_path = pages_dir / f"page-{page_number:04d}-vectors.json"
+                        vector_payload = extract_pdfium_vector_page(
+                            pdf_page, pdfium, vector_path, page_number=page_number,
+                            max_path_objects=max_vector_path_objects,
+                            max_total_segments=max_vector_segments_per_page,
+                            max_total_vertices=max_vector_vertices_per_page,
+                            bezier_subdivisions=bezier_subdivisions,
+                        )
+                        vector_status = str(vector_payload["status"])
+                        vector_path_count = int(vector_payload["path_object_count"])
+                        vector_subpath_count = int(vector_payload["subpath_count"])
+                        vector_segment_count = int(vector_payload["segment_count"])
+                        vector_vertex_count = int(vector_payload["vertex_count"])
+                        vector_rel = vector_path.relative_to(target).as_posix()
+                        if vector_payload.get("warnings"):
+                            review_flags.append("vector_extraction_warnings")
+                    except Exception as vector_exc:
+                        vector_status = "failed"
+                        review_flags.append(f"vector_extraction_failed:{type(vector_exc).__name__}")
+                        warnings.append(f"Page {page_number}: vector extraction failed ({type(vector_exc).__name__}: {vector_exc}).")
                     scale = dpi / 72.0
                     render_width_pts, render_height_pts = pdf_page.get_size()
                     render_width_px = int(render_width_pts * scale + 0.5)
@@ -431,8 +470,11 @@ def inspect_architectural_pdf(
                     warnings.append(f"Page {page_number}: preview render failed ({type(exc).__name__}).")
             else:
                 render_status = "backend_page_missing"
+                vector_status = "backend_page_missing"
                 review_flags.append("page_not_rendered_backend_page_missing")
 
+            if vector_status in {"partial_path_object_limit", "partial_segment_limit", "partial_vertex_limit"}:
+                review_flags.append(f"vector_extraction_incomplete:{vector_status}")
             if object_counts[4] == "large_raster_image_candidate" and len(text.strip()) < min_extractable_characters:
                 review_flags.append("raster_dominant_page_ocr_or_visual_review_required")
             records.append(PdfPageRecord(
@@ -449,6 +491,12 @@ def inspect_architectural_pdf(
                 pdfium_image_object_count=object_counts[2],
                 pdfium_other_object_count=object_counts[3],
                 dominant_page_content=object_counts[4],
+                vector_geometry_file=vector_rel,
+                vector_extraction_status=vector_status,
+                vector_path_object_count=vector_path_count,
+                vector_subpath_count=vector_subpath_count,
+                vector_segment_count=vector_segment_count,
+                vector_vertex_count=vector_vertex_count,
                 extracted_text_sha256=text_hash,
                 extracted_text_preview=_safe_preview(text),
                 page_type=classification.page_type,
