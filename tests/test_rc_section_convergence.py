@@ -37,7 +37,8 @@ def test_mesh_levels_must_strictly_refine():
 
 def test_mesh_convergence_enforces_total_fibre_workload_cap():
     raw=_raw()
-    raw["strain_cases"]=[raw["strain_cases"][0]]*1000
+    base=raw["strain_cases"][0]
+    raw["strain_cases"]=[{**base,"case_id":f"CASE-{index:04d}"} for index in range(1000)]
     with pytest.raises(RCSectionConvergenceError,match="limit"):
         audit_rc_section_mesh_convergence(raw,[(100,100),(101,100)])
 
