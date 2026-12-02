@@ -22,6 +22,9 @@ class CurriculumAudit:
     lesson_count: int
     example_family_count: int
     example_blueprint_count: int
+    eurocode_family_count: int
+    legacy_bs_family_count: int
+    supporting_standard_count: int
     practical_task_count: int
     specification_valid: bool
     errors: tuple[str, ...]
@@ -106,6 +109,26 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     if not _nonempty_string_list(design.get("selection_rules"), 5):
         errors.append("Code selection must include jurisdiction, edition and National Annex safeguards")
 
+    standards = raw.get("standards_catalogue")
+    if not isinstance(standards, dict):
+        errors.append("standards_catalogue must be a populated object")
+        standards = {}
+    eurocodes = standards.get("eurocode_families", [])
+    legacy_bs = standards.get("legacy_bs_families", [])
+    supporting = standards.get("supporting_material_and_execution_standards", [])
+    required_eurocodes = {f"BS_EN_{year}" for year in range(1990, 2000)}
+    actual_eurocodes = {item.get("id") for item in eurocodes if isinstance(item, dict)}
+    if not required_eurocodes.issubset(actual_eurocodes):
+        errors.append("Standards catalogue must map Eurocode families EN 1990 through EN 1999")
+    if not any(isinstance(item, dict) and item.get("id") == "BS_8110"
+               and item.get("new_design_default") is False for item in legacy_bs):
+        errors.append("BS 8110 must be identified as legacy, not the default for new design")
+    if len(legacy_bs) < 4 or len(supporting) < 4:
+        errors.append("Legacy BS and supporting material/execution standards need explicit coverage")
+    if any(not isinstance(item, dict) or not item.get("topics")
+           for item in eurocodes + legacy_bs + supporting):
+        errors.append("Every standards family must include its learning topic map")
+
     assumptions = raw.get("editable_assumptions", {})
     workforce = assumptions.get("workforce", {})
     if not _nonempty_string_list(workforce.get("recalculate"), 4):
@@ -178,6 +201,9 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     lesson_count = 0
     example_family_count = 0
     example_blueprint_count = 0
+    eurocode_family_count = len(eurocodes)
+    legacy_bs_family_count = len(legacy_bs)
+    supporting_standard_count = len(supporting)
     practical_task_count = 0
     for module in modules:
         if not isinstance(module, dict):
@@ -298,6 +324,9 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
         lesson_count=lesson_count,
         example_family_count=example_family_count,
         example_blueprint_count=example_blueprint_count,
+        eurocode_family_count=eurocode_family_count,
+        legacy_bs_family_count=legacy_bs_family_count,
+        supporting_standard_count=supporting_standard_count,
         practical_task_count=practical_task_count,
         specification_valid=not errors,
         errors=tuple(errors),
