@@ -12,6 +12,8 @@ This is the document-intake stage, not a complete drawing-understanding model. I
 - Layout-preserving text extraction captures drawing-title clues, likely sheet numbers, revisions, floor names, view types and facade labels.
 - Text/path/image page-object counts are collected through PDFium. Large raster-image candidates and low-text pages are flagged for visual review or OCR.
 - Every render is written as `pages/page-0001.png`, etc., and referenced in the JSON manifest.
+- Vector path candidates are written to `pages/page-0001-vectors.json`. Cubic Bezier segments are flattened with a configurable bounded subdivision count, and object transforms are applied to place points in page coordinates.
+- The manifest records path object count, extracted subpath/segment/vertex totals, extraction status and the sidecar reference for each page.
 - Source PDF SHA-256 and per-page text SHA-256 are recorded.
 - Duplicate sheet-number candidates and duplicate extracted-text pages are reported; they are not silently discarded.
 - One identified floor-plan page produces `storey_confirmation_required` and a question asking whether the supplied plan represents the entire building or only one floor.
@@ -34,6 +36,7 @@ aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/d
 
 Useful outputs:
 - `build/drawing-intake/drawing-intake-manifest.json` — page/sheet/view/floor candidate evidence.
+- `build/drawing-intake/pages/page-0001-vectors.json` — raw PDFium path geometry for page 1, if the selected PDFium binary exposes the required APIs.
 - `build/drawing-intake/pages/page-0001.png` — visual review of the first page.
 
 ## Page and floor interpretation policy
@@ -55,8 +58,16 @@ The same Python intake API is used on Windows, Linux and macOS. The exact wheel 
 1. OCR for image-only/scanned plans.
 2. Automatic orientation inference from north arrows, entrances and facade geometry.
 3. Reliable extraction of all text bounding boxes and dimensions into coordinate-linked architectural entities.
-4. Full vector-path parsing for PDF drawing linework and automatic conversion of wall centrelines, openings, room boundaries and stairs.
+4. Semantic interpretation of vector paths into wall centrelines, wall thicknesses, doors, windows, room boundaries, dimensions, stairs and roof elements.
 5. CAD/BIM round-trip conversion and full IFC serialization.
 6. Automatic structural analysis/design, reinforcement design, foundation sizing or remaining-service-life prediction.
 
 These limitations are deliberate: ASTER must not turn page-title guesses or low-confidence visual detections into structural design inputs.
+
+## PDF vector path extraction
+
+Where the selected pypdfium2/PDFium binary exposes the required raw path API, ASTER writes a page vector sidecar. It enumerates path page objects and reads their move, line and cubic Bezier segments. Three consecutive Bezier points are interpreted as two control points plus an endpoint and flattened with a configurable subdivision count. The object's current transform is applied before points are written in PDF page coordinates.
+
+This is geometry extraction, not architectural recognition. A single path could be a dimension line, hatch, door swing, title-block graphic or wall edge. PDF page coordinates are points (commonly 1/72 inch), not millimetres. The sidecar explicitly records `scale_status=unknown`; an engineering dimension or a trusted drawing scale must be used to calibrate and verify the page before geometry becomes a dimensioned BIM input.
+
+Resource limits bound path-object count, segment count, vertex count and Bezier subdivisions. If the PDFium binary lacks a required raw function, the page still has its raster preview and manifest record, and the sidecar states `unsupported_pdfium_api` rather than pretending vector geometry was extracted. See `data/schemas/aster_pdf_vector_sidecar_v1.schema.json`.
