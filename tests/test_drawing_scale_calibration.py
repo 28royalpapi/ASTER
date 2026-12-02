@@ -55,7 +55,9 @@ def test_two_point_scale_and_independent_controls_calibrate_page_geometry(tmp_pa
     assert result["scale_mm_per_pdf_point"] == 10
     assert result["maximum_control_residual_mm"] == 0
     assert result["paths"][0]["points_model_mm"][2] == [1000, 1000]
-    assert json.loads(output.read_text(encoding="utf-8"))["page_count"] if "page_count" in json.loads(output.read_text(encoding="utf-8")) else True
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    assert saved["source_page_number"] == 1
+    assert saved["known_dimension_mm"] == 1000
 
 
 def test_similarity_transform_handles_rotated_plan_axes(tmp_path):
