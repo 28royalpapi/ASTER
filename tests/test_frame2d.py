@@ -192,3 +192,20 @@ def test_combination_reports_rebuild_member_action_diagrams():
     diagram=combination["member_action_diagrams"]["B1"]
     assert diagram["envelopes"]["M_min_n_mm"]==pytest.approx(-67500000,rel=1e-9)
     assert diagram["stations"][-1]["M_local_n_mm"]==pytest.approx(0,abs=1e-4)
+
+
+
+def test_member_diagram_adds_exact_moment_stationary_point_between_regular_samples():
+    from aster_core.frame2d import _member_action_diagrams
+
+    raw=json.loads(SAMPLE.read_text(encoding="utf-8"))
+    model=_model(raw)
+    diagram=_member_action_diagrams(model,{
+        "B1":{
+            "start":{"n_axial_n":0.0,"v_local_n":15000.0,"m_local_n_mm":0.0},
+            "end":{"n_axial_n":0.0,"v_local_n":0.0,"m_local_n_mm":0.0},
+        }
+    },{"LC1":1.0})["B1"]
+    critical=[x for x in diagram["stations"] if x["station_reason"]=="moment_stationary_point"]
+    assert len(critical)==1
+    assert critical[0]["x_from_start_mm"]==pytest.approx(1500)
