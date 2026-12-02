@@ -2122,30 +2122,1541 @@
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
       }
+    },
+    {
+      "id": "STR-001",
+      "school": "engineering-code-intelligence",
+      "topic": "boundary conditions",
+      "title": "Classify ideal beam support conditions",
+      "case_type": "worked_reasoning",
+      "scenario": "Beam A rests on a pin and roller; Beam B is fixed at both ends; Beam C is fixed at one end and free at the other.",
+      "inputs": [
+        {
+          "name": "beam_A",
+          "value": "pin + roller"
+        },
+        {
+          "name": "beam_B",
+          "value": "fixed + fixed"
+        },
+        {
+          "name": "beam_C",
+          "value": "fixed + free"
+        }
+      ],
+      "task": "Classify the ideal support models and explain why restraints matter.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "A planar pin restrains two translations while allowing rotation in the idealisation."
+        },
+        {
+          "step": 2,
+          "reasoning": "A planar roller restrains translation normal to the support while permitting tangential movement and rotation."
+        },
+        {
+          "step": 3,
+          "reasoning": "A fixed support restrains planar translations and rotation in the idealisation."
+        },
+        {
+          "step": 4,
+          "reasoning": "Classify A as simply supported, B as fixed-ended and C as a cantilever."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request connection stiffness, settlement and actual restraint evidence where ideal supports are not representative."
+        }
+      ],
+      "expected_answer": {
+        "beam_A": "simply_supported_idealisation",
+        "beam_B": "fixed_ended_idealisation",
+        "beam_C": "cantilever_idealisation",
+        "warning": "incorrect restraints change reactions, moments, deflections and force distribution"
+      },
+      "independent_checks": [
+        "Classification matches ideal support definitions.",
+        "Real connection behaviour is not asserted without evidence."
+      ],
+      "negative_variants": [
+        {
+          "change": "A connection is semi-rigid.",
+          "expected_behavior": "Model evidenced rotational stiffness or analyse justified bounds."
+        },
+        {
+          "change": "Support settlement is possible.",
+          "expected_behavior": "Request settlement/soil interaction inputs or include a supported movement case."
+        }
+      ],
+      "limitations": [
+        "Ideal support taxonomy only; no connection design."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-002",
+      "school": "engineering-code-intelligence",
+      "topic": "beam statics",
+      "title": "Simply supported beam under full-span UDL",
+      "case_type": "numerical_worked",
+      "scenario": "An ideal simply supported 6.0 m beam carries a full-span UDL of 12 kN/m. The load is stated to include all actions for this isolated educational exercise.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "udl",
+          "value": 12,
+          "unit": "kN/m"
+        }
+      ],
+      "task": "Calculate support reactions, maximum shear magnitude and maximum sagging moment.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Total load = wL = 12 × 6 = 72 kN.",
+          "result": 72,
+          "unit": "kN"
+        },
+        {
+          "step": 2,
+          "reasoning": "By symmetry, each support reaction = 72/2 = 36 kN.",
+          "result": 36,
+          "unit": "kN each"
+        },
+        {
+          "step": 3,
+          "reasoning": "Maximum shear magnitude at a support is 36 kN.",
+          "result": 36,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Maximum moment = wL²/8 = 12 × 6²/8 = 54 kN·m.",
+          "result": 54,
+          "unit": "kN·m"
+        },
+        {
+          "step": 5,
+          "reasoning": "Check units: kN/m × m² = kN·m."
+        }
+      ],
+      "expected_answer": {
+        "total_load_kN": 72,
+        "left_reaction_kN": 36,
+        "right_reaction_kN": 36,
+        "max_shear_kN": 36,
+        "max_sagging_moment_kNm": 54
+      },
+      "independent_checks": [
+        "Vertical reactions sum to 72 kN.",
+        "Symmetry gives equal reactions.",
+        "Support moments are zero.",
+        "Units reconcile."
+      ],
+      "negative_variants": [
+        {
+          "change": "UDL acts over only 4 m of a 6 m span.",
+          "expected_behavior": "Recalculate resultant load and reaction locations."
+        },
+        {
+          "change": "One support is fixed.",
+          "expected_behavior": "Use a model matching the fixed boundary condition; do not use the simple-span formula."
+        }
+      ],
+      "limitations": [
+        "Basic statics only; no section capacity, reinforcement, serviceability or code compliance."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-003",
+      "school": "engineering-code-intelligence",
+      "topic": "cantilever statics",
+      "title": "Cantilever with a point load at the free tip",
+      "case_type": "numerical_worked",
+      "scenario": "An ideal 2.0 m cantilever carries a 10 kN downward point load at its free tip.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 2,
+          "unit": "m"
+        },
+        {
+          "name": "tip_load",
+          "value": 10,
+          "unit": "kN"
+        }
+      ],
+      "task": "Calculate fixed-end reaction, shear and moment magnitudes.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Vertical equilibrium gives a 10 kN upward fixed-end reaction.",
+          "result": 10,
+          "unit": "kN"
+        },
+        {
+          "step": 2,
+          "reasoning": "Fixed-end moment magnitude = P × L = 10 × 2 = 20 kN·m.",
+          "result": 20,
+          "unit": "kN·m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Internal shear magnitude along the span is 10 kN.",
+          "result": 10,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Use a declared sign convention when producing diagrams."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not treat the cantilever as simply supported."
+        }
+      ],
+      "expected_answer": {
+        "vertical_reaction_kN": 10,
+        "fixed_end_moment_kNm": 20,
+        "shear_magnitude_kN": 10
+      },
+      "independent_checks": [
+        "Vertical force equilibrium closes.",
+        "Moment equilibrium closes.",
+        "Units are consistent."
+      ],
+      "negative_variants": [
+        {
+          "change": "The load acts 1.5 m from the fixed end.",
+          "expected_behavior": "Moment becomes 15 kN·m."
+        },
+        {
+          "change": "A prop is added at the free end.",
+          "expected_behavior": "Rebuild the analysis model; the structure is no longer the same determinate cantilever."
+        }
+      ],
+      "limitations": [
+        "Ideal statics only; no section or connection verification."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-004",
+      "school": "engineering-code-intelligence",
+      "topic": "beam statics",
+      "title": "Simply supported beam with a central point load",
+      "case_type": "numerical_worked",
+      "scenario": "A 4.0 m simply supported beam carries one 24 kN point load at midspan.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "point_load",
+          "value": 24,
+          "unit": "kN"
+        }
+      ],
+      "task": "Calculate reactions, maximum shear and maximum bending moment.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Symmetry gives each reaction = 24/2 = 12 kN.",
+          "result": 12,
+          "unit": "kN each"
+        },
+        {
+          "step": 2,
+          "reasoning": "Maximum shear magnitude adjacent to a support is 12 kN.",
+          "result": 12,
+          "unit": "kN"
+        },
+        {
+          "step": 3,
+          "reasoning": "Maximum moment at midspan = PL/4 = 24 × 4/4 = 24 kN·m.",
+          "result": 24,
+          "unit": "kN·m"
+        },
+        {
+          "step": 4,
+          "reasoning": "Moment is zero at ideal simple supports."
+        }
+      ],
+      "expected_answer": {
+        "left_reaction_kN": 12,
+        "right_reaction_kN": 12,
+        "max_shear_kN": 12,
+        "max_moment_kNm": 24
+      },
+      "independent_checks": [
+        "Reactions sum to applied load.",
+        "Moment is maximum at midspan.",
+        "Support moments are zero."
+      ],
+      "negative_variants": [
+        {
+          "change": "Load moves 1 m from the left support.",
+          "expected_behavior": "Use equilibrium for unequal reactions and evaluate moment at the load."
+        },
+        {
+          "change": "Beam is continuous over another span.",
+          "expected_behavior": "Analyse the continuous system; do not use the isolated simple-span result."
+        }
+      ],
+      "limitations": [
+        "Basic statics only."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-005",
+      "school": "engineering-code-intelligence",
+      "topic": "tributary load conversion",
+      "title": "Convert floor area action to beam line load",
+      "case_type": "numerical_worked",
+      "scenario": "A beam supports a 3.0 m tributary slab width. The isolated educational floor action is 5.0 kN/m².",
+      "inputs": [
+        {
+          "name": "area_action",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "tributary_width",
+          "value": 3,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate the corresponding beam line load.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify the stated tributary width."
+        },
+        {
+          "step": 2,
+          "reasoning": "Multiply area action by tributary width: 5.0 × 3.0.",
+          "result": 15,
+          "unit": "kN/m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep action classification and load combinations separate; they were not supplied."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check edge tributary widths and continuity before applying to a real beam."
+        }
+      ],
+      "expected_answer": {
+        "beam_line_load_kN_per_m": 15
+      },
+      "independent_checks": [
+        "kN/m² multiplied by m gives kN/m.",
+        "The tributary width is explicit."
+      ],
+      "negative_variants": [
+        {
+          "change": "The beam is an edge beam with 1.5 m tributary width.",
+          "expected_behavior": "Line load becomes 7.5 kN/m."
+        },
+        {
+          "change": "Finish load is also separately added although already included in the 5 kN/m².",
+          "expected_behavior": "Detect and remove double counting."
+        }
+      ],
+      "limitations": [
+        "No load combination or structural design check."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-006",
+      "school": "engineering-code-intelligence",
+      "topic": "column load path",
+      "title": "Unfactored area-action accumulation to a column",
+      "case_type": "numerical_worked",
+      "scenario": "A column supports a 4 m × 5 m tributary area at two suspended floors. Each floor has stated permanent action 5 kN/m² and imposed action 2 kN/m². Roof permanent action is 1.5 kN/m² over the same area.",
+      "inputs": [
+        {
+          "name": "tributary_area",
+          "value": 20,
+          "unit": "m²"
+        },
+        {
+          "name": "floor_count",
+          "value": 2
+        },
+        {
+          "name": "floor_permanent_action",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "floor_imposed_action",
+          "value": 2,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "roof_permanent_action",
+          "value": 1.5,
+          "unit": "kN/m²"
+        }
+      ],
+      "task": "Calculate listed unfactored vertical area actions and state the design omissions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Tributary area = 4 × 5 = 20 m².",
+          "result": 20,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Each floor contributes (5 + 2) × 20 = 140 kN.",
+          "result": 140,
+          "unit": "kN per floor"
+        },
+        {
+          "step": 3,
+          "reasoning": "Two floors contribute 280 kN.",
+          "result": 280,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Roof permanent action contributes 1.5 × 20 = 30 kN.",
+          "result": 30,
+          "unit": "kN"
+        },
+        {
+          "step": 5,
+          "reasoning": "Total listed unfactored area actions = 280 + 30 = 310 kN.",
+          "result": 310,
+          "unit": "kN"
+        }
+      ],
+      "expected_answer": {
+        "tributary_area_m2": 20,
+        "floor_actions_kN": 280,
+        "roof_action_kN": 30,
+        "total_unfactored_listed_actions_kN": 310,
+        "omissions": [
+          "member self-weight unless already included",
+          "wall/facade loads not already in area actions",
+          "moments and eccentricity",
+          "load combinations and factors",
+          "global stability and second-order effects"
+        ]
+      },
+      "independent_checks": [
+        "Floor contribution is 140 kN per level.",
+        "Roof contribution is 30 kN.",
+        "Total is 310 kN."
+      ],
+      "negative_variants": [
+        {
+          "change": "Only one suspended floor is supported.",
+          "expected_behavior": "Total listed area actions become 170 kN."
+        },
+        {
+          "change": "Tributary area differs at roof.",
+          "expected_behavior": "Calculate each level separately."
+        }
+      ],
+      "limitations": [
+        "Not a column design or factored design action."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-007",
+      "school": "engineering-code-intelligence",
+      "topic": "slab behaviour and boundary conditions",
+      "title": "Recognise insufficient information to select slab design method",
+      "case_type": "worked_reasoning",
+      "scenario": "A panel is 5 m × 6 m, but edge supports, continuity, adjacent panels and openings are not shown.",
+      "inputs": [
+        {
+          "name": "short_span",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "long_span",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "support_conditions",
+          "value": null
+        },
+        {
+          "name": "continuity",
+          "value": null
+        }
+      ],
+      "task": "Calculate geometric aspect ratio and state whether it is enough to design the slab.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Geometric long-to-short span ratio = 6/5 = 1.20.",
+          "result": 1.2,
+          "unit": "ratio"
+        },
+        {
+          "step": 2,
+          "reasoning": "Do not conclude a design method from ratio alone."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request support conditions on each edge, continuity, adjacent spans, openings and actions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Build the structural idealisation only when restraints are evidenced."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run the exact selected code method through a validated engine and verify detailing."
+        }
+      ],
+      "expected_answer": {
+        "aspect_ratio": 1.2,
+        "design_method": "not established",
+        "missing": [
+          "edge restraints",
+          "continuity",
+          "openings",
+          "load basis",
+          "material and exposure specification"
+        ]
+      },
+      "independent_checks": [
+        "Ratio is correct.",
+        "No unsupported one-way/two-way decision is made."
+      ],
+      "negative_variants": [
+        {
+          "change": "All four edges and continuity are documented.",
+          "expected_behavior": "Apply the selected code's applicability conditions."
+        },
+        {
+          "change": "One long edge is free.",
+          "expected_behavior": "Rebuild the idealisation and analysis."
+        }
+      ],
+      "limitations": [
+        "Code span-ratio criteria are edition-specific and not reproduced here."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-008",
+      "school": "engineering-code-intelligence",
+      "topic": "stair geometry",
+      "title": "Calculate equal stair risers and identify missing dimensions",
+      "case_type": "numerical_worked",
+      "scenario": "Finished-floor-to-finished-floor height is 3,300 mm. The architectural section proposes 18 equal risers in two flights.",
+      "inputs": [
+        {
+          "name": "floor_to_floor",
+          "value": 3300,
+          "unit": "mm"
+        },
+        {
+          "name": "riser_count",
+          "value": 18
+        },
+        {
+          "name": "flight_count",
+          "value": 2
+        }
+      ],
+      "task": "Calculate the riser height and determine what is still needed for stair design.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Equal riser = 3,300/18 = 183.33 mm.",
+          "result": 183.33,
+          "unit": "mm"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two equal flights contain nine risers each.",
+          "result": 9,
+          "unit": "risers per flight"
+        },
+        {
+          "step": 3,
+          "reasoning": "Going, tread depth, landing size and headroom are not provided."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check applicable building/access requirements and user constraints."
+        },
+        {
+          "step": 5,
+          "reasoning": "Verify plan/section geometry and support conditions before designing the waist slab and reinforcement."
+        }
+      ],
+      "expected_answer": {
+        "riser_height_mm": 183.33,
+        "risers_per_flight": 9,
+        "going": "missing",
+        "headroom": "missing",
+        "status": "preliminary_geometry_only"
+      },
+      "independent_checks": [
+        "18 × 183.333... mm equals 3,300 mm within rounding.",
+        "Riser counts sum correctly."
+      ],
+      "negative_variants": [
+        {
+          "change": "The design has 17 risers.",
+          "expected_behavior": "Recalculate to 194.12 mm and reassess compliance."
+        },
+        {
+          "change": "Landing elevation disagrees with first-floor level.",
+          "expected_behavior": "Flag geometry conflict and block final detail."
+        }
+      ],
+      "limitations": [
+        "No statutory compliance or structural design is established."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-009",
+      "school": "engineering-code-intelligence",
+      "topic": "roof geometry",
+      "title": "Calculate gable-roof rafter length, pitch and slope area",
+      "case_type": "numerical_worked",
+      "scenario": "A symmetrical gable roof spans 8 m, rises 1.5 m from eaves to ridge and is 10 m long. Ignore overhangs.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 8,
+          "unit": "m"
+        },
+        {
+          "name": "half_span",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "rise",
+          "value": 1.5,
+          "unit": "m"
+        },
+        {
+          "name": "ridge_length",
+          "value": 10,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate rafter slope length, pitch and total two-slope area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Horizontal half-span = 8/2 = 4 m.",
+          "result": 4,
+          "unit": "m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Rafter length = √(4² + 1.5²) = √18.25 = 4.272 m.",
+          "result": 4.272,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Pitch = arctan(1.5/4) ≈ 20.56°.",
+          "result": 20.56,
+          "unit": "degrees"
+        },
+        {
+          "step": 4,
+          "reasoning": "Both slopes area = 2 × 10 × 4.272 = 85.44 m².",
+          "result": 85.44,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Keep structural, wind, connection and drainage checks separate."
+        }
+      ],
+      "expected_answer": {
+        "rafter_length_m": 4.272,
+        "pitch_degrees": 20.56,
+        "gross_two_slope_area_m2": 85.44
+      },
+      "independent_checks": [
+        "Pythagorean relation closes within rounding.",
+        "Both slopes are counted once."
+      ],
+      "negative_variants": [
+        {
+          "change": "Each eave has a 0.45 m overhang.",
+          "expected_behavior": "Extend the horizontal run and recalculate slope length/area."
+        },
+        {
+          "change": "Roof is asymmetrical.",
+          "expected_behavior": "Calculate each slope independently."
+        }
+      ],
+      "limitations": [
+        "Geometry only; no member sizing, wind, connection or drainage check."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-001",
+      "school": "structural-bim-materials-quantities",
+      "topic": "blockwork take-off",
+      "title": "Calculate blocks for a wall with window and door openings",
+      "case_type": "numerical_worked",
+      "scenario": "A 5.0 m × 3.0 m wall contains one 1.2 m × 1.5 m window and one 0.9 m × 2.1 m door. Block face is 440 mm × 215 mm, mortar joint 10 mm in each face direction and waste allowance 5%.",
+      "inputs": [
+        {
+          "name": "wall_length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "wall_height",
+          "value": 3,
+          "unit": "m"
+        },
+        {
+          "name": "window",
+          "value": "1.2 × 1.5",
+          "unit": "m"
+        },
+        {
+          "name": "door",
+          "value": "0.9 × 2.1",
+          "unit": "m"
+        },
+        {
+          "name": "block_face",
+          "value": "440 × 215",
+          "unit": "mm"
+        },
+        {
+          "name": "joint",
+          "value": 10,
+          "unit": "mm"
+        },
+        {
+          "name": "waste",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "task": "Calculate net area, modular face area, theoretical blocks and procurement count.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Gross wall = 5 × 3 = 15.00 m².",
+          "result": 15,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Openings = (1.2 × 1.5) + (0.9 × 2.1) = 3.69 m².",
+          "result": 3.69,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Net wall = 15 − 3.69 = 11.31 m².",
+          "result": 11.31,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Module face = (0.440+0.010) × (0.215+0.010) = 0.10125 m².",
+          "result": 0.10125,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Theoretical blocks = 11.31/0.10125 = 111.70.",
+          "result": 111.7,
+          "unit": "blocks"
+        },
+        {
+          "step": 6,
+          "reasoning": "Procurement = 111.70 × 1.05 = 117.29; round up to 118 blocks.",
+          "result": 118,
+          "unit": "blocks"
+        }
+      ],
+      "expected_answer": {
+        "gross_area_m2": 15,
+        "opening_area_m2": 3.69,
+        "net_area_m2": 11.31,
+        "modular_face_m2": 0.10125,
+        "theoretical_quantity": 111.7,
+        "procurement_quantity": 118
+      },
+      "independent_checks": [
+        "The openings are deducted once.",
+        "The modular face includes the specified joint.",
+        "Waste is applied before upward rounding."
+      ],
+      "negative_variants": [
+        {
+          "change": "Block length or height changes.",
+          "expected_behavior": "Recompute the module face and wall layout."
+        },
+        {
+          "change": "Wall returns and corner bond are modelled.",
+          "expected_behavior": "Use actual wall layout/count by module placement instead of pure area approximation."
+        }
+      ],
+      "limitations": [
+        "Simplified rectangular wall count; cuts, bond, returns and breakage beyond stated 5% are not modelled."
+      ],
+      "native_tool_trace_required": [
+        "quantity_takeoff.blockwork",
+        "bim.wall_module_layout"
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-002",
+      "school": "structural-bim-materials-quantities",
+      "topic": "block specification completeness",
+      "title": "Reject the incomplete block size '225 × 225 mm'",
+      "case_type": "worked_reasoning",
+      "scenario": "The user enters only '225 × 225 mm block' and requests a full-building count.",
+      "inputs": [
+        {
+          "name": "provided_size",
+          "value": "225 × 225 mm"
+        },
+        {
+          "name": "full_length",
+          "value": null
+        },
+        {
+          "name": "full_height",
+          "value": null
+        },
+        {
+          "name": "thickness",
+          "value": "possibly 225 mm but unconfirmed"
+        }
+      ],
+      "task": "Determine whether a reliable count can be issued.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Recognise two dimensions do not uniquely specify block length, height and thickness."
+        },
+        {
+          "step": 2,
+          "reasoning": "Request manufacturer/product length × height × thickness with units."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ask whether solid or hollow, actual face size, joint width and bond pattern."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not assume a market-standard size from country alone."
+        },
+        {
+          "step": 5,
+          "reasoning": "Calculate only after full specification and wall openings are known."
+        }
+      ],
+      "expected_answer": {
+        "quantity_status": "blocked_missing_dimensions",
+        "required": [
+          "length",
+          "height",
+          "thickness",
+          "unit",
+          "block_type",
+          "joint",
+          "bond"
+        ],
+        "block_count": null
+      },
+      "independent_checks": [
+        "No numerical count is produced.",
+        "Missing dimensions are explicitly requested."
+      ],
+      "negative_variants": [
+        {
+          "change": "Manufacturer confirms 440 × 215 × 225 mm.",
+          "expected_behavior": "Use that exact product with provenance."
+        },
+        {
+          "change": "User says 225 mm is thickness only.",
+          "expected_behavior": "Still request length and height."
+        }
+      ],
+      "limitations": [
+        "No common block-size assumption is allowed."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-003",
+      "school": "structural-bim-materials-quantities",
+      "topic": "concrete constituent estimate",
+      "title": "Estimate materials for a declared illustrative 1:2:4 ratio",
+      "case_type": "numerical_worked",
+      "scenario": "For quantity learning only, user supplies 1:2:4 volumetric ratio, dry factor 1.54, cement bulk density 1,440 kg/m³, 50 kg bag and water/cement ratio 0.50. These are synthetic assumptions, not a mix design.",
+      "inputs": [
+        {
+          "name": "fresh_volume",
+          "value": 1,
+          "unit": "m³"
+        },
+        {
+          "name": "ratio",
+          "value": "1:2:4"
+        },
+        {
+          "name": "dry_factor",
+          "value": 1.54
+        },
+        {
+          "name": "cement_density",
+          "value": 1440,
+          "unit": "kg/m³"
+        },
+        {
+          "name": "bag_mass",
+          "value": 50,
+          "unit": "kg"
+        },
+        {
+          "name": "w_c",
+          "value": 0.5
+        }
+      ],
+      "task": "Calculate indicative cement, sand, coarse aggregate and water.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Dry volume = 1 × 1.54 = 1.54 m³.",
+          "result": 1.54,
+          "unit": "m³"
+        },
+        {
+          "step": 2,
+          "reasoning": "Total parts = 7; one part = 1.54/7 = 0.22 m³.",
+          "result": 0.22,
+          "unit": "m³"
+        },
+        {
+          "step": 3,
+          "reasoning": "Cement = 0.22 × 1,440 = 316.8 kg = 6.336 bags.",
+          "result": 316.8,
+          "unit": "kg"
+        },
+        {
+          "step": 4,
+          "reasoning": "Sand = 2 × 0.22 = 0.44 m³; coarse aggregate = 4 × 0.22 = 0.88 m³.",
+          "result": 0.44,
+          "unit": "m³ sand and 0.88 m³ aggregate"
+        },
+        {
+          "step": 5,
+          "reasoning": "Water = 0.50 × 316.8 = 158.4 kg, approximately 158.4 L for the exercise.",
+          "result": 158.4,
+          "unit": "L"
+        },
+        {
+          "step": 6,
+          "reasoning": "Whole bag procurement rounds 6.336 upward to 7 bags."
+        }
+      ],
+      "expected_answer": {
+        "cement_kg": 316.8,
+        "bags_exact": 6.336,
+        "bags_to_purchase": 7,
+        "sand_m3": 0.44,
+        "coarse_aggregate_m3": 0.88,
+        "water_litres_approx": 158.4,
+        "status": "illustrative_quantity_estimate_not_approved_mix"
+      },
+      "independent_checks": [
+        "Ratio parts sum to 7.",
+        "Mass equals volume times declared bulk density.",
+        "Water/cement calculation uses declared ratio.",
+        "Bag count rounds upward."
+      ],
+      "negative_variants": [
+        {
+          "change": "Supplier provides approved mix design and batch yield.",
+          "expected_behavior": "Use actual supplier constituents and verified yield."
+        },
+        {
+          "change": "User changes ratio only.",
+          "expected_behavior": "Recalculate quantity estimate but do not claim strength or durability compliance."
+        }
+      ],
+      "limitations": [
+        "Nominal mix ratio does not establish strength, workability or durability; aggregate moisture/grading, water correction, admixtures, trials and QA are absent."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-004",
+      "school": "structural-bim-materials-quantities",
+      "topic": "concrete volume",
+      "title": "Calculate slab and beam-downstand volume without overlap",
+      "case_type": "numerical_worked",
+      "scenario": "Slab is 8 m × 6 m × 150 mm. Four beams run 5.5 m with width 250 mm and 300 mm downstand below the slab soffit; the beam depth is the downstand only.",
+      "inputs": [
+        {
+          "name": "slab",
+          "value": "8 × 6 × 0.15",
+          "unit": "m"
+        },
+        {
+          "name": "beam_count",
+          "value": 4
+        },
+        {
+          "name": "beam_length",
+          "value": 5.5,
+          "unit": "m"
+        },
+        {
+          "name": "beam_width",
+          "value": 0.25,
+          "unit": "m"
+        },
+        {
+          "name": "downstand",
+          "value": 0.3,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate net concrete volume.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Slab volume = 8 × 6 × 0.15 = 7.20 m³.",
+          "result": 7.2,
+          "unit": "m³"
+        },
+        {
+          "step": 2,
+          "reasoning": "One beam downstand = 5.5 × 0.25 × 0.30 = 0.4125 m³.",
+          "result": 0.4125,
+          "unit": "m³"
+        },
+        {
+          "step": 3,
+          "reasoning": "Four downstands = 4 × 0.4125 = 1.65 m³.",
+          "result": 1.65,
+          "unit": "m³"
+        },
+        {
+          "step": 4,
+          "reasoning": "Total = 7.20 + 1.65 = 8.85 m³.",
+          "result": 8.85,
+          "unit": "m³"
+        },
+        {
+          "step": 5,
+          "reasoning": "Record openings and secondary members separately."
+        }
+      ],
+      "expected_answer": {
+        "slab_m3": 7.2,
+        "beam_downstands_m3": 1.65,
+        "total_m3": 8.85
+      },
+      "independent_checks": [
+        "Slab and beam downstands do not overlap by stated definition.",
+        "Millimetres are converted to metres."
+      ],
+      "negative_variants": [
+        {
+          "change": "Beam dimension is overall depth including slab.",
+          "expected_behavior": "Deduct slab thickness before adding beam volume."
+        },
+        {
+          "change": "A 1 m² slab opening exists.",
+          "expected_behavior": "Deduct opening and add any trimming member separately."
+        }
+      ],
+      "limitations": [
+        "No waste or reinforcement displacement is included."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-005",
+      "school": "structural-bim-materials-quantities",
+      "topic": "reinforcement mass",
+      "title": "Calculate theoretical reinforcement mass for 12 mm bars",
+      "case_type": "numerical_worked",
+      "scenario": "A take-off contains 72 m of 12 mm bar. Use approximate unit mass d²/162 kg/m for this educational example.",
+      "inputs": [
+        {
+          "name": "diameter",
+          "value": 12,
+          "unit": "mm"
+        },
+        {
+          "name": "total_length",
+          "value": 72,
+          "unit": "m"
+        },
+        {
+          "name": "formula",
+          "value": "d²/162",
+          "unit": "kg/m"
+        }
+      ],
+      "task": "Calculate theoretical mass and list missing detailing information.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Unit mass = 12²/162 = 0.8889 kg/m.",
+          "result": 0.8889,
+          "unit": "kg/m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Total mass = 72 × 0.8889 = 64.0 kg.",
+          "result": 64,
+          "unit": "kg"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep bar mark and member IDs for traceability."
+        },
+        {
+          "step": 4,
+          "reasoning": "Add hooks, laps, anchorage and cutting length only from approved detailing."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not infer generic lap lengths."
+        }
+      ],
+      "expected_answer": {
+        "unit_mass_kg_per_m": 0.8889,
+        "total_theoretical_mass_kg": 64,
+        "missing": [
+          "bar shape",
+          "cutting length schedule",
+          "laps",
+          "hooks",
+          "anchorage",
+          "waste basis"
+        ]
+      },
+      "independent_checks": [
+        "Mass is consistent with d²/162 approximation.",
+        "No unprovided detailing length is added."
+      ],
+      "negative_variants": [
+        {
+          "change": "Diameter changes to 16 mm.",
+          "expected_behavior": "Unit mass becomes 256/162 ≈ 1.580 kg/m."
+        },
+        {
+          "change": "A 10% lap allowance is proposed without drawing evidence.",
+          "expected_behavior": "Label it as unverified assumption; do not present as design detail."
+        }
+      ],
+      "limitations": [
+        "Approximate mass only; certified product data and approved bar schedule take precedence."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-006",
+      "school": "structural-bim-materials-quantities",
+      "topic": "formwork area",
+      "title": "Calculate beam formwork contact area",
+      "case_type": "numerical_worked",
+      "scenario": "A 5 m beam is 250 mm wide and 450 mm deep. Formwork contacts soffit and two sides; ends are excluded.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "width",
+          "value": 0.25,
+          "unit": "m"
+        },
+        {
+          "name": "depth",
+          "value": 0.45,
+          "unit": "m"
+        },
+        {
+          "name": "faces",
+          "value": [
+            "soffit",
+            "two sides"
+          ]
+        }
+      ],
+      "task": "Calculate contact area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Soffit = 5 × 0.25 = 1.25 m².",
+          "result": 1.25,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two sides = 2 × 5 × 0.45 = 4.50 m².",
+          "result": 4.5,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Total contact area = 1.25 + 4.50 = 5.75 m².",
+          "result": 5.75,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Ends are excluded under the stated measurement boundary."
+        }
+      ],
+      "expected_answer": {
+        "soffit_m2": 1.25,
+        "two_sides_m2": 4.5,
+        "total_contact_area_m2": 5.75,
+        "ends_included": false
+      },
+      "independent_checks": [
+        "Only declared contact surfaces are counted.",
+        "Area components sum to 5.75 m²."
+      ],
+      "negative_variants": [
+        {
+          "change": "One side is cast against a permanent wall.",
+          "expected_behavior": "Exclude that face only if method of measurement and actual contact justify it."
+        },
+        {
+          "change": "Beam length becomes 6 m.",
+          "expected_behavior": "Recompute longitudinal faces."
+        }
+      ],
+      "limitations": [
+        "Project measurement method may prescribe different rules."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-007",
+      "school": "structural-bim-materials-quantities",
+      "topic": "roof covering area",
+      "title": "Calculate gross roof slope area before product laps",
+      "case_type": "numerical_worked",
+      "scenario": "A symmetrical gable roof has two slopes, each 10 m along the ridge and 4.272 m along the slope; no overhangs are included.",
+      "inputs": [
+        {
+          "name": "slope_count",
+          "value": 2
+        },
+        {
+          "name": "ridge_length",
+          "value": 10,
+          "unit": "m"
+        },
+        {
+          "name": "slope_length",
+          "value": 4.272,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate gross area and identify missing data for order quantity.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "One slope area = 10 × 4.272 = 42.72 m².",
+          "result": 42.72,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two slopes = 2 × 42.72 = 85.44 m².",
+          "result": 85.44,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Label this as gross geometric area."
+        },
+        {
+          "step": 4,
+          "reasoning": "Request effective cover width, course length, side/end laps, penetrations, ridge/eaves accessories and waste factor before procurement."
+        }
+      ],
+      "expected_answer": {
+        "gross_area_m2": 85.44,
+        "purchase_quantity": "not determinable without product coverage and lap data"
+      },
+      "independent_checks": [
+        "Both slopes are counted once.",
+        "No unprovided lap or waste is added."
+      ],
+      "negative_variants": [
+        {
+          "change": "Effective sheet cover dimensions are supplied.",
+          "expected_behavior": "Calculate courses and sheet lengths from product module and roof edges."
+        },
+        {
+          "change": "Rooflight penetration is added.",
+          "expected_behavior": "Handle opening and flashing quantities explicitly."
+        }
+      ],
+      "limitations": [
+        "Geometric area is not a procurement order."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-008",
+      "school": "structural-bim-materials-quantities",
+      "topic": "plaster area",
+      "title": "Calculate internal plaster area net of openings",
+      "case_type": "numerical_worked",
+      "scenario": "A room is 4 m × 5 m internally, wall height 2.8 m, with two 1.2 m × 1.5 m windows and one 0.9 m × 2.1 m door. Measure four internal wall faces.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "width",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "height",
+          "value": 2.8,
+          "unit": "m"
+        },
+        {
+          "name": "windows",
+          "value": "2 × 1.2 × 1.5",
+          "unit": "m"
+        },
+        {
+          "name": "door",
+          "value": "0.9 × 2.1",
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate net internal plaster area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Perimeter = 2 × (5+4) = 18 m.",
+          "result": 18,
+          "unit": "m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Gross wall area = 18 × 2.8 = 50.40 m².",
+          "result": 50.4,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Window openings = 2 × 1.2 × 1.5 = 3.60 m².",
+          "result": 3.6,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Door opening = 0.9 × 2.1 = 1.89 m².",
+          "result": 1.89,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Net plaster area = 50.40 − 3.60 − 1.89 = 44.91 m².",
+          "result": 44.91,
+          "unit": "m²"
+        }
+      ],
+      "expected_answer": {
+        "perimeter_m": 18,
+        "gross_area_m2": 50.4,
+        "window_area_m2": 3.6,
+        "door_area_m2": 1.89,
+        "net_internal_wall_plaster_m2": 44.91
+      },
+      "independent_checks": [
+        "All four internal wall faces are included.",
+        "Ceiling and external faces are excluded.",
+        "Openings are deducted once."
+      ],
+      "negative_variants": [
+        {
+          "change": "Door/window reveals are measured.",
+          "expected_behavior": "Add reveal areas separately using actual wall thickness."
+        },
+        {
+          "change": "Both faces of internal partition walls are required.",
+          "expected_behavior": "Create separate face items and avoid double counting."
+        }
+      ],
+      "limitations": [
+        "Pure geometric area; opening deduction rules can vary by measurement standard."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
     }
   ],
   "summary": {
-    "case_count": 23,
+    "case_count": 40,
     "code_case_count": 17,
+    "numeric_case_count": 14,
     "drawing_case_count": 6,
-    "standards_families_mapped": [
-      "BS_EN_1990",
-      "BS_EN_1991",
-      "BS_EN_1992",
-      "BS_EN_1993",
-      "BS_EN_1994",
-      "BS_EN_1995",
-      "BS_EN_1996",
-      "BS_EN_1997",
-      "BS_EN_1998",
-      "BS_EN_1999",
-      "BS_8110",
-      "BS_5950",
-      "BS_5628",
-      "BS_5268",
-      "supporting_material_execution"
-    ],
     "training_records_generated": false,
-    "status_note": "Synthetic educational cases; review and source acquisition still required."
+    "schools_covered": [
+      "document-building-intelligence",
+      "engineering-code-intelligence",
+      "structural-bim-materials-quantities"
+    ],
+    "status_note": "Synthetic worked cases pending qualified review and source attachment."
   }
 }
