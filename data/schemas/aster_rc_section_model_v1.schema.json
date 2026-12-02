@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_rc_section_model_v1.schema.json",
+  "title": "ASTER Rectangular RC Section Fibre Response Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "section_id",
+    "units",
+    "section",
+    "concrete",
+    "reinforcement_materials",
+    "reinforcement_bars",
+    "strain_cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "section_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "const": {
+        "length": "mm",
+        "force": "N",
+        "stress": "N/mm2",
+        "area": "mm2",
+        "strain": "dimensionless",
+        "curvature": "1/mm",
+        "moment": "N*mm"
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "shape",
+        "width_mm",
+        "depth_mm"
+      ],
+      "properties": {
+        "shape": {
+          "const": "rectangle"
+        },
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mesh_nx": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 200
+        },
+        "mesh_ny": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "concrete": {
+      "$ref": "#/$defs/material"
+    },
+    "reinforcement_materials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "reinforcement_bars": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/bar"
+      }
+    },
+    "strain_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/strainCase"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "material": {
+      "type": "object",
+      "required": [
+        "material_id",
+        "property_status",
+        "source_reference",
+        "stress_strain_curve"
+      ],
+      "properties": {
+        "material_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "property_status": {
+          "enum": [
+            "verified",
+            "assumed",
+            "illustrative"
+          ]
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stress_strain_curve": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "strain",
+              "stress_n_per_mm2"
+            ],
+            "properties": {
+              "strain": {
+                "type": "number"
+              },
+              "stress_n_per_mm2": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "bar": {
+      "type": "object",
+      "required": [
+        "bar_id",
+        "x_from_left_mm",
+        "y_from_bottom_mm",
+        "area_mm2",
+        "material_id"
+      ],
+      "properties": {
+        "bar_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x_from_left_mm": {
+          "type": "number"
+        },
+        "y_from_bottom_mm": {
+          "type": "number"
+        },
+        "area_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "strainCase": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "epsilon_0"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "epsilon_0": {
+          "type": "number"
+        },
+        "curvature_x_per_mm": {
+          "type": "number"
+        },
+        "curvature_y_per_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
