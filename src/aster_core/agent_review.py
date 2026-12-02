@@ -132,13 +132,17 @@ class AgentReviewPacket:
             raise ValueError("Review packet findings must be a list")
         findings = tuple(ReviewFinding.from_dict(item) for item in raw_findings)
         if disposition == "clear" and any(
-            item.status in {"concern", "not_assessable"} for item in findings
+            item.status in {"concern", "not_assessable"}
+            or (item.severity in {"major", "critical"} and item.status != "resolved")
+            for item in findings
         ):
             raise ValueError(
                 f"Reviewer {values['agent_id']} declared clear while reporting an unresolved finding"
             )
         if disposition == "issues_found" and not any(
-            item.status == "concern" for item in findings
+            item.status == "concern"
+            or (item.severity in {"major", "critical"} and item.status != "resolved")
+            for item in findings
         ):
             raise ValueError(
                 f"Reviewer {values['agent_id']} declared issues_found without a concern finding"
@@ -236,6 +240,7 @@ def review_engineering_package(
         f"{packet.role}:{finding.finding_id}"
         for packet in parsed for finding in packet.findings
         if finding.status == "concern"
+        or (finding.severity in {"major", "critical"} and finding.status != "resolved")
     )
     not_assessable = tuple(
         f"{packet.role}:{finding.finding_id}"
