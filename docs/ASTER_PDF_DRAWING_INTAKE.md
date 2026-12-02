@@ -89,3 +89,25 @@ aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output bui
 ```
 
 Wall candidates are not confirmed wall elements. Dimension lines, door/window outlines, hatching and annotations can generate false positives. The user/reviewer must correlate them with room layout, dimensions, symbols, facade drawings and structural evidence before creating semantic BIM walls. The supplied thickness interval is a search filter, not a code or blockwork specification.
+
+## Current PDF-to-wall-candidate pipeline
+
+The stages are deliberately separated so every transformation has an auditable source and a review gate:
+
+1. PDF intake records every page and renders previews.
+2. PDFium extraction writes vector paths in page coordinates; no scale or element semantics are assumed.
+3. A user/source-verified known dimension maps page points to millimetres; independent control points check the calibration residual.
+4. The wall-boundary detector compares line segments for angular alignment, plausible spacing, overlap and near-constant separation.
+5. Candidate results preserve both source boundary IDs and a proposed centreline/thickness for human review.
+
+Only a candidate with an accepted human decision, confirmed storey, checked openings, room arrangement, scale, source revision and material/specification data should be promoted into the canonical architectural BIM input.
+
+### Calibration command
+
+The calibration JSON contains page_number, dimension_id, source_reference, verified_by_user=true, page_point_a_pt/page_point_b_pt, model_point_a_mm/model_point_b_mm, max_control_residual_mm and one or more independent control_points. A missing control point produces preview-only output; an excessive residual rejects the calibration.
+
+### Wall candidate command
+
+The detector defaults to a 75–450 mm geometric separation search range, a 1.5 degree parallel tolerance and an overlap threshold. Those are configurable screening parameters only. They do not specify blockwork thickness or prove a wall type. The detector limits pair comparisons to avoid unbounded quadratic work on very dense drawings.
+
+All candidate centre lines and estimated thicknesses remain provisional. Window/door outlines, dimensions, furniture, hatch patterns and other graphics may create false positives. It does not identify structural load-bearing status or calculate member sizes.
