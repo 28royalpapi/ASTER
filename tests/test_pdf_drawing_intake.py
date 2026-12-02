@@ -65,6 +65,9 @@ def test_inspects_every_pdf_page_and_renders_preview_images(tmp_path):
     assert report.storey_intake_status == "multi_storey_candidates_found"
     assert all(x.extraction_status == "ok" for x in report.pages)
     assert all(x.render_status == "rendered" for x in report.pages)
+    assert all(x.vector_geometry_file for x in report.pages)
+    assert all((output / x.vector_geometry_file).is_file() for x in report.pages)
+    assert all(x.vector_extraction_status in {"extracted", "no_vector_paths", "no_extractable_paths", "unsupported_pdfium_api"} for x in report.pages)
     assert all(x.pdfium_text_object_count > 0 for x in report.pages)
     assert all(x.pdfium_path_object_count > 0 for x in report.pages)
     assert all(x.content_stream_bytes is None or x.content_stream_bytes >= 0 for x in report.pages)
