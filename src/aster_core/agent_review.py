@@ -102,6 +102,7 @@ class AgentReviewPacket:
     role: str
     model_id: str
     artifact_sha256: str
+    reviewed_evidence_refs: tuple[str, ...]
     disposition: str
     findings: tuple[ReviewFinding, ...]
 
@@ -121,6 +122,11 @@ class AgentReviewPacket:
         disposition = str(raw.get("disposition", "")).strip()
         if disposition not in DISPOSITIONS:
             raise ValueError(f"Unsupported reviewer disposition: {disposition}")
+        evidence_refs = raw.get("reviewed_evidence_refs", [])
+        if not isinstance(evidence_refs, list) or not evidence_refs or not all(
+            isinstance(value, str) and value.strip() for value in evidence_refs
+        ):
+            raise ValueError(f"Reviewer {values['agent_id']} requires reviewed_evidence_refs")
         raw_findings = raw.get("findings", [])
         if not isinstance(raw_findings, list):
             raise ValueError("Review packet findings must be a list")
@@ -145,6 +151,7 @@ class AgentReviewPacket:
             )
         return cls(
             **values,
+            reviewed_evidence_refs=tuple(dict.fromkeys(evidence_refs)),
             disposition=disposition,
             findings=findings,
         )
