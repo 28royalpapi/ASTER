@@ -1,6 +1,7 @@
+import json
 import pytest
 
-from aster_core.frame2d import analyze_frame2d, load_frame_model
+from aster_core.frame2d import analyze_frame2d, analyze_frame2d_file, load_frame_model
 from aster_core.frame2d_builder import (
     FrameBuilderError,
     build_frame2d_from_architectural_grid,
@@ -128,3 +129,15 @@ def test_builder_rejects_duplicate_nodal_load_records():
     scheme["node_loads"].append({"grid_index":1,"level_index":2,"load_case_id":"G","fx_n":100})
     with pytest.raises(FrameBuilderError,match="duplicate nodal load record"):
         build_frame2d_from_architectural_grid(_project(),scheme)
+
+
+
+def test_builder_wrapper_can_be_passed_directly_to_frame2d_cli_engine(tmp_path):
+    built=build_frame2d_from_architectural_grid(_project(),_scheme())
+    source=tmp_path/"frame.json"
+    output=tmp_path/"results.json"
+    source.write_text(json.dumps(built),encoding="utf-8")
+    report=analyze_frame2d_file(source,output)
+    assert report["frame_builder_status"]=="frame2d_analysis_model_generated"
+    assert report["input_summary"]["member_count"]==10
+    assert output.is_file()
