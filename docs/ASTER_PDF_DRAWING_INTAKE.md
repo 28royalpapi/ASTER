@@ -146,3 +146,20 @@ aster-accept-pdf-walls --project build/architectural-project.json --candidates b
 
 The output is a new canonical architectural BIM project JSON. It retains the original project and adds only accepted walls, reports rejected and pending candidate IDs, and preserves a source reference to the PDF page and vector candidate. It is still an architectural model: load-bearing status remains unknown and structural design checks have not been run.
 
+
+
+## Room and space boundary candidates
+
+The same calibrated vector sidecar can be screened for closed polygon loops that fall within a configurable floor-area/perimeter range. ASTER calculates candidate polygon area, perimeter and bounding box and rejects open paths, self-intersecting polygons, tiny symbols and exceptionally large loops. These are only room-boundary candidates: title blocks, shafts, furniture, hatches and detail outlines can also be closed polygons.
+
+A candidate must be explicitly accepted with a room-use label and storey. The accepted polygon becomes an `IfcSpace` in the semantic BIM model, where ASTER calculates the room floor area, perimeter and volume from the confirmed boundary and height.
+
+Commands:
+
+```bash
+aster-pdf-space-candidates --calibrated build/page-1-calibrated.json --output build/page-1-space-candidates.json
+aster-accept-pdf-spaces --project build/architectural-project.json --candidates build/page-1-space-candidates.json --decisions project/space-decisions.json --output build/architectural-project-with-spaces.json
+```
+
+Decision records must include candidate_id, decision=accept, confirmed_by_user=true, storey_id, space_id, room_use and height_mm. Rejected and unreviewed candidates are retained in the report. Do not infer occupancy category, imposed floor load, fire compartment or structural diaphragm action from a room name alone.
+
