@@ -71,3 +71,21 @@ Where the selected pypdfium2/PDFium binary exposes the required raw path API, AS
 This is geometry extraction, not architectural recognition. A single path could be a dimension line, hatch, door swing, title-block graphic or wall edge. PDF page coordinates are points (commonly 1/72 inch), not millimetres. The sidecar explicitly records `scale_status=unknown`; an engineering dimension or a trusted drawing scale must be used to calibrate and verify the page before geometry becomes a dimensioned BIM input.
 
 Resource limits bound path-object count, segment count, vertex count and Bezier subdivisions. If the PDFium binary lacks a required raw function, the page still has its raster preview and manifest record, and the sidecar states `unsupported_pdfium_api` rather than pretending vector geometry was extracted. See `data/schemas/aster_pdf_vector_sidecar_v1.schema.json`.
+
+## Verified scale calibration and wall-boundary candidates
+
+Raw vector paths cannot be used as dimensions: they are expressed in PDF page points. The separate `aster-calibrate-pdf-vectors` command requires a user/source-verified known dimension and two corresponding page/model point pairs. It creates a uniform scale + rotation + translation mapping to millimetres.
+
+The calibration may include additional independent control points. ASTER calculates the residual in millimetres for each control. With no controls, output is preview-only (`calibrated_pending_independent_check`) and blocked from candidate generation. If any control residual exceeds the configured tolerance, the calibration is rejected.
+
+After a successful independent control-point check, `aster-pdf-wall-candidates` compares calibrated vector line segments and finds possible parallel wall-boundary pairs within a configurable thickness range and overlap criteria. It reports candidate centreline, estimated separation, overlap ratio and source segment IDs. A CPU comparison cap bounds the quadratic pair search.
+
+Example command sequence:
+
+```bash
+aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/drawing-intake
+aster-calibrate-pdf-vectors --sidecar build/drawing-intake/pages/page-0001-vectors.json --calibration project/calibration-page-1.json --output build/page-1-calibrated.json
+aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output build/page-1-wall-candidates.json
+```
+
+Wall candidates are not confirmed wall elements. Dimension lines, door/window outlines, hatching and annotations can generate false positives. The user/reviewer must correlate them with room layout, dimensions, symbols, facade drawings and structural evidence before creating semantic BIM walls. The supplied thickness interval is a search filter, not a code or blockwork specification.
