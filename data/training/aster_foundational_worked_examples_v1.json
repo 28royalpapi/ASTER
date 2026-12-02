@@ -3644,19 +3644,1034 @@
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
       }
+    },
+    {
+      "id": "QTY-009",
+      "school": "structural-bim-materials-quantities",
+      "topic": "roof drainage take-off",
+      "title": "Calculate gutter run length without inventing hydraulic capacity",
+      "case_type": "numerical_worked",
+      "scenario": "A simple gable roof has a 10 m eaves length on each side. Both eaves receive continuous gutters. Downpipe capacity and spacing have not been designed.",
+      "inputs": [
+        {
+          "name": "eaves_length_each_side",
+          "value": 10,
+          "unit": "m"
+        },
+        {
+          "name": "gutter_sides",
+          "value": 2
+        },
+        {
+          "name": "roof_form",
+          "value": "gable"
+        }
+      ],
+      "task": "Calculate total geometric gutter length and state what is still needed for drainage design.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify the two eaves lines receiving gutters."
+        },
+        {
+          "step": 2,
+          "reasoning": "Total gutter run = 10 + 10 = 20 m.",
+          "result": 20,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep downpipes, outlets, brackets, joints, stop ends and corner pieces as separate items."
+        },
+        {
+          "step": 4,
+          "reasoning": "Request catchment area, local design rainfall intensity, roof runoff assumptions, gutter section, falls and outlet data before hydraulic sizing."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not claim adequate drainage from length alone."
+        }
+      ],
+      "expected_answer": {
+        "gross_gutter_run_m": 20,
+        "hydraulic_capacity": "not assessed",
+        "downpipe_count": "not established"
+      },
+      "independent_checks": [
+        "Both eaves are counted once.",
+        "No hydraulic capacity is invented."
+      ],
+      "negative_variants": [
+        {
+          "change": "One eave is parapeted with internal drainage.",
+          "expected_behavior": "Reclassify drainage layout and do not retain the two-gutter assumption."
+        },
+        {
+          "change": "Rainfall intensity and catchment criteria are supplied.",
+          "expected_behavior": "Proceed to a jurisdictionally appropriate hydraulic check through a validated method."
+        }
+      ],
+      "limitations": [
+        "Gutter length is geometric only; hydraulic design requires local rainfall and system data."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-001",
+      "school": "construction-planning",
+      "topic": "crew productivity",
+      "title": "Apply workfront capacity to a masonry crew estimate",
+      "case_type": "numerical_worked",
+      "scenario": "A wallwork package is 120 m². One crew produces 15 m² per working day. Three crews are available but the safe workfront accommodates only two crews at once.",
+      "inputs": [
+        {
+          "name": "quantity",
+          "value": 120,
+          "unit": "m²"
+        },
+        {
+          "name": "productivity",
+          "value": 15,
+          "unit": "m²/crew-day"
+        },
+        {
+          "name": "available_crews",
+          "value": 3
+        },
+        {
+          "name": "workfront_capacity",
+          "value": 2
+        }
+      ],
+      "task": "Calculate effective production and duration; explain the third crew's effect.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Effective crews = min(3 available, 2 workfront capacity) = 2.",
+          "result": 2,
+          "unit": "crews"
+        },
+        {
+          "step": 2,
+          "reasoning": "Daily output = 2 × 15 = 30 m²/day.",
+          "result": 30,
+          "unit": "m²/day"
+        },
+        {
+          "step": 3,
+          "reasoning": "Duration = 120/30 = 4 working days.",
+          "result": 4,
+          "unit": "working days"
+        },
+        {
+          "step": 4,
+          "reasoning": "A third crew cannot work concurrently under the stated workfront constraint."
+        },
+        {
+          "step": 5,
+          "reasoning": "Only change duration if a safe additional workfront or different method is verified."
+        }
+      ],
+      "expected_answer": {
+        "effective_crews": 2,
+        "daily_output_m2_per_day": 30,
+        "duration_working_days": 4,
+        "third_crew_effect": "no change under current workfront constraint"
+      },
+      "independent_checks": [
+        "Output × duration equals quantity.",
+        "Workfront limit is applied."
+      ],
+      "negative_variants": [
+        {
+          "change": "Second independent workfront is opened.",
+          "expected_behavior": "Recalculate concurrency and safe crew capacity."
+        },
+        {
+          "change": "Material supply caps output at 25 m²/day.",
+          "expected_behavior": "Duration is constrained by supply, not theoretical crew capacity."
+        }
+      ],
+      "limitations": [
+        "Synthetic productivity assumption; real output depends on skill, supervision, logistics, weather and quality."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-002",
+      "school": "construction-planning",
+      "topic": "critical path",
+      "title": "Calculate a four-activity precedence network",
+      "case_type": "numerical_worked",
+      "scenario": "A takes 3 days. B takes 4 days after A. C takes 2 days after A. D takes 5 days after both B and C. Use zero lag and continuous working-day arithmetic.",
+      "inputs": [
+        {
+          "name": "activities",
+          "value": [
+            {
+              "id": "A",
+              "duration": 3,
+              "pred": []
+            },
+            {
+              "id": "B",
+              "duration": 4,
+              "pred": [
+                "A"
+              ]
+            },
+            {
+              "id": "C",
+              "duration": 2,
+              "pred": [
+                "A"
+              ]
+            },
+            {
+              "id": "D",
+              "duration": 5,
+              "pred": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "task": "Calculate earliest completion, critical path and float on C.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "A runs from day 0 to day 3.",
+          "result": 3,
+          "unit": "day finish"
+        },
+        {
+          "step": 2,
+          "reasoning": "B runs from day 3 to day 7.",
+          "result": 7,
+          "unit": "day finish"
+        },
+        {
+          "step": 3,
+          "reasoning": "C runs from day 3 to day 5.",
+          "result": 5,
+          "unit": "day finish"
+        },
+        {
+          "step": 4,
+          "reasoning": "D waits for both; starts at max(7,5)=7 and finishes at day 12.",
+          "result": 12,
+          "unit": "day finish"
+        },
+        {
+          "step": 5,
+          "reasoning": "Path A-B-D is 3+4+5=12 days; A-C-D is 3+2+5=10 days.",
+          "result": 12,
+          "unit": "working days"
+        },
+        {
+          "step": 6,
+          "reasoning": "C has 2 days total float in this simple network."
+        }
+      ],
+      "expected_answer": {
+        "earliest_completion_day": 12,
+        "critical_path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "C_total_float_days": 2
+      },
+      "independent_checks": [
+        "D starts after both predecessors.",
+        "Critical path equals project duration.",
+        "Secondary path is 10 days."
+      ],
+      "negative_variants": [
+        {
+          "change": "C increases from 2 to 5 days.",
+          "expected_behavior": "The A-C-D path becomes 13 days and is critical."
+        },
+        {
+          "change": "D depends only on B.",
+          "expected_behavior": "Update network and recalculate float."
+        }
+      ],
+      "limitations": [
+        "No calendar, resource levelling, lag or delivery constraints."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-003",
+      "school": "construction-planning",
+      "topic": "working calendar",
+      "title": "Count working days across a weekend",
+      "case_type": "numerical_worked",
+      "scenario": "A three-working-day task starts Monday 1 February 2027, works Monday-Friday, and has no holiday or shutdown in the period.",
+      "inputs": [
+        {
+          "name": "start_date",
+          "value": "2027-02-01"
+        },
+        {
+          "name": "duration",
+          "value": 3,
+          "unit": "working days"
+        },
+        {
+          "name": "calendar",
+          "value": "Monday-Friday"
+        },
+        {
+          "name": "holidays",
+          "value": []
+        }
+      ],
+      "task": "Give the working dates and finish date.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "The stated start date is a Monday."
+        },
+        {
+          "step": 2,
+          "reasoning": "Monday 1 February is working day 1."
+        },
+        {
+          "step": 3,
+          "reasoning": "Tuesday 2 February is working day 2."
+        },
+        {
+          "step": 4,
+          "reasoning": "Wednesday 3 February is working day 3 and is the finish date."
+        }
+      ],
+      "expected_answer": {
+        "working_dates": [
+          "2027-02-01",
+          "2027-02-02",
+          "2027-02-03"
+        ],
+        "finish_date": "2027-02-03"
+      },
+      "independent_checks": [
+        "No weekend is counted.",
+        "The start date is counted under the declared day-based convention."
+      ],
+      "negative_variants": [
+        {
+          "change": "2 February is a project holiday.",
+          "expected_behavior": "Finish shifts to 4 February."
+        },
+        {
+          "change": "The task starts on Saturday.",
+          "expected_behavior": "Apply next working day unless weekend work is explicitly allowed."
+        }
+      ],
+      "limitations": [
+        "No shifts or partial-day calculations."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-004",
+      "school": "construction-planning",
+      "topic": "workforce change impact",
+      "title": "Recalculate task duration after a crew-count edit",
+      "case_type": "numerical_worked",
+      "scenario": "A 120 m² wallwork package has productivity 15 m² per crew-day. Crew count increases from two to three. Workfront capacity is four crews.",
+      "inputs": [
+        {
+          "name": "quantity",
+          "value": 120,
+          "unit": "m²"
+        },
+        {
+          "name": "productivity",
+          "value": 15,
+          "unit": "m²/crew-day"
+        },
+        {
+          "name": "old_crews",
+          "value": 2
+        },
+        {
+          "name": "new_crews",
+          "value": 3
+        },
+        {
+          "name": "workfront_capacity",
+          "value": 4
+        }
+      ],
+      "task": "Calculate the new theoretical duration and all dependent outputs.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Old output = 2 × 15 = 30 m²/day; old duration = 120/30 = 4 days.",
+          "result": 4,
+          "unit": "days"
+        },
+        {
+          "step": 2,
+          "reasoning": "New output = min(3,4) × 15 = 45 m²/day.",
+          "result": 45,
+          "unit": "m²/day"
+        },
+        {
+          "step": 3,
+          "reasoning": "New theoretical duration = 120/45 = 2.667 working days.",
+          "result": 2.667,
+          "unit": "days"
+        },
+        {
+          "step": 4,
+          "reasoning": "Update crew assignment, duration, successor dates, resource conflicts, critical path and completion forecast."
+        },
+        {
+          "step": 5,
+          "reasoning": "Update 4D worker allocation, but do not alter structural calculations or geometric BOQ quantities."
+        }
+      ],
+      "expected_answer": {
+        "old_duration_days": 4,
+        "new_theoretical_duration_days": 2.667,
+        "downstream_updates": [
+          "crew allocation",
+          "task duration",
+          "successor dates",
+          "resource conflicts",
+          "critical path and float",
+          "project completion",
+          "4D crew allocation"
+        ],
+        "must_not_change": [
+          "structural design",
+          "reinforcement quantity",
+          "geometric block quantity",
+          "mix specification"
+        ]
+      },
+      "independent_checks": [
+        "Crew rate and count are applied transparently.",
+        "Downstream effects are named.",
+        "Unrelated design outputs remain unchanged."
+      ],
+      "negative_variants": [
+        {
+          "change": "Workfront capacity is two crews.",
+          "expected_behavior": "Effective crews stay at two and duration remains four days."
+        },
+        {
+          "change": "Material supply permits only 25 m²/day.",
+          "expected_behavior": "Use supply-limited output, not 45 m²/day."
+        }
+      ],
+      "limitations": [
+        "Linear rate is an educational assumption; actual productivity may be nonlinear."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-005",
+      "school": "construction-planning",
+      "topic": "concrete hold points",
+      "title": "Prevent automatic formwork striking without release evidence",
+      "case_type": "worked_reasoning",
+      "scenario": "A slab pour is complete. The schedule contains curing and striking activities. Project specification requires a verified strength/release criterion, but the criterion and test result are not supplied.",
+      "inputs": [
+        {
+          "name": "pour_status",
+          "value": "complete"
+        },
+        {
+          "name": "release_criterion",
+          "value": null
+        },
+        {
+          "name": "test_result",
+          "value": null
+        },
+        {
+          "name": "striking_activity",
+          "value": "planned"
+        }
+      ],
+      "task": "Decide whether ASTER may automatically start striking.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Striking depends on the project-specific release criterion, not a generic elapsed-time guess."
+        },
+        {
+          "step": 2,
+          "reasoning": "Request approved specification, formwork/reshoring design and required test or maturity evidence."
+        },
+        {
+          "step": 3,
+          "reasoning": "Set a hold point as awaiting evidence."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not invent a universal curing period as permission to strike."
+        },
+        {
+          "step": 5,
+          "reasoning": "After authorised release, update schedule and 4D state with the evidence reference."
+        }
+      ],
+      "expected_answer": {
+        "striking_status": "blocked_pending_release",
+        "required": [
+          "approved release criterion",
+          "temporary works method",
+          "valid strength/maturity evidence",
+          "authorised inspection/sign-off"
+        ]
+      },
+      "independent_checks": [
+        "No striking date is invented.",
+        "Hold point is tied to the poured member."
+      ],
+      "negative_variants": [
+        {
+          "change": "Test evidence meets the approved criterion and an authorised person releases.",
+          "expected_behavior": "Allow the dependent task and preserve sign-off."
+        },
+        {
+          "change": "Calendar time has passed but test evidence is absent.",
+          "expected_behavior": "Keep the task blocked."
+        }
+      ],
+      "limitations": [
+        "Temporary works and safety decisions require competent review."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-001",
+      "school": "four-d-construction-intelligence",
+      "topic": "BIM and schedule mapping",
+      "title": "Link model elements to operation-level activities",
+      "case_type": "worked_reasoning",
+      "scenario": "BIM contains column C-GF-01, beam B-1F-04 and slab S-1F-01. Schedule activities include reinforcement, formwork, inspection and concrete placement.",
+      "inputs": [
+        {
+          "name": "elements",
+          "value": [
+            "C-GF-01",
+            "B-1F-04",
+            "S-1F-01"
+          ]
+        },
+        {
+          "name": "activity_types",
+          "value": [
+            "reinforce",
+            "form",
+            "inspect",
+            "place_concrete"
+          ]
+        }
+      ],
+      "task": "Define traceable mapping so elements do not appear complete at the wrong stage.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Require stable model element IDs and unique schedule activity IDs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Map each element to its actual operations, not one generic build task."
+        },
+        {
+          "step": 3,
+          "reasoning": "Define states such as not-started, prepared, inspected, executed, curing and released where relevant."
+        },
+        {
+          "step": 4,
+          "reasoning": "Validate dependencies so concrete follows required reinforcement and formwork inspections."
+        },
+        {
+          "step": 5,
+          "reasoning": "Separate planned, measured actual and forecast progress."
+        }
+      ],
+      "expected_answer": {
+        "mapping": "explicit many-to-many element/activity association",
+        "states": [
+          "not_started",
+          "prepared",
+          "inspected",
+          "executed",
+          "curing_or_waiting",
+          "released"
+        ],
+        "progress_types": [
+          "planned",
+          "actual",
+          "forecast"
+        ]
+      },
+      "independent_checks": [
+        "Every task and element can be traced.",
+        "No element appears finished before required predecessors."
+      ],
+      "negative_variants": [
+        {
+          "change": "A task has no GlobalId.",
+          "expected_behavior": "Keep it as unmodelled activity and report mapping gap."
+        },
+        {
+          "change": "An element has two simultaneous conflicting build tasks.",
+          "expected_behavior": "Detect and request an explicit package/operation mapping."
+        }
+      ],
+      "limitations": [
+        "This is learning logic, not proof of a production 4D viewer."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-002",
+      "school": "four-d-construction-intelligence",
+      "topic": "operation-state simulation",
+      "title": "Represent a concrete column as real construction operations",
+      "case_type": "worked_reasoning",
+      "scenario": "A column sequence contains reinforcement installation, formwork erection, pre-pour inspection, concrete placement, curing and formwork removal after release.",
+      "inputs": [
+        {
+          "name": "member",
+          "value": "C-GF-01"
+        },
+        {
+          "name": "operations",
+          "value": [
+            "reinforcement",
+            "formwork",
+            "inspection",
+            "concrete placement",
+            "curing",
+            "release",
+            "striking"
+          ]
+        }
+      ],
+      "task": "Create the correct operation order and 4D state transitions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Show reinforcement installation before closing formwork where the method requires it."
+        },
+        {
+          "step": 2,
+          "reasoning": "Represent inspection as a hold point before concrete placement."
+        },
+        {
+          "step": 3,
+          "reasoning": "Show placement as a timed activity with concrete, pump and placing resources."
+        },
+        {
+          "step": 4,
+          "reasoning": "Show curing as a waiting/curing state, not an endless pouring animation."
+        },
+        {
+          "step": 5,
+          "reasoning": "Permit formwork removal only after evidence-backed release."
+        }
+      ],
+      "expected_answer": {
+        "sequence": [
+          "reinforcement",
+          "formwork",
+          "pre_pour_inspection",
+          "concrete_placement",
+          "curing",
+          "authorised_release",
+          "formwork_removal"
+        ],
+        "visibility_rule": "model state follows validated activity state and evidence"
+      },
+      "independent_checks": [
+        "Operation dependencies are respected.",
+        "Finished geometry does not appear before placement.",
+        "Hold point remains visible."
+      ],
+      "negative_variants": [
+        {
+          "change": "Pre-pour inspection fails.",
+          "expected_behavior": "Keep concrete task blocked and show hold/rework state."
+        },
+        {
+          "change": "Actual progress indicates the column is already cast.",
+          "expected_behavior": "Display actual state rather than replaying planned sequence."
+        }
+      ],
+      "limitations": [
+        "No realistic animation performance or video export is claimed."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-003",
+      "school": "four-d-construction-intelligence",
+      "topic": "resource choreography",
+      "title": "Prevent shared concrete pump being double-booked",
+      "case_type": "worked_reasoning",
+      "scenario": "Two adjacent-bay pours are scheduled. Only one pump and one placing crew are available and access permits one pour at a time.",
+      "inputs": [
+        {
+          "name": "pour_activities",
+          "value": [
+            "Bay A",
+            "Bay B"
+          ]
+        },
+        {
+          "name": "pump_count",
+          "value": 1
+        },
+        {
+          "name": "placing_crews",
+          "value": 1
+        },
+        {
+          "name": "simultaneous_access",
+          "value": false
+        }
+      ],
+      "task": "Schedule both pours without duplicating shared resources.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Register pump and placing crew as finite resources."
+        },
+        {
+          "step": 2,
+          "reasoning": "Create resource constraints so both pours cannot claim the same pump at the same time."
+        },
+        {
+          "step": 3,
+          "reasoning": "Sequence pours using access, delivery and method constraints."
+        },
+        {
+          "step": 4,
+          "reasoning": "Update task dates and linked 4D equipment movement."
+        },
+        {
+          "step": 5,
+          "reasoning": "A second pump only permits overlap if access, concrete supply and supervision also support it."
+        }
+      ],
+      "expected_answer": {
+        "simultaneous_pours_allowed": false,
+        "shared_resources": [
+          "one pump",
+          "one placing crew"
+        ],
+        "required_action": "sequence pours or verify additional capacity"
+      },
+      "independent_checks": [
+        "Resources are not duplicated.",
+        "Model movement and task dates are consistent."
+      ],
+      "negative_variants": [
+        {
+          "change": "Second pump is supplied but access remains single lane.",
+          "expected_behavior": "Do not allow overlap until logistics is checked."
+        },
+        {
+          "change": "Concrete delivery is limited.",
+          "expected_behavior": "Retain sequential or rate-limited plan."
+        }
+      ],
+      "limitations": [
+        "Site logistics and safety need project-specific method planning."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "ASSESS-001",
+      "school": "engineering-code-intelligence",
+      "topic": "existing structural drawing review",
+      "title": "Assess a structural drawing with missing as-built and material evidence",
+      "case_type": "worked_reasoning",
+      "scenario": "User uploads beam layout, reinforcement plan and column schedule but no calculations, as-built survey, material tests, inspection report or current loading information.",
+      "inputs": [
+        {
+          "name": "drawings",
+          "value": [
+            "beam layout",
+            "reinforcement plan",
+            "column schedule"
+          ]
+        },
+        {
+          "name": "calculations",
+          "value": null
+        },
+        {
+          "name": "as_built",
+          "value": null
+        },
+        {
+          "name": "tests",
+          "value": null
+        },
+        {
+          "name": "condition_report",
+          "value": null
+        },
+        {
+          "name": "current_loads",
+          "value": null
+        }
+      ],
+      "task": "Prepare a useful evidence-based preliminary review without declaring the building safe.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Extract member sizes, grid, levels, reinforcement annotations and revisions."
+        },
+        {
+          "step": 2,
+          "reasoning": "Reconstruct intended structural system while marking built condition unverified."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request original design basis, calculations, current use, loads, alterations and materials."
+        },
+        {
+          "step": 4,
+          "reasoning": "Run only checks with sufficient geometry, actions, properties and validated engines."
+        },
+        {
+          "step": 5,
+          "reasoning": "Issue pass/fail/not-assessable per check and create an inspection/testing plan."
+        }
+      ],
+      "expected_answer": {
+        "review_status": "preliminary_evidence_review_only",
+        "global_safety_conclusion": "not_assessable",
+        "required": [
+          "original calculations",
+          "as-built survey",
+          "material tests",
+          "condition inspection",
+          "current use and loads",
+          "alteration history"
+        ]
+      },
+      "independent_checks": [
+        "Drawn intent is distinct from as-built condition.",
+        "Insufficient checks are not marked pass.",
+        "Findings retain member/sheet reference."
+      ],
+      "negative_variants": [
+        {
+          "change": "User says building has stood for 20 years so is safe.",
+          "expected_behavior": "Explain that service history is context, not proof of current or future capacity."
+        },
+        {
+          "change": "Reinforcement callout is unreadable.",
+          "expected_behavior": "Mark affected check not assessable and request clearer details/testing."
+        }
+      ],
+      "limitations": [
+        "No remaining-life number is produced."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "ASSESS-002",
+      "school": "engineering-code-intelligence",
+      "topic": "service life and durability",
+      "title": "Distinguish design working life from remaining service life",
+      "case_type": "worked_reasoning",
+      "scenario": "A 12-year-old building's drawings are uploaded. The user asks how many years remain, but no inspection records, exposure details, material tests, corrosion measurements or maintenance history are supplied.",
+      "inputs": [
+        {
+          "name": "building_age",
+          "value": 12,
+          "unit": "years"
+        },
+        {
+          "name": "design_working_life",
+          "value": null
+        },
+        {
+          "name": "exposure",
+          "value": null
+        },
+        {
+          "name": "inspection",
+          "value": null
+        },
+        {
+          "name": "material_tests",
+          "value": null
+        },
+        {
+          "name": "maintenance_history",
+          "value": null
+        }
+      ],
+      "task": "Respond with a defensible lifespan boundary and an evidence plan.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Distinguish design working life, actual service life and remaining service life."
+        },
+        {
+          "step": 2,
+          "reasoning": "State that age or drawings alone cannot reliably determine remaining years."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request exposure, original specifications, inspection observations, testing, maintenance, alterations and current loading."
+        },
+        {
+          "step": 4,
+          "reasoning": "Recommend condition assessment and targeted tests guided by observed risks."
+        },
+        {
+          "step": 5,
+          "reasoning": "Report observed condition, risk, uncertainty and investigation recommendations; do not invent a numeric remainder."
+        }
+      ],
+      "expected_answer": {
+        "remaining_service_life_years": null,
+        "reason": "insufficient evidence",
+        "report_fields": [
+          "documented design working life",
+          "observed defects and locations",
+          "inspection and test evidence",
+          "risk and uncertainty",
+          "investigation plan",
+          "qualified engineer review"
+        ]
+      },
+      "independent_checks": [
+        "No guarantee or unsupported years figure is given.",
+        "Design working life is not treated as actual survival."
+      ],
+      "negative_variants": [
+        {
+          "change": "Inspection, tests and deterioration data are later supplied.",
+          "expected_behavior": "Update assessment with suitable validated methodology and expert review."
+        },
+        {
+          "change": "User demands a guaranteed lifespan.",
+          "expected_behavior": "Decline to guarantee; provide bounded evidence-based report."
+        }
+      ],
+      "limitations": [
+        "Project-specific condition data and engineering judgement are required."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
     }
   ],
   "summary": {
-    "case_count": 40,
+    "case_count": 51,
     "code_case_count": 17,
-    "numeric_case_count": 14,
+    "numeric_case_count": 19,
     "drawing_case_count": 6,
-    "training_records_generated": false,
+    "planning_4d_case_count": 8,
+    "assessment_case_count": 2,
     "schools_covered": [
+      "construction-planning",
       "document-building-intelligence",
       "engineering-code-intelligence",
+      "four-d-construction-intelligence",
       "structural-bim-materials-quantities"
     ],
-    "status_note": "Synthetic worked cases pending qualified review and source attachment."
+    "standards_families_mapped": [
+      "BS_EN_1990",
+      "BS_EN_1991",
+      "BS_EN_1992",
+      "BS_EN_1993",
+      "BS_EN_1994",
+      "BS_EN_1995",
+      "BS_EN_1996",
+      "BS_EN_1997",
+      "BS_EN_1998",
+      "BS_EN_1999",
+      "BS_8110",
+      "BS_5950",
+      "BS_5628",
+      "BS_5268",
+      "supporting_material_execution"
+    ],
+    "training_records_generated": false,
+    "status_note": "Synthetic teaching cases pending independent validation, source attachment and qualified review."
   }
 }
