@@ -34,6 +34,7 @@ def test_parallel_wall_boundary_pair_returns_reviewable_centreline_candidate():
     assert result["candidate_count"]==1
     candidate=result["candidates"][0]
     assert candidate["estimated_separation_mm"]==225
+    assert candidate["separation_variation_mm"]==0
     assert candidate["overlap_length_mm"]==4000
     assert candidate["centreline_start_mm"]==(0.0,112.5)
     assert candidate["centreline_end_mm"]==(4000.0,112.5)
@@ -80,3 +81,18 @@ def test_pair_comparison_limit_returns_explicit_partial_status():
 def test_thickness_range_must_be_explicitly_valid():
     with pytest.raises(VectorLineworkError,match="positive and increasing"):
         detect_wall_boundary_pairs(_calibrated([]),min_wall_thickness_mm=450,max_wall_thickness_mm=75)
+
+
+
+def test_converging_parallelish_lines_are_not_constant_thickness_walls():
+    calibrated=_calibrated([
+        _path("A",[[0,0],[4000,0]]),
+        _path("B",[[0,225],[4000,400]]),
+    ])
+    result=detect_wall_boundary_pairs(
+        calibrated,
+        parallel_tolerance_degrees=4.0,
+        min_wall_thickness_mm=100,
+        max_wall_thickness_mm=450,
+    )
+    assert result["candidate_count"]==0
