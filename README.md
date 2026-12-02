@@ -265,3 +265,17 @@ aster-analyse-frame2d --input examples/frame2d_cantilever.json --output build/fr
 ```
 
 The solver has closed-form regression fixtures for a cantilever, simply supported beam and axial bar. Its current boundary is linear-elastic, small-displacement Euler-Bernoulli 2D frame analysis. It does **not** implement Eurocode/BS design resistance checks, column/beam/slab reinforcement design, P-Delta, buckling, foundations or 3D frames. It is a numerical analysis foundation, not a construction-approval tool. Input schema: `data/schemas/aster_frame2d_model_v1.schema.json`. Details: `docs/ASTER_FRAME2D_ANALYSIS.md`.
+
+## Deterministic structural analysis
+
+ASTER includes an initial linear-elastic 2D plane-frame direct-stiffness solver. It assembles a unit-explicit model from nodes, restraints, member E/A/I properties, nodal actions and member-local constant distributed loads; solves displacements; recovers support reactions/member end forces; checks global equilibrium; and records the actual E/A/I/L stiffness substitutions.
+
+Build a 2D analysis elevation from a confirmed architectural grid using explicit section properties and explicit loads:
+
+```bash
+aster-build-frame2d --project examples/frame2d_builder_architectural_project.json --scheme examples/frame2d_builder_scheme.json --output build/frame2d-from-grid.json
+aster-analyse-frame2d --input build/frame2d-from-grid.json --output build/frame2d-from-grid-results.json
+aster-report-frame2d --input build/frame2d-from-grid-results.json --output build/frame2d-calculation-book.md
+```
+
+The solver's current scope is small-displacement, linear-elastic Euler-Bernoulli 2D frame analysis. It does not perform BS/Eurocode member resistance checks, reinforcement design, P-Delta/buckling analysis, foundation design or full 3D building analysis. A successful solve is analysis-only, not construction approval. See `docs/ASTER_FRAME2D_ANALYSIS.md`.
