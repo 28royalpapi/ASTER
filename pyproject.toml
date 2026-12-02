@@ -13,6 +13,7 @@ authors = [{ name = "ASTER contributors" }]
 dependencies = []
 
 [project.scripts]
+aster-generate-facades = "aster_core.architectural_elevations_cli:main"
 aster-analyse-building-frames = "aster_core.building_frame_set_cli:main"
 aster-parse-rebar-callouts = "aster_core.rebar_callouts_cli:main"
 aster-audit-rc-section-mesh = "aster_core.rc_section_convergence_cli:main"
