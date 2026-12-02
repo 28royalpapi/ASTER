@@ -154,4 +154,10 @@ Audit the curriculum with:
 
     aster-audit-curriculum
 
+Evaluate reviewer packets against an unchanged project artifact with:
+
+    aster-review-package --artifact project-package.json --packets review-packets.json --output review-report.json
+
+The review command returns a hold unless all required discipline packets cover the same artifact revision and satisfy the evidence and finding rules. A ready result is only readiness for human review, never construction approval.
+
 See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAINING.md) for architecture, training gates and current limitations.
