@@ -241,3 +241,16 @@ aster-accept-pdf-walls --project build/architectural-project.json --candidates b
 
 Only accepted candidates are added; rejected and unreviewed candidates are preserved in the decision report. Door/window opening records are validated and then checked against the host wall by the BIM generator.
 
+
+
+### Room/space boundary extraction and promotion
+
+Closed, scale-calibrated vector loops can be screened for possible room outlines. ASTER calculates area/perimeter and keeps ambiguous loops as candidates until the user confirms the storey and room use. Accepted loops become semantic `IfcSpace` objects in the architectural BIM model.
+
+```bash
+aster-pdf-space-candidates --calibrated build/page-1-calibrated.json --output build/page-1-space-candidates.json
+aster-accept-pdf-spaces --project build/architectural-project.json --candidates build/page-1-space-candidates.json --decisions project/space-decisions.json --output build/architectural-project-with-spaces.json
+```
+
+This is candidate geometry, not automatic room naming, occupancy classification or code-load selection.
+
