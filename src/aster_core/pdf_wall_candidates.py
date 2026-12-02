@@ -6,6 +6,7 @@ window/door symbols, furniture, hatching and annotations can look similar.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from dataclasses import asdict, dataclass
@@ -24,6 +25,8 @@ class LineSegment:
     start_mm: tuple[float, float]
     end_mm: tuple[float, float]
     length_mm: float
+    path_closed: bool
+    path_segment_count: int
 
 
 @dataclass(frozen=True)
@@ -76,7 +79,7 @@ def _build_segments(paths: Any, min_length_mm: float) -> list[LineSegment]:
             length = math.hypot(b[0] - a[0], b[1] - a[1])
             if length < min_length_mm or length <= 1e-8:
                 continue
-            result.append(LineSegment(path_id, index, a, b, length))
+            result.append(LineSegment(path_id, index, a, b, length, bool(path.get("closed", False)), len(parsed) - 1))
     return result
 
 
@@ -146,8 +149,9 @@ def _pair_segments(
         f"{first.path_id}:{first.segment_index}",
         f"{second.path_id}:{second.segment_index}",
     )))
+    stable_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
     return WallBoundaryPairCandidate(
-        candidate_id=f"WALL-PAIR-{abs(hash(identity)):016x}",
+        candidate_id=f"WALL-PAIR-{stable_id}",
         boundary_a=boundary_a,
         boundary_b=boundary_b,
         centreline_start_mm=(round(start[0], 4), round(start[1], 4)),
@@ -173,6 +177,7 @@ def detect_wall_boundary_pairs(
     min_overlap_ratio: float = 0.60,
     parallel_tolerance_degrees: float = 1.5,
     min_segment_length_mm: float = 300.0,
+    max_pair_comparisons: int = 5_000_000,
 ) -> dict[str, Any]:
     status = calibrated_geometry.get("status")
     if status != "calibrated_validated_by_control_points":
@@ -190,13 +195,27 @@ def detect_wall_boundary_pairs(
         raise VectorLineworkError("parallel_tolerance_degrees must be between 0 and 15")
     if min_segment_length_mm <= 0:
         raise VectorLineworkError("min_segment_length_mm must be positive")
+    if max_pair_comparisons < 1:
+        raise VectorLineworkError("max_pair_comparisons must be positive")
 
     segments = _build_segments(calibrated_geometry.get("paths", []), min_segment_length_mm)
     candidates: list[WallBoundaryPairCandidate] = []
+    pair_comparisons = 0
+    truncated = False
     for first_index, first in enumerate(segments):
         for second in segments[first_index + 1:]:
             if first.path_id == second.path_id:
-                continue
+                index_gap = abs(first.segment_index - second.segment_index)
+                adjacent = index_gap == 1 or (
+                    first.path_closed and second.path_closed
+                    and index_gap == first.path_segment_count - 1
+                )
+                if adjacent:
+                    continue
+            pair_comparisons += 1
+            if pair_comparisons > max_pair_comparisons:
+                truncated = True
+                break
             candidate = _pair_segments(
                 first, second,
                 parallel_tolerance_degrees=parallel_tolerance_degrees,
@@ -207,6 +226,8 @@ def detect_wall_boundary_pairs(
             )
             if candidate is not None:
                 candidates.append(candidate)
+        if truncated:
+            break
 
     candidates.sort(
         key=lambda item: (
@@ -217,7 +238,9 @@ def detect_wall_boundary_pairs(
     )
     return {
         "schema_version": "1.0.0",
-        "status": "candidate_detection_complete",
+        "status": "candidate_detection_partial_pair_limit" if truncated else "candidate_detection_complete",
+        "pair_comparisons": pair_comparisons,
+        "pair_comparison_limit": max_pair_comparisons,
         "source_page_number": calibrated_geometry.get("source_page_number"),
         "source_sidecar": calibrated_geometry.get("source_sidecar"),
         "calibration_status": calibrated_geometry.get("status"),
