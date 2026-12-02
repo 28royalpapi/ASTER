@@ -445,6 +445,11 @@ def _assemble(
             "s": s,
             "f_local": f_local,
         })
+        axial_stiffness = member.elastic_modulus_n_per_mm2 * member.area_mm2 / length
+        bending_12_ei_l3 = 12 * member.elastic_modulus_n_per_mm2 * member.inertia_mm4 / (length ** 3)
+        bending_6_ei_l2 = 6 * member.elastic_modulus_n_per_mm2 * member.inertia_mm4 / (length ** 2)
+        bending_4_ei_l = 4 * member.elastic_modulus_n_per_mm2 * member.inertia_mm4 / length
+        bending_2_ei_l = 2 * member.elastic_modulus_n_per_mm2 * member.inertia_mm4 / length
         member_calculations.append({
             "member_id": member.member_id,
             "start_node": member.start_node,
@@ -455,6 +460,13 @@ def _assemble(
             "elastic_modulus_n_per_mm2": member.elastic_modulus_n_per_mm2,
             "area_mm2": member.area_mm2,
             "inertia_mm4": member.inertia_mm4,
+            "stiffness_term_substitutions": {
+                "EA_over_L_n_per_mm": round(axial_stiffness, 10),
+                "12EI_over_L3_n_per_mm": round(bending_12_ei_l3, 10),
+                "6EI_over_L2_n": round(bending_6_ei_l2, 10),
+                "4EI_over_L_n_mm": round(bending_4_ei_l, 8),
+                "2EI_over_L_n_mm": round(bending_2_ei_l, 8),
+            },
             "equations": {
                 "axial_stiffness": "EA/L",
                 "local_transverse_stiffness_terms": [
