@@ -166,3 +166,16 @@ See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAIN
 ## Structural engineering intelligence (active workstream)
 
 ASTER's structural engineering curriculum, drawing-evidence graph contract, local-model evaluation policy and solver candidate audit are documented in [`docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md`](docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md). The machine-readable curriculum contains 148 topics across 13 domains and a **target**, not generated data, of 350,000 quality-controlled records. Audit it with `aster-audit-structural-intelligence`. ASTER targets Windows, Linux and macOS desktop only; mobile devices are excluded. 4D video/animation is parked while the structural intelligence core is developed.
+
+## Architectural drawing geometry to multi-storey BIM (structural-first workstream)
+
+ASTER now has a first executable semantic architectural BIM reconstruction core. It accepts an evidence-reviewed, millimetre-based architectural project model with explicit storeys, floor-plan geometry, wall thicknesses, hosted door/window openings, slabs, roof panels, elevations and optional structural grid axes. It creates semantic building elements and exports a binary glTF 2.0 (GLB) scene with stable element IDs and properties in node extras. Elevation observations can be checked against floor-plan-derived opening dimensions and storey levels. An unconfirmed one-floor upload remains in `storey_confirmation_required` so the application can ask whether the drawing shows the entire building or only one storey.
+
+Example:
+
+```bash
+python -m pip install -e ".[dev]"
+aster-model --input examples/architectural_two_storey_house.json --output-json build/house-model.json --output-glb build/house-model.glb
+```
+
+The two-storey example is a synthetic geometry demonstrator, not an uploaded or automatically recognised PDF. PDF/image perception and extraction of the canonical geometry from arbitrary drawings are separate implementation tasks. The generated model is an architectural BIM foundation, not a verified structural design: structural grid intersections are explicitly preliminary, and no column/beam sizing, reinforcement design, structural solver or code approval is implied. See docs/ASTER_ARCHITECTURAL_BIM_RECONSTRUCTION.md.
