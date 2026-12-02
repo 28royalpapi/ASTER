@@ -740,6 +740,9 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
 
     view_records, view_warnings, facades = _make_views(raw.get("views", []), storeys)
     warnings = list(view_warnings)
+    import_warnings = raw.get("import_warnings", [])
+    if isinstance(import_warnings, list):
+        warnings.extend(str(item) for item in import_warnings)
     if confirmation == "unknown":
         warnings.append("Storey count is unconfirmed. Ask the user whether the supplied plan is the whole building or only one floor.")
     if raw.get("elevation_cross_check_enabled") is not True:
