@@ -46,25 +46,25 @@ Distinct role IDs and runs provide traceable separation, not mathematical proof 
 
 The current aggregator implements the packet/provenance and decision policy. It does not start model instances, provide a second model, or perform structural/geotechnical checks.
 
-## 3. Curriculum now specified
+## 3. Master conventional-building curriculum
 
-The file data/curriculum/engineering_operator_curriculum.json contains 11 modules and 22 lessons:
+The active master specification is `data/curriculum/aster_master_conventional_building_curriculum.json`, documented in `docs/ASTER_MASTER_CONVENTIONAL_BUILDING_CURRICULUM.md`.
 
-1. Engineering evidence, units and provenance.
-2. Coordinated drawing-package interpretation.
-3. Building model identity and coordination.
-4. Geotechnical investigation and foundation assessment.
-5. Structural analysis and reinforced-concrete verification.
-6. Reinforcement design, detailing and bar schedules.
-7. Quantity take-off, material constituents and unpriced BOQ.
-8. Construction work breakdown, dependencies and resource loading.
-9. Operation-level conventional 4D simulation.
-10. 3D concrete printing and hybrid construction.
-11. Multi-agent checking and controlled human handoff.
+It currently defines **5 learning schools, 29 modules, 58 lessons and 145 structured worked-example blueprints**:
 
-Each lesson specifies required tools, a measurable success criterion, an independent reference oracle, negative/refusal cases, a minimum score threshold, zero tolerance for critical errors and evaluation on held-out project data. Some required tools are intentionally future interfaces: tool coverage is partial today.
+1. Document and building intelligence.
+2. Engineering, structural analysis and code intelligence.
+3. Structural BIM, detailing, materials and quantities.
+4. Conventional construction methodology and project planning.
+5. 4D construction intelligence.
 
-Run the curriculum specification audit using the aster-audit-curriculum command, or invoke the Python module aster_core.curriculum_cli with an output path. A successful audit means only that the curriculum specification and prerequisite graph are structurally valid. The current manifest deliberately says training_data_status is not_generated; it is not a dataset and it is not a fine-tuning-ready declaration.
+The active phase-one scope is conventional building, with emphasis on the superstructure from ground floor through roof. Detailed substructure/geotechnical design is a later phase. 3D concrete printing and additive/hybrid construction have been moved to deferred research scope rather than being a phase-one curriculum requirement.
+
+The manifest explicitly covers multi-page PDF, DOCX and image intake; page classification and cross-sheet reasoning; code family, jurisdiction, edition and National Annex selection; structural mechanics and boundary conditions; slab/beam/column design; stairs, lintels and roof systems; structural BIM and reinforcement; block dimensions and placement; concrete mix qualification; unpriced BOQ; workforce/productivity; calendars and critical path; and operation-level 4D. It also specifies a separate existing-structural-drawing assessment workflow and the evidence required before discussing service life.
+
+The 145 example blueprints are scenario outlines with required inputs, expected evidence, expected outputs, failure traps and review methods. They are **not generated training data or independently verified labels**. The earlier `engineering_operator_curriculum.json` remains as the original v1 operator-curriculum record; the master v2 file is the active specification.
+
+The revised `aster-audit-curriculum` command now checks school/module/lesson coverage, structured examples, task counts, code-selection safeguards, block dimensions, mix-change safeguards, workforce-impact rules, drawing/lifespan limitations and prerequisite integrity. A passing audit validates specification structure only. It does not certify training readiness, model performance or engineering capability.
 
 ## 4. Training plan and data integrity
 
@@ -79,7 +79,7 @@ The training path should be staged:
 7. **Fine-tune and benchmark.** Start with supervised tool-use fine-tuning on a small local base model selected against ASTER's offline desktop hardware targets. Compare with the untuned baseline. Only investigate preference optimisation after reliable reference labels and a trustworthy evaluator exist.
 8. **Package and regress offline.** Test the selected checkpoint on held-out complete projects, native ASTER execution, adversarial refusal cases, startup/memory limits and Windows/Linux/macOS offline packaging.
 
-A very large count of generated examples is not a quality guarantee. Coverage by discipline, independent correctness, project-level holdouts, rare failure cases and actual native-tool execution matter more than a headline example count. No example or training-data count is claimed by this PR.
+A very large count of generated examples is not a quality guarantee. Coverage by discipline, independent correctness, project-level holdouts, rare failure cases and actual native-tool execution matter more than a headline example count. The master specification contains 145 example blueprints, but no generated training-record count or verified dataset count is claimed.
 
 ## 5. Engineering verification, BOQ, programme and 4D relationship
 
