@@ -719,7 +719,7 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
         if repeat:
             if repeat not in storey_raw_by_id:
                 raise ArchitecturalModelError(f"{sid} repeats unknown or later storey {repeat}")
-            for key in ("walls", "slabs", "columns", "beams"):
+            for key in ("walls", "slabs", "spaces", "columns", "beams"):
                 if item.get(key):
                     raise ArchitecturalModelError(f"Repeated storey {sid} must not duplicate its {key} geometry")
         storey_raw_by_id[sid] = item
@@ -758,7 +758,7 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
         if storey["repeated_from_storey_id"]:
             source = storey_raw_by_id[storey["repeated_from_storey_id"]]
         base_z = storey["elevation_mm"]
-        for key in ("walls", "slabs", "columns", "beams"):
+        for key in ("walls", "slabs", "spaces", "columns", "beams"):
             if not isinstance(source.get(key, []), list):
                 raise ArchitecturalModelError(f"{sid}.{key} must be a list")
 
@@ -838,6 +838,31 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
             )
             global_element_ids.add(element_id)
 
+        for space in source.get("spaces", []):
+            local_id = str(space.get("id", "")).strip()
+            element_id = f"{sid}:{local_id}"
+            if not local_id or element_id in global_element_ids:
+                raise ArchitecturalModelError(f"Invalid or duplicate space ID on {sid}")
+            polygon = [_point2(p, f"{element_id}.polygon_mm") for p in space.get("polygon_mm", [])]
+            offset = _number(space.get("base_offset_mm", 0), f"{element_id}.base_offset_mm", minimum=0)
+            height = _number(space.get("height_mm", storey["height_mm"]), f"{element_id}.height_mm", minimum=1)
+            area_mm2 = abs(_polygon_area(polygon))
+            perimeter_mm = sum(_distance(polygon[i], polygon[(i + 1) % len(polygon)]) for i in range(len(polygon)))
+            _add_element(
+                elements, element_id=element_id, ifc_class="IfcSpace",
+                element_type="room", storey_id=sid, name=str(space.get("name", local_id)),
+                properties={
+                    "room_use": space.get("room_use", "unspecified"),
+                    "floor_area_m2": area_mm2 / 1_000_000,
+                    "perimeter_m": perimeter_mm / 1000,
+                    "volume_m3": area_mm2 * height / 1_000_000_000,
+                    "base_elevation_mm": base_z + offset,
+                    "height_mm": height,
+                    "source_reference": space.get("source_reference"),
+                },
+                triangles=_extruded_polygon(polygon, base_z + offset, height),
+            )
+            global_element_ids.add(element_id)
         for column in source.get("columns", []):
             local_id = str(column.get("id", "")).strip()
             element_id = f"{sid}:{local_id}"
@@ -970,6 +995,7 @@ def _glb_materials() -> tuple[list[dict[str, Any]], dict[str, int]]:
         ("column", [0.68, 0.68, 0.72, 1.0]),
         ("beam", [0.56, 0.58, 0.62, 1.0]),
         ("roof", [0.48, 0.22, 0.16, 1.0]),
+        ("space", [0.20, 0.58, 0.78, 0.16]),
         ("other", [0.75, 0.75, 0.75, 1.0]),
     ]
     materials, lookup = [], {}
@@ -1064,6 +1090,8 @@ def export_glb(model: ArchitecturalBimModel, path: str | Path) -> Path:
             key = "beam"
         elif element.ifc_class == "IfcRoof":
             key = "roof"
+        elif element.ifc_class == "IfcSpace":
+            key = "space"
         mesh_index = len(meshes)
         meshes.append({
             "name": element.name,
