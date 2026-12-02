@@ -71,3 +71,15 @@ The test fixture uses synthetic geometry to verify two storeys, all four facade 
 7. Defensible structural design, reinforcement calculations, foundation sizing or remaining service-life estimation.
 
 This is an implemented geometry/model-generation foundation, not a complete architectural drawing AI or construction-ready BIM authoring system.
+
+## Direct DXF input
+
+The architectural_dxf module reads a local ASCII DXF plan through ASTER's existing conservative DXF reader. It maps configured layers to wall centrelines (with required wall thickness, height and optional facade identity) and closed room boundary polylines to IfcSpace objects. DXF units must be declared or explicitly overridden. Unsupported entity types and unmapped layers remain warnings/reference-only; they are never silently converted into walls or openings.
+
+Example:
+
+```bash
+aster-dxf-model --config examples/dxf_architectural_import.json --output-json build/dxf-house.json --output-glb build/dxf-house.glb
+```
+
+The DXF route still needs project-specific layer mapping and does not detect door/window symbols or swing arcs automatically. Door/window openings must be provided as explicit wall-hosted offsets/widths/heights in the canonical model. PDFs and scanned drawings are not yet automatically converted to this geometry representation.
