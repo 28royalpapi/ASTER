@@ -12,11 +12,54 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 
-def _pdf_matrix_point(matrix: Any, x: float, y: float) -> tuple[float, float]:
-    if matrix is None:
-        return (float(x), float(y))
-    transformed = matrix.on_point(float(x), float(y))
-    return (float(transformed[0]), float(transformed[1]))
+def _matrix_values(matrix: Any) -> tuple[float, float, float, float, float, float]:
+    values = matrix.get() if hasattr(matrix, "get") else matrix
+    if not isinstance(values, (list, tuple)) or len(values) != 6:
+        raise ValueError("PDFium page-object transform must contain six matrix values")
+    result = tuple(float(value) for value in values)
+    if not all(math.isfinite(value) for value in result):
+        raise ValueError("PDFium page-object transform contains non-finite values")
+    return result  # type: ignore[return-value]
+
+
+def _multiply_row_vector_matrices(
+    first: tuple[float, float, float, float, float, float],
+    second: tuple[float, float, float, float, float, float],
+) -> tuple[float, float, float, float, float, float]:
+    """Compose PDF row-vector transforms: point * first * second."""
+    a1, b1, c1, d1, e1, f1 = first
+    a2, b2, c2, d2, e2, f2 = second
+    return (
+        a1*a2 + b1*c2,
+        a1*b2 + b1*d2,
+        c1*a2 + d1*c2,
+        c1*b2 + d1*d2,
+        e1*a2 + f1*c2 + e2,
+        e1*b2 + f1*d2 + f2,
+    )
+
+
+def _composite_object_transform(obj: Any) -> tuple[float, float, float, float, float, float]:
+    """Compose a nested Form XObject chain into root page coordinates."""
+    composite = _matrix_values(obj.get_matrix())
+    parent = getattr(obj, "container", None)
+    seen: set[int] = {id(obj)}
+    while parent is not None:
+        if id(parent) in seen:
+            raise ValueError("cyclic PDF Form XObject container chain")
+        seen.add(id(parent))
+        composite = _multiply_row_vector_matrices(composite, _matrix_values(parent.get_matrix()))
+        parent = getattr(parent, "container", None)
+    return composite
+
+
+def _pdf_matrix_point(
+    matrix: tuple[float, float, float, float, float, float],
+    x: float,
+    y: float,
+) -> tuple[float, float]:
+    a, b, c, d, e, f = matrix
+    return (a*x + c*y + e, b*x + d*y + f)
 
 
 def _get_pdfium_path_api(pdfium_module: Any) -> dict[str, Any] | None:
@@ -92,9 +135,9 @@ def _extract_one_path(
         raise ValueError(f"path has {count} segments, above per-object cap {max_segments_per_object}")
 
     try:
-        matrix = obj.get_matrix()
+        matrix = _composite_object_transform(obj)
     except Exception as exc:
-        raise ValueError(f"cannot read page-object transform: {type(exc).__name__}") from exc
+        raise ValueError(f"cannot compose page/Form XObject transform: {type(exc).__name__}: {exc}") from exc
 
     local_segments = []
     for index in range(count):
@@ -170,12 +213,25 @@ def _extract_one_path(
         index += 1
     flush()
 
+    all_page_points = [
+        (point[0], point[1])
+        for subpath in subpaths
+        for point in subpath["points_page_pt"]
+    ]
+    bounds = None
+    if all_page_points:
+        bounds = [
+            min(point[0] for point in all_page_points),
+            min(point[1] for point in all_page_points),
+            max(point[0] for point in all_page_points),
+            max(point[1] for point in all_page_points),
+        ]
     for subpath in subpaths:
         subpath["source_page_number"] = page_number
         subpath["source_object_index"] = object_index
         subpath["source_object_type"] = "path"
-        subpath["source_bounds_page_pt"] = list(obj.get_bounds())
-        subpath["source_transform"] = list(matrix.get()) if hasattr(matrix, "get") else None
+        subpath["source_bounds_page_pt"] = bounds
+        subpath["source_transform"] = list(matrix)
     return subpaths, consumed_segments, warnings
 
 
