@@ -179,3 +179,13 @@ aster-model --input examples/architectural_two_storey_house.json --output-json b
 ```
 
 The two-storey example is a synthetic geometry demonstrator, not an uploaded or automatically recognised PDF. PDF/image perception and extraction of the canonical geometry from arbitrary drawings are separate implementation tasks. The generated model is an architectural BIM foundation, not a verified structural design: structural grid intersections are explicitly preliminary, and no column/beam sizing, reinforcement design, structural solver or code approval is implied. See docs/ASTER_ARCHITECTURAL_BIM_RECONSTRUCTION.md.
+
+### Direct, layer-mapped DXF intake
+
+A second entry point converts actual supported ASCII DXF floor-plan linework into the same BIM model. It supports explicit wall-centreline layers with thickness/height/facade metadata and closed room-boundary layers. Unmapped layers and unsupported entities are reported rather than guessed.
+
+```bash
+aster-dxf-model --config examples/dxf_architectural_import.json --output-json build/dxf-house.json --output-glb build/dxf-house.glb
+```
+
+This currently covers LINE/LWPOLYLINE data through ASTER's conservative offline DXF reader. It does not automatically recognise conventional door-swing blocks, arbitrary PDF drawings or every CAD entity.
