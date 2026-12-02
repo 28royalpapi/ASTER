@@ -149,3 +149,46 @@ def test_frame_calculation_trace_reports_actual_stiffness_substitutions():
     assert trace["stiffness_term_substitutions"]["EA_over_L_n_per_mm"]==pytest.approx(200000*10000/3000)
     assert trace["stiffness_term_substitutions"]["12EI_over_L3_n_per_mm"]==pytest.approx(12*200000*800000000/3000**3)
     assert trace["stiffness_term_substitutions"]["6EI_over_L2_n"]==pytest.approx(6*200000*800000000/3000**2)
+
+
+
+def test_cantilever_member_diagram_matches_closed_form_shear_and_moment_distribution():
+    raw=json.loads(SAMPLE.read_text(encoding="utf-8"))
+    case=analyze_frame2d(_model(raw))["load_cases"][0]
+    diagram=case["member_action_diagrams"]["B1"]
+    start=diagram["stations"][0]
+    tip=diagram["stations"][-1]
+    assert start["V_local_n"]==pytest.approx(-30000,rel=1e-9)
+    assert start["M_local_n_mm"]==pytest.approx(-45000000,rel=1e-9)
+    assert tip["V_local_n"]==pytest.approx(0,abs=1e-6)
+    assert tip["M_local_n_mm"]==pytest.approx(0,abs=1e-4)
+    assert diagram["envelopes"]["M_min_n_mm"]==pytest.approx(-45000000,rel=1e-9)
+
+
+def test_simply_supported_beam_moment_diagram_matches_q_l_squared_over_eight():
+    raw={
+        "schema_version":"1.0.0","model_id":"SSB-DIAGRAM","project_id":"P",
+        "units":{"length":"mm","force":"N","moment":"N*mm","stress":"N/mm2","area":"mm2","inertia":"mm4","distributed_load":"N/mm"},
+        "load_cases":[{"load_case_id":"G","name":"Uniform gravity"}],
+        "nodes":[
+            {"node_id":"A","x_mm":0,"y_mm":0,"restraints":{"ux":True,"uy":True,"rz":False},"loads":{}},
+            {"node_id":"B","x_mm":3000,"y_mm":0,"restraints":{"ux":False,"uy":True,"rz":False},"loads":{}},
+        ],
+        "members":[{"member_id":"AB","start_node":"A","end_node":"B","elastic_modulus_n_per_mm2":200000,"area_mm2":10000,"inertia_mm4":800000000,"loads":[{"load_case_id":"G","qy_n_per_mm":-10}]}],
+    }
+    case=analyze_frame2d(_model(raw))["load_cases"][0]
+    diagram=case["member_action_diagrams"]["AB"]
+    mid=diagram["stations"][10]
+    expected=10*3000**2/8
+    assert mid["x_from_start_mm"]==pytest.approx(1500)
+    assert mid["M_local_n_mm"]==pytest.approx(expected,rel=1e-9)
+    assert diagram["envelopes"]["M_max_n_mm"]==pytest.approx(expected,rel=1e-9)
+
+
+def test_combination_reports_rebuild_member_action_diagrams():
+    raw=json.loads(SAMPLE.read_text(encoding="utf-8"))
+    report=analyze_frame2d(_model(raw))
+    combination=report["load_combinations"][0]
+    diagram=combination["member_action_diagrams"]["B1"]
+    assert diagram["envelopes"]["M_min_n_mm"]==pytest.approx(-67500000,rel=1e-9)
+    assert diagram["stations"][-1]["M_local_n_mm"]==pytest.approx(0,abs=1e-4)
