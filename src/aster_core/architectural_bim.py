@@ -59,6 +59,7 @@ class ArchitecturalBimModel:
     facades: dict[str, dict[str, Any]]
     elements: tuple[BimElement, ...]
     structural_candidates: tuple[StructuralCandidate, ...]
+    elevation_checks: tuple[dict[str, Any], ...]
     warnings: tuple[str, ...]
     source_register: tuple[dict[str, Any], ...]
 
@@ -87,6 +88,7 @@ class ArchitecturalBimModel:
             "facades": self.facades,
             "elements": elements,
             "structural_candidates": [asdict(x) for x in self.structural_candidates],
+            "elevation_checks": self.elevation_checks,
             "warnings": self.warnings,
             "source_register": self.source_register,
             "summary": {
@@ -509,7 +511,7 @@ def _make_views(raw_views: Any, storeys: Sequence[dict[str, Any]]) -> tuple[list
     views: list[dict[str, Any]] = []
     warnings: list[str] = []
     facades: dict[str, dict[str, Any]] = {
-        side: {"view_ids": [], "storey_ids": [], "coverage": "missing"}
+        side: {"view_ids": [], "storey_ids": [], "coverage": "missing", "cross_check_status": "not_run", "element_ids": []}
         for side in sorted(FACADE_NAMES)
     }
     seen: set[str] = set()
@@ -560,6 +562,8 @@ def _make_views(raw_views: Any, storeys: Sequence[dict[str, Any]]) -> tuple[list
             "review_state": review_state,
             "source_reference": item.get("source_reference"),
             "scope_evidence": list(evidence) if isinstance(evidence, list) else [],
+            "opening_observations": list(item.get("opening_observations", [])),
+            "level_observations": list(item.get("level_observations", [])),
             "scope_status": "evidence_linked" if usable_evidence else "unverified",
         })
     for side, record in facades.items():
@@ -577,6 +581,52 @@ def _make_views(raw_views: Any, storeys: Sequence[dict[str, Any]]) -> tuple[list
             warnings.append(f"No floor-plan view is linked to storey {storey['storey_id']}.")
     return views, warnings, facades
 
+
+def _check_elevation_consistency(views, facades, elements, storeys):
+    """Compare elevation observations with floor-plan-derived BIM facts."""
+    checks = []
+    storey_by_id = {item["storey_id"]: item for item in storeys}
+    wall_by_id = {item.element_id: item for item in elements if item.ifc_class == "IfcWall"}
+    openings = {item.element_id: item for item in elements if item.ifc_class in {"IfcDoor", "IfcWindow"}}
+    for view in views:
+        side = view.get("orientation")
+        if view["view_type"] != "elevation" or side not in FACADE_NAMES:
+            continue
+        linked = set(view["storey_ids"])
+        expected = {}
+        for opening_id, opening in openings.items():
+            host = wall_by_id.get(str(opening.properties.get("host_wall_id", "")))
+            if host and host.properties.get("facade") == side and opening.storey_id in linked:
+                expected[opening_id] = opening
+        observed_raw = view.get("opening_observations", [])
+        observed = {str(item.get("element_id")): item for item in observed_raw if isinstance(item, Mapping) and item.get("element_id")} if isinstance(observed_raw, list) else {}
+        missing = sorted(set(expected) - set(observed))
+        unknown = sorted(set(observed) - set(expected))
+        mismatches = []
+        for element_id in sorted(set(expected) & set(observed)):
+            actual = expected[element_id].properties
+            for field in ("width_mm", "height_mm", "sill_mm"):
+                if field not in observed[element_id]:
+                    mismatches.append(f"{element_id}: elevation observation missing {field}")
+                    continue
+                measured = _number(observed[element_id][field], f"{element_id}.elevation.{field}")
+                target = _number(actual[field], f"{element_id}.plan.{field}")
+                tolerance = _number(observed[element_id].get("tolerance_mm", 5), f"{element_id}.tolerance_mm", minimum=0)
+                if abs(measured - target) > tolerance:
+                    mismatches.append(f"{element_id}: {field} differs; plan={target:g} mm elevation={measured:g} mm tolerance={tolerance:g} mm")
+        levels_raw = view.get("level_observations", [])
+        levels = {str(item.get("storey_id")): item for item in levels_raw if isinstance(item, Mapping) and item.get("storey_id")} if isinstance(levels_raw, list) else {}
+        missing_levels = sorted(linked - set(levels))
+        for storey_id in sorted(linked & set(levels)):
+            measured = _number(levels[storey_id].get("elevation_mm"), f"{view['view_id']}.{storey_id}.elevation_mm")
+            target = storey_by_id[storey_id]["elevation_mm"]
+            tolerance = _number(levels[storey_id].get("tolerance_mm", 5), f"{view['view_id']}.{storey_id}.tolerance_mm", minimum=0)
+            if abs(measured - target) > tolerance:
+                mismatches.append(f"{storey_id}: floor datum differs; plan={target:g} mm elevation={measured:g} mm")
+        matched = not missing and not unknown and not mismatches and not missing_levels
+        facades[side]["cross_check_status"] = "matched" if matched else "incomplete_or_mismatch"
+        checks.append({"view_id": view["view_id"], "facade": side, "status": "matched" if matched else "incomplete_or_mismatch", "expected_openings": len(expected), "observed_openings": len(observed), "missing_opening_ids": missing, "unknown_opening_ids": unknown, "missing_level_storeys": missing_levels, "mismatches": mismatches})
+    return checks
 
 def _structural_grid_candidates(
     grid: Any,
@@ -749,6 +799,11 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
                 triangles=triangles,
             )
             global_element_ids.add(element_id)
+            facade_name = wall.get("facade")
+            if wall.get("exterior") and facade_name in FACADE_NAMES:
+                facades[facade_name]["element_ids"].append(element_id)
+            elif wall.get("exterior"):
+                warnings.append(f"{element_id}: exterior wall has no front/rear/left/right facade assignment.")
             for opening in openings:
                 opening_element_id = f"{element_id}:{opening.opening_id}"
                 if opening_element_id in global_element_ids:
@@ -868,6 +923,17 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
             triangles=triangles,
         )
 
+    elevation_checks: list[dict[str, Any]] = []
+    if raw.get("elevation_cross_check_enabled") is True:
+        elevation_checks = _check_elevation_consistency(view_records, facades, elements, storeys)
+        for check in elevation_checks:
+            if check["status"] != "matched":
+                warnings.append(f"{check['view_id']}: elevation-to-plan cross-check incomplete or inconsistent: {check}")
+        if not elevation_checks:
+            warnings.append("Elevation cross-check enabled but no cardinal elevation views were supplied.")
+    else:
+        warnings.append("Elevation-to-plan comparison was not run; facade openings and storey heights remain unverified.")
+
     grid = raw.get("structural_grid")
     candidates = _structural_grid_candidates(grid, storeys, footprint)
     if grid:
@@ -881,14 +947,16 @@ def build_architectural_bim(raw: Mapping[str, Any]) -> ArchitecturalBimModel:
     status = "model_generated"
     if confirmation == "unknown":
         status = "storey_confirmation_required"
-    elif any(facades[x]["coverage"] != "evidence_linked" for x in FACADE_NAMES):
+    elif (any(facades[x]["coverage"] != "evidence_linked" for x in FACADE_NAMES)
+          or any(facades[x]["cross_check_status"] != "matched" for x in FACADE_NAMES)):
         status = "model_generated_with_view_review_required"
 
     return ArchitecturalBimModel(
         project_id=project_id, project_name=project_name, schema_version=SCHEMA_VERSION,
         status=status, storeys=tuple(storeys), views=tuple(view_records),
         facades=facades, elements=tuple(elements),
-        structural_candidates=tuple(candidates), warnings=tuple(dict.fromkeys(warnings)),
+        structural_candidates=tuple(candidates), elevation_checks=tuple(elevation_checks),
+        warnings=tuple(dict.fromkeys(warnings)),
         source_register=tuple(raw.get("source_register", [])),
     )
 
