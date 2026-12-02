@@ -13,6 +13,8 @@ authors = [{ name = "ASTER contributors" }]
 dependencies = []
 
 [project.scripts]
+aster-report-rc-section = "aster_core.rc_section_report_cli:main"
+aster-analyse-rc-section = "aster_core.rc_section_cli:main"
 aster-plan = "aster_core.cli:main"
 aster-mesh-plan = "aster_core.mesh_cli:main"
 aster-build = "aster_core.building_cli:main"
