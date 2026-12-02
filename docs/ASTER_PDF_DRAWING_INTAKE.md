@@ -111,3 +111,38 @@ The calibration JSON contains page_number, dimension_id, source_reference, verif
 The detector defaults to a 75–450 mm geometric separation search range, a 1.5 degree parallel tolerance and an overlap threshold. Those are configurable screening parameters only. They do not specify blockwork thickness or prove a wall type. The detector limits pair comparisons to avoid unbounded quadratic work on very dense drawings.
 
 All candidate centre lines and estimated thicknesses remain provisional. Window/door outlines, dimensions, furniture, hatch patterns and other graphics may create false positives. It does not identify structural load-bearing status or calculate member sizes.
+
+
+## Human review and promotion into semantic BIM
+
+Wall-boundary candidates are not added to the building model automatically. A decision JSON must explicitly accept or reject each reviewed candidate. An accepted wall requires a target storey, unique wall ID, wall height, wall thickness (or explicit confirmation of the estimated separation), inside/outside classification, and a facade label for external walls. Material can be recorded, but load-bearing status remains unknown unless a later structural analysis establishes a supported classification.
+
+Door/window openings may be attached only with explicit IDs, kinds and dimensions; the canonical BIM generator then checks that they fit the host wall and do not overlap. The promotion path never creates structural columns, beams, foundations or reinforcement.
+
+Example decision file:
+
+\`\`\`json
+{
+  "decisions": [{
+    "candidate_id": "WALL-PAIR-...",
+    "decision": "accept",
+    "confirmed_by_user": true,
+    "storey_id": "GF",
+    "wall_id": "GF-W-01",
+    "wall_height_mm": 2850,
+    "wall_thickness_mm": 225,
+    "exterior": true,
+    "facade": "front",
+    "material": "blockwork-specification-pending"
+  }]
+}
+\`\`\`
+
+Run the promotion command:
+
+\`\`\`bash
+aster-accept-pdf-walls --project build/architectural-project.json --candidates build/page-1-wall-candidates.json --decisions project/wall-decisions.json --output build/architectural-project-reviewed.json
+\`\`\`
+
+The output is a new canonical architectural BIM project JSON. It retains the original project and adds only accepted walls, reports rejected and pending candidate IDs, and preserves a source reference to the PDF page and vector candidate. It is still an architectural model: load-bearing status remains unknown and structural design checks have not been run.
+
