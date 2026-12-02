@@ -107,3 +107,10 @@ Whenever a change affects the artifact digest, all previous review packets becom
 - Human approval is mandatory; ASTER does not issue professional certification.
 
 The intended acceleration comes from making the workflow reproducible and parallel, while refusing to skip evidence and validation gates.
+
+
+## Answer-bearing example bank (supplements the blueprints)
+
+The 145 module blueprints specify example families; they must not be confused with worked training records. The separate `data/training/aster_foundational_worked_examples_v1.json` bank now contains 51 synthetic answer-bearing cases: 17 source-gated code-learning cases, 19 transparent numeric examples, 6 drawing/document cases, 8 planning/4D cases and 2 existing-structure/service-life cases. Every case carries inputs, worked reasoning, expected output, independent checks, negative variants and limitations.
+
+Run `aster-audit-examples` to validate the case-bank structure. A passing audit does not make these cases fine-tuning-ready: numeric oracles require independent validation, code records require lawful edition-specific sources and exact National Annex/parameter references, drawing cases require annotated source assets, and high-consequence labels require qualified review. The bank remains synthetic and pending review. Do not report its 51 cases as generated or approved training records.
