@@ -223,6 +223,7 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
                 "implemented_initial_2d_linear_elastic_scope_pending_latest_ci_and_independent_external_benchmark",
                 "implemented_initial_fibre_section_response_pending_latest_ci_and_mesh_convergence_validation",
                 "implemented_initial_inverse_section_equilibrium_pending_latest_ci_and_independent_benchmark",
+                "implemented_initial_mesh_refinement_audit_pending_latest_ci_and_validation",
             }
             if engine_status not in allowed_engine_statuses:
                 errors.append(f"Topic {topic_id or '<unknown>'} has an unrecognised or overstated solver status")
