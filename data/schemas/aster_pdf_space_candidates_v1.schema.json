@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_pdf_space_candidates_v1.schema.json",
+  "title": "ASTER PDF Room/Space Boundary Candidates",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "source_page_number",
+    "calibration_status",
+    "candidate_count",
+    "parameters",
+    "rejection_counts",
+    "candidates",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "const": "space_candidate_detection_complete"
+    },
+    "source_page_number": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_sidecar": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calibration_status": {
+      "const": "calibrated_validated_by_control_points"
+    },
+    "candidate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "rejection_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "source_subpath_id",
+        "polygon_mm",
+        "area_m2",
+        "perimeter_m",
+        "bounding_box_mm",
+        "vertex_count",
+        "status",
+        "caution"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string"
+        },
+        "source_subpath_id": {
+          "type": "string"
+        },
+        "polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3
+        },
+        "area_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "perimeter_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bounding_box_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "vertex_count": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "status": {
+          "const": "candidate_requires_human_room_review"
+        },
+        "caution": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
