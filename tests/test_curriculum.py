@@ -119,3 +119,27 @@ def test_curriculum_requires_all_eurocode_families_and_legacy_bs_status():
     assert result.specification_valid is False
     assert any("EN 1990 through EN 1999" in item for item in result.errors)
     assert any("BS 8110" in item for item in result.errors)
+
+
+def test_curriculum_requires_contextual_questions_for_mix_block_roof_and_resources():
+    raw = deepcopy(load_curriculum_registry())
+    raw["design_basis_dialogue"]["conditional_questions"] = []
+
+    result = audit_curriculum(raw)
+
+    assert result.specification_valid is False
+    assert any("Conditional intake questions" in item for item in result.errors)
+
+
+def test_curriculum_requires_mix_quality_and_downstream_impact_rules():
+    raw = deepcopy(load_curriculum_registry())
+    raw["editable_assumptions"]["concrete_mix"]["safeguards"] = [
+        "This is an example.",
+        "Change the displayed quantity.",
+        "Continue."
+    ]
+
+    result = audit_curriculum(raw)
+
+    assert result.specification_valid is False
+    assert any("unqualified mixes" in item for item in result.errors)
