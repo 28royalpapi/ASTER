@@ -161,11 +161,16 @@ def build_frame2d_from_architectural_grid(
             raise FrameBuilderError("node load requires integer grid_index and level_index")
         if key[2] not in load_case_ids:
             raise FrameBuilderError(f"node load references unknown case {key[2]}")
-        node_load_map[key]={
+        if not 0<=key[0]<len(span_coords) or not 0<=key[1]<len(levels):
+            raise FrameBuilderError(f"node load grid/level index is outside the generated frame")
+        values={
             "fx_n":_number(record.get("fx_n",0),"node_load.fx_n"),
             "fy_n":_number(record.get("fy_n",0),"node_load.fy_n"),
             "mz_n_mm":_number(record.get("mz_n_mm",0),"node_load.mz_n_mm"),
         }
+        if key in node_load_map:
+            raise FrameBuilderError(f"duplicate nodal load record for grid_index={key[0]}, level_index={key[1]}, load_case_id={key[2]}")
+        node_load_map[key]=values
 
     member_load_map={}
     for record in member_loads:
