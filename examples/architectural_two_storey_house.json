@@ -84,7 +84,27 @@
             "height_mm": 2850,
             "material": "specified_blockwork_pending",
             "load_bearing_status": "unknown",
-            "source_reference": "ARCH-PDF-01:p1:A-101"
+            "source_reference": "ARCH-PDF-01:p1:A-101",
+            "openings": [
+              {
+                "id": "GF-FRONT-D1",
+                "kind": "door",
+                "name": "Main entrance door",
+                "offset_mm": 1200,
+                "width_mm": 1000,
+                "sill_mm": 0,
+                "height_mm": 2100
+              },
+              {
+                "id": "GF-FRONT-W1",
+                "kind": "window",
+                "name": "Front living-room window",
+                "offset_mm": 3500,
+                "width_mm": 1500,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
           },
           {
             "id": "GF-W-REAR",
