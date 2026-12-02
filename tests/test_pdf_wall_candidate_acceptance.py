@@ -1,5 +1,6 @@
 import pytest
 
+from aster_core.architectural_bim import build_architectural_bim
 from aster_core.pdf_wall_candidate_acceptance import (
     WallCandidateAcceptanceError,
     promote_wall_candidates,
@@ -105,4 +106,28 @@ def test_architectural_candidate_cannot_self_assert_verified_load_bearing_status
         "wall_thickness_mm":225,"exterior":False,"load_bearing_status":"verified"
     }
     with pytest.raises(WallCandidateAcceptanceError,match="cannot set load_bearing_status to verified"):
+        promote_wall_candidates(_project(),_candidate_report(),{"decisions":[decision]})
+
+
+
+def test_promoted_wall_is_consumable_by_semantic_architectural_bim_generator():
+    result=promote_wall_candidates(_project(),_candidate_report(),{"decisions":[{
+        "candidate_id":"WALL-PAIR-001","decision":"accept","confirmed_by_user":True,
+        "storey_id":"GF","wall_id":"GF-W-01","wall_height_mm":2800,
+        "wall_thickness_mm":225,"exterior":True,"facade":"front",
+    }]})
+    model=build_architectural_bim(result["project"])
+    wall=next(item for item in model.elements if item.element_id=="GF:GF-W-01")
+    assert wall.ifc_class=="IfcWall"
+    assert wall.properties["load_bearing_status"]=="unknown"
+
+
+def test_candidate_promotion_rejects_invalid_or_malformed_opening_data():
+    decision={
+        "candidate_id":"WALL-PAIR-001","decision":"accept","confirmed_by_user":True,
+        "storey_id":"GF","wall_id":"W1","wall_height_mm":2800,
+        "wall_thickness_mm":225,"exterior":False,
+        "openings":[{"id":"D1","kind":"door","offset_mm":0,"width_mm":900}],
+    }
+    with pytest.raises(WallCandidateAcceptanceError,match="height_mm"):
         promote_wall_candidates(_project(),_candidate_report(),{"decisions":[decision]})
