@@ -37,6 +37,7 @@ class WallBoundaryPairCandidate:
     centreline_start_mm: tuple[float, float]
     centreline_end_mm: tuple[float, float]
     estimated_separation_mm: float
+    separation_variation_mm: float
     overlap_length_mm: float
     overlap_ratio: float
     parallel_angle_difference_degrees: float
@@ -104,8 +105,18 @@ def _pair_segments(
 
     delta_x = second.start_mm[0] - first.start_mm[0]
     delta_y = second.start_mm[1] - first.start_mm[1]
-    signed_separation = ux * delta_y - uy * delta_x
-    separation = abs(signed_separation)
+    signed_separation_start = ux * delta_y - uy * delta_x
+    signed_separation_end = (
+        ux * (second.end_mm[1] - first.start_mm[1])
+        - uy * (second.end_mm[0] - first.start_mm[0])
+    )
+    if signed_separation_start * signed_separation_end < 0:
+        return None
+    separation_variation = abs(signed_separation_start - signed_separation_end)
+    separation = (abs(signed_separation_start) + abs(signed_separation_end)) / 2.0
+    allowed_variation = max(25.0, separation * 0.10)
+    if separation_variation > allowed_variation:
+        return None
     if separation < min_separation_mm or separation > max_separation_mm:
         return None
 
@@ -122,7 +133,7 @@ def _pair_segments(
         return None
 
     normal_x, normal_y = -uy, ux
-    mid_offset = signed_separation / 2.0
+    mid_offset = (signed_separation_start + signed_separation_end) / 4.0
     start = (
         first.start_mm[0] + ux * low + normal_x * mid_offset,
         first.start_mm[1] + uy * low + normal_y * mid_offset,
@@ -157,6 +168,7 @@ def _pair_segments(
         centreline_start_mm=(round(start[0], 4), round(start[1], 4)),
         centreline_end_mm=(round(end[0], 4), round(end[1], 4)),
         estimated_separation_mm=round(separation, 4),
+        separation_variation_mm=round(separation_variation, 4),
         overlap_length_mm=round(overlap, 4),
         overlap_ratio=round(ratio, 4),
         parallel_angle_difference_degrees=round(angle, 4),
