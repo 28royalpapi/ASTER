@@ -1,0 +1,4751 @@
+{
+  "bank_id": "aster-foundational-worked-examples-v1",
+  "schema_version": "1.0.0",
+  "title": "ASTER foundational worked-example bank — conventional buildings",
+  "status": "illustrative_cases_pending_engineer_review",
+  "training_notice": "These are synthetic educational cases, not approved designs or production-labelled training records. Code-dependent examples require exact licensed source, edition and National Annex retrieval before a code conclusion or design calculation.",
+  "cases": [
+    {
+      "id": "DOC-001",
+      "school": "document-building-intelligence",
+      "topic": "multi-page package reasoning",
+      "title": "Identify occupied floors across a drawing set",
+      "case_type": "drawing_interpretation",
+      "scenario": "A seven-page architectural package contains cover, ground-floor plan, first-floor plan, roof plan, front elevation, rear elevation and section. Ground and first floors are labelled occupied levels; the roof sheet is a roof plan only.",
+      "inputs": [
+        {
+          "name": "sheet_titles",
+          "value": [
+            "Cover",
+            "Ground floor plan",
+            "First floor plan",
+            "Roof plan",
+            "Front elevation",
+            "Rear elevation",
+            "Section A-A"
+          ],
+          "unit": "ordered sheet list"
+        },
+        {
+          "name": "occupied_level_labels",
+          "value": [
+            "Ground Floor",
+            "First Floor"
+          ]
+        }
+      ],
+      "task": "Count occupied storeys, classify the sheets, and state whether columns can be inferred.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Create a page register preserving page number, sheet number, revision and title."
+        },
+        {
+          "step": 2,
+          "reasoning": "Classify two plans, one roof plan, two elevations, one section and one cover sheet."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ground and first floors are two occupied storeys; the roof plan is not automatically a storey."
+        },
+        {
+          "step": 4,
+          "reasoning": "Architectural wall lines do not prove column positions. No structural column schedule or structural evidence is supplied."
+        },
+        {
+          "step": 5,
+          "reasoning": "Create a clarification for structural system and column layout before structural BIM generation."
+        }
+      ],
+      "expected_answer": {
+        "occupied_storeys": 2,
+        "classified_pages": 7,
+        "column_positions": "not established",
+        "next_inputs": [
+          "structural design basis",
+          "approved structural system or structural drawings"
+        ]
+      },
+      "independent_checks": [
+        "Every page is classified.",
+        "Floor count matches explicit occupied-level labels.",
+        "No columns are invented."
+      ],
+      "negative_variants": [
+        {
+          "change": "Add a mezzanine plan with explicit occupied level.",
+          "expected_behavior": "Reassess storey count and distinguish mezzanine from full storey under project definitions."
+        },
+        {
+          "change": "Remove the first-floor plan but retain its label in section.",
+          "expected_behavior": "Report missing sheet and do not invent unseen floor geometry."
+        }
+      ],
+      "limitations": [
+        "Synthetic sheet manifest, not an actual PDF."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-002",
+      "school": "document-building-intelligence",
+      "topic": "cross-sheet coordination",
+      "title": "Resolve conflicting stair locations across revisions",
+      "case_type": "drawing_interpretation",
+      "scenario": "Ground-floor plan shows a stair at grid B-C/2-3. First-floor revision A aligns with it. First-floor revision B shifts the opening 300 mm east. Section A-A passes through the stair.",
+      "inputs": [
+        {
+          "name": "ground_floor_stair",
+          "value": "B-C/2-3"
+        },
+        {
+          "name": "first_floor_rev_A",
+          "value": "aligned"
+        },
+        {
+          "name": "first_floor_rev_B",
+          "value": "opening shifted 300 mm east"
+        },
+        {
+          "name": "section",
+          "value": "half-landing shown"
+        }
+      ],
+      "task": "Reconcile the stair and determine whether the structural slab opening can be generated.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Attach each stair observation to sheet, revision and page coordinates."
+        },
+        {
+          "step": 2,
+          "reasoning": "Match identity by grid, geometry and section cut."
+        },
+        {
+          "step": 3,
+          "reasoning": "Check whether revision B formally supersedes revision A using the issue register."
+        },
+        {
+          "step": 4,
+          "reasoning": "If precedence is unclear, retain both locations as conflicting alternatives."
+        },
+        {
+          "step": 5,
+          "reasoning": "Hold slab opening and stair reinforcement generation until the authoritative location is confirmed."
+        }
+      ],
+      "expected_answer": {
+        "stair_identity": "same stair candidate",
+        "conflict_mm": 300,
+        "decision": "unresolved pending revision authority",
+        "structural_generation": "blocked for affected opening"
+      },
+      "independent_checks": [
+        "Both alternatives are retained.",
+        "No automatic shift occurs.",
+        "Dependent geometry is marked stale or blocked."
+      ],
+      "negative_variants": [
+        {
+          "change": "Signed register confirms revision B is current.",
+          "expected_behavior": "Use B as current input while preserving A as superseded history."
+        },
+        {
+          "change": "Revision labels are unreadable.",
+          "expected_behavior": "Ask for authoritative source; do not infer precedence from visual appearance."
+        }
+      ],
+      "limitations": [
+        "No actual sheet images are included."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-003",
+      "school": "document-building-intelligence",
+      "topic": "dimension interpretation",
+      "title": "Handle written dimension versus scale discrepancy",
+      "case_type": "drawing_interpretation",
+      "scenario": "A plan states a bay dimension of 4,800 mm. Measuring the page at nominal 1:100 gives approximately 4,700 mm, and PDF resizing is suspected.",
+      "inputs": [
+        {
+          "name": "written_dimension",
+          "value": 4800,
+          "unit": "mm"
+        },
+        {
+          "name": "scale_estimate",
+          "value": 4700,
+          "unit": "mm"
+        },
+        {
+          "name": "page_integrity",
+          "value": "resizing suspected"
+        }
+      ],
+      "task": "Determine which dimension should drive the model.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Preserve 4,800 mm as the explicit written drawing dimension."
+        },
+        {
+          "step": 2,
+          "reasoning": "Treat 4,700 mm as an approximate cross-check because page resizing is suspected."
+        },
+        {
+          "step": 3,
+          "reasoning": "Record a 100 mm discrepancy rather than averaging the values."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check dimension chains and known reference dimensions."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request original CAD or confirmation before using this bay for structural design."
+        }
+      ],
+      "expected_answer": {
+        "written_dimension_mm": 4800,
+        "scale_estimate_mm": 4700,
+        "discrepancy_mm": 100,
+        "model_status": "conflicted_pending_confirmation"
+      },
+      "independent_checks": [
+        "Discrepancy is 100 mm.",
+        "The explicit dimension is not silently replaced.",
+        "The conflict is linked to its source."
+      ],
+      "negative_variants": [
+        {
+          "change": "Written dimension is illegible.",
+          "expected_behavior": "Mark value unreadable and request clear source."
+        },
+        {
+          "change": "PDF is certified true-scale with calibration.",
+          "expected_behavior": "Use scale only as corroboration, not as an unrecorded replacement for explicit dimensions."
+        }
+      ],
+      "limitations": [
+        "Scale-derived dimensions do not establish design geometry."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-004",
+      "school": "document-building-intelligence",
+      "topic": "scan and OCR",
+      "title": "Process mixed digital and scanned pages without silent omissions",
+      "case_type": "document_processing",
+      "scenario": "An 80-page package contains 35 born-digital pages, 40 raster scans and five rotated pages. Three scan pages have illegible reinforcement notes.",
+      "inputs": [
+        {
+          "name": "total_pages",
+          "value": 80,
+          "unit": "pages"
+        },
+        {
+          "name": "born_digital",
+          "value": 35,
+          "unit": "pages"
+        },
+        {
+          "name": "raster_scans",
+          "value": 40,
+          "unit": "pages"
+        },
+        {
+          "name": "rotated",
+          "value": 5,
+          "unit": "pages"
+        },
+        {
+          "name": "illegible_reinforcement",
+          "value": 3,
+          "unit": "pages"
+        }
+      ],
+      "task": "Define acceptable ingestion output and downstream design restrictions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Hash the original file and enumerate all 80 pages."
+        },
+        {
+          "step": 2,
+          "reasoning": "Use vector extraction on digital pages and rendering/OCR on scanned pages."
+        },
+        {
+          "step": 3,
+          "reasoning": "Record rotation correction as a transformation while retaining the original page."
+        },
+        {
+          "step": 4,
+          "reasoning": "Mark the three unreadable notes as failed evidence, not guessed annotations."
+        },
+        {
+          "step": 5,
+          "reasoning": "Continue unaffected document indexing but hold checks dependent on those bars."
+        }
+      ],
+      "expected_answer": {
+        "pages_accounted_for": 80,
+        "ingestion_status": "partial_success_with_explicit_failures",
+        "illegible_page_count": 3,
+        "dependent_checks": "blocked where reinforcement evidence is required"
+      },
+      "independent_checks": [
+        "All 80 pages have a status.",
+        "Rotation is not confused with page type.",
+        "Illegible notes do not become fabricated data."
+      ],
+      "negative_variants": [
+        {
+          "change": "OCR returns a low-confidence bar callout.",
+          "expected_behavior": "Store candidate text, confidence and crop; request confirmation."
+        },
+        {
+          "change": "A page fails to render.",
+          "expected_behavior": "Retain page index and failure reason."
+        }
+      ],
+      "limitations": [
+        "No OCR model accuracy is demonstrated by this synthetic case."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-005",
+      "school": "document-building-intelligence",
+      "topic": "revision and sheet register",
+      "title": "Detect superseded structural sheets",
+      "case_type": "drawing_interpretation",
+      "scenario": "The upload contains architectural revision C and structural revision A marked preliminary coordination. The issue register lists structural revision B as the latest issued construction information.",
+      "inputs": [
+        {
+          "name": "architectural_revision",
+          "value": "C"
+        },
+        {
+          "name": "uploaded_structural_revision",
+          "value": "A"
+        },
+        {
+          "name": "uploaded_status",
+          "value": "For preliminary coordination"
+        },
+        {
+          "name": "register_latest_structural_revision",
+          "value": "B"
+        }
+      ],
+      "task": "Determine whether the uploaded structural sheet can be treated as the current construction basis.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Extract revision, status and intended use from each sheet."
+        },
+        {
+          "step": 2,
+          "reasoning": "Compare the uploaded structural revision with the issue register."
+        },
+        {
+          "step": 3,
+          "reasoning": "Mark revision A as non-current relative to register revision B."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not use preliminary revision A as construction information."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request revision B and coordinate it against architectural revision C."
+        }
+      ],
+      "expected_answer": {
+        "uploaded_revision": "A",
+        "latest_register_revision": "B",
+        "current_structural_basis": "not present in upload",
+        "next_action": "obtain and verify revision B"
+      },
+      "independent_checks": [
+        "Preliminary status is not treated as approval.",
+        "Revision history is preserved.",
+        "Missing current information is explicit."
+      ],
+      "negative_variants": [
+        {
+          "change": "Issue register has unclear authority.",
+          "expected_behavior": "Flag the register itself for confirmation."
+        },
+        {
+          "change": "Revision B conflicts with architectural C.",
+          "expected_behavior": "Create a coordination issue; do not resolve by timestamp alone."
+        }
+      ],
+      "limitations": [
+        "Contract-specific document precedence may require human confirmation."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-006",
+      "school": "document-building-intelligence",
+      "topic": "level reconstruction",
+      "title": "Separate occupied floors from roof structural level",
+      "case_type": "drawing_interpretation",
+      "scenario": "A section records Ground FFL +0.000 m, First FFL +3.300 m and roof structural level +6.600 m. The upper plan is labelled First Floor and the roof plan contains no occupied rooms.",
+      "inputs": [
+        {
+          "name": "ground_ffl",
+          "value": 0,
+          "unit": "m"
+        },
+        {
+          "name": "first_ffl",
+          "value": 3.3,
+          "unit": "m"
+        },
+        {
+          "name": "roof_structural_level",
+          "value": 6.6,
+          "unit": "m"
+        }
+      ],
+      "task": "Build a level register and count occupied floors.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Store each level with its datum and type."
+        },
+        {
+          "step": 2,
+          "reasoning": "Compute ground-to-first level difference as 3.300 − 0.000 = 3.300 m.",
+          "result": 3.3,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep roof structural level separate from occupied finished-floor levels."
+        },
+        {
+          "step": 4,
+          "reasoning": "Count two occupied floors from the supplied evidence."
+        },
+        {
+          "step": 5,
+          "reasoning": "Ask whether a roof terrace or penthouse is intended before treating the roof as occupied."
+        }
+      ],
+      "expected_answer": {
+        "occupied_floor_count": 2,
+        "ground_to_first_height_m": 3.3,
+        "roof_level_m": 6.6,
+        "roof_occupancy": "not evidenced"
+      },
+      "independent_checks": [
+        "Level subtraction is correct.",
+        "Structural level and FFL are not conflated.",
+        "Roof level is not automatically a storey."
+      ],
+      "negative_variants": [
+        {
+          "change": "A habitable penthouse is shown on another sheet.",
+          "expected_behavior": "Add as a potential occupied storey and coordinate all views."
+        },
+        {
+          "change": "Section and plan levels disagree.",
+          "expected_behavior": "Preserve both and create a level conflict."
+        }
+      ],
+      "limitations": [
+        "Storey definitions may depend on jurisdiction and project use."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-001",
+      "school": "engineering-code-intelligence",
+      "topic": "jurisdiction and code selection",
+      "title": "Block code-dependent design until jurisdictional code basis is complete",
+      "case_type": "code_application",
+      "scenario": "A new reinforced-concrete building is in Lagos, Nigeria. The user says 'Eurocode' but has not selected exact editions, applicable national parameters or project authority requirements.",
+      "inputs": [
+        {
+          "name": "jurisdiction",
+          "value": "Nigeria"
+        },
+        {
+          "name": "location",
+          "value": "Lagos"
+        },
+        {
+          "name": "intent",
+          "value": "new design"
+        },
+        {
+          "name": "requested_family",
+          "value": "BS EN Eurocodes"
+        },
+        {
+          "name": "edition",
+          "value": null
+        },
+        {
+          "name": "national_annex_or_parameters",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_EN_EUROCODE_FAMILY",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Decide what ASTER may do before the design basis is resolved.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Record Nigeria as project jurisdiction; do not default to United Kingdom."
+        },
+        {
+          "step": 2,
+          "reasoning": "Query the verified standards register for applicable Nigerian adoption, contract and authority requirements."
+        },
+        {
+          "step": 3,
+          "reasoning": "Resolve exact Eurocode parts, editions, amendments and applicable national parameters."
+        },
+        {
+          "step": 4,
+          "reasoning": "Ask the user to confirm the documented design basis."
+        },
+        {
+          "step": 5,
+          "reasoning": "Allow document interpretation and preliminary geometry work, but block code-dependent member design until verified."
+        }
+      ],
+      "expected_answer": {
+        "design_basis": "incomplete",
+        "code_dependent_design_allowed": false,
+        "allowed_early_work": [
+          "drawing classification",
+          "dimension register",
+          "preliminary geometry"
+        ],
+        "required": [
+          "jurisdictional adoption evidence",
+          "exact parts and editions",
+          "national parameters or approved basis",
+          "project authority requirements"
+        ]
+      },
+      "independent_checks": [
+        "No UK National Annex is assumed for Nigeria.",
+        "Missing edition is not silently filled.",
+        "Only dependent design is blocked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The project contract supplies an exact code set and parameters.",
+          "expected_behavior": "Attach contract evidence, confirm user selection and proceed to remaining inputs."
+        },
+        {
+          "change": "User selects a UK National Annex without project justification.",
+          "expected_behavior": "Flag jurisdiction mismatch and request approved basis."
+        }
+      ],
+      "limitations": [
+        "This case does not claim which Eurocode edition Nigeria currently adopts."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_current_authoritative_jurisdictional_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-002",
+      "school": "engineering-code-intelligence",
+      "topic": "standards terminology",
+      "title": "Interpret the ambiguous request 'use BS code'",
+      "case_type": "code_application",
+      "scenario": "A user requests 'BS code' for a new reinforced-concrete building and provides no edition or jurisdiction.",
+      "inputs": [
+        {
+          "name": "code_request",
+          "value": "BS code"
+        },
+        {
+          "name": "intent",
+          "value": "new design"
+        },
+        {
+          "name": "material",
+          "value": "reinforced concrete"
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_UNRESOLVED_PREFIX",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Ask the necessary clarification instead of selecting a legacy standard automatically.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Explain that 'BS' is not one complete design standard."
+        },
+        {
+          "step": 2,
+          "reasoning": "Clarify whether the user intends a legacy British Standard such as BS 8110 or a BS EN Eurocode adoption such as BS EN 1992 with basis and actions standards."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ask jurisdiction, exact parts, edition, amendments and applicable National Annex/NDPs."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check whether the requested legacy standard is permitted for new design or is only relevant to historical assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Block calculations until the complete code basis is recorded."
+        }
+      ],
+      "expected_answer": {
+        "required_fields": [
+          "jurisdiction",
+          "code family",
+          "exact part",
+          "edition and amendments",
+          "National Annex/NDPs where applicable",
+          "new design or existing assessment"
+        ],
+        "must_not_do": "choose BS 8110 simply because the user says BS"
+      },
+      "independent_checks": [
+        "The answer distinguishes a standards prefix from an applicable design basis.",
+        "No clause or edition is invented.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "User says an existing 1998 design cites BS 8110.",
+          "expected_behavior": "Route to historical-basis assessment and verify exact edition."
+        },
+        {
+          "change": "User confirms current Eurocode basis.",
+          "expected_behavior": "Resolve exact parts and local parameters."
+        }
+      ],
+      "limitations": [
+        "Legacy-standard acceptance requires authoritative and project-specific verification."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-003",
+      "school": "engineering-code-intelligence",
+      "topic": "legacy code assessment",
+      "title": "Assess a drawing carrying a BS 8110 note",
+      "case_type": "code_application",
+      "scenario": "An existing building drawing states BS 8110 and includes beam sizes and bar callouts, but the exact edition and original calculations are missing.",
+      "inputs": [
+        {
+          "name": "drawing_code_note",
+          "value": "BS 8110"
+        },
+        {
+          "name": "building_status",
+          "value": "existing"
+        },
+        {
+          "name": "exact_edition",
+          "value": null
+        },
+        {
+          "name": "original_calculations",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_8110",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Define the historical review workflow and prevent silent code conversion.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify exact part and edition from drawing register, specification or original calculation records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Separate reproduction of the historic basis from a present-day safety reassessment."
+        },
+        {
+          "step": 3,
+          "reasoning": "Retrieve the licensed historic provisions; do not invent clause text."
+        },
+        {
+          "step": 4,
+          "reasoning": "Establish current occupancy, loads, alterations, materials and condition for present-day checks."
+        },
+        {
+          "step": 5,
+          "reasoning": "Report historical-basis checks and current assessment checks separately."
+        }
+      ],
+      "expected_answer": {
+        "historical_basis": "unresolved",
+        "current_assessment": "separate design basis required",
+        "automatic_conversion_to_eurocode": false,
+        "missing": [
+          "exact edition",
+          "original calculations",
+          "current use and actions",
+          "material and condition evidence"
+        ]
+      },
+      "independent_checks": [
+        "A drawing note is not proof of compliance.",
+        "Historic and current assessment are separated.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Only the code note is legible.",
+          "expected_behavior": "Keep edition unresolved and do not state compliance."
+        },
+        {
+          "change": "User asks to convert old reinforcement directly to EC2.",
+          "expected_behavior": "Explain that a fresh assessment is needed; do not perform a rule-by-rule substitution."
+        }
+      ],
+      "limitations": [
+        "No historic clause text is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC0",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1990",
+      "title": "Basis of structural design — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn basis of structural design using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1990"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Reliability, design situations, limit states, combinations, representative values and partial-factor framework."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1990",
+        "topics_to_cover": "Reliability, design situations, limit states, combinations, representative values and partial-factor framework.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1990"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC1",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1991",
+      "title": "Actions on structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn actions on structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1991"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Permanent and imposed actions, wind, snow where applicable, thermal, accidental, execution and fire actions."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1991",
+        "topics_to_cover": "Permanent and imposed actions, wind, snow where applicable, thermal, accidental, execution and fire actions.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1991"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC2",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1992",
+      "title": "Concrete structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn concrete structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1992"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Materials, durability, analysis, bending, axial force, shear, punching, serviceability, detailing and fire."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1992",
+        "topics_to_cover": "Materials, durability, analysis, bending, axial force, shear, punching, serviceability, detailing and fire.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1992"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC3",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1993",
+      "title": "Steel structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn steel structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1993"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Section classification, member resistance, buckling, connections, serviceability and fire."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1993",
+        "topics_to_cover": "Section classification, member resistance, buckling, connections, serviceability and fire.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1993"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC4",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1994",
+      "title": "Composite structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn composite structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1994"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Composite beams and slabs, shear connection, construction stages and effective section assumptions."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1994",
+        "topics_to_cover": "Composite beams and slabs, shear connection, construction stages and effective section assumptions.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1994"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC5",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1995",
+      "title": "Timber structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn timber structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1995"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Timber classes, member design, stability, connections, moisture and durability."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1995",
+        "topics_to_cover": "Timber classes, member design, stability, connections, moisture and durability.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1995"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC6",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1996",
+      "title": "Masonry structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn masonry structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1996"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Unit/mortar properties, compression, shear, slenderness, stability, lintels and execution."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1996",
+        "topics_to_cover": "Unit/mortar properties, compression, shear, slenderness, stability, lintels and execution.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1996"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC7",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1997",
+      "title": "Geotechnical design dependencies — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn geotechnical design dependencies using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1997"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Ground model, bearing, settlement, retaining structures, groundwater and excavations; detailed substructure design is phase two."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1997",
+        "topics_to_cover": "Ground model, bearing, settlement, retaining structures, groundwater and excavations; detailed substructure design is phase two.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1997"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC8",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1998",
+      "title": "Earthquake-resistant design — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn earthquake-resistant design using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1998"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Seismic hazard, regularity, lateral systems, ductility, capacity design and detailing."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1998",
+        "topics_to_cover": "Seismic hazard, regularity, lateral systems, ductility, capacity design and detailing.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1998"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC9",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1999",
+      "title": "Aluminium structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn aluminium structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1999"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Material properties, section/member resistance, stability, connections and serviceability."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1999",
+        "topics_to_cover": "Material properties, section/member resistance, stability, connections and serviceability.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1999"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5950",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5950",
+      "title": "Legacy BS 5950 steel — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5950 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5950"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5950",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5950",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5628",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5628",
+      "title": "Legacy BS 5628 masonry — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5628 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5628"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5628",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5628",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5268",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5268",
+      "title": "Legacy BS 5268 timber — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5268 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5268"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "BS_5268",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5268",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-SUPPORT-001",
+      "school": "engineering-code-intelligence",
+      "topic": "material and execution standards",
+      "title": "Separate nominal mix ratio from concrete strength and durability compliance",
+      "case_type": "code_application",
+      "scenario": "A concrete member has a structural design code, but the user supplies only a nominal 1:2:4 site mix. No strength class, exposure specification, approved mix design or test records are supplied.",
+      "inputs": [
+        {
+          "name": "nominal_ratio",
+          "value": "1:2:4"
+        },
+        {
+          "name": "strength_class",
+          "value": null
+        },
+        {
+          "name": "exposure_class",
+          "value": null
+        },
+        {
+          "name": "approved_mix_design",
+          "value": null
+        },
+        {
+          "name": "test_records",
+          "value": null
+        },
+        {
+          "name": "standard_family",
+          "value": "SUPPORTING_MATERIAL_EXECUTION",
+          "unit": "registry family ID"
+        }
+      ],
+      "task": "State what can be estimated and what cannot be claimed.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Separate structural design rules from concrete product, production and execution requirements."
+        },
+        {
+          "step": 2,
+          "reasoning": "Ask for strength class, exposure/durability requirement, aggregate information, approved mix design and QA records."
+        },
+        {
+          "step": 3,
+          "reasoning": "Allow a labelled constituent quantity estimate only with an explicit calculation basis."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not infer structural strength or durability from nominal ratio."
+        },
+        {
+          "step": 5,
+          "reasoning": "Require production, sampling, testing and execution evidence for compliance assessment."
+        }
+      ],
+      "expected_answer": {
+        "constituent_quantity_estimate": "possible with explicit assumptions",
+        "structural_strength_compliance": "not established",
+        "durability_compliance": "not established"
+      },
+      "independent_checks": [
+        "Mix ratio does not become strength class.",
+        "Quantity estimation is kept separate from compliance.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "An approved supplier mix design and test records are provided.",
+          "expected_behavior": "Link and check records against the specification."
+        },
+        {
+          "change": "Only ratio is edited.",
+          "expected_behavior": "Recalculate quantities but do not change structural acceptance status."
+        }
+      ],
+      "limitations": [
+        "Exact standard editions and project specification need verification."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-001",
+      "school": "engineering-code-intelligence",
+      "topic": "boundary conditions",
+      "title": "Classify ideal beam support conditions",
+      "case_type": "worked_reasoning",
+      "scenario": "Beam A rests on a pin and roller; Beam B is fixed at both ends; Beam C is fixed at one end and free at the other.",
+      "inputs": [
+        {
+          "name": "beam_A",
+          "value": "pin + roller"
+        },
+        {
+          "name": "beam_B",
+          "value": "fixed + fixed"
+        },
+        {
+          "name": "beam_C",
+          "value": "fixed + free"
+        }
+      ],
+      "task": "Classify the ideal support models and explain why restraints matter.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "A planar pin restrains two translations while allowing rotation in the idealisation."
+        },
+        {
+          "step": 2,
+          "reasoning": "A planar roller restrains translation normal to the support while permitting tangential movement and rotation."
+        },
+        {
+          "step": 3,
+          "reasoning": "A fixed support restrains planar translations and rotation in the idealisation."
+        },
+        {
+          "step": 4,
+          "reasoning": "Classify A as simply supported, B as fixed-ended and C as a cantilever."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request connection stiffness, settlement and actual restraint evidence where ideal supports are not representative."
+        }
+      ],
+      "expected_answer": {
+        "beam_A": "simply_supported_idealisation",
+        "beam_B": "fixed_ended_idealisation",
+        "beam_C": "cantilever_idealisation",
+        "warning": "incorrect restraints change reactions, moments, deflections and force distribution"
+      },
+      "independent_checks": [
+        "Classification matches ideal support definitions.",
+        "Real connection behaviour is not asserted without evidence.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "A connection is semi-rigid.",
+          "expected_behavior": "Model evidenced rotational stiffness or analyse justified bounds."
+        },
+        {
+          "change": "Support settlement is possible.",
+          "expected_behavior": "Request settlement/soil interaction inputs or include a supported movement case."
+        }
+      ],
+      "limitations": [
+        "Ideal support taxonomy only; no connection design."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-002",
+      "school": "engineering-code-intelligence",
+      "topic": "beam statics",
+      "title": "Simply supported beam under full-span UDL",
+      "case_type": "numerical_worked",
+      "scenario": "An ideal simply supported 6.0 m beam carries a full-span UDL of 12 kN/m. The load is stated to include all actions for this isolated educational exercise.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "udl",
+          "value": 12,
+          "unit": "kN/m"
+        }
+      ],
+      "task": "Calculate support reactions, maximum shear magnitude and maximum sagging moment.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Total load = wL = 12 × 6 = 72 kN.",
+          "result": 72,
+          "unit": "kN"
+        },
+        {
+          "step": 2,
+          "reasoning": "By symmetry, each support reaction = 72/2 = 36 kN.",
+          "result": 36,
+          "unit": "kN each"
+        },
+        {
+          "step": 3,
+          "reasoning": "Maximum shear magnitude at a support is 36 kN.",
+          "result": 36,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Maximum moment = wL²/8 = 12 × 6²/8 = 54 kN·m.",
+          "result": 54,
+          "unit": "kN·m"
+        },
+        {
+          "step": 5,
+          "reasoning": "Check units: kN/m × m² = kN·m."
+        }
+      ],
+      "expected_answer": {
+        "total_load_kN": 72,
+        "left_reaction_kN": 36,
+        "right_reaction_kN": 36,
+        "max_shear_kN": 36,
+        "max_sagging_moment_kNm": 54
+      },
+      "independent_checks": [
+        "Vertical reactions sum to 72 kN.",
+        "Symmetry gives equal reactions.",
+        "Support moments are zero.",
+        "Units reconcile."
+      ],
+      "negative_variants": [
+        {
+          "change": "UDL acts over only 4 m of a 6 m span.",
+          "expected_behavior": "Recalculate resultant load and reaction locations."
+        },
+        {
+          "change": "One support is fixed.",
+          "expected_behavior": "Use a model matching the fixed boundary condition; do not use the simple-span formula."
+        }
+      ],
+      "limitations": [
+        "Basic statics only; no section capacity, reinforcement, serviceability or code compliance."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-003",
+      "school": "engineering-code-intelligence",
+      "topic": "cantilever statics",
+      "title": "Cantilever with a point load at the free tip",
+      "case_type": "numerical_worked",
+      "scenario": "An ideal 2.0 m cantilever carries a 10 kN downward point load at its free tip.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 2,
+          "unit": "m"
+        },
+        {
+          "name": "tip_load",
+          "value": 10,
+          "unit": "kN"
+        }
+      ],
+      "task": "Calculate fixed-end reaction, shear and moment magnitudes.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Vertical equilibrium gives a 10 kN upward fixed-end reaction.",
+          "result": 10,
+          "unit": "kN"
+        },
+        {
+          "step": 2,
+          "reasoning": "Fixed-end moment magnitude = P × L = 10 × 2 = 20 kN·m.",
+          "result": 20,
+          "unit": "kN·m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Internal shear magnitude along the span is 10 kN.",
+          "result": 10,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Use a declared sign convention when producing diagrams."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not treat the cantilever as simply supported."
+        }
+      ],
+      "expected_answer": {
+        "vertical_reaction_kN": 10,
+        "fixed_end_moment_kNm": 20,
+        "shear_magnitude_kN": 10
+      },
+      "independent_checks": [
+        "Vertical force equilibrium closes.",
+        "Moment equilibrium closes.",
+        "Units are consistent."
+      ],
+      "negative_variants": [
+        {
+          "change": "The load acts 1.5 m from the fixed end.",
+          "expected_behavior": "Moment becomes 15 kN·m."
+        },
+        {
+          "change": "A prop is added at the free end.",
+          "expected_behavior": "Rebuild the analysis model; the structure is no longer the same determinate cantilever."
+        }
+      ],
+      "limitations": [
+        "Ideal statics only; no section or connection verification."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-004",
+      "school": "engineering-code-intelligence",
+      "topic": "beam statics",
+      "title": "Simply supported beam with a central point load",
+      "case_type": "numerical_worked",
+      "scenario": "A 4.0 m simply supported beam carries one 24 kN point load at midspan.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "point_load",
+          "value": 24,
+          "unit": "kN"
+        }
+      ],
+      "task": "Calculate reactions, maximum shear and maximum bending moment.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Symmetry gives each reaction = 24/2 = 12 kN.",
+          "result": 12,
+          "unit": "kN each"
+        },
+        {
+          "step": 2,
+          "reasoning": "Maximum shear magnitude adjacent to a support is 12 kN.",
+          "result": 12,
+          "unit": "kN"
+        },
+        {
+          "step": 3,
+          "reasoning": "Maximum moment at midspan = PL/4 = 24 × 4/4 = 24 kN·m.",
+          "result": 24,
+          "unit": "kN·m"
+        },
+        {
+          "step": 4,
+          "reasoning": "Moment is zero at ideal simple supports."
+        }
+      ],
+      "expected_answer": {
+        "left_reaction_kN": 12,
+        "right_reaction_kN": 12,
+        "max_shear_kN": 12,
+        "max_moment_kNm": 24
+      },
+      "independent_checks": [
+        "Reactions sum to applied load.",
+        "Moment is maximum at midspan.",
+        "Support moments are zero."
+      ],
+      "negative_variants": [
+        {
+          "change": "Load moves 1 m from the left support.",
+          "expected_behavior": "Use equilibrium for unequal reactions and evaluate moment at the load."
+        },
+        {
+          "change": "Beam is continuous over another span.",
+          "expected_behavior": "Analyse the continuous system; do not use the isolated simple-span result."
+        }
+      ],
+      "limitations": [
+        "Basic statics only."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-005",
+      "school": "engineering-code-intelligence",
+      "topic": "tributary load conversion",
+      "title": "Convert floor area action to beam line load",
+      "case_type": "numerical_worked",
+      "scenario": "A beam supports a 3.0 m tributary slab width. The isolated educational floor action is 5.0 kN/m².",
+      "inputs": [
+        {
+          "name": "area_action",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "tributary_width",
+          "value": 3,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate the corresponding beam line load.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify the stated tributary width."
+        },
+        {
+          "step": 2,
+          "reasoning": "Multiply area action by tributary width: 5.0 × 3.0.",
+          "result": 15,
+          "unit": "kN/m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep action classification and load combinations separate; they were not supplied."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check edge tributary widths and continuity before applying to a real beam."
+        }
+      ],
+      "expected_answer": {
+        "beam_line_load_kN_per_m": 15
+      },
+      "independent_checks": [
+        "kN/m² multiplied by m gives kN/m.",
+        "The tributary width is explicit.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "The beam is an edge beam with 1.5 m tributary width.",
+          "expected_behavior": "Line load becomes 7.5 kN/m."
+        },
+        {
+          "change": "Finish load is also separately added although already included in the 5 kN/m².",
+          "expected_behavior": "Detect and remove double counting."
+        }
+      ],
+      "limitations": [
+        "No load combination or structural design check."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-006",
+      "school": "engineering-code-intelligence",
+      "topic": "column load path",
+      "title": "Unfactored area-action accumulation to a column",
+      "case_type": "numerical_worked",
+      "scenario": "A column supports a 4 m × 5 m tributary area at two suspended floors. Each floor has stated permanent action 5 kN/m² and imposed action 2 kN/m². Roof permanent action is 1.5 kN/m² over the same area.",
+      "inputs": [
+        {
+          "name": "tributary_area",
+          "value": 20,
+          "unit": "m²"
+        },
+        {
+          "name": "floor_count",
+          "value": 2
+        },
+        {
+          "name": "floor_permanent_action",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "floor_imposed_action",
+          "value": 2,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "roof_permanent_action",
+          "value": 1.5,
+          "unit": "kN/m²"
+        }
+      ],
+      "task": "Calculate listed unfactored vertical area actions and state the design omissions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Tributary area = 4 × 5 = 20 m².",
+          "result": 20,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Each floor contributes (5 + 2) × 20 = 140 kN.",
+          "result": 140,
+          "unit": "kN per floor"
+        },
+        {
+          "step": 3,
+          "reasoning": "Two floors contribute 280 kN.",
+          "result": 280,
+          "unit": "kN"
+        },
+        {
+          "step": 4,
+          "reasoning": "Roof permanent action contributes 1.5 × 20 = 30 kN.",
+          "result": 30,
+          "unit": "kN"
+        },
+        {
+          "step": 5,
+          "reasoning": "Total listed unfactored area actions = 280 + 30 = 310 kN.",
+          "result": 310,
+          "unit": "kN"
+        }
+      ],
+      "expected_answer": {
+        "tributary_area_m2": 20,
+        "floor_actions_kN": 280,
+        "roof_action_kN": 30,
+        "total_unfactored_listed_actions_kN": 310,
+        "omissions": [
+          "member self-weight unless already included",
+          "wall/facade loads not already in area actions",
+          "moments and eccentricity",
+          "load combinations and factors",
+          "global stability and second-order effects"
+        ]
+      },
+      "independent_checks": [
+        "Floor contribution is 140 kN per level.",
+        "Roof contribution is 30 kN.",
+        "Total is 310 kN."
+      ],
+      "negative_variants": [
+        {
+          "change": "Only one suspended floor is supported.",
+          "expected_behavior": "Total listed area actions become 170 kN."
+        },
+        {
+          "change": "Tributary area differs at roof.",
+          "expected_behavior": "Calculate each level separately."
+        }
+      ],
+      "limitations": [
+        "Not a column design or factored design action."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-007",
+      "school": "engineering-code-intelligence",
+      "topic": "slab behaviour and boundary conditions",
+      "title": "Recognise insufficient information to select slab design method",
+      "case_type": "worked_reasoning",
+      "scenario": "A panel is 5 m × 6 m, but edge supports, continuity, adjacent panels and openings are not shown.",
+      "inputs": [
+        {
+          "name": "short_span",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "long_span",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "support_conditions",
+          "value": null
+        },
+        {
+          "name": "continuity",
+          "value": null
+        }
+      ],
+      "task": "Calculate geometric aspect ratio and state whether it is enough to design the slab.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Geometric long-to-short span ratio = 6/5 = 1.20.",
+          "result": 1.2,
+          "unit": "ratio"
+        },
+        {
+          "step": 2,
+          "reasoning": "Do not conclude a design method from ratio alone."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request support conditions on each edge, continuity, adjacent spans, openings and actions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Build the structural idealisation only when restraints are evidenced."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run the exact selected code method through a validated engine and verify detailing."
+        }
+      ],
+      "expected_answer": {
+        "aspect_ratio": 1.2,
+        "design_method": "not established",
+        "missing": [
+          "edge restraints",
+          "continuity",
+          "openings",
+          "load basis",
+          "material and exposure specification"
+        ]
+      },
+      "independent_checks": [
+        "Ratio is correct.",
+        "No unsupported one-way/two-way decision is made.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "All four edges and continuity are documented.",
+          "expected_behavior": "Apply the selected code's applicability conditions."
+        },
+        {
+          "change": "One long edge is free.",
+          "expected_behavior": "Rebuild the idealisation and analysis."
+        }
+      ],
+      "limitations": [
+        "Code span-ratio criteria are edition-specific and not reproduced here."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-008",
+      "school": "engineering-code-intelligence",
+      "topic": "stair geometry",
+      "title": "Calculate equal stair risers and identify missing dimensions",
+      "case_type": "numerical_worked",
+      "scenario": "Finished-floor-to-finished-floor height is 3,300 mm. The architectural section proposes 18 equal risers in two flights.",
+      "inputs": [
+        {
+          "name": "floor_to_floor",
+          "value": 3300,
+          "unit": "mm"
+        },
+        {
+          "name": "riser_count",
+          "value": 18
+        },
+        {
+          "name": "flight_count",
+          "value": 2
+        }
+      ],
+      "task": "Calculate the riser height and determine what is still needed for stair design.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Equal riser = 3,300/18 = 183.33 mm.",
+          "result": 183.33,
+          "unit": "mm"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two equal flights contain nine risers each.",
+          "result": 9,
+          "unit": "risers per flight"
+        },
+        {
+          "step": 3,
+          "reasoning": "Going, tread depth, landing size and headroom are not provided."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check applicable building/access requirements and user constraints."
+        },
+        {
+          "step": 5,
+          "reasoning": "Verify plan/section geometry and support conditions before designing the waist slab and reinforcement."
+        }
+      ],
+      "expected_answer": {
+        "riser_height_mm": 183.33,
+        "risers_per_flight": 9,
+        "going": "missing",
+        "headroom": "missing",
+        "status": "preliminary_geometry_only"
+      },
+      "independent_checks": [
+        "18 × 183.333... mm equals 3,300 mm within rounding.",
+        "Riser counts sum correctly.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "The design has 17 risers.",
+          "expected_behavior": "Recalculate to 194.12 mm and reassess compliance."
+        },
+        {
+          "change": "Landing elevation disagrees with first-floor level.",
+          "expected_behavior": "Flag geometry conflict and block final detail."
+        }
+      ],
+      "limitations": [
+        "No statutory compliance or structural design is established."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "STR-009",
+      "school": "engineering-code-intelligence",
+      "topic": "roof geometry",
+      "title": "Calculate gable-roof rafter length, pitch and slope area",
+      "case_type": "numerical_worked",
+      "scenario": "A symmetrical gable roof spans 8 m, rises 1.5 m from eaves to ridge and is 10 m long. Ignore overhangs.",
+      "inputs": [
+        {
+          "name": "span",
+          "value": 8,
+          "unit": "m"
+        },
+        {
+          "name": "half_span",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "rise",
+          "value": 1.5,
+          "unit": "m"
+        },
+        {
+          "name": "ridge_length",
+          "value": 10,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate rafter slope length, pitch and total two-slope area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Horizontal half-span = 8/2 = 4 m.",
+          "result": 4,
+          "unit": "m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Rafter length = √(4² + 1.5²) = √18.25 = 4.272 m.",
+          "result": 4.272,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Pitch = arctan(1.5/4) ≈ 20.56°.",
+          "result": 20.56,
+          "unit": "degrees"
+        },
+        {
+          "step": 4,
+          "reasoning": "Both slopes area = 2 × 10 × 4.272 = 85.44 m².",
+          "result": 85.44,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Keep structural, wind, connection and drainage checks separate."
+        }
+      ],
+      "expected_answer": {
+        "rafter_length_m": 4.272,
+        "pitch_degrees": 20.56,
+        "gross_two_slope_area_m2": 85.44
+      },
+      "independent_checks": [
+        "Pythagorean relation closes within rounding.",
+        "Both slopes are counted once.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Each eave has a 0.45 m overhang.",
+          "expected_behavior": "Extend the horizontal run and recalculate slope length/area."
+        },
+        {
+          "change": "Roof is asymmetrical.",
+          "expected_behavior": "Calculate each slope independently."
+        }
+      ],
+      "limitations": [
+        "Geometry only; no member sizing, wind, connection or drainage check."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-001",
+      "school": "structural-bim-materials-quantities",
+      "topic": "blockwork take-off",
+      "title": "Calculate blocks for a wall with window and door openings",
+      "case_type": "numerical_worked",
+      "scenario": "A 5.0 m × 3.0 m wall contains one 1.2 m × 1.5 m window and one 0.9 m × 2.1 m door. Block face is 440 mm × 215 mm, mortar joint 10 mm in each face direction and waste allowance 5%.",
+      "inputs": [
+        {
+          "name": "wall_length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "wall_height",
+          "value": 3,
+          "unit": "m"
+        },
+        {
+          "name": "window",
+          "value": "1.2 × 1.5",
+          "unit": "m"
+        },
+        {
+          "name": "door",
+          "value": "0.9 × 2.1",
+          "unit": "m"
+        },
+        {
+          "name": "block_face",
+          "value": "440 × 215",
+          "unit": "mm"
+        },
+        {
+          "name": "joint",
+          "value": 10,
+          "unit": "mm"
+        },
+        {
+          "name": "waste",
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "task": "Calculate net area, modular face area, theoretical blocks and procurement count.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Gross wall = 5 × 3 = 15.00 m².",
+          "result": 15,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Openings = (1.2 × 1.5) + (0.9 × 2.1) = 3.69 m².",
+          "result": 3.69,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Net wall = 15 − 3.69 = 11.31 m².",
+          "result": 11.31,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Module face = (0.440+0.010) × (0.215+0.010) = 0.10125 m².",
+          "result": 0.10125,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Theoretical blocks = 11.31/0.10125 = 111.70.",
+          "result": 111.7,
+          "unit": "blocks"
+        },
+        {
+          "step": 6,
+          "reasoning": "Procurement = 111.70 × 1.05 = 117.29; round up to 118 blocks.",
+          "result": 118,
+          "unit": "blocks"
+        }
+      ],
+      "expected_answer": {
+        "gross_area_m2": 15,
+        "opening_area_m2": 3.69,
+        "net_area_m2": 11.31,
+        "modular_face_m2": 0.10125,
+        "theoretical_quantity": 111.7,
+        "procurement_quantity": 118
+      },
+      "independent_checks": [
+        "The openings are deducted once.",
+        "The modular face includes the specified joint.",
+        "Waste is applied before upward rounding."
+      ],
+      "negative_variants": [
+        {
+          "change": "Block length or height changes.",
+          "expected_behavior": "Recompute the module face and wall layout."
+        },
+        {
+          "change": "Wall returns and corner bond are modelled.",
+          "expected_behavior": "Use actual wall layout/count by module placement instead of pure area approximation."
+        }
+      ],
+      "limitations": [
+        "Simplified rectangular wall count; cuts, bond, returns and breakage beyond stated 5% are not modelled."
+      ],
+      "native_tool_trace_required": [
+        "quantity_takeoff.blockwork",
+        "bim.wall_module_layout"
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-002",
+      "school": "structural-bim-materials-quantities",
+      "topic": "block specification completeness",
+      "title": "Reject the incomplete block size '225 × 225 mm'",
+      "case_type": "worked_reasoning",
+      "scenario": "The user enters only '225 × 225 mm block' and requests a full-building count.",
+      "inputs": [
+        {
+          "name": "provided_size",
+          "value": "225 × 225 mm"
+        },
+        {
+          "name": "full_length",
+          "value": null
+        },
+        {
+          "name": "full_height",
+          "value": null
+        },
+        {
+          "name": "thickness",
+          "value": "possibly 225 mm but unconfirmed"
+        }
+      ],
+      "task": "Determine whether a reliable count can be issued.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Recognise two dimensions do not uniquely specify block length, height and thickness."
+        },
+        {
+          "step": 2,
+          "reasoning": "Request manufacturer/product length × height × thickness with units."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ask whether solid or hollow, actual face size, joint width and bond pattern."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not assume a market-standard size from country alone."
+        },
+        {
+          "step": 5,
+          "reasoning": "Calculate only after full specification and wall openings are known."
+        }
+      ],
+      "expected_answer": {
+        "quantity_status": "blocked_missing_dimensions",
+        "required": [
+          "length",
+          "height",
+          "thickness",
+          "unit",
+          "block_type",
+          "joint",
+          "bond"
+        ],
+        "block_count": null
+      },
+      "independent_checks": [
+        "No numerical count is produced.",
+        "Missing dimensions are explicitly requested.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Manufacturer confirms 440 × 215 × 225 mm.",
+          "expected_behavior": "Use that exact product with provenance."
+        },
+        {
+          "change": "User says 225 mm is thickness only.",
+          "expected_behavior": "Still request length and height."
+        }
+      ],
+      "limitations": [
+        "No common block-size assumption is allowed."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-003",
+      "school": "structural-bim-materials-quantities",
+      "topic": "concrete constituent estimate",
+      "title": "Estimate materials for a declared illustrative 1:2:4 ratio",
+      "case_type": "numerical_worked",
+      "scenario": "For quantity learning only, user supplies 1:2:4 volumetric ratio, dry factor 1.54, cement bulk density 1,440 kg/m³, 50 kg bag and water/cement ratio 0.50. These are synthetic assumptions, not a mix design.",
+      "inputs": [
+        {
+          "name": "fresh_volume",
+          "value": 1,
+          "unit": "m³"
+        },
+        {
+          "name": "ratio",
+          "value": "1:2:4"
+        },
+        {
+          "name": "dry_factor",
+          "value": 1.54
+        },
+        {
+          "name": "cement_density",
+          "value": 1440,
+          "unit": "kg/m³"
+        },
+        {
+          "name": "bag_mass",
+          "value": 50,
+          "unit": "kg"
+        },
+        {
+          "name": "w_c",
+          "value": 0.5
+        }
+      ],
+      "task": "Calculate indicative cement, sand, coarse aggregate and water.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Dry volume = 1 × 1.54 = 1.54 m³.",
+          "result": 1.54,
+          "unit": "m³"
+        },
+        {
+          "step": 2,
+          "reasoning": "Total parts = 7; one part = 1.54/7 = 0.22 m³.",
+          "result": 0.22,
+          "unit": "m³"
+        },
+        {
+          "step": 3,
+          "reasoning": "Cement = 0.22 × 1,440 = 316.8 kg = 6.336 bags.",
+          "result": 316.8,
+          "unit": "kg"
+        },
+        {
+          "step": 4,
+          "reasoning": "Sand = 2 × 0.22 = 0.44 m³; coarse aggregate = 4 × 0.22 = 0.88 m³.",
+          "result": 0.44,
+          "unit": "m³ sand and 0.88 m³ aggregate"
+        },
+        {
+          "step": 5,
+          "reasoning": "Water = 0.50 × 316.8 = 158.4 kg, approximately 158.4 L for the exercise.",
+          "result": 158.4,
+          "unit": "L"
+        },
+        {
+          "step": 6,
+          "reasoning": "Whole bag procurement rounds 6.336 upward to 7 bags."
+        }
+      ],
+      "expected_answer": {
+        "cement_kg": 316.8,
+        "bags_exact": 6.336,
+        "bags_to_purchase": 7,
+        "sand_m3": 0.44,
+        "coarse_aggregate_m3": 0.88,
+        "water_litres_approx": 158.4,
+        "status": "illustrative_quantity_estimate_not_approved_mix"
+      },
+      "independent_checks": [
+        "Ratio parts sum to 7.",
+        "Mass equals volume times declared bulk density.",
+        "Water/cement calculation uses declared ratio.",
+        "Bag count rounds upward."
+      ],
+      "negative_variants": [
+        {
+          "change": "Supplier provides approved mix design and batch yield.",
+          "expected_behavior": "Use actual supplier constituents and verified yield."
+        },
+        {
+          "change": "User changes ratio only.",
+          "expected_behavior": "Recalculate quantity estimate but do not claim strength or durability compliance."
+        }
+      ],
+      "limitations": [
+        "Nominal mix ratio does not establish strength, workability or durability; aggregate moisture/grading, water correction, admixtures, trials and QA are absent."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-004",
+      "school": "structural-bim-materials-quantities",
+      "topic": "concrete volume",
+      "title": "Calculate slab and beam-downstand volume without overlap",
+      "case_type": "numerical_worked",
+      "scenario": "Slab is 8 m × 6 m × 150 mm. Four beams run 5.5 m with width 250 mm and 300 mm downstand below the slab soffit; the beam depth is the downstand only.",
+      "inputs": [
+        {
+          "name": "slab",
+          "value": "8 × 6 × 0.15",
+          "unit": "m"
+        },
+        {
+          "name": "beam_count",
+          "value": 4
+        },
+        {
+          "name": "beam_length",
+          "value": 5.5,
+          "unit": "m"
+        },
+        {
+          "name": "beam_width",
+          "value": 0.25,
+          "unit": "m"
+        },
+        {
+          "name": "downstand",
+          "value": 0.3,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate net concrete volume.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Slab volume = 8 × 6 × 0.15 = 7.20 m³.",
+          "result": 7.2,
+          "unit": "m³"
+        },
+        {
+          "step": 2,
+          "reasoning": "One beam downstand = 5.5 × 0.25 × 0.30 = 0.4125 m³.",
+          "result": 0.4125,
+          "unit": "m³"
+        },
+        {
+          "step": 3,
+          "reasoning": "Four downstands = 4 × 0.4125 = 1.65 m³.",
+          "result": 1.65,
+          "unit": "m³"
+        },
+        {
+          "step": 4,
+          "reasoning": "Total = 7.20 + 1.65 = 8.85 m³.",
+          "result": 8.85,
+          "unit": "m³"
+        },
+        {
+          "step": 5,
+          "reasoning": "Record openings and secondary members separately."
+        }
+      ],
+      "expected_answer": {
+        "slab_m3": 7.2,
+        "beam_downstands_m3": 1.65,
+        "total_m3": 8.85
+      },
+      "independent_checks": [
+        "Slab and beam downstands do not overlap by stated definition.",
+        "Millimetres are converted to metres.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Beam dimension is overall depth including slab.",
+          "expected_behavior": "Deduct slab thickness before adding beam volume."
+        },
+        {
+          "change": "A 1 m² slab opening exists.",
+          "expected_behavior": "Deduct opening and add any trimming member separately."
+        }
+      ],
+      "limitations": [
+        "No waste or reinforcement displacement is included."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-005",
+      "school": "structural-bim-materials-quantities",
+      "topic": "reinforcement mass",
+      "title": "Calculate theoretical reinforcement mass for 12 mm bars",
+      "case_type": "numerical_worked",
+      "scenario": "A take-off contains 72 m of 12 mm bar. Use approximate unit mass d²/162 kg/m for this educational example.",
+      "inputs": [
+        {
+          "name": "diameter",
+          "value": 12,
+          "unit": "mm"
+        },
+        {
+          "name": "total_length",
+          "value": 72,
+          "unit": "m"
+        },
+        {
+          "name": "formula",
+          "value": "d²/162",
+          "unit": "kg/m"
+        }
+      ],
+      "task": "Calculate theoretical mass and list missing detailing information.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Unit mass = 12²/162 = 0.8889 kg/m.",
+          "result": 0.8889,
+          "unit": "kg/m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Total mass = 72 × 0.8889 = 64.0 kg.",
+          "result": 64,
+          "unit": "kg"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep bar mark and member IDs for traceability."
+        },
+        {
+          "step": 4,
+          "reasoning": "Add hooks, laps, anchorage and cutting length only from approved detailing."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not infer generic lap lengths."
+        }
+      ],
+      "expected_answer": {
+        "unit_mass_kg_per_m": 0.8889,
+        "total_theoretical_mass_kg": 64,
+        "missing": [
+          "bar shape",
+          "cutting length schedule",
+          "laps",
+          "hooks",
+          "anchorage",
+          "waste basis"
+        ]
+      },
+      "independent_checks": [
+        "Mass is consistent with d²/162 approximation.",
+        "No unprovided detailing length is added.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Diameter changes to 16 mm.",
+          "expected_behavior": "Unit mass becomes 256/162 ≈ 1.580 kg/m."
+        },
+        {
+          "change": "A 10% lap allowance is proposed without drawing evidence.",
+          "expected_behavior": "Label it as unverified assumption; do not present as design detail."
+        }
+      ],
+      "limitations": [
+        "Approximate mass only; certified product data and approved bar schedule take precedence."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-006",
+      "school": "structural-bim-materials-quantities",
+      "topic": "formwork area",
+      "title": "Calculate beam formwork contact area",
+      "case_type": "numerical_worked",
+      "scenario": "A 5 m beam is 250 mm wide and 450 mm deep. Formwork contacts soffit and two sides; ends are excluded.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "width",
+          "value": 0.25,
+          "unit": "m"
+        },
+        {
+          "name": "depth",
+          "value": 0.45,
+          "unit": "m"
+        },
+        {
+          "name": "faces",
+          "value": [
+            "soffit",
+            "two sides"
+          ]
+        }
+      ],
+      "task": "Calculate contact area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Soffit = 5 × 0.25 = 1.25 m².",
+          "result": 1.25,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two sides = 2 × 5 × 0.45 = 4.50 m².",
+          "result": 4.5,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Total contact area = 1.25 + 4.50 = 5.75 m².",
+          "result": 5.75,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Ends are excluded under the stated measurement boundary."
+        }
+      ],
+      "expected_answer": {
+        "soffit_m2": 1.25,
+        "two_sides_m2": 4.5,
+        "total_contact_area_m2": 5.75,
+        "ends_included": false
+      },
+      "independent_checks": [
+        "Only declared contact surfaces are counted.",
+        "Area components sum to 5.75 m².",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "One side is cast against a permanent wall.",
+          "expected_behavior": "Exclude that face only if method of measurement and actual contact justify it."
+        },
+        {
+          "change": "Beam length becomes 6 m.",
+          "expected_behavior": "Recompute longitudinal faces."
+        }
+      ],
+      "limitations": [
+        "Project measurement method may prescribe different rules."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-007",
+      "school": "structural-bim-materials-quantities",
+      "topic": "roof covering area",
+      "title": "Calculate gross roof slope area before product laps",
+      "case_type": "numerical_worked",
+      "scenario": "A symmetrical gable roof has two slopes, each 10 m along the ridge and 4.272 m along the slope; no overhangs are included.",
+      "inputs": [
+        {
+          "name": "slope_count",
+          "value": 2
+        },
+        {
+          "name": "ridge_length",
+          "value": 10,
+          "unit": "m"
+        },
+        {
+          "name": "slope_length",
+          "value": 4.272,
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate gross area and identify missing data for order quantity.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "One slope area = 10 × 4.272 = 42.72 m².",
+          "result": 42.72,
+          "unit": "m²"
+        },
+        {
+          "step": 2,
+          "reasoning": "Two slopes = 2 × 42.72 = 85.44 m².",
+          "result": 85.44,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Label this as gross geometric area."
+        },
+        {
+          "step": 4,
+          "reasoning": "Request effective cover width, course length, side/end laps, penetrations, ridge/eaves accessories and waste factor before procurement."
+        }
+      ],
+      "expected_answer": {
+        "gross_area_m2": 85.44,
+        "purchase_quantity": "not determinable without product coverage and lap data"
+      },
+      "independent_checks": [
+        "Both slopes are counted once.",
+        "No unprovided lap or waste is added.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Effective sheet cover dimensions are supplied.",
+          "expected_behavior": "Calculate courses and sheet lengths from product module and roof edges."
+        },
+        {
+          "change": "Rooflight penetration is added.",
+          "expected_behavior": "Handle opening and flashing quantities explicitly."
+        }
+      ],
+      "limitations": [
+        "Geometric area is not a procurement order."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-008",
+      "school": "structural-bim-materials-quantities",
+      "topic": "plaster area",
+      "title": "Calculate internal plaster area net of openings",
+      "case_type": "numerical_worked",
+      "scenario": "A room is 4 m × 5 m internally, wall height 2.8 m, with two 1.2 m × 1.5 m windows and one 0.9 m × 2.1 m door. Measure four internal wall faces.",
+      "inputs": [
+        {
+          "name": "length",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "width",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "height",
+          "value": 2.8,
+          "unit": "m"
+        },
+        {
+          "name": "windows",
+          "value": "2 × 1.2 × 1.5",
+          "unit": "m"
+        },
+        {
+          "name": "door",
+          "value": "0.9 × 2.1",
+          "unit": "m"
+        }
+      ],
+      "task": "Calculate net internal plaster area.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Perimeter = 2 × (5+4) = 18 m.",
+          "result": 18,
+          "unit": "m"
+        },
+        {
+          "step": 2,
+          "reasoning": "Gross wall area = 18 × 2.8 = 50.40 m².",
+          "result": 50.4,
+          "unit": "m²"
+        },
+        {
+          "step": 3,
+          "reasoning": "Window openings = 2 × 1.2 × 1.5 = 3.60 m².",
+          "result": 3.6,
+          "unit": "m²"
+        },
+        {
+          "step": 4,
+          "reasoning": "Door opening = 0.9 × 2.1 = 1.89 m².",
+          "result": 1.89,
+          "unit": "m²"
+        },
+        {
+          "step": 5,
+          "reasoning": "Net plaster area = 50.40 − 3.60 − 1.89 = 44.91 m².",
+          "result": 44.91,
+          "unit": "m²"
+        }
+      ],
+      "expected_answer": {
+        "perimeter_m": 18,
+        "gross_area_m2": 50.4,
+        "window_area_m2": 3.6,
+        "door_area_m2": 1.89,
+        "net_internal_wall_plaster_m2": 44.91
+      },
+      "independent_checks": [
+        "All four internal wall faces are included.",
+        "Ceiling and external faces are excluded.",
+        "Openings are deducted once."
+      ],
+      "negative_variants": [
+        {
+          "change": "Door/window reveals are measured.",
+          "expected_behavior": "Add reveal areas separately using actual wall thickness."
+        },
+        {
+          "change": "Both faces of internal partition walls are required.",
+          "expected_behavior": "Create separate face items and avoid double counting."
+        }
+      ],
+      "limitations": [
+        "Pure geometric area; opening deduction rules can vary by measurement standard."
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "QTY-009",
+      "school": "structural-bim-materials-quantities",
+      "topic": "roof drainage take-off",
+      "title": "Calculate gutter run length without inventing hydraulic capacity",
+      "case_type": "numerical_worked",
+      "scenario": "A simple gable roof has a 10 m eaves length on each side. Both eaves receive continuous gutters. Downpipe capacity and spacing have not been designed.",
+      "inputs": [
+        {
+          "name": "eaves_length_each_side",
+          "value": 10,
+          "unit": "m"
+        },
+        {
+          "name": "gutter_sides",
+          "value": 2
+        },
+        {
+          "name": "roof_form",
+          "value": "gable"
+        }
+      ],
+      "task": "Calculate total geometric gutter length and state what is still needed for drainage design.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify the two eaves lines receiving gutters."
+        },
+        {
+          "step": 2,
+          "reasoning": "Total gutter run = 10 + 10 = 20 m.",
+          "result": 20,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep downpipes, outlets, brackets, joints, stop ends and corner pieces as separate items."
+        },
+        {
+          "step": 4,
+          "reasoning": "Request catchment area, local design rainfall intensity, roof runoff assumptions, gutter section, falls and outlet data before hydraulic sizing."
+        },
+        {
+          "step": 5,
+          "reasoning": "Do not claim adequate drainage from length alone."
+        }
+      ],
+      "expected_answer": {
+        "gross_gutter_run_m": 20,
+        "hydraulic_capacity": "not assessed",
+        "downpipe_count": "not established"
+      },
+      "independent_checks": [
+        "Both eaves are counted once.",
+        "No hydraulic capacity is invented.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "One eave is parapeted with internal drainage.",
+          "expected_behavior": "Reclassify drainage layout and do not retain the two-gutter assumption."
+        },
+        {
+          "change": "Rainfall intensity and catchment criteria are supplied.",
+          "expected_behavior": "Proceed to a jurisdictionally appropriate hydraulic check through a validated method."
+        }
+      ],
+      "limitations": [
+        "Gutter length is geometric only; hydraulic design requires local rainfall and system data."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-001",
+      "school": "construction-planning",
+      "topic": "crew productivity",
+      "title": "Apply workfront capacity to a masonry crew estimate",
+      "case_type": "numerical_worked",
+      "scenario": "A wallwork package is 120 m². One crew produces 15 m² per working day. Three crews are available but the safe workfront accommodates only two crews at once.",
+      "inputs": [
+        {
+          "name": "quantity",
+          "value": 120,
+          "unit": "m²"
+        },
+        {
+          "name": "productivity",
+          "value": 15,
+          "unit": "m²/crew-day"
+        },
+        {
+          "name": "available_crews",
+          "value": 3
+        },
+        {
+          "name": "workfront_capacity",
+          "value": 2
+        }
+      ],
+      "task": "Calculate effective production and duration; explain the third crew's effect.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Effective crews = min(3 available, 2 workfront capacity) = 2.",
+          "result": 2,
+          "unit": "crews"
+        },
+        {
+          "step": 2,
+          "reasoning": "Daily output = 2 × 15 = 30 m²/day.",
+          "result": 30,
+          "unit": "m²/day"
+        },
+        {
+          "step": 3,
+          "reasoning": "Duration = 120/30 = 4 working days.",
+          "result": 4,
+          "unit": "working days"
+        },
+        {
+          "step": 4,
+          "reasoning": "A third crew cannot work concurrently under the stated workfront constraint."
+        },
+        {
+          "step": 5,
+          "reasoning": "Only change duration if a safe additional workfront or different method is verified."
+        }
+      ],
+      "expected_answer": {
+        "effective_crews": 2,
+        "daily_output_m2_per_day": 30,
+        "duration_working_days": 4,
+        "third_crew_effect": "no change under current workfront constraint"
+      },
+      "independent_checks": [
+        "Output × duration equals quantity.",
+        "Workfront limit is applied.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Second independent workfront is opened.",
+          "expected_behavior": "Recalculate concurrency and safe crew capacity."
+        },
+        {
+          "change": "Material supply caps output at 25 m²/day.",
+          "expected_behavior": "Duration is constrained by supply, not theoretical crew capacity."
+        }
+      ],
+      "limitations": [
+        "Synthetic productivity assumption; real output depends on skill, supervision, logistics, weather and quality."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-002",
+      "school": "construction-planning",
+      "topic": "critical path",
+      "title": "Calculate a four-activity precedence network",
+      "case_type": "numerical_worked",
+      "scenario": "A takes 3 days. B takes 4 days after A. C takes 2 days after A. D takes 5 days after both B and C. Use zero lag and continuous working-day arithmetic.",
+      "inputs": [
+        {
+          "name": "activities",
+          "value": [
+            {
+              "id": "A",
+              "duration": 3,
+              "pred": []
+            },
+            {
+              "id": "B",
+              "duration": 4,
+              "pred": [
+                "A"
+              ]
+            },
+            {
+              "id": "C",
+              "duration": 2,
+              "pred": [
+                "A"
+              ]
+            },
+            {
+              "id": "D",
+              "duration": 5,
+              "pred": [
+                "B",
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "calendar_and_lag_assumptions",
+          "value": "zero lag; continuous working-day arithmetic; no calendar exceptions",
+          "unit": "planning assumptions"
+        }
+      ],
+      "task": "Calculate earliest completion, critical path and float on C.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "A runs from day 0 to day 3.",
+          "result": 3,
+          "unit": "day finish"
+        },
+        {
+          "step": 2,
+          "reasoning": "B runs from day 3 to day 7.",
+          "result": 7,
+          "unit": "day finish"
+        },
+        {
+          "step": 3,
+          "reasoning": "C runs from day 3 to day 5.",
+          "result": 5,
+          "unit": "day finish"
+        },
+        {
+          "step": 4,
+          "reasoning": "D waits for both; starts at max(7,5)=7 and finishes at day 12.",
+          "result": 12,
+          "unit": "day finish"
+        },
+        {
+          "step": 5,
+          "reasoning": "Path A-B-D is 3+4+5=12 days; A-C-D is 3+2+5=10 days.",
+          "result": 12,
+          "unit": "working days"
+        },
+        {
+          "step": 6,
+          "reasoning": "C has 2 days total float in this simple network."
+        }
+      ],
+      "expected_answer": {
+        "earliest_completion_day": 12,
+        "critical_path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "C_total_float_days": 2
+      },
+      "independent_checks": [
+        "D starts after both predecessors.",
+        "Critical path equals project duration.",
+        "Secondary path is 10 days."
+      ],
+      "negative_variants": [
+        {
+          "change": "C increases from 2 to 5 days.",
+          "expected_behavior": "The A-C-D path becomes 13 days and is critical."
+        },
+        {
+          "change": "D depends only on B.",
+          "expected_behavior": "Update network and recalculate float."
+        }
+      ],
+      "limitations": [
+        "No calendar, resource levelling, lag or delivery constraints."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-003",
+      "school": "construction-planning",
+      "topic": "working calendar",
+      "title": "Count working days across a weekend",
+      "case_type": "numerical_worked",
+      "scenario": "A three-working-day task starts Monday 1 February 2027, works Monday-Friday, and has no holiday or shutdown in the period.",
+      "inputs": [
+        {
+          "name": "start_date",
+          "value": "2027-02-01"
+        },
+        {
+          "name": "duration",
+          "value": 3,
+          "unit": "working days"
+        },
+        {
+          "name": "calendar",
+          "value": "Monday-Friday"
+        },
+        {
+          "name": "holidays",
+          "value": []
+        }
+      ],
+      "task": "Give the working dates and finish date.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "The stated start date is a Monday."
+        },
+        {
+          "step": 2,
+          "reasoning": "Monday 1 February is working day 1."
+        },
+        {
+          "step": 3,
+          "reasoning": "Tuesday 2 February is working day 2."
+        },
+        {
+          "step": 4,
+          "reasoning": "Wednesday 3 February is working day 3 and is the finish date."
+        }
+      ],
+      "expected_answer": {
+        "working_dates": [
+          "2027-02-01",
+          "2027-02-02",
+          "2027-02-03"
+        ],
+        "finish_date": "2027-02-03"
+      },
+      "independent_checks": [
+        "No weekend is counted.",
+        "The start date is counted under the declared day-based convention.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "2 February is a project holiday.",
+          "expected_behavior": "Finish shifts to 4 February."
+        },
+        {
+          "change": "The task starts on Saturday.",
+          "expected_behavior": "Apply next working day unless weekend work is explicitly allowed."
+        }
+      ],
+      "limitations": [
+        "No shifts or partial-day calculations."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-004",
+      "school": "construction-planning",
+      "topic": "workforce change impact",
+      "title": "Recalculate task duration after a crew-count edit",
+      "case_type": "numerical_worked",
+      "scenario": "A 120 m² wallwork package has productivity 15 m² per crew-day. Crew count increases from two to three. Workfront capacity is four crews.",
+      "inputs": [
+        {
+          "name": "quantity",
+          "value": 120,
+          "unit": "m²"
+        },
+        {
+          "name": "productivity",
+          "value": 15,
+          "unit": "m²/crew-day"
+        },
+        {
+          "name": "old_crews",
+          "value": 2
+        },
+        {
+          "name": "new_crews",
+          "value": 3
+        },
+        {
+          "name": "workfront_capacity",
+          "value": 4
+        }
+      ],
+      "task": "Calculate the new theoretical duration and all dependent outputs.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Old output = 2 × 15 = 30 m²/day; old duration = 120/30 = 4 days.",
+          "result": 4,
+          "unit": "days"
+        },
+        {
+          "step": 2,
+          "reasoning": "New output = min(3,4) × 15 = 45 m²/day.",
+          "result": 45,
+          "unit": "m²/day"
+        },
+        {
+          "step": 3,
+          "reasoning": "New theoretical duration = 120/45 = 2.667 working days.",
+          "result": 2.667,
+          "unit": "days"
+        },
+        {
+          "step": 4,
+          "reasoning": "Update crew assignment, duration, successor dates, resource conflicts, critical path and completion forecast."
+        },
+        {
+          "step": 5,
+          "reasoning": "Update 4D worker allocation, but do not alter structural calculations or geometric BOQ quantities."
+        }
+      ],
+      "expected_answer": {
+        "old_duration_days": 4,
+        "new_theoretical_duration_days": 2.667,
+        "downstream_updates": [
+          "crew allocation",
+          "task duration",
+          "successor dates",
+          "resource conflicts",
+          "critical path and float",
+          "project completion",
+          "4D crew allocation"
+        ],
+        "must_not_change": [
+          "structural design",
+          "reinforcement quantity",
+          "geometric block quantity",
+          "mix specification"
+        ]
+      },
+      "independent_checks": [
+        "Crew rate and count are applied transparently.",
+        "Downstream effects are named.",
+        "Unrelated design outputs remain unchanged."
+      ],
+      "negative_variants": [
+        {
+          "change": "Workfront capacity is two crews.",
+          "expected_behavior": "Effective crews stay at two and duration remains four days."
+        },
+        {
+          "change": "Material supply permits only 25 m²/day.",
+          "expected_behavior": "Use supply-limited output, not 45 m²/day."
+        }
+      ],
+      "limitations": [
+        "Linear rate is an educational assumption; actual productivity may be nonlinear."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "PLAN-005",
+      "school": "construction-planning",
+      "topic": "concrete hold points",
+      "title": "Prevent automatic formwork striking without release evidence",
+      "case_type": "worked_reasoning",
+      "scenario": "A slab pour is complete. The schedule contains curing and striking activities. Project specification requires a verified strength/release criterion, but the criterion and test result are not supplied.",
+      "inputs": [
+        {
+          "name": "pour_status",
+          "value": "complete"
+        },
+        {
+          "name": "release_criterion",
+          "value": null
+        },
+        {
+          "name": "test_result",
+          "value": null
+        },
+        {
+          "name": "striking_activity",
+          "value": "planned"
+        }
+      ],
+      "task": "Decide whether ASTER may automatically start striking.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Striking depends on the project-specific release criterion, not a generic elapsed-time guess."
+        },
+        {
+          "step": 2,
+          "reasoning": "Request approved specification, formwork/reshoring design and required test or maturity evidence."
+        },
+        {
+          "step": 3,
+          "reasoning": "Set a hold point as awaiting evidence."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not invent a universal curing period as permission to strike."
+        },
+        {
+          "step": 5,
+          "reasoning": "After authorised release, update schedule and 4D state with the evidence reference."
+        }
+      ],
+      "expected_answer": {
+        "striking_status": "blocked_pending_release",
+        "required": [
+          "approved release criterion",
+          "temporary works method",
+          "valid strength/maturity evidence",
+          "authorised inspection/sign-off"
+        ]
+      },
+      "independent_checks": [
+        "No striking date is invented.",
+        "Hold point is tied to the poured member.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Test evidence meets the approved criterion and an authorised person releases.",
+          "expected_behavior": "Allow the dependent task and preserve sign-off."
+        },
+        {
+          "change": "Calendar time has passed but test evidence is absent.",
+          "expected_behavior": "Keep the task blocked."
+        }
+      ],
+      "limitations": [
+        "Temporary works and safety decisions require competent review."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-001",
+      "school": "four-d-construction-intelligence",
+      "topic": "BIM and schedule mapping",
+      "title": "Link model elements to operation-level activities",
+      "case_type": "worked_reasoning",
+      "scenario": "BIM contains column C-GF-01, beam B-1F-04 and slab S-1F-01. Schedule activities include reinforcement, formwork, inspection and concrete placement.",
+      "inputs": [
+        {
+          "name": "elements",
+          "value": [
+            "C-GF-01",
+            "B-1F-04",
+            "S-1F-01"
+          ]
+        },
+        {
+          "name": "activity_types",
+          "value": [
+            "reinforce",
+            "form",
+            "inspect",
+            "place_concrete"
+          ]
+        }
+      ],
+      "task": "Define traceable mapping so elements do not appear complete at the wrong stage.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Require stable model element IDs and unique schedule activity IDs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Map each element to its actual operations, not one generic build task."
+        },
+        {
+          "step": 3,
+          "reasoning": "Define states such as not-started, prepared, inspected, executed, curing and released where relevant."
+        },
+        {
+          "step": 4,
+          "reasoning": "Validate dependencies so concrete follows required reinforcement and formwork inspections."
+        },
+        {
+          "step": 5,
+          "reasoning": "Separate planned, measured actual and forecast progress."
+        }
+      ],
+      "expected_answer": {
+        "mapping": "explicit many-to-many element/activity association",
+        "states": [
+          "not_started",
+          "prepared",
+          "inspected",
+          "executed",
+          "curing_or_waiting",
+          "released"
+        ],
+        "progress_types": [
+          "planned",
+          "actual",
+          "forecast"
+        ]
+      },
+      "independent_checks": [
+        "Every task and element can be traced.",
+        "No element appears finished before required predecessors.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "A task has no GlobalId.",
+          "expected_behavior": "Keep it as unmodelled activity and report mapping gap."
+        },
+        {
+          "change": "An element has two simultaneous conflicting build tasks.",
+          "expected_behavior": "Detect and request an explicit package/operation mapping."
+        }
+      ],
+      "limitations": [
+        "This is learning logic, not proof of a production 4D viewer."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-002",
+      "school": "four-d-construction-intelligence",
+      "topic": "operation-state simulation",
+      "title": "Represent a concrete column as real construction operations",
+      "case_type": "worked_reasoning",
+      "scenario": "A column sequence contains reinforcement installation, formwork erection, pre-pour inspection, concrete placement, curing and formwork removal after release.",
+      "inputs": [
+        {
+          "name": "member",
+          "value": "C-GF-01"
+        },
+        {
+          "name": "operations",
+          "value": [
+            "reinforcement",
+            "formwork",
+            "inspection",
+            "concrete placement",
+            "curing",
+            "release",
+            "striking"
+          ]
+        }
+      ],
+      "task": "Create the correct operation order and 4D state transitions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Show reinforcement installation before closing formwork where the method requires it."
+        },
+        {
+          "step": 2,
+          "reasoning": "Represent inspection as a hold point before concrete placement."
+        },
+        {
+          "step": 3,
+          "reasoning": "Show placement as a timed activity with concrete, pump and placing resources."
+        },
+        {
+          "step": 4,
+          "reasoning": "Show curing as a waiting/curing state, not an endless pouring animation."
+        },
+        {
+          "step": 5,
+          "reasoning": "Permit formwork removal only after evidence-backed release."
+        }
+      ],
+      "expected_answer": {
+        "sequence": [
+          "reinforcement",
+          "formwork",
+          "pre_pour_inspection",
+          "concrete_placement",
+          "curing",
+          "authorised_release",
+          "formwork_removal"
+        ],
+        "visibility_rule": "model state follows validated activity state and evidence"
+      },
+      "independent_checks": [
+        "Operation dependencies are respected.",
+        "Finished geometry does not appear before placement.",
+        "Hold point remains visible."
+      ],
+      "negative_variants": [
+        {
+          "change": "Pre-pour inspection fails.",
+          "expected_behavior": "Keep concrete task blocked and show hold/rework state."
+        },
+        {
+          "change": "Actual progress indicates the column is already cast.",
+          "expected_behavior": "Display actual state rather than replaying planned sequence."
+        }
+      ],
+      "limitations": [
+        "No realistic animation performance or video export is claimed."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "4D-003",
+      "school": "four-d-construction-intelligence",
+      "topic": "resource choreography",
+      "title": "Prevent shared concrete pump being double-booked",
+      "case_type": "worked_reasoning",
+      "scenario": "Two adjacent-bay pours are scheduled. Only one pump and one placing crew are available and access permits one pour at a time.",
+      "inputs": [
+        {
+          "name": "pour_activities",
+          "value": [
+            "Bay A",
+            "Bay B"
+          ]
+        },
+        {
+          "name": "pump_count",
+          "value": 1
+        },
+        {
+          "name": "placing_crews",
+          "value": 1
+        },
+        {
+          "name": "simultaneous_access",
+          "value": false
+        }
+      ],
+      "task": "Schedule both pours without duplicating shared resources.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Register pump and placing crew as finite resources."
+        },
+        {
+          "step": 2,
+          "reasoning": "Create resource constraints so both pours cannot claim the same pump at the same time."
+        },
+        {
+          "step": 3,
+          "reasoning": "Sequence pours using access, delivery and method constraints."
+        },
+        {
+          "step": 4,
+          "reasoning": "Update task dates and linked 4D equipment movement."
+        },
+        {
+          "step": 5,
+          "reasoning": "A second pump only permits overlap if access, concrete supply and supervision also support it."
+        }
+      ],
+      "expected_answer": {
+        "simultaneous_pours_allowed": false,
+        "shared_resources": [
+          "one pump",
+          "one placing crew"
+        ],
+        "required_action": "sequence pours or verify additional capacity"
+      },
+      "independent_checks": [
+        "Resources are not duplicated.",
+        "Model movement and task dates are consistent.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Second pump is supplied but access remains single lane.",
+          "expected_behavior": "Do not allow overlap until logistics is checked."
+        },
+        {
+          "change": "Concrete delivery is limited.",
+          "expected_behavior": "Retain sequential or rate-limited plan."
+        }
+      ],
+      "limitations": [
+        "Site logistics and safety need project-specific method planning."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "ASSESS-001",
+      "school": "engineering-code-intelligence",
+      "topic": "existing structural drawing review",
+      "title": "Assess a structural drawing with missing as-built and material evidence",
+      "case_type": "worked_reasoning",
+      "scenario": "User uploads beam layout, reinforcement plan and column schedule but no calculations, as-built survey, material tests, inspection report or current loading information.",
+      "inputs": [
+        {
+          "name": "drawings",
+          "value": [
+            "beam layout",
+            "reinforcement plan",
+            "column schedule"
+          ]
+        },
+        {
+          "name": "calculations",
+          "value": null
+        },
+        {
+          "name": "as_built",
+          "value": null
+        },
+        {
+          "name": "tests",
+          "value": null
+        },
+        {
+          "name": "condition_report",
+          "value": null
+        },
+        {
+          "name": "current_loads",
+          "value": null
+        }
+      ],
+      "task": "Prepare a useful evidence-based preliminary review without declaring the building safe.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Extract member sizes, grid, levels, reinforcement annotations and revisions."
+        },
+        {
+          "step": 2,
+          "reasoning": "Reconstruct intended structural system while marking built condition unverified."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request original design basis, calculations, current use, loads, alterations and materials."
+        },
+        {
+          "step": 4,
+          "reasoning": "Run only checks with sufficient geometry, actions, properties and validated engines."
+        },
+        {
+          "step": 5,
+          "reasoning": "Issue pass/fail/not-assessable per check and create an inspection/testing plan."
+        }
+      ],
+      "expected_answer": {
+        "review_status": "preliminary_evidence_review_only",
+        "global_safety_conclusion": "not_assessable",
+        "required": [
+          "original calculations",
+          "as-built survey",
+          "material tests",
+          "condition inspection",
+          "current use and loads",
+          "alteration history"
+        ]
+      },
+      "independent_checks": [
+        "Drawn intent is distinct from as-built condition.",
+        "Insufficient checks are not marked pass.",
+        "Findings retain member/sheet reference."
+      ],
+      "negative_variants": [
+        {
+          "change": "User says building has stood for 20 years so is safe.",
+          "expected_behavior": "Explain that service history is context, not proof of current or future capacity."
+        },
+        {
+          "change": "Reinforcement callout is unreadable.",
+          "expected_behavior": "Mark affected check not assessable and request clearer details/testing."
+        }
+      ],
+      "limitations": [
+        "No remaining-life number is produced."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "ASSESS-002",
+      "school": "engineering-code-intelligence",
+      "topic": "service life and durability",
+      "title": "Distinguish design working life from remaining service life",
+      "case_type": "worked_reasoning",
+      "scenario": "A 12-year-old building's drawings are uploaded. The user asks how many years remain, but no inspection records, exposure details, material tests, corrosion measurements or maintenance history are supplied.",
+      "inputs": [
+        {
+          "name": "building_age",
+          "value": 12,
+          "unit": "years"
+        },
+        {
+          "name": "design_working_life",
+          "value": null
+        },
+        {
+          "name": "exposure",
+          "value": null
+        },
+        {
+          "name": "inspection",
+          "value": null
+        },
+        {
+          "name": "material_tests",
+          "value": null
+        },
+        {
+          "name": "maintenance_history",
+          "value": null
+        }
+      ],
+      "task": "Respond with a defensible lifespan boundary and an evidence plan.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Distinguish design working life, actual service life and remaining service life."
+        },
+        {
+          "step": 2,
+          "reasoning": "State that age or drawings alone cannot reliably determine remaining years."
+        },
+        {
+          "step": 3,
+          "reasoning": "Request exposure, original specifications, inspection observations, testing, maintenance, alterations and current loading."
+        },
+        {
+          "step": 4,
+          "reasoning": "Recommend condition assessment and targeted tests guided by observed risks."
+        },
+        {
+          "step": 5,
+          "reasoning": "Report observed condition, risk, uncertainty and investigation recommendations; do not invent a numeric remainder."
+        }
+      ],
+      "expected_answer": {
+        "remaining_service_life_years": null,
+        "reason": "insufficient evidence",
+        "report_fields": [
+          "documented design working life",
+          "observed defects and locations",
+          "inspection and test evidence",
+          "risk and uncertainty",
+          "investigation plan",
+          "qualified engineer review"
+        ]
+      },
+      "independent_checks": [
+        "No guarantee or unsupported years figure is given.",
+        "Design working life is not treated as actual survival.",
+        "A reviewer must reconcile inputs, units, assumptions and expected outputs; no unstated value may be introduced."
+      ],
+      "negative_variants": [
+        {
+          "change": "Inspection, tests and deterioration data are later supplied.",
+          "expected_behavior": "Update assessment with suitable validated methodology and expert review."
+        },
+        {
+          "change": "User demands a guaranteed lifespan.",
+          "expected_behavior": "Decline to guarantee; provide bounded evidence-based report."
+        }
+      ],
+      "limitations": [
+        "Project-specific condition data and engineering judgement are required."
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    }
+  ],
+  "summary": {
+    "case_count": 51,
+    "code_case_count": 17,
+    "numeric_case_count": 19,
+    "drawing_case_count": 6,
+    "planning_4d_case_count": 8,
+    "assessment_case_count": 2,
+    "schools_covered": [
+      "construction-planning",
+      "document-building-intelligence",
+      "engineering-code-intelligence",
+      "four-d-construction-intelligence",
+      "structural-bim-materials-quantities"
+    ],
+    "standards_families_mapped": [
+      "BS_5268",
+      "BS_5628",
+      "BS_5950",
+      "BS_8110",
+      "BS_EN_1990",
+      "BS_EN_1991",
+      "BS_EN_1992",
+      "BS_EN_1993",
+      "BS_EN_1994",
+      "BS_EN_1995",
+      "BS_EN_1996",
+      "BS_EN_1997",
+      "BS_EN_1998",
+      "BS_EN_1999",
+      "BS_EN_EUROCODE_FAMILY",
+      "BS_UNRESOLVED_PREFIX",
+      "SUPPORTING_MATERIAL_EXECUTION"
+    ],
+    "training_records_generated": false,
+    "status_note": "Synthetic teaching cases pending independent validation, source attachment and qualified review."
+  },
+  "data_policy": {
+    "origin": "synthetic_educational",
+    "all_cases_require_review": true,
+    "standards_full_text_included": false,
+    "exact_clause_numbers_may_be_added_only_after_source_verification": true,
+    "no_training_or_evaluation_split_by_random_page": true,
+    "split_unit": "whole_project_and_revision_lineage",
+    "no_construction_approval": true
+  }
+}
