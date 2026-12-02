@@ -1339,6 +1339,24 @@
           "deterministic_engine_status": "not_claimed_implemented",
           "worked_examples_status": "not_generated",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "plane-frame-analysis",
+          "title": "Linear-elastic 2D plane-frame stiffness analysis",
+          "competency": "Assemble a plane-frame model from explicit nodes, supports, member properties and load cases; solve displacements, support reactions and local member end actions using a unit-consistent direct-stiffness formulation.",
+          "engineering_reason": "A transparent structural-analysis tool is required to calculate the forces and deformations that downstream member design checks must use. Solver mechanics must be validated independently and remain distinct from code resistance checks.",
+          "required_inputs": "Node coordinates in mm; explicit ux/uy/rz support restraints; member connectivity; E in N/mm²; A in mm²; I in mm⁴; nodal forces/moments; constant local member distributed loads; named load cases and user-supplied linear combinations.",
+          "explainable_outputs": "Global equilibrium residuals; displacements by node; support reactions; member local axial/shear/moment end actions; stiffness/transform calculation trace; input model checksum and solver version.",
+          "critical_failure_modes": [
+            "unrestrained rigid-body mechanism or singular stiffness",
+            "wrong local/global axis or force/moment sign convention",
+            "incorrect units or missing member connectivity"
+          ],
+          "assessment_and_oracle": "Compare cantilever UDL, simply supported beam UDL and axial bar responses to closed-form solutions; add inclined-frame and multi-member regression models; compare selected cases against an independent solver.",
+          "source_clause_map_status": "engineering_mechanics_and_structural_analysis_not_a_code_resistance_check",
+          "deterministic_engine_status": "implemented_initial_2d_linear_elastic_scope_pending_latest_ci_and_independent_external_benchmark",
+          "worked_examples_status": "synthetic_solver_test_fixtures_present_not_training_records",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -3039,5 +3057,5 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 148
+  "topic_count": 149
 }
