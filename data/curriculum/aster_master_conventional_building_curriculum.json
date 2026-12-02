@@ -9462,5 +9462,258 @@
     "Qualified human reviewers approve the evaluation report."
   ],
   "provenance_note": "Worked example families and practical tasks are training blueprints, not generated training records or independently validated labels. No dataset count, fine-tuning run or model capability is claimed.",
-  "example_blueprint_status": "blueprints_specified_not_generated"
+  "example_blueprint_status": "blueprints_specified_not_generated",
+  "standards_catalogue": {
+    "rule": "Each standard record is a learning/reference mapping only. Exact edition, amendments, National Annex, jurisdictional adoption and licensing must be resolved from an authoritative standards registry before use. No record here asserts that ASTER has implemented the corresponding calculation.",
+    "eurocode_families": [
+      {
+        "id": "BS_EN_1990",
+        "title": "Eurocode 0 — Basis of structural design",
+        "discipline": "all_structures",
+        "topics": [
+          "reliability and limit states",
+          "design situations and design working life",
+          "combinations of actions",
+          "partial factors and verification format"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1991",
+        "title": "Eurocode 1 — Actions on structures",
+        "discipline": "loads",
+        "topics": [
+          "self-weight and imposed loads",
+          "actions during execution",
+          "wind actions",
+          "snow actions where applicable",
+          "thermal actions",
+          "accidental actions",
+          "actions in fire"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1992",
+        "title": "Eurocode 2 — Design of concrete structures",
+        "discipline": "reinforced_concrete",
+        "topics": [
+          "material properties",
+          "durability and cover",
+          "analysis and idealisation",
+          "bending and axial resistance",
+          "shear and punching",
+          "serviceability",
+          "detailing, anchorage and laps",
+          "fire design"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1993",
+        "title": "Eurocode 3 — Design of steel structures",
+        "discipline": "structural_steel",
+        "topics": [
+          "member classification",
+          "tension, compression and bending",
+          "buckling and lateral torsional buckling",
+          "connections",
+          "serviceability",
+          "fire and execution interfaces"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1994",
+        "title": "Eurocode 4 — Design of composite steel and concrete structures",
+        "discipline": "composite_structures",
+        "topics": [
+          "composite beams and slabs",
+          "shear connection",
+          "construction stages",
+          "composite columns",
+          "serviceability"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1995",
+        "title": "Eurocode 5 — Design of timber structures",
+        "discipline": "timber_roof_structures",
+        "topics": [
+          "strength classes and material properties",
+          "member resistance",
+          "stability and connections",
+          "serviceability",
+          "moisture and durability"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1996",
+        "title": "Eurocode 6 — Design of masonry structures",
+        "discipline": "masonry",
+        "topics": [
+          "unit and mortar properties",
+          "loadbearing masonry",
+          "compression and shear",
+          "slenderness and stability",
+          "lintels and support conditions",
+          "detailing and execution"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1997",
+        "title": "Eurocode 7 — Geotechnical design",
+        "discipline": "substructure_phase_2_interface",
+        "topics": [
+          "ground model and characteristic parameters",
+          "geotechnical limit states",
+          "bearing resistance",
+          "settlement",
+          "retaining structures",
+          "groundwater and excavation"
+        ],
+        "annex_resolution_required": true,
+        "phase": "phase_2_substructure"
+      },
+      {
+        "id": "BS_EN_1998",
+        "title": "Eurocode 8 — Design of structures for earthquake resistance",
+        "discipline": "seismic_where_applicable",
+        "topics": [
+          "seismic hazard basis",
+          "importance and behaviour factors",
+          "regularity",
+          "lateral-force-resisting systems",
+          "ductility and detailing"
+        ],
+        "annex_resolution_required": true
+      },
+      {
+        "id": "BS_EN_1999",
+        "title": "Eurocode 9 — Design of aluminium structures",
+        "discipline": "aluminium_structures",
+        "topics": [
+          "material properties",
+          "member resistance",
+          "stability",
+          "connections",
+          "serviceability"
+        ],
+        "annex_resolution_required": true
+      }
+    ],
+    "legacy_bs_families": [
+      {
+        "id": "BS_8110",
+        "title": "BS 8110 — Structural use of concrete",
+        "discipline": "reinforced_concrete",
+        "status": "legacy_historical_assessment_only_unless_project_authority_confirms_otherwise",
+        "topics": [
+          "historical RC design basis",
+          "legacy load combinations and material factors",
+          "member design and detailing interpretation",
+          "comparison with later design basis"
+        ],
+        "new_design_default": false
+      },
+      {
+        "id": "BS_5950",
+        "title": "BS 5950 — Structural use of steelwork in building",
+        "discipline": "structural_steel",
+        "status": "legacy_historical_assessment_only_unless_project_authority_confirms_otherwise",
+        "topics": [
+          "historical steel design basis",
+          "member and connection checks",
+          "legacy drawing interpretation"
+        ],
+        "new_design_default": false
+      },
+      {
+        "id": "BS_5628",
+        "title": "BS 5628 — Code of practice for use of masonry",
+        "discipline": "masonry",
+        "status": "legacy_historical_assessment_only_unless_project_authority_confirms_otherwise",
+        "topics": [
+          "historical masonry design basis",
+          "unit/mortar assumptions",
+          "wall and lintel interpretation"
+        ],
+        "new_design_default": false
+      },
+      {
+        "id": "BS_5268",
+        "title": "BS 5268 — Structural use of timber",
+        "discipline": "timber_roof_structures",
+        "status": "legacy_historical_assessment_only_unless_project_authority_confirms_otherwise",
+        "topics": [
+          "historical timber design basis",
+          "member and connection interpretation",
+          "roof truss/rafter drawings"
+        ],
+        "new_design_default": false
+      }
+    ],
+    "supporting_material_and_execution_standards": [
+      {
+        "id": "BS_EN_206",
+        "title": "Concrete — specification, performance, production and conformity",
+        "topics": [
+          "concrete strength classes",
+          "exposure and durability requirements",
+          "production and conformity evidence",
+          "workability and supply documentation"
+        ]
+      },
+      {
+        "id": "BS_8500",
+        "title": "Concrete — complementary British Standard to BS EN 206",
+        "topics": [
+          "UK complementary concrete provisions",
+          "concrete specification and exposure selection",
+          "project-specific conformity basis"
+        ]
+      },
+      {
+        "id": "BS_EN_13670",
+        "title": "Execution of concrete structures",
+        "topics": [
+          "execution specification",
+          "formwork and falsework",
+          "reinforcement placing",
+          "concrete placing and curing",
+          "tolerances and inspection"
+        ]
+      },
+      {
+        "id": "BS_EN_10080",
+        "title": "Steel for the reinforcement of concrete",
+        "topics": [
+          "reinforcement product properties",
+          "ductility and weldability evidence",
+          "product conformity and traceability"
+        ]
+      },
+      {
+        "id": "BS_EN_1090",
+        "title": "Execution of steel structures and aluminium structures",
+        "topics": [
+          "execution class and execution specification",
+          "fabrication and erection quality",
+          "welding and inspection records"
+        ]
+      }
+    ],
+    "cross_cutting_topics": [
+      "National Annexes and nationally determined parameters",
+      "amendments and corrigenda",
+      "code edition transition and project contract precedence",
+      "copyright/licensing and lawful access",
+      "clause and table citations",
+      "unsupported-scope detection",
+      "jurisdiction-specific building regulations and competent authority"
+    ]
+  }
 }
