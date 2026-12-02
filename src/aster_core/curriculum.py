@@ -21,6 +21,7 @@ class CurriculumAudit:
     module_count: int
     lesson_count: int
     example_family_count: int
+    example_blueprint_count: int
     practical_task_count: int
     specification_valid: bool
     errors: tuple[str, ...]
@@ -173,6 +174,7 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     lesson_ids: set[str] = set()
     lesson_count = 0
     example_family_count = 0
+    example_blueprint_count = 0
     practical_task_count = 0
     for module in modules:
         if not isinstance(module, dict):
@@ -194,6 +196,22 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
             errors.append(f"Module {mid} requires at least four worked-example families")
         else:
             example_family_count += len(examples)
+        blueprints = module.get("example_blueprints")
+        if not isinstance(blueprints, list) or len(blueprints) < 4:
+            errors.append(f"Module {mid} requires at least four structured example blueprints")
+        else:
+            example_blueprint_count += len(blueprints)
+            for blueprint in blueprints:
+                if not isinstance(blueprint, dict):
+                    errors.append(f"Module {mid} contains an invalid example blueprint")
+                    continue
+                for field in ("id", "scenario", "required_inputs", "expected_evidence",
+                              "expected_outputs", "failure_traps", "review_method"):
+                    value = blueprint.get(field)
+                    if not value or (isinstance(value, list) and not value):
+                        errors.append(f"Module {mid} example blueprint requires {field}")
+                if blueprint.get("status") != "blueprint_not_generated":
+                    errors.append(f"Module {mid} example blueprint must remain marked not generated")
         lessons = module.get("lessons")
         if not isinstance(lessons, list) or len(lessons) < 2:
             errors.append(f"Module {mid} requires at least two lessons")
@@ -276,6 +294,7 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
         module_count=len(modules_by_id),
         lesson_count=lesson_count,
         example_family_count=example_family_count,
+        example_blueprint_count=example_blueprint_count,
         practical_task_count=practical_task_count,
         specification_valid=not errors,
         errors=tuple(errors),
