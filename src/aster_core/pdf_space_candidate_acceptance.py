@@ -48,6 +48,8 @@ def accept_space_candidates(
     if not isinstance(building,dict) or not isinstance(building.get("storeys"),list):
         raise SpaceCandidateAcceptanceError("Project building.storeys is required")
     storeys={str(item.get("storey_id")):item for item in building["storeys"] if isinstance(item,dict)}
+    for storey in storeys.values():
+        storey.setdefault("spaces",[])
     raw_candidates=candidate_report.get("candidates",[])
     if not isinstance(raw_candidates,list):
         raise SpaceCandidateAcceptanceError("candidate_report.candidates must be a list")
