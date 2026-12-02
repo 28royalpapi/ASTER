@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "FRAME2D-CANTILEVER-DEMO",
+  "project_id": "ASTER-STRUCTURAL-ANALYSIS-DEMO",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "moment": "N*mm",
+    "stress": "N/mm2",
+    "area": "mm2",
+    "inertia": "mm4",
+    "distributed_load": "N/mm"
+  },
+  "load_cases": [
+    {
+      "load_case_id": "LC1",
+      "name": "Uniform downward beam load"
+    }
+  ],
+  "load_combinations": [
+    {
+      "combination_id": "COMB-1",
+      "name": "Illustrative 1.5 x LC1",
+      "factors": {
+        "LC1": 1.5
+      },
+      "combination_basis": "Illustrative linear factor only; not a code combination"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "N1",
+      "x_mm": 0,
+      "y_mm": 0,
+      "restraints": {
+        "ux": true,
+        "uy": true,
+        "rz": true
+      },
+      "loads": {}
+    },
+    {
+      "node_id": "N2",
+      "x_mm": 3000,
+      "y_mm": 0,
+      "restraints": {
+        "ux": false,
+        "uy": false,
+        "rz": false
+      },
+      "loads": {}
+    }
+  ],
+  "members": [
+    {
+      "member_id": "B1",
+      "start_node": "N1",
+      "end_node": "N2",
+      "elastic_modulus_n_per_mm2": 200000,
+      "area_mm2": 10000,
+      "inertia_mm4": 800000000,
+      "loads": [
+        {
+          "load_case_id": "LC1",
+          "qx_n_per_mm": 0,
+          "qy_n_per_mm": -10
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "source": "Synthetic elastic cantilever validation model",
+    "geometry_status": "explicit",
+    "material_properties_status": "illustrative_input",
+    "independent_reference": "Cantilever uniform-load closed-form solution",
+    "engineering_use": "test_and_education_only"
+  }
+}
