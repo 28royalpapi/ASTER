@@ -159,7 +159,8 @@ def audit_example_bank(raw: Mapping[str, Any]) -> ExampleBankAudit:
             ref = _case_input(case, "standard_family")
             if isinstance(ref, str):
                 family_refs.add(ref)
-            if not str(provenance.get("source_status", "")).startswith("requires_") if isinstance(provenance, dict) else True:
+            source_status = str(provenance.get("source_status", "")) if isinstance(provenance, dict) else ""
+            if not source_status.startswith("requires_"):
                 errors.append(f"{case_id} must remain source-gated until exact standards sources are verified")
         if case_type == "numerical_worked":
             numeric_count += 1
