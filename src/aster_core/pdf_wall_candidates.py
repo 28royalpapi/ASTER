@@ -212,10 +212,10 @@ def detect_wall_boundary_pairs(
                 )
                 if adjacent:
                     continue
-            pair_comparisons += 1
-            if pair_comparisons > max_pair_comparisons:
+            if pair_comparisons >= max_pair_comparisons:
                 truncated = True
                 break
+            pair_comparisons += 1
             candidate = _pair_segments(
                 first, second,
                 parallel_tolerance_degrees=parallel_tolerance_degrees,
