@@ -196,9 +196,17 @@ def extract_pdfium_vector_page(
         raise ValueError("vector extraction caps must all be positive")
     if not 1 <= bezier_subdivisions <= 32:
         raise ValueError("bezier_subdivisions must be between 1 and 32")
-    api = _get_pdfium_path_api(pdfium_module)
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    path_type_fallback = int(getattr(getattr(pdfium_module, "raw", None), "FPDF_PAGEOBJ_PATH", 2))
+    try:
+        path_objects = [obj for obj in pdf_page.get_objects() if int(obj.type) == path_type_fallback]
+    except Exception as exc:
+        path_objects = []
+        object_enumeration_error = f"{type(exc).__name__}: {exc}"
+    else:
+        object_enumeration_error = None
+    api = _get_pdfium_path_api(pdfium_module)
 
     if api is None:
         payload = {
@@ -207,16 +215,16 @@ def extract_pdfium_vector_page(
             "status": "unsupported_pdfium_api",
             "coordinate_space": "pdf_page_points_origin_bottom_left",
             "paths": [],
-            "path_object_count": 0,
+            "path_object_count": len(path_objects),
             "subpath_count": 0,
             "segment_count": 0,
             "vertex_count": 0,
-            "warnings": ["Required PDFium raw path-segment functions are not available in this build."],
+            "warnings": ["Required PDFium raw path-segment functions are not available in this build."] + ([f"Page-object enumeration failed: {object_enumeration_error}"] if object_enumeration_error else []),
         }
         target.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         return payload
 
-    path_objects = [obj for obj in pdf_page.get_objects() if int(obj.type) == api["path_type"]]
+    path_objects = [obj for obj in path_objects if int(obj.type) == api["path_type"]]
     paths: list[dict[str, Any]] = []
     warnings: list[str] = []
     segment_total = 0
