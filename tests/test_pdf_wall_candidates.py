@@ -73,7 +73,7 @@ def test_pair_comparison_limit_returns_explicit_partial_status():
     ])
     result=detect_wall_boundary_pairs(calibrated,max_pair_comparisons=1)
     assert result["status"]=="candidate_detection_partial_pair_limit"
-    assert result["pair_comparisons"]==2
+    assert result["pair_comparisons"]==1
     assert result["pair_comparison_limit"]==1
 
 
