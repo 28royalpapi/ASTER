@@ -218,3 +218,14 @@ aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output bui
 ```
 
 The calibration requires a user/source-verified known dimension plus independent control points; unvalidated or inconsistent scales are blocked. Wall-boundary pairs are only candidates for human review, not confirmed architectural walls or structural members. They preserve source path IDs, estimated thickness and candidate centrelines.
+
+### Evidence-gated PDF vector to wall candidates
+
+After PDF intake, ASTER can extract raw vector path sidecars, calibrate one page using a verified dimension and independent control points, and detect possible parallel wall boundaries. The resulting wall candidates include estimated centre lines and separations, but are not accepted walls until reviewed.
+
+```bash
+aster-calibrate-pdf-vectors --sidecar build/drawing-intake/pages/page-0001-vectors.json --calibration project/calibration-page-1.json --output build/page-1-calibrated.json
+aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output build/page-1-wall-candidates.json
+```
+
+Calibration and wall detection schemas are in `data/schemas/aster_pdf_scale_calibration_v1.schema.json` and `data/schemas/aster_pdf_wall_candidates_v1.schema.json`. The geometry remains provisional until user/reviewer acceptance and semantic BIM reconciliation.
