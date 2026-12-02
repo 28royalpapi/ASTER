@@ -139,3 +139,13 @@ def test_vertical_column_under_horizontal_top_load_uses_correct_local_global_axe
     assert case["displacements"]["TOP"]["ux_mm"]==pytest.approx(expected,rel=1e-9)
     assert case["support_reactions"]["BASE"]["fx_n"]==pytest.approx(-10000,rel=1e-9)
     assert case["equilibrium_check"]["status"]=="pass"
+
+
+
+def test_frame_calculation_trace_reports_actual_stiffness_substitutions():
+    raw=json.loads(SAMPLE.read_text(encoding="utf-8"))
+    case=analyze_frame2d(_model(raw))["load_cases"][0]
+    trace=case["calculation_trace"]["member_calculations"][0]
+    assert trace["stiffness_term_substitutions"]["EA_over_L_n_per_mm"]==pytest.approx(200000*10000/3000)
+    assert trace["stiffness_term_substitutions"]["12EI_over_L3_n_per_mm"]==pytest.approx(12*200000*800000000/3000**3)
+    assert trace["stiffness_term_substitutions"]["6EI_over_L2_n"]==pytest.approx(6*200000*800000000/3000**2)
