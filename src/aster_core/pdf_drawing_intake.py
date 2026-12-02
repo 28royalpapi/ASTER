@@ -41,6 +41,12 @@ class PdfPageRecord:
     rotation_degrees: int | None
     page_orientation: str
     extracted_text_characters: int
+    content_stream_bytes: int | None
+    pdfium_text_object_count: int
+    pdfium_path_object_count: int
+    pdfium_image_object_count: int
+    pdfium_other_object_count: int
+    dominant_page_content: str
     extracted_text_sha256: str
     extracted_text_preview: str
     page_type: str
@@ -210,6 +216,69 @@ def _page_orientation(width: float | None, height: float | None, rotation: int |
     return "landscape" if width > height else "portrait"
 
 
+
+def _raw_content_stream_bytes(page: Any) -> int | None:
+    """Return declared compressed stream bytes without inflating content streams."""
+    try:
+        contents = page.get("/Contents")
+        if contents is None:
+            return 0
+        stream_refs = list(contents) if isinstance(contents, (list, tuple)) else [contents]
+        lengths = []
+        for reference in stream_refs:
+            stream = reference.get_object() if hasattr(reference, "get_object") else reference
+            length = stream.get("/Length") if hasattr(stream, "get") else None
+            if not isinstance(length, int) or length < 0:
+                return None
+            lengths.append(length)
+        return sum(lengths)
+    except Exception:
+        return None
+
+
+def _inspect_pdfium_objects(pdf_page: Any, pdfium_module: Any) -> tuple[int, int, int, int, str, float]:
+    """Count text/path/image page objects and estimate whether the page is image-dominant."""
+    raw = getattr(pdfium_module, "raw", None)
+    type_codes = {
+        "text": getattr(raw, "FPDF_PAGEOBJ_TEXT", 1),
+        "path": getattr(raw, "FPDF_PAGEOBJ_PATH", 2),
+        "image": getattr(raw, "FPDF_PAGEOBJ_IMAGE", 3),
+    }
+    counts = {"text": 0, "path": 0, "image": 0, "other": 0}
+    try:
+        page_width, page_height = pdf_page.get_size()
+        page_area = max(1.0, float(page_width) * float(page_height))
+    except Exception:
+        page_area = 1.0
+    max_image_area_fraction = 0.0
+    for obj in pdf_page.get_objects():
+        object_type = int(obj.type)
+        if object_type == type_codes["text"]:
+            counts["text"] += 1
+        elif object_type == type_codes["path"]:
+            counts["path"] += 1
+        elif object_type == type_codes["image"]:
+            counts["image"] += 1
+            try:
+                left, bottom, right, top = obj.get_bounds()
+                fraction = abs((right - left) * (top - bottom)) / page_area
+                max_image_area_fraction = max(max_image_area_fraction, min(1.0, fraction))
+            except Exception:
+                pass
+        else:
+            counts["other"] += 1
+    if counts["image"] and max_image_area_fraction >= 0.50 and counts["text"] < 12:
+        dominant = "large_raster_image_candidate"
+    elif counts["path"] >= 20:
+        dominant = "vector_path_rich"
+    elif counts["text"] >= 12 and counts["image"] == 0:
+        dominant = "text_or_vector_mixed"
+    elif counts["image"] or counts["path"]:
+        dominant = "mixed_or_sparse_graphics"
+    else:
+        dominant = "no_recognised_page_objects"
+    return counts["text"], counts["path"], counts["image"], counts["other"], dominant, max_image_area_fraction
+
 def inspect_architectural_pdf(
     pdf_path: str | Path,
     output_dir: str | Path,
@@ -217,6 +286,7 @@ def inspect_architectural_pdf(
     dpi: int = 150,
     max_page_pixels: int = 24_000_000,
     min_extractable_characters: int = 24,
+    max_page_content_bytes: int = 64_000_000,
 ) -> PdfDrawingIntakeReport:
     """Inspect every PDF page, extract layout text and render one preview per page.
 
@@ -228,6 +298,8 @@ def inspect_architectural_pdf(
         raise PdfDrawingIntakeError("dpi must be between 36 and 600")
     if max_page_pixels < 100_000:
         raise PdfDrawingIntakeError("max_page_pixels is too small for a useful drawing preview")
+    if max_page_content_bytes < 1_000_000:
+        raise PdfDrawingIntakeError("max_page_content_bytes must be at least 1,000,000 bytes")
     source = Path(pdf_path).resolve()
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
@@ -279,14 +351,23 @@ def inspect_architectural_pdf(
             render_status = "not_attempted"
             review_flags: list[str] = []
             text = ""
+            page_content_bytes = _raw_content_stream_bytes(reader.pages[index])
             width, height, rotation = _get_page_dimensions(reader.pages[index])
             orientation = _page_orientation(width, height, rotation)
-            try:
-                text = reader.pages[index].extract_text(extraction_mode="layout") or ""
-            except Exception as exc:
-                extraction_status = "failed"
-                review_flags.append(f"text_extraction_failed:{type(exc).__name__}")
-                warnings.append(f"Page {page_number}: text extraction failed ({type(exc).__name__}).")
+            if page_content_bytes is not None and page_content_bytes > max_page_content_bytes:
+                extraction_status = "skipped_content_over_limit"
+                review_flags.append("text_extraction_skipped_content_stream_over_limit")
+                warnings.append(
+                    f"Page {page_number}: raw content stream is {page_content_bytes} bytes; "
+                    f"extraction skipped at the {max_page_content_bytes}-byte safety limit."
+                )
+            else:
+                try:
+                    text = reader.pages[index].extract_text(extraction_mode="layout") or ""
+                except Exception as exc:
+                    extraction_status = "failed"
+                    review_flags.append(f"text_extraction_failed:{type(exc).__name__}")
+                    warnings.append(f"Page {page_number}: text extraction failed ({type(exc).__name__}).")
             classification = classify_architectural_page_text(text)
             if len(text.strip()) < min_extractable_characters:
                 review_flags.append("little_or_no_extractable_text_visual_review_or_ocr_required")
@@ -307,10 +388,15 @@ def inspect_architectural_pdf(
             floor_candidates.extend(classification.floor_candidates)
 
             preview_rel = None
+            object_counts = (0, 0, 0, 0, "not_inspected", 0.0)
             if index < render_page_count:
                 render_path = pages_dir / f"page-{page_number:04d}.png"
                 try:
                     pdf_page = pdfium_doc[index]
+                    try:
+                        object_counts = _inspect_pdfium_objects(pdf_page, pdfium)
+                    except Exception as object_exc:
+                        review_flags.append(f"pdfium_object_inspection_failed:{type(object_exc).__name__}")
                     scale = dpi / 72.0
                     render_width_pts, render_height_pts = pdf_page.get_size()
                     render_width_px = int(render_width_pts * scale + 0.5)
@@ -335,6 +421,8 @@ def inspect_architectural_pdf(
                 render_status = "backend_page_missing"
                 review_flags.append("page_not_rendered_backend_page_missing")
 
+            if object_counts[4] == "large_raster_image_candidate" and len(text.strip()) < min_extractable_characters:
+                review_flags.append("raster_dominant_page_ocr_or_visual_review_required")
             records.append(PdfPageRecord(
                 page_number=page_number,
                 page_id=f"page-{page_number:04d}",
@@ -343,6 +431,12 @@ def inspect_architectural_pdf(
                 rotation_degrees=rotation,
                 page_orientation=orientation,
                 extracted_text_characters=len(text),
+                content_stream_bytes=page_content_bytes,
+                pdfium_text_object_count=object_counts[0],
+                pdfium_path_object_count=object_counts[1],
+                pdfium_image_object_count=object_counts[2],
+                pdfium_other_object_count=object_counts[3],
+                dominant_page_content=object_counts[4],
                 extracted_text_sha256=text_hash,
                 extracted_text_preview=_safe_preview(text),
                 page_type=classification.page_type,
