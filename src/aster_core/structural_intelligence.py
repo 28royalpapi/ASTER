@@ -217,10 +217,15 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
                     errors.append(f"Topic {topic_id or '<unknown>'} requires {field}")
             if not isinstance(topic.get("critical_failure_modes"), list) or len(topic["critical_failure_modes"]) < 2:
                 errors.append(f"Topic {topic_id or '<unknown>'} needs at least two critical failure modes")
-            if topic.get("deterministic_engine_status") != "not_claimed_implemented":
-                errors.append(f"Topic {topic_id or '<unknown>'} must not imply unverified solver implementation")
+            engine_status = topic.get("deterministic_engine_status")
+            allowed_engine_statuses = {
+                "not_claimed_implemented",
+                "implemented_initial_2d_linear_elastic_scope_pending_latest_ci_and_independent_external_benchmark",
+            }
+            if engine_status not in allowed_engine_statuses:
+                errors.append(f"Topic {topic_id or '<unknown>'} has an unrecognised or overstated solver status")
             if topic.get("worked_examples_status") != "not_generated":
-                errors.append(f"Topic {topic_id or '<unknown>'} must accurately report examples as not generated")
+                errors.append(f"Topic {topic_id or '<unknown>'} must accurately report training examples as not generated")
     if raw.get("topic_count") != topic_count:
         errors.append(f"topic_count mismatch: declared {raw.get('topic_count')}, found {topic_count}")
     if topic_count < 100:
