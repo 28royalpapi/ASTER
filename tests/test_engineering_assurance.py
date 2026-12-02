@@ -101,7 +101,16 @@ def test_uk_national_annex_is_not_automatically_used_for_nigeria():
     basis["national_annex_country"] = "United Kingdom"
     report = validate_design_basis(basis)
     assert not report.valid
-    assert any("does not match" in error for error in report.errors)
+    assert any("requires explicit project justification" in error for error in report.errors)
+
+
+def test_non_local_national_annex_can_only_be_used_with_explicit_approval():
+    basis = _approved_basis()
+    basis["national_annex_country"] = "United Kingdom"
+    basis["national_annex_use_justification"] = "Contract explicitly adopts this National Annex for this project."
+    basis["national_annex_approved_by_authority"] = True
+    report = validate_design_basis(basis)
+    assert report.valid
 
 
 def test_unverified_standard_edition_blocks_code_dependent_calculation():
