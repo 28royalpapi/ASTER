@@ -9812,5 +9812,13 @@
       "Create whole-project leakage-safe train/validation/test splits",
       "Run native-tool execution evidence for cases that require tools"
     ]
+  },
+  "code_topic_assessment_matrix": {
+    "path": "data/curriculum/aster_code_topic_assessment_matrix.json",
+    "topic_count": 31,
+    "status": "curriculum_specification_pending_source_and_solver_integration",
+    "scope": "Clause-grounded design topic specifications for phase-one conventional superstructure, plus EC7 ground-information dependency.",
+    "training_ready": false,
+    "requirement": "Each topic needs edition-specific licensed clauses, applicability inputs, deterministic solver, independent oracle, negative cases and qualified review."
   }
 }
