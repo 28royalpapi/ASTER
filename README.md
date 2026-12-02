@@ -161,3 +161,8 @@ Evaluate reviewer packets against an unchanged project artifact with:
 The review command returns a hold unless all required discipline packets cover the same artifact revision and satisfy the evidence and finding rules. A ready result is only readiness for human review, never construction approval.
 
 See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAINING.md) for architecture, training gates and current limitations.
+
+
+## Structural engineering intelligence (active workstream)
+
+ASTER's structural engineering curriculum, drawing-evidence graph contract, local-model evaluation policy and solver candidate audit are documented in [`docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md`](docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md). The machine-readable curriculum contains 148 topics across 13 domains and a **target**, not generated data, of 350,000 quality-controlled records. Audit it with `aster-audit-structural-intelligence`. ASTER targets Windows, Linux and macOS desktop only; mobile devices are excluded. 4D video/animation is parked while the structural intelligence core is developed.
