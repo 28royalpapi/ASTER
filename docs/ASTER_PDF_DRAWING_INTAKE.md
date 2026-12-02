@@ -1,0 +1,62 @@
+# ASTER Multi-Page Architectural PDF Intake
+
+## Purpose and current boundary
+
+`src/aster_core/pdf_drawing_intake.py` creates a page-by-page evidence package from a local architectural PDF. It extracts available text in layout mode, records page geometry/rotation, uses PDFium page-object information to estimate whether content is text/vector/raster-heavy, and renders a PNG preview for every successfully rendered page.
+
+This is the document-intake stage, not a complete drawing-understanding model. It does not yet trace arbitrary PDF linework into wall/room geometry, recognise every door/window symbol, interpret dimensions geometrically, or create a structural design. Page classification is candidate evidence that must be checked against the rendered page.
+
+## Implemented
+
+- Every page is represented with page number, dimensions in PDF points, rotation, text-extraction state and render state.
+- Layout-preserving text extraction captures drawing-title clues, likely sheet numbers, revisions, floor names, view types and facade labels.
+- Text/path/image page-object counts are collected through PDFium. Large raster-image candidates and low-text pages are flagged for visual review or OCR.
+- Every render is written as `pages/page-0001.png`, etc., and referenced in the JSON manifest.
+- Source PDF SHA-256 and per-page text SHA-256 are recorded.
+- Duplicate sheet-number candidates and duplicate extracted-text pages are reported; they are not silently discarded.
+- One identified floor-plan page produces `storey_confirmation_required` and a question asking whether the supplied plan represents the entire building or only one floor.
+- All pages that fail extraction or rendering remain in the manifest with explicit failure states.
+- Raw PDF page content streams above a configurable safety limit are not text-extracted; the page is still rendered and retained.
+
+## Install and run
+
+Install the optional PDF dependencies:
+
+```bash
+python -m pip install -e ".[pdf]"
+```
+
+Run intake on the entire drawing package:
+
+```bash
+aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/drawing-intake --dpi 150
+```
+
+Useful outputs:
+- `build/drawing-intake/drawing-intake-manifest.json` — page/sheet/view/floor candidate evidence.
+- `build/drawing-intake/pages/page-0001.png` — visual review of the first page.
+
+## Page and floor interpretation policy
+
+The classifier recognises explicit text such as `GROUND FLOOR PLAN`, `FIRST FLOOR PLAN`, `SECOND FLOOR PLAN`, `ROOF PLAN`, `FRONT ELEVATION`, `REAR ELEVATION`, `SECTION` and `DETAIL`. It may find more than one floor label on an elevation or section; this records candidates, not the scope of that view. A rear elevation is not automatically a rear view of the ground floor. Storey associations require drawing-level evidence and later user/source verification.
+
+A single floor-plan page is not treated as proof of a single-storey building. The application must ask whether there are upper floors and allow the user to add or duplicate a level.
+
+## PDF dependencies and licence/packaging notes
+
+- `pypdf` (BSD-3-Clause) parses text and offers layout-mode extraction. Its documentation notes that image-only/scanned pages may return little or no text; those pages need OCR or visual interpretation. It also warns that large content streams can consume significant memory, so ASTER applies a configurable per-page stream-size limit.
+- `pypdfium2` (Apache-2.0 OR BSD-3-Clause) supplies PDFium rendering and page-object inspection. PDFium uses a BSD-style licence, but its bundled dependencies have additional licences that need to accompany binary distributions. The exact chosen wheel/build and its `BUILD_LICENSES` must be audited for each desktop package.
+- Pillow is used to persist PDFium bitmaps as PNG previews.
+
+The same Python intake API is used on Windows, Linux and macOS. The exact wheel availability and bundled binary notices must be checked in the final release/package pipeline for each supported OS.
+
+## Not yet implemented
+
+1. OCR for image-only/scanned plans.
+2. Automatic orientation inference from north arrows, entrances and facade geometry.
+3. Reliable extraction of all text bounding boxes and dimensions into coordinate-linked architectural entities.
+4. Full vector-path parsing for PDF drawing linework and automatic conversion of wall centrelines, openings, room boundaries and stairs.
+5. CAD/BIM round-trip conversion and full IFC serialization.
+6. Automatic structural analysis/design, reinforcement design, foundation sizing or remaining-service-life prediction.
+
+These limitations are deliberate: ASTER must not turn page-title guesses or low-confidence visual detections into structural design inputs.
