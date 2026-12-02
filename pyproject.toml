@@ -13,6 +13,7 @@ authors = [{ name = "ASTER contributors" }]
 dependencies = []
 
 [project.scripts]
+aster-audit-rc-section-mesh = "aster_core.rc_section_convergence_cli:main"
 aster-report-rc-section-equilibrium = "aster_core.rc_section_equilibrium_report_cli:main"
 aster-solve-rc-section-equilibrium = "aster_core.rc_section_equilibrium_cli:main"
 aster-report-rc-section = "aster_core.rc_section_report_cli:main"
