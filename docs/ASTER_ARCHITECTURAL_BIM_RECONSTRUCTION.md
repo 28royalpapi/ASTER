@@ -8,10 +8,11 @@ Implemented element types:
 - IfcWall semantic objects for interior and exterior walls;
 - hosted IfcDoor and IfcWindow elements with opening voids cut from the host wall geometry;
 - IfcSlab floor slabs, including concave polygon triangulation;
+- IfcSpace room volumes, with calculated floor area, perimeter and volume;
 - IfcColumn and IfcBeam when explicit member geometry is supplied;
 - quadrilateral IfcRoof panels.
 
-Each object keeps a stable ASTER element ID, storey ID, source references and type-specific properties. GLB nodes carry the same identity and metadata in glTF extras. The GLB is a viewable 3D scene, while the companion JSON is the semantic model/property tree source.
+Each object keeps a stable ASTER element ID, storey ID, source references and type-specific properties. Room/space objects preserve their room-use label and calculated area, perimeter and volume for room schedules and downstream occupancy/load zoning. GLB nodes carry the same identity and metadata in glTF extras. The GLB is a viewable 3D scene, while the companion JSON is the semantic model/property tree source.
 
 ## Multi-storey logic
 
@@ -38,7 +39,7 @@ The engine does not yet infer orientation from a north arrow, entrance annotatio
 - Wall paths are centreline polylines with explicit thickness, height and base offset.
 - Door/window offsets are measured along the host wall polyline from its first point.
 - Door openings begin at the wall base in this version.
-- Slabs are extruded polygons; concave polygons are triangulated. Slab openings/shafts are not yet cut from the slab.
+- Slabs and room spaces are extruded polygons; concave polygons are triangulated. Space volumes are transparent in the GLB. Slab openings/shafts are not yet cut from the slab.
 - Roof geometry currently supports quadrilateral planar panels.
 - GLB exports coordinates in metres, as required by glTF's metre convention.
 
