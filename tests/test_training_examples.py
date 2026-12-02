@@ -82,3 +82,19 @@ def test_example_audit_cli_emits_machine_readable_report(tmp_path):
     assert report["specification_valid"] is True
     assert report["training_ready"] is False
     assert report["case_count"] == 51
+
+
+def test_code_topic_assessment_matrix_has_member_level_design_coverage():
+    from pathlib import Path
+
+    matrix_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "curriculum" / "aster_code_topic_assessment_matrix.json"
+    )
+    matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+    assert matrix["topic_count"] == 31
+    assert len(matrix["topics"]) == 31
+    assert matrix["record_contract"]["each_topic_requires"]
+    assert matrix["critical_policy"].find("exact") >= 0
+    assert all(topic["example_status"] == "not_generated" for topic in matrix["topics"])
+    assert all(topic["solver_status"] == "not_claimed_implemented" for topic in matrix["topics"])
