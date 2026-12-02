@@ -108,6 +108,15 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
             errors.append(f"Design-basis dialogue is missing mandatory field: {expected}")
     if not _nonempty_string_list(design.get("selection_rules"), 5):
         errors.append("Code selection must include jurisdiction, edition and National Annex safeguards")
+    conditional_questions = design.get("conditional_questions", [])
+    if not isinstance(conditional_questions, list) or len(conditional_questions) < 4:
+        errors.append("Conditional intake questions for concrete, blocks, roof and resources are required")
+    else:
+        for question in conditional_questions:
+            if not isinstance(question, dict) or not all(
+                question.get(key) for key in ("id", "trigger", "ask", "rule")
+            ):
+                errors.append("Every conditional intake question needs trigger, prompts and safety rule")
 
     standards = raw.get("standards_catalogue")
     if not isinstance(standards, dict):
@@ -138,6 +147,14 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
     mix = assumptions.get("concrete_mix", {})
     if not _nonempty_string_list(mix.get("safeguards"), 3):
         errors.append("Concrete mix changes require explicit specification and QA safeguards")
+    mix_safeguards = " ".join(mix.get("safeguards", [])).lower()
+    if "unqualified" not in mix_safeguards or "strength" not in mix_safeguards:
+        errors.append("Concrete mix safeguards must prevent unqualified mixes being treated as structurally compliant")
+    workforce_policy = str(workforce.get("policy", "")).lower()
+    if "proportionally" not in workforce_policy:
+        errors.append("Workforce policy must explain non-linear productivity limits")
+    if not _nonempty_string_list(assumptions.get("impact_report_required"), 5):
+        errors.append("Editable assumptions require a downstream impact report")
     block = assumptions.get("block_dimensions", {})
     if not {"length", "height", "thickness", "unit"}.issubset(set(block.get("required", []))):
         errors.append("Blockwork must require length, height, thickness and units")
@@ -155,6 +172,9 @@ def audit_curriculum(raw: Mapping[str, Any]) -> CurriculumAudit:
         errors.append("Remaining service life must not be inferred from drawings alone")
     if not _nonempty_string_list(lifespan.get("required_evidence"), 5):
         errors.append("Structural lifespan assessment requires condition evidence inputs")
+    assessment = raw.get("existing_structural_assessment", {})
+    if not _nonempty_string_list(assessment.get("assessment_chat_outputs"), 6):
+        errors.append("Existing-structure assessment requires an evidence-linked conversation/report output")
 
     schools = raw.get("learning_schools")
     if not isinstance(schools, list) or len(schools) < 5:
