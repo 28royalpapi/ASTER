@@ -65,6 +65,9 @@ def test_inspects_every_pdf_page_and_renders_preview_images(tmp_path):
     assert report.storey_intake_status == "multi_storey_candidates_found"
     assert all(x.extraction_status == "ok" for x in report.pages)
     assert all(x.render_status == "rendered" for x in report.pages)
+    assert all(x.pdfium_text_object_count > 0 for x in report.pages)
+    assert all(x.pdfium_path_object_count > 0 for x in report.pages)
+    assert all(x.content_stream_bytes is None or x.content_stream_bytes >= 0 for x in report.pages)
     assert all((output / x.preview_image).is_file() for x in report.pages)
     assert (output / "drawing-intake-manifest.json").is_file()
 
@@ -121,3 +124,29 @@ def test_duplicate_sheet_numbers_are_reported(tmp_path):
 
     report = inspect_architectural_pdf(source, tmp_path / "duplicates-intake", dpi=72)
     assert report.duplicate_sheet_numbers == ("A-101",)
+
+
+
+def test_raster_dominant_page_is_flagged_for_visual_review_or_ocr(tmp_path):
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.pagesizes import A4
+    from PIL import Image, ImageDraw
+
+    image_path = tmp_path / "scan.png"
+    image = Image.new("RGB", (800, 1100), "white")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((80, 80, 720, 1020), outline="black", width=5)
+    draw.line((80, 500, 720, 500), fill="black", width=3)
+    image.save(image_path)
+
+    source = tmp_path / "scanned-plan.pdf"
+    pdf = canvas.Canvas(str(source), pagesize=A4)
+    pdf.drawImage(str(image_path), 20, 20, width=555, height=802)
+    pdf.showPage()
+    pdf.save()
+
+    report = inspect_architectural_pdf(source, tmp_path / "scan-intake", dpi=72)
+    page = report.pages[0]
+    assert page.pdfium_image_object_count >= 1
+    assert page.dominant_page_content == "large_raster_image_candidate"
+    assert "raster_dominant_page_ocr_or_visual_review_required" in page.review_flags
