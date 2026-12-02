@@ -20,6 +20,7 @@ class RCSectionError(ValueError):
 
 MAX_FIBRES = 20_000
 MAX_STRAIN_CASES = 5_000
+MAX_TOTAL_FIBRE_EVALUATIONS = 2_000_000
 
 
 def _finite(value: Any, name: str) -> float:
@@ -184,6 +185,14 @@ def load_rc_section_model(raw: Mapping[str,Any]) -> dict[str,Any]:
             "curvature_y_per_mm":_finite(item.get("curvature_y_per_mm",0),f"{case_id}.curvature_y_per_mm"),
         })
 
+    if nx*ny*len(cases)>MAX_TOTAL_FIBRE_EVALUATIONS:
+        raise RCSectionError(
+            f"Requested mesh and strain cases require {nx*ny*len(cases)} fibre evaluations; "
+            f"limit is {MAX_TOTAL_FIBRE_EVALUATIONS}"
+        )
+    provenance_raw=raw.get("provenance",{})
+    if not isinstance(provenance_raw,Mapping):
+        raise RCSectionError("provenance must be an object")
     return {
         "section_id":str(raw.get("section_id","")).strip() or "RC-SECTION",
         "width_mm":width,
@@ -194,7 +203,7 @@ def load_rc_section_model(raw: Mapping[str,Any]) -> dict[str,Any]:
         "reinforcement_materials":steel_materials,
         "reinforcement_bars":bars,
         "strain_cases":cases,
-        "provenance":dict(raw.get("provenance",{})),
+        "provenance":dict(provenance_raw),
     }
 
 
