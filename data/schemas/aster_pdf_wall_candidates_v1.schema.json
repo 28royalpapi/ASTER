@@ -93,7 +93,8 @@
         "overlap_ratio",
         "parallel_angle_difference_degrees",
         "status",
-        "caution"
+        "caution",
+        "separation_variation_mm"
       ],
       "properties": {
         "candidate_id": {
@@ -134,6 +135,10 @@
         },
         "caution": {
           "type": "string"
+        },
+        "separation_variation_mm": {
+          "type": "number",
+          "minimum": 0
         }
       }
     }
