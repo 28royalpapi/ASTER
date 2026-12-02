@@ -479,6 +479,46 @@
           "evidence_id": "FRONT-EXT",
           "kind": "view_extent"
         }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-FRONT:GF-FRONT-D1",
+          "width_mm": 1000,
+          "height_mm": 2100,
+          "sill_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "GF:GF-W-FRONT:GF-FRONT-W1",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-FRONT:FF-FRONT-W1",
+          "width_mm": 1600,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-FRONT:FF-FRONT-W2",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
       ]
     },
     {
@@ -505,6 +545,32 @@
         {
           "evidence_id": "REAR-EXT",
           "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-REAR:GF-REAR-W1",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-REAR:FF-REAR-W1",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
         }
       ]
     },
@@ -533,6 +599,25 @@
           "evidence_id": "LEFT-EXT",
           "kind": "view_extent"
         }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-LEFT:GF-LEFT-W1",
+          "width_mm": 1200,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
       ]
     },
     {
@@ -559,6 +644,25 @@
         {
           "evidence_id": "RIGHT-EXT",
           "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-RIGHT:GF-RIGHT-W1",
+          "width_mm": 1200,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
         }
       ]
     }
