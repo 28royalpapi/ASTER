@@ -23,7 +23,11 @@ def test_two_storey_architectural_package_generates_semantic_3d_bim():
     assert [x["storey_id"] for x in model.storeys] == ["GF", "FF"]
     assert len(model.elements) >= 20
     classes = {x.ifc_class for x in model.elements}
-    assert {"IfcWall", "IfcDoor", "IfcWindow", "IfcSlab", "IfcRoof"}.issubset(classes)
+    assert {"IfcWall", "IfcDoor", "IfcWindow", "IfcSlab", "IfcSpace", "IfcRoof"}.issubset(classes)
+    spaces = [x for x in model.elements if x.ifc_class == "IfcSpace"]
+    assert len(spaces) == 8
+    assert all(x.properties["floor_area_m2"] > 0 for x in spaces)
+    assert all(x.properties["volume_m3"] > 0 for x in spaces)
     assert all(model.facades[x]["coverage"] == "evidence_linked" for x in ("front", "rear", "left", "right"))
     assert len(model.structural_candidates) == 42
     assert any("not been performed" in warning for warning in model.warnings)
@@ -102,7 +106,7 @@ def test_glb_export_has_valid_magic_version_and_declared_length(tmp_path):
     assert first_chunk_type == b"JSON"
     gltf = json.loads(raw[20:20 + first_chunk_length].decode("utf-8"))
     assert len(gltf["nodes"]) == len(model.elements)
-    assert len(gltf["materials"]) >= 7
+    assert len(gltf["materials"]) >= 8
     assert all("ifc_class" in node["extras"] for node in gltf["nodes"])
 
 
