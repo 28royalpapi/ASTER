@@ -36,6 +36,17 @@ def _positive(value: Any, field: str) -> float:
     return result
 
 
+
+def _nonnegative(value: Any, field: str) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise WallCandidateAcceptanceError(f"{field} must be numeric") from exc
+    if not math.isfinite(result) or result < 0:
+        raise WallCandidateAcceptanceError(f"{field} must be non-negative and finite")
+    return result
+
+
 def promote_wall_candidates(
     project: Mapping[str, Any],
     candidate_report: Mapping[str, Any],
