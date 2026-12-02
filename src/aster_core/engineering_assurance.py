@@ -160,7 +160,13 @@ def validate_design_basis(basis: Mapping[str, Any]) -> ValidationReport:
             errors.append("Verified National Annex requires its country")
         jurisdiction = str(basis.get("jurisdiction_country", "")).strip().lower()
         if na_status == "verified" and na_country.lower() != jurisdiction:
-            errors.append("National Annex country does not match the project jurisdiction; resolve the adopted basis explicitly")
+            justification = str(basis.get("national_annex_use_justification", "")).strip()
+            authority_approval = basis.get("national_annex_approved_by_authority") is True
+            if not justification or not authority_approval:
+                errors.append(
+                    "A National Annex from another country requires explicit project justification "
+                    "and approval by the responsible authority; it must never be assumed automatically"
+                )
     elif na_status not in {"not_applicable", "verified"}:
         errors.append("Non-Eurocode basis must explicitly declare National Annex status")
 
@@ -289,9 +295,16 @@ def assess_remaining_service_life_evidence(
         errors.append("uncertainty_range_years must be a non-negative [low, high] interval")
     if claimed is not None and (not isinstance(claimed, (int, float)) or claimed < 0):
         errors.append("remaining_service_life_years must be a non-negative number")
+    if errors:
+        return ValidationReport(
+            valid=False,
+            status="not_assessable",
+            errors=tuple(errors),
+            warnings=(),
+        )
     return ValidationReport(
-        valid=not errors,
-        status="evidence_supported_estimate" if not errors else "not_assessable",
-        errors=tuple(errors),
+        valid=True,
+        status="evidence_supported_estimate" if claimed is not None else "evidence_ready_for_engineer_estimate",
+        errors=(),
         warnings=(),
     )
