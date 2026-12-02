@@ -225,6 +225,133 @@
             "material": "specified_blockwork_pending",
             "load_bearing_status": "unknown",
             "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-W-PARTITION-Y",
+            "name": "Internal transverse partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                0,
+                4000
+              ],
+              [
+                10000,
+                4000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "GF-SPACE-LIVING",
+            "name": "Living room",
+            "room_use": "living_room",
+            "polygon_mm": [
+              [
+                112.5,
+                112.5
+              ],
+              [
+                4925,
+                112.5
+              ],
+              [
+                4925,
+                3925
+              ],
+              [
+                112.5,
+                3925
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-KITCHEN",
+            "name": "Kitchen",
+            "room_use": "kitchen",
+            "polygon_mm": [
+              [
+                5075,
+                112.5
+              ],
+              [
+                9887.5,
+                112.5
+              ],
+              [
+                9887.5,
+                3925
+              ],
+              [
+                5075,
+                3925
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-BED1",
+            "name": "Bedroom 1",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                112.5,
+                4075
+              ],
+              [
+                4925,
+                4075
+              ],
+              [
+                4925,
+                7887.5
+              ],
+              [
+                112.5,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-BED2",
+            "name": "Bedroom 2",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                5075,
+                4075
+              ],
+              [
+                9887.5,
+                4075
+              ],
+              [
+                9887.5,
+                7887.5
+              ],
+              [
+                5075,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
           }
         ]
       },
@@ -405,6 +532,133 @@
             "height_mm": 2820,
             "material": "specified_blockwork_pending",
             "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-W-PARTITION-Y",
+            "name": "Internal transverse partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                0,
+                4000
+              ],
+              [
+                10000,
+                4000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "FF-SPACE-LIVING",
+            "name": "Living room",
+            "room_use": "living_room",
+            "polygon_mm": [
+              [
+                112.5,
+                112.5
+              ],
+              [
+                4925,
+                112.5
+              ],
+              [
+                4925,
+                3925
+              ],
+              [
+                112.5,
+                3925
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-KITCHEN",
+            "name": "Kitchen",
+            "room_use": "kitchen",
+            "polygon_mm": [
+              [
+                5075,
+                112.5
+              ],
+              [
+                9887.5,
+                112.5
+              ],
+              [
+                9887.5,
+                3925
+              ],
+              [
+                5075,
+                3925
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-BED1",
+            "name": "Bedroom 1",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                112.5,
+                4075
+              ],
+              [
+                4925,
+                4075
+              ],
+              [
+                4925,
+                7887.5
+              ],
+              [
+                112.5,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-BED2",
+            "name": "Bedroom 2",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                5075,
+                4075
+              ],
+              [
+                9887.5,
+                4075
+              ],
+              [
+                9887.5,
+                7887.5
+              ],
+              [
+                5075,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
             "source_reference": "ARCH-PDF-01:p2:A-102"
           }
         ]
