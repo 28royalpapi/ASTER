@@ -18,10 +18,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=150, help="Preview resolution, 36 to 600 DPI.")
     parser.add_argument("--max-page-pixels", type=int, default=24_000_000,
                         help="Safety cap for one rendered page's pixel count.")
+    parser.add_argument("--max-page-content-bytes", type=int, default=64_000_000,
+                        help="Skip text extraction from a page whose declared raw content streams exceed this size.")
     args = parser.parse_args(argv)
     try:
         report = inspect_architectural_pdf(
-            args.input, args.output_dir, dpi=args.dpi, max_page_pixels=args.max_page_pixels
+            args.input, args.output_dir, dpi=args.dpi, max_page_pixels=args.max_page_pixels,
+            max_page_content_bytes=args.max_page_content_bytes,
         )
     except (PdfDrawingIntakeError, OSError, ValueError) as exc:
         parser.error(str(exc))
