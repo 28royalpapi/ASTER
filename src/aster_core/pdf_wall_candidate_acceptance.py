@@ -140,11 +140,10 @@ def promote_wall_candidates(
                 raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}] requires an id")
             if opening.get("kind") not in {"door","window"}:
                 raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}] kind must be door or window")
-            for field in ("offset_mm","width_mm","height_mm"):
-                _positive(opening.get(field),f"{cid}.openings[{opening_index}].{field}")
-            sill=float(opening.get("sill_mm",0))
-            if not math.isfinite(sill) or sill<0:
-                raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}].sill_mm must be non-negative and finite")
+            _nonnegative(opening.get("offset_mm"),f"{cid}.openings[{opening_index}].offset_mm")
+            _positive(opening.get("width_mm"),f"{cid}.openings[{opening_index}].width_mm")
+            _positive(opening.get("height_mm"),f"{cid}.openings[{opening_index}].height_mm")
+            _nonnegative(opening.get("sill_mm",0),f"{cid}.openings[{opening_index}].sill_mm")
         start=candidate.get("centreline_start_mm")
         end=candidate.get("centreline_end_mm")
         if not isinstance(start,(list,tuple)) or len(start)!=2 or not isinstance(end,(list,tuple)) or len(end)!=2:
