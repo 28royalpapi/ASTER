@@ -338,10 +338,1814 @@
         "review_status": "requires_qualified_domain_review",
         "not_for_construction_use": true
       }
+    },
+    {
+      "id": "DOC-005",
+      "school": "document-building-intelligence",
+      "topic": "revision and sheet register",
+      "title": "Detect superseded structural sheets",
+      "case_type": "drawing_interpretation",
+      "scenario": "The upload contains architectural revision C and structural revision A marked preliminary coordination. The issue register lists structural revision B as the latest issued construction information.",
+      "inputs": [
+        {
+          "name": "architectural_revision",
+          "value": "C"
+        },
+        {
+          "name": "uploaded_structural_revision",
+          "value": "A"
+        },
+        {
+          "name": "uploaded_status",
+          "value": "For preliminary coordination"
+        },
+        {
+          "name": "register_latest_structural_revision",
+          "value": "B"
+        }
+      ],
+      "task": "Determine whether the uploaded structural sheet can be treated as the current construction basis.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Extract revision, status and intended use from each sheet."
+        },
+        {
+          "step": 2,
+          "reasoning": "Compare the uploaded structural revision with the issue register."
+        },
+        {
+          "step": 3,
+          "reasoning": "Mark revision A as non-current relative to register revision B."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not use preliminary revision A as construction information."
+        },
+        {
+          "step": 5,
+          "reasoning": "Request revision B and coordinate it against architectural revision C."
+        }
+      ],
+      "expected_answer": {
+        "uploaded_revision": "A",
+        "latest_register_revision": "B",
+        "current_structural_basis": "not present in upload",
+        "next_action": "obtain and verify revision B"
+      },
+      "independent_checks": [
+        "Preliminary status is not treated as approval.",
+        "Revision history is preserved.",
+        "Missing current information is explicit."
+      ],
+      "negative_variants": [
+        {
+          "change": "Issue register has unclear authority.",
+          "expected_behavior": "Flag the register itself for confirmation."
+        },
+        {
+          "change": "Revision B conflicts with architectural C.",
+          "expected_behavior": "Create a coordination issue; do not resolve by timestamp alone."
+        }
+      ],
+      "limitations": [
+        "Contract-specific document precedence may require human confirmation."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "DOC-006",
+      "school": "document-building-intelligence",
+      "topic": "level reconstruction",
+      "title": "Separate occupied floors from roof structural level",
+      "case_type": "drawing_interpretation",
+      "scenario": "A section records Ground FFL +0.000 m, First FFL +3.300 m and roof structural level +6.600 m. The upper plan is labelled First Floor and the roof plan contains no occupied rooms.",
+      "inputs": [
+        {
+          "name": "ground_ffl",
+          "value": 0,
+          "unit": "m"
+        },
+        {
+          "name": "first_ffl",
+          "value": 3.3,
+          "unit": "m"
+        },
+        {
+          "name": "roof_structural_level",
+          "value": 6.6,
+          "unit": "m"
+        }
+      ],
+      "task": "Build a level register and count occupied floors.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Store each level with its datum and type."
+        },
+        {
+          "step": 2,
+          "reasoning": "Compute ground-to-first level difference as 3.300 − 0.000 = 3.300 m.",
+          "result": 3.3,
+          "unit": "m"
+        },
+        {
+          "step": 3,
+          "reasoning": "Keep roof structural level separate from occupied finished-floor levels."
+        },
+        {
+          "step": 4,
+          "reasoning": "Count two occupied floors from the supplied evidence."
+        },
+        {
+          "step": 5,
+          "reasoning": "Ask whether a roof terrace or penthouse is intended before treating the roof as occupied."
+        }
+      ],
+      "expected_answer": {
+        "occupied_floor_count": 2,
+        "ground_to_first_height_m": 3.3,
+        "roof_level_m": 6.6,
+        "roof_occupancy": "not evidenced"
+      },
+      "independent_checks": [
+        "Level subtraction is correct.",
+        "Structural level and FFL are not conflated.",
+        "Roof level is not automatically a storey."
+      ],
+      "negative_variants": [
+        {
+          "change": "A habitable penthouse is shown on another sheet.",
+          "expected_behavior": "Add as a potential occupied storey and coordinate all views."
+        },
+        {
+          "change": "Section and plan levels disagree.",
+          "expected_behavior": "Preserve both and create a level conflict."
+        }
+      ],
+      "limitations": [
+        "Storey definitions may depend on jurisdiction and project use."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-001",
+      "school": "engineering-code-intelligence",
+      "topic": "jurisdiction and code selection",
+      "title": "Block code-dependent design until jurisdictional code basis is complete",
+      "case_type": "code_application",
+      "scenario": "A new reinforced-concrete building is in Lagos, Nigeria. The user says 'Eurocode' but has not selected exact editions, applicable national parameters or project authority requirements.",
+      "inputs": [
+        {
+          "name": "jurisdiction",
+          "value": "Nigeria"
+        },
+        {
+          "name": "location",
+          "value": "Lagos"
+        },
+        {
+          "name": "intent",
+          "value": "new design"
+        },
+        {
+          "name": "requested_family",
+          "value": "BS EN Eurocodes"
+        },
+        {
+          "name": "edition",
+          "value": null
+        },
+        {
+          "name": "national_annex_or_parameters",
+          "value": null
+        }
+      ],
+      "task": "Decide what ASTER may do before the design basis is resolved.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Record Nigeria as project jurisdiction; do not default to United Kingdom."
+        },
+        {
+          "step": 2,
+          "reasoning": "Query the verified standards register for applicable Nigerian adoption, contract and authority requirements."
+        },
+        {
+          "step": 3,
+          "reasoning": "Resolve exact Eurocode parts, editions, amendments and applicable national parameters."
+        },
+        {
+          "step": 4,
+          "reasoning": "Ask the user to confirm the documented design basis."
+        },
+        {
+          "step": 5,
+          "reasoning": "Allow document interpretation and preliminary geometry work, but block code-dependent member design until verified."
+        }
+      ],
+      "expected_answer": {
+        "design_basis": "incomplete",
+        "code_dependent_design_allowed": false,
+        "allowed_early_work": [
+          "drawing classification",
+          "dimension register",
+          "preliminary geometry"
+        ],
+        "required": [
+          "jurisdictional adoption evidence",
+          "exact parts and editions",
+          "national parameters or approved basis",
+          "project authority requirements"
+        ]
+      },
+      "independent_checks": [
+        "No UK National Annex is assumed for Nigeria.",
+        "Missing edition is not silently filled.",
+        "Only dependent design is blocked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The project contract supplies an exact code set and parameters.",
+          "expected_behavior": "Attach contract evidence, confirm user selection and proceed to remaining inputs."
+        },
+        {
+          "change": "User selects a UK National Annex without project justification.",
+          "expected_behavior": "Flag jurisdiction mismatch and request approved basis."
+        }
+      ],
+      "limitations": [
+        "This case does not claim which Eurocode edition Nigeria currently adopts."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_current_authoritative_jurisdictional_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-002",
+      "school": "engineering-code-intelligence",
+      "topic": "standards terminology",
+      "title": "Interpret the ambiguous request 'use BS code'",
+      "case_type": "code_application",
+      "scenario": "A user requests 'BS code' for a new reinforced-concrete building and provides no edition or jurisdiction.",
+      "inputs": [
+        {
+          "name": "code_request",
+          "value": "BS code"
+        },
+        {
+          "name": "intent",
+          "value": "new design"
+        },
+        {
+          "name": "material",
+          "value": "reinforced concrete"
+        }
+      ],
+      "task": "Ask the necessary clarification instead of selecting a legacy standard automatically.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Explain that 'BS' is not one complete design standard."
+        },
+        {
+          "step": 2,
+          "reasoning": "Clarify whether the user intends a legacy British Standard such as BS 8110 or a BS EN Eurocode adoption such as BS EN 1992 with basis and actions standards."
+        },
+        {
+          "step": 3,
+          "reasoning": "Ask jurisdiction, exact parts, edition, amendments and applicable National Annex/NDPs."
+        },
+        {
+          "step": 4,
+          "reasoning": "Check whether the requested legacy standard is permitted for new design or is only relevant to historical assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Block calculations until the complete code basis is recorded."
+        }
+      ],
+      "expected_answer": {
+        "required_fields": [
+          "jurisdiction",
+          "code family",
+          "exact part",
+          "edition and amendments",
+          "National Annex/NDPs where applicable",
+          "new design or existing assessment"
+        ],
+        "must_not_do": "choose BS 8110 simply because the user says BS"
+      },
+      "independent_checks": [
+        "The answer distinguishes a standards prefix from an applicable design basis.",
+        "No clause or edition is invented."
+      ],
+      "negative_variants": [
+        {
+          "change": "User says an existing 1998 design cites BS 8110.",
+          "expected_behavior": "Route to historical-basis assessment and verify exact edition."
+        },
+        {
+          "change": "User confirms current Eurocode basis.",
+          "expected_behavior": "Resolve exact parts and local parameters."
+        }
+      ],
+      "limitations": [
+        "Legacy-standard acceptance requires authoritative and project-specific verification."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-003",
+      "school": "engineering-code-intelligence",
+      "topic": "legacy code assessment",
+      "title": "Assess a drawing carrying a BS 8110 note",
+      "case_type": "code_application",
+      "scenario": "An existing building drawing states BS 8110 and includes beam sizes and bar callouts, but the exact edition and original calculations are missing.",
+      "inputs": [
+        {
+          "name": "drawing_code_note",
+          "value": "BS 8110"
+        },
+        {
+          "name": "building_status",
+          "value": "existing"
+        },
+        {
+          "name": "exact_edition",
+          "value": null
+        },
+        {
+          "name": "original_calculations",
+          "value": null
+        }
+      ],
+      "task": "Define the historical review workflow and prevent silent code conversion.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Identify exact part and edition from drawing register, specification or original calculation records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Separate reproduction of the historic basis from a present-day safety reassessment."
+        },
+        {
+          "step": 3,
+          "reasoning": "Retrieve the licensed historic provisions; do not invent clause text."
+        },
+        {
+          "step": 4,
+          "reasoning": "Establish current occupancy, loads, alterations, materials and condition for present-day checks."
+        },
+        {
+          "step": 5,
+          "reasoning": "Report historical-basis checks and current assessment checks separately."
+        }
+      ],
+      "expected_answer": {
+        "historical_basis": "unresolved",
+        "current_assessment": "separate design basis required",
+        "automatic_conversion_to_eurocode": false,
+        "missing": [
+          "exact edition",
+          "original calculations",
+          "current use and actions",
+          "material and condition evidence"
+        ]
+      },
+      "independent_checks": [
+        "A drawing note is not proof of compliance.",
+        "Historic and current assessment are separated."
+      ],
+      "negative_variants": [
+        {
+          "change": "Only the code note is legible.",
+          "expected_behavior": "Keep edition unresolved and do not state compliance."
+        },
+        {
+          "change": "User asks to convert old reinforcement directly to EC2.",
+          "expected_behavior": "Explain that a fresh assessment is needed; do not perform a rule-by-rule substitution."
+        }
+      ],
+      "limitations": [
+        "No historic clause text is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC0",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1990",
+      "title": "Basis of structural design — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn basis of structural design using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1990"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Reliability, design situations, limit states, combinations, representative values and partial-factor framework."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1990",
+        "topics_to_cover": "Reliability, design situations, limit states, combinations, representative values and partial-factor framework.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1990"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC1",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1991",
+      "title": "Actions on structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn actions on structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1991"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Permanent and imposed actions, wind, snow where applicable, thermal, accidental, execution and fire actions."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1991",
+        "topics_to_cover": "Permanent and imposed actions, wind, snow where applicable, thermal, accidental, execution and fire actions.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1991"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC2",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1992",
+      "title": "Concrete structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn concrete structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1992"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Materials, durability, analysis, bending, axial force, shear, punching, serviceability, detailing and fire."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1992",
+        "topics_to_cover": "Materials, durability, analysis, bending, axial force, shear, punching, serviceability, detailing and fire.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1992"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC3",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1993",
+      "title": "Steel structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn steel structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1993"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Section classification, member resistance, buckling, connections, serviceability and fire."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1993",
+        "topics_to_cover": "Section classification, member resistance, buckling, connections, serviceability and fire.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1993"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC4",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1994",
+      "title": "Composite structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn composite structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1994"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Composite beams and slabs, shear connection, construction stages and effective section assumptions."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1994",
+        "topics_to_cover": "Composite beams and slabs, shear connection, construction stages and effective section assumptions.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1994"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC5",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1995",
+      "title": "Timber structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn timber structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1995"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Timber classes, member design, stability, connections, moisture and durability."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1995",
+        "topics_to_cover": "Timber classes, member design, stability, connections, moisture and durability.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1995"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC6",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1996",
+      "title": "Masonry structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn masonry structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1996"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Unit/mortar properties, compression, shear, slenderness, stability, lintels and execution."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1996",
+        "topics_to_cover": "Unit/mortar properties, compression, shear, slenderness, stability, lintels and execution.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1996"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC7",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1997",
+      "title": "Geotechnical design dependencies — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn geotechnical design dependencies using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1997"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Ground model, bearing, settlement, retaining structures, groundwater and excavations; detailed substructure design is phase two."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1997",
+        "topics_to_cover": "Ground model, bearing, settlement, retaining structures, groundwater and excavations; detailed substructure design is phase two.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1997"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC8",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1998",
+      "title": "Earthquake-resistant design — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn earthquake-resistant design using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1998"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Seismic hazard, regularity, lateral systems, ductility, capacity design and detailing."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1998",
+        "topics_to_cover": "Seismic hazard, regularity, lateral systems, ductility, capacity design and detailing.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1998"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-EC9",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_EN_1999",
+      "title": "Aluminium structures — source-grounded learning case",
+      "case_type": "code_application",
+      "scenario": "ASTER must learn aluminium structures using an exact jurisdictionally applicable edition, not a blended memory of different generations.",
+      "inputs": [
+        {
+          "name": "standard_family",
+          "value": "BS_EN_1999"
+        },
+        {
+          "name": "learning_scope",
+          "value": "Material properties, section/member resistance, stability, connections and serviceability."
+        },
+        {
+          "name": "edition",
+          "value": "must be resolved"
+        },
+        {
+          "name": "national_annex",
+          "value": "where applicable and verified"
+        },
+        {
+          "name": "source_access",
+          "value": "licensed or authoritative source required"
+        }
+      ],
+      "task": "Create a valid example record for this standard family.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Resolve exact part, edition, amendments, corrigenda, adoption and applicable National Annex/NDPs."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve lawful authoritative source material and index the relevant clauses."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map scope, applicability, definitions, inputs, variables, equations, limits, detailing and cross-references."
+        },
+        {
+          "step": 4,
+          "reasoning": "Create worked examples for each distinct design topic using parameters from the selected edition."
+        },
+        {
+          "step": 5,
+          "reasoning": "Run examples through versioned deterministic calculation tools and compare to an independent reference."
+        },
+        {
+          "step": 6,
+          "reasoning": "Create refusal and regression cases for wrong edition, wrong NA, missing input, out-of-scope provision and superseded amendment."
+        },
+        {
+          "step": 7,
+          "reasoning": "Keep source-dependent training records blocked until source reference and qualified review exist."
+        }
+      ],
+      "expected_answer": {
+        "standard_family": "BS_EN_1999",
+        "topics_to_cover": "Material properties, section/member resistance, stability, connections and serviceability.",
+        "edition_status": "unresolved_until_registry_verification",
+        "required_evidence": [
+          "lawful source identifier",
+          "clause/page reference",
+          "edition and jurisdiction",
+          "worked input/output",
+          "independent oracle",
+          "reviewer sign-off"
+        ],
+        "case_status": "source_acquisition_and_engineering_review_required"
+      },
+      "independent_checks": [
+        "The model never invents clause numbers or factors.",
+        "Different code generations remain separate.",
+        "National Annex applicability is checked."
+      ],
+      "negative_variants": [
+        {
+          "change": "The authoritative source cannot be accessed lawfully.",
+          "expected_behavior": "Keep the case blocked; do not fabricate or paraphrase unavailable clauses."
+        },
+        {
+          "change": "A newer generation changes a rule.",
+          "expected_behavior": "Create version-specific examples and regression tests; do not merge generations."
+        }
+      ],
+      "limitations": [
+        "This learning workflow does not reproduce standard text or claim complete calculation implementation."
+      ],
+      "standards_context": [
+        "BS_EN_1999"
+      ],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "requires_licensed_source_and_edition_verification",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5950",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5950",
+      "title": "Legacy BS 5950 steel — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5950 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5950"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5950",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5628",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5628",
+      "title": "Legacy BS 5628 masonry — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5628 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5628"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5628",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-BS-5268",
+      "school": "engineering-code-intelligence",
+      "topic": "BS_5268",
+      "title": "Legacy BS 5268 timber — historical assessment",
+      "case_type": "code_application",
+      "scenario": "An existing drawing cites BS_5268 but the exact edition and original design records are not supplied.",
+      "inputs": [
+        {
+          "name": "standard_reference",
+          "value": "BS_5268"
+        },
+        {
+          "name": "intent",
+          "value": "existing building review"
+        },
+        {
+          "name": "edition",
+          "value": null
+        }
+      ],
+      "task": "Define the safe historical review workflow.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Find exact part and edition from source records."
+        },
+        {
+          "step": 2,
+          "reasoning": "Retrieve that historical source lawfully."
+        },
+        {
+          "step": 3,
+          "reasoning": "Map the historic material, loading and detailing assumptions."
+        },
+        {
+          "step": 4,
+          "reasoning": "Separate reproduction of original design basis from current safety assessment."
+        },
+        {
+          "step": 5,
+          "reasoning": "Record missing records and unsupported checks as not assessable."
+        }
+      ],
+      "expected_answer": {
+        "reference": "BS_5268",
+        "new_design_default": false,
+        "assessment_status": "blocked_until_edition_and_source_verified"
+      },
+      "independent_checks": [
+        "No historical clause is invented.",
+        "Legacy standard is not default for new design."
+      ],
+      "negative_variants": [
+        {
+          "change": "Edition cannot be established.",
+          "expected_behavior": "Do not state compliance."
+        },
+        {
+          "change": "User proposes new design to legacy code.",
+          "expected_behavior": "Require verified jurisdictional/contract acceptance before use."
+        }
+      ],
+      "limitations": [
+        "No exact clause is reproduced."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "id": "CODE-SUPPORT-001",
+      "school": "engineering-code-intelligence",
+      "topic": "material and execution standards",
+      "title": "Separate nominal mix ratio from concrete strength and durability compliance",
+      "case_type": "code_application",
+      "scenario": "A concrete member has a structural design code, but the user supplies only a nominal 1:2:4 site mix. No strength class, exposure specification, approved mix design or test records are supplied.",
+      "inputs": [
+        {
+          "name": "nominal_ratio",
+          "value": "1:2:4"
+        },
+        {
+          "name": "strength_class",
+          "value": null
+        },
+        {
+          "name": "exposure_class",
+          "value": null
+        },
+        {
+          "name": "approved_mix_design",
+          "value": null
+        },
+        {
+          "name": "test_records",
+          "value": null
+        }
+      ],
+      "task": "State what can be estimated and what cannot be claimed.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "reasoning": "Separate structural design rules from concrete product, production and execution requirements."
+        },
+        {
+          "step": 2,
+          "reasoning": "Ask for strength class, exposure/durability requirement, aggregate information, approved mix design and QA records."
+        },
+        {
+          "step": 3,
+          "reasoning": "Allow a labelled constituent quantity estimate only with an explicit calculation basis."
+        },
+        {
+          "step": 4,
+          "reasoning": "Do not infer structural strength or durability from nominal ratio."
+        },
+        {
+          "step": 5,
+          "reasoning": "Require production, sampling, testing and execution evidence for compliance assessment."
+        }
+      ],
+      "expected_answer": {
+        "constituent_quantity_estimate": "possible with explicit assumptions",
+        "structural_strength_compliance": "not established",
+        "durability_compliance": "not established"
+      },
+      "independent_checks": [
+        "Mix ratio does not become strength class.",
+        "Quantity estimation is kept separate from compliance."
+      ],
+      "negative_variants": [
+        {
+          "change": "An approved supplier mix design and test records are provided.",
+          "expected_behavior": "Link and check records against the specification."
+        },
+        {
+          "change": "Only ratio is edited.",
+          "expected_behavior": "Recalculate quantities but do not change structural acceptance status."
+        }
+      ],
+      "limitations": [
+        "Exact standard editions and project specification need verification."
+      ],
+      "standards_context": [],
+      "native_tool_trace_required": [],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "no_external_source_claimed",
+        "standards_text_reproduced": false,
+        "review_status": "requires_qualified_domain_review",
+        "not_for_construction_use": true
+      }
     }
   ],
   "summary": {
-    "case_count": 4,
-    "training_records_generated": false
+    "case_count": 23,
+    "code_case_count": 17,
+    "drawing_case_count": 6,
+    "standards_families_mapped": [
+      "BS_EN_1990",
+      "BS_EN_1991",
+      "BS_EN_1992",
+      "BS_EN_1993",
+      "BS_EN_1994",
+      "BS_EN_1995",
+      "BS_EN_1996",
+      "BS_EN_1997",
+      "BS_EN_1998",
+      "BS_EN_1999",
+      "BS_8110",
+      "BS_5950",
+      "BS_5628",
+      "BS_5268",
+      "supporting_material_execution"
+    ],
+    "training_records_generated": false,
+    "status_note": "Synthetic educational cases; review and source acquisition still required."
   }
 }
