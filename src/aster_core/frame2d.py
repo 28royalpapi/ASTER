@@ -758,10 +758,17 @@ def analyze_frame2d_file(
         raise FrameAnalysisError(f"Cannot read 2D frame input: {exc}") from exc
     if not isinstance(raw, Mapping):
         raise FrameAnalysisError("2D frame input root must be an object")
-    model = load_frame_model(raw)
+    # Accept either a direct frame model or the output wrapper from the
+    # architectural-grid frame builder. The exact outer input is checksummed.
+    model_input = raw.get("frame_model") if isinstance(raw.get("frame_model"), Mapping) else raw
+    model = load_frame_model(model_input)
     canonical = json.dumps(raw, sort_keys=True, separators=(",", ":"), allow_nan=False)
     report = analyze_frame2d(model, free_dof_limit=free_dof_limit)
     report["input_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    if isinstance(raw.get("warnings"), list):
+        report["builder_warnings"] = list(raw["warnings"])
+    if "status" in raw and "frame_model" in raw:
+        report["frame_builder_status"] = raw.get("status")
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
