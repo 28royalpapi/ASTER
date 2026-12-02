@@ -15,4 +15,5 @@ def test_curriculum_cli_writes_a_machine_readable_master_audit_report(tmp_path):
     assert report["module_count"] == 29
     assert report["lesson_count"] == 58
     assert report["example_family_count"] >= 100
+    assert report["example_blueprint_count"] == 145
     assert report["practical_task_count"] >= 170
