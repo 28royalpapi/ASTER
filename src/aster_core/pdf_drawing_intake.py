@@ -559,7 +559,8 @@ def inspect_architectural_pdf(
         "interpretation_limitations": [
             "Page classification is text-heuristic and must be confirmed against the rendered page.",
             "Few extracted characters may indicate a scanned page or vector-only drawing; it does not prove the page is a scan.",
-            "No OCR, geometry vectorization, room detection, wall/door/window recognition or BIM reconstruction is performed by this intake module.",
+            "Vector sidecars preserve raw PDFium path geometry only; no room detection, wall/door/window recognition or BIM reconstruction is performed by this intake module.",
+            "Vector sidecar coordinates are PDF points, not millimetres; drawing scale must be independently calibrated and verified.",
             "A facade orientation label does not identify its storey scope without supporting level/section evidence.",
         ],
     }
