@@ -129,6 +129,22 @@ def promote_wall_candidates(
                 f"{cid}: this architectural candidate workflow cannot set load_bearing_status to verified"
             )
         material=str(decision.get("material","unspecified")).strip() or "unspecified"
+        wall_name=str(decision.get("name","")).strip() or wall_id
+        openings=decision.get("openings",[])
+        if not isinstance(openings,list):
+            raise WallCandidateAcceptanceError(f"{cid}: openings must be a list")
+        for opening_index,opening in enumerate(openings):
+            if not isinstance(opening,Mapping):
+                raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}] must be an object")
+            if not str(opening.get("id","")).strip():
+                raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}] requires an id")
+            if opening.get("kind") not in {"door","window"}:
+                raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}] kind must be door or window")
+            for field in ("offset_mm","width_mm","height_mm"):
+                _positive(opening.get(field),f"{cid}.openings[{opening_index}].{field}")
+            sill=float(opening.get("sill_mm",0))
+            if not math.isfinite(sill) or sill<0:
+                raise WallCandidateAcceptanceError(f"{cid}: openings[{opening_index}].sill_mm must be non-negative and finite")
         start=candidate.get("centreline_start_mm")
         end=candidate.get("centreline_end_mm")
         if not isinstance(start,(list,tuple)) or len(start)!=2 or not isinstance(end,(list,tuple)) or len(end)!=2:
@@ -150,7 +166,7 @@ def promote_wall_candidates(
         )
         wall={
             "id":wall_id,
-            "name":str(decision.get("name",wall_id)),
+            "name":wall_name,
             "points_mm":[start_xy,end_xy],
             "thickness_mm":thickness,
             "height_mm":height,
@@ -164,7 +180,7 @@ def promote_wall_candidates(
             "source_candidate_id":cid,
             "candidate_estimated_thickness_mm":candidate.get("estimated_separation_mm"),
             "confirmed_thickness_basis":thickness_basis,
-            "openings":list(decision.get("openings",[])),
+            "openings":openings,
         }
         storey["walls"].append(wall)
         added.append({"candidate_id":cid,"storey_id":storey_id,"wall_id":wall_id})
