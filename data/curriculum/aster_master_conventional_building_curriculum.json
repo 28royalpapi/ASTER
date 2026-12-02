@@ -9790,5 +9790,27 @@
       "unsupported-scope detection",
       "jurisdiction-specific building regulations and competent authority"
     ]
+  },
+  "worked_example_bank": {
+    "path": "data/training/aster_foundational_worked_examples_v1.json",
+    "schema_version": "1.0.0",
+    "case_count": 51,
+    "code_application_cases": 17,
+    "numeric_worked_cases": 19,
+    "drawing_document_cases": 6,
+    "planning_and_4d_cases": 8,
+    "assessment_cases": 2,
+    "status": "synthetic_educational_pending_qualified_review",
+    "audit_command": "aster-audit-examples",
+    "relationship_to_blueprints": "This answer-bearing case bank supplements the 145 learning blueprints; it does not convert those blueprints into generated training records.",
+    "fine_tuning_ready": false,
+    "requirements_before_training": [
+      "Attach lawful source provenance to code cases and exact editions/National Annexes",
+      "Independently verify all numerical oracles and engineering assumptions",
+      "Attach annotated source drawing assets to drawing cases",
+      "Obtain qualified review and sign-off",
+      "Create whole-project leakage-safe train/validation/test splits",
+      "Run native-tool execution evidence for cases that require tools"
+    ]
   }
 }
