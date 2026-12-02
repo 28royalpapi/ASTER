@@ -136,7 +136,9 @@
       "dimension_register",
       "roof_view_register",
       "ambiguity_conflict_report",
-      "evidence_index"
+      "evidence_index",
+      "conditional_question_queue",
+      "user_decision_and_assumption_register"
     ],
     "interaction": "Upload-first project workspace followed by conversational clarifications and validated structured fields. Assistant stays linked to selected project, drawing, page, floor or member."
   },
@@ -180,7 +182,62 @@
       "Material/execution standards",
       "National Annexes and NDPs"
     ],
-    "source_policy": "Use licensed or lawfully supplied standards, authoritative metadata and clause-level references. Do not train on unauthorized full-text copies."
+    "source_policy": "Use licensed or lawfully supplied standards, authoritative metadata and clause-level references. Do not train on unauthorized full-text copies.",
+    "conditional_questions": [
+      {
+        "id": "concrete-production-and-mix",
+        "trigger": "When concrete members or concrete BOQ quantities are in scope.",
+        "ask": [
+          "Will concrete be ready-mixed or site-batched?",
+          "What strength class and exposure/durability specification are required?",
+          "Do you have an approved supplier mix design or trial-mix record?",
+          "For quantity-only estimation, what explicit ratio and conversion basis should be used if no approved mix record is available?"
+        ],
+        "rule": "A user-supplied nominal ratio may support a clearly labelled preliminary constituent estimate only. It does not prove specified structural strength or durability."
+      },
+      {
+        "id": "block-product-and-dimensions",
+        "trigger": "When blockwork is identified or requested.",
+        "ask": [
+          "What block product/type is being used?",
+          "What are its full length, height and thickness?",
+          "Is it solid or hollow?",
+          "What mortar joint and bond pattern are specified?"
+        ],
+        "rule": "Do not infer missing block dimensions from thickness alone."
+      },
+      {
+        "id": "roof-preference",
+        "trigger": "When roof geometry or structural roof design is unresolved.",
+        "ask": [
+          "Which roof form do you prefer?",
+          "Which covering material is intended?",
+          "Should the roof structure be timber or steel, subject to design checks?",
+          "What gutter/downpipe and drainage arrangement is preferred?"
+        ],
+        "rule": "Record preferences but verify structural capacity, wind restraint, connections and drainage separately."
+      },
+      {
+        "id": "construction-resources",
+        "trigger": "When generating or revising the construction programme.",
+        "ask": [
+          "What crew sizes and trade composition should the baseline assume?",
+          "Do you have project-specific productivity records or should ASTER show a clearly labelled reference range for human review?",
+          "What work calendar, daily hours, weekends and public holiday calendar apply?"
+        ],
+        "rule": "Every productivity value requires source, unit, crew definition and conditions; unverified rates remain estimates."
+      },
+      {
+        "id": "structural-system-options",
+        "trigger": "After architectural geometry has been interpreted and design basis is sufficiently complete.",
+        "ask": [
+          "Do you have a preferred structural system?",
+          "Should ASTER compare feasible alternatives for column grid, slab system, lateral stability and roof framing?",
+          "Are there architectural constraints that cannot be changed?"
+        ],
+        "rule": "User preference is a design constraint, not evidence that a structural option is adequate."
+      }
+    ]
   },
   "editable_assumptions": {
     "general_rules": [
@@ -260,7 +317,15 @@
         "drainage_strategy",
         "gutter_and_downpipe_preferences"
       ]
-    }
+    },
+    "impact_report_required": [
+      "Changed input and previous/new value",
+      "Affected model elements and design checks",
+      "Affected material quantities and BOQ lines",
+      "Affected schedule activities, crews, dates and critical path",
+      "Affected 4D states and visual outputs",
+      "Revalidation and human-review status"
+    ]
   },
   "existing_structural_assessment": {
     "workflow": [
@@ -287,7 +352,17 @@
         "Maintenance and repair history"
       ],
       "rule": "Without sufficient condition evidence, provide limitations and an investigation plan rather than an unsupported number of years."
-    }
+    },
+    "assessment_chat_outputs": [
+      "plain-language executive assessment summary",
+      "drawing/page/member evidence citations",
+      "design-basis and code-edition findings",
+      "supported check results and explicit unassessed items",
+      "defect and uncertainty register",
+      "required inspections, tests and monitoring",
+      "design-working-life statement versus actual/remaining-life limitations",
+      "revision-linked follow-up conversation"
+    ]
   },
   "workflow_blueprints": [
     {
