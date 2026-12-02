@@ -727,6 +727,7 @@ def analyze_frame2d(
         "model_id": model.model_id,
         "project_id": model.project_id,
         "status": "analysis_complete",
+        "engineering_use_status": "analysis_only_not_a_code_design_or_construction_approval",
         "analysis_method": "linear_elastic_small_displacement_euler_bernoulli_2d_frame",
         "input_summary": input_summary,
         "input_provenance": model.provenance,
