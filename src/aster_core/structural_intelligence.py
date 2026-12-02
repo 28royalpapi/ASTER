@@ -173,7 +173,8 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
                 set(lifespan.get("must_distinguish", []))
             ):
         errors.append("Design working life, observed condition and estimated remaining life must be distinct")
-    if "must not promise" not in lifespan.get("output_rule", ""):
+    service_life_rule = str(lifespan.get("output_rule", "")).lower()
+    if not any(phrase in service_life_rule for phrase in ("must not promise", "do not promise", "cannot guarantee")):
         errors.append("Service-life output must not promise a guaranteed actual lifespan")
     if "Do not report a fabricated number of extra years" not in lifespan.get("foundation_comparison_rule", ""):
         errors.append("Foundation comparisons must not fabricate extra years of building life")
