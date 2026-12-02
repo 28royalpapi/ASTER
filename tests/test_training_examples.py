@@ -70,3 +70,15 @@ def test_audit_rejects_missing_code_family_case():
     report = audit_example_bank(bank)
     assert report.specification_valid is False
     assert any("BS_EN_1992" in error for error in report.errors)
+
+
+def test_example_audit_cli_emits_machine_readable_report(tmp_path):
+    from aster_core.training_examples_cli import main
+
+    output = tmp_path / "reports" / "worked-example-audit.json"
+    exit_code = main(["--output", str(output)])
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert exit_code == 0
+    assert report["specification_valid"] is True
+    assert report["training_ready"] is False
+    assert report["case_count"] == 51
