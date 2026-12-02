@@ -90,7 +90,7 @@ def test_opening_outside_wall_is_rejected():
 def test_floor_plan_must_link_to_exactly_one_storey():
     raw = load_architectural_project(SAMPLE)
     raw["views"][0]["storey_ids"] = ["GF", "FF"]
-    with pytest.raises(ArchitecturalModelError, match="floor_plan view"):
+    with pytest.raises(ArchitecturalModelError, match="requires exactly one storey"):
         build_architectural_bim(raw)
 
 
