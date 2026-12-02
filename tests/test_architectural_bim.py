@@ -104,3 +104,23 @@ def test_glb_export_has_valid_magic_version_and_declared_length(tmp_path):
     assert len(gltf["nodes"]) == len(model.elements)
     assert len(gltf["materials"]) >= 7
     assert all("ifc_class" in node["extras"] for node in gltf["nodes"])
+
+
+def test_all_four_elevations_are_checked_against_floor_plan_openings_and_levels():
+    model = build_architectural_bim(load_architectural_project(SAMPLE))
+    assert len(model.elevation_checks) == 4
+    assert {item["facade"] for item in model.elevation_checks} == {"front", "rear", "left", "right"}
+    assert all(item["status"] == "matched" for item in model.elevation_checks)
+    assert all(model.facades[side]["cross_check_status"] == "matched" for side in ("front", "rear", "left", "right"))
+    assert model.status == "model_generated"
+
+
+def test_elevation_opening_conflict_blocks_view_verified_model_status():
+    raw = load_architectural_project(SAMPLE)
+    front = next(view for view in raw["views"] if view.get("orientation") == "front")
+    front["opening_observations"][0]["width_mm"] += 100
+    model = build_architectural_bim(raw)
+    check = next(item for item in model.elevation_checks if item["facade"] == "front")
+    assert check["status"] == "incomplete_or_mismatch"
+    assert any("width_mm differs" in item for item in check["mismatches"])
+    assert model.status == "model_generated_with_view_review_required"
