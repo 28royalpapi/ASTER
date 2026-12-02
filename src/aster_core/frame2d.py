@@ -635,12 +635,15 @@ def _combine_results(
         for identity in (node_ids if section in {"displacements", "node_reactions", "support_reactions"} else member_ids):
             values = {}
             for component in components:
+                present = False
                 total = 0.0
                 for case_id, factor in factors.items():
                     case_item = case_results[case_id][section].get(identity)
                     if case_item and component in case_item:
+                        present = True
                         total += factor * case_item[component]
-                values[component] = round(total, 10 if component.endswith("_mm") or component.endswith("_rad") else 8)
+                if present:
+                    values[component] = round(total, 10 if component.endswith("_mm") or component.endswith("_rad") else 8)
             if values:
                 output[identity] = values
         return output
