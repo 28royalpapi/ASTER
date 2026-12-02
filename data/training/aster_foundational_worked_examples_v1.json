@@ -3901,6 +3901,11 @@
               ]
             }
           ]
+        },
+        {
+          "name": "calendar_and_lag_assumptions",
+          "value": "zero lag; continuous working-day arithmetic; no calendar exceptions",
+          "unit": "planning assumptions"
         }
       ],
       "task": "Calculate earliest completion, critical path and float on C.",
@@ -4733,5 +4738,14 @@
     ],
     "training_records_generated": false,
     "status_note": "Synthetic teaching cases pending independent validation, source attachment and qualified review."
+  },
+  "data_policy": {
+    "origin": "synthetic_educational",
+    "all_cases_require_review": true,
+    "standards_full_text_included": false,
+    "exact_clause_numbers_may_be_added_only_after_source_verification": true,
+    "no_training_or_evaluation_split_by_random_page": true,
+    "split_unit": "whole_project_and_revision_lineage",
+    "no_construction_approval": true
   }
 }
