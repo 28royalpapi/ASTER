@@ -27,7 +27,10 @@ def audit_rc_section_mesh_convergence(
         raise RCSectionConvergenceError("At least two mesh levels are required")
     if not math.isfinite(relative_tolerance) or not 0<relative_tolerance<0.1:
         raise RCSectionConvergenceError("relative_tolerance must be between 0 and 0.1")
-    base=load_rc_section_model(raw_model)
+    try:
+        base=load_rc_section_model(raw_model)
+    except RCSectionError as exc:
+        raise RCSectionConvergenceError(f"Base RC section model is invalid or exceeds its workload limit: {exc}") from exc
     parsed=[]
     previous_product=0
     for index,level in enumerate(mesh_levels):
