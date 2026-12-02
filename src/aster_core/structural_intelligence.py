@@ -86,7 +86,7 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
     excluded = set(platforms.get("excluded", ())) if isinstance(platforms, dict) else set()
     if supported != EXPECTED_PLATFORMS:
         errors.append("Supported platforms must be exactly Windows, Linux and macOS in that order")
-    if not {"Android", "iOS", "phones", "tablets"}.issubset(excluded):
+    if not {"Android", "iOS", "iPadOS", "mobile phones", "tablets"}.issubset(excluded):
         errors.append("Mobile platforms and devices must be explicitly excluded")
     if not isinstance(platforms, dict) or platforms.get("desktop_only") is not True:
         errors.append("ASTER must be explicitly desktop-only")
@@ -135,7 +135,7 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
         building = {}
     if "never silently skip a sheet" not in building.get("page_policy", ""):
         errors.append("Every drawing page must be processed or explicitly reported failed")
-    if "not an automatic floor assignment" not in building.get("floor_policy", ""):
+    if "Do not assume that a rear elevation is a ground-floor view" not in building.get("floor_policy", ""):
         errors.append("Drawing floor/view scope must not be guessed")
     if building.get("architecture_is_not_structure", "").find("not proof") < 0:
         errors.append("Architectural evidence must not be mistaken for verified structural elements")
@@ -175,8 +175,8 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
         errors.append("Design working life, observed condition and estimated remaining life must be distinct")
     if "must not promise" not in lifespan.get("output_rule", ""):
         errors.append("Service-life output must not promise a guaranteed actual lifespan")
-    if "Soil type alone" in lifespan.get("foundation_comparison_rule", ""):
-        errors.append("Foundation comparisons must not use soil name alone to infer extra years")
+    if "Do not report a fabricated number of extra years" not in lifespan.get("foundation_comparison_rule", ""):
+        errors.append("Foundation comparisons must not fabricate extra years of building life")
 
     manual = raw.get("manual_calculation_output", {})
     if not isinstance(manual, dict) or len(manual.get("required_for_each_check", [])) < 12:
