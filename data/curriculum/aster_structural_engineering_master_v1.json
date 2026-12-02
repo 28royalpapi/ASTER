@@ -1672,6 +1672,44 @@
           "deterministic_engine_status": "not_claimed_implemented",
           "worked_examples_status": "not_generated",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "rc-section-fibre-response",
+          "title": "Reinforced-concrete rectangular section strain-compatibility response",
+          "competency": "Evaluate a rectangular RC section for explicitly supplied plane-strain states by integrating concrete fibre stresses and replacing the concrete stress over each longitudinal bar area with the supplied steel stress.",
+          "engineering_reason": "The system must explain how section geometry, bar coordinates and material stress-strain behaviour contribute to axial force and bending resultants before it can justify or compare reinforcement arrangements.",
+          "required_inputs": "Rectangular width/depth, mesh resolution, longitudinal bar coordinates and areas, source-referenced concrete and steel stress-strain curves, and explicit epsilon_0/curvature strain states.",
+          "explainable_outputs": "N compression-positive, Mx and My resultants, concrete/steel force contributions, strain at every bar, steel stress, source provenance and fibre mesh metadata.",
+          "critical_failure_modes": [
+            "material stress-strain curve is missing or outside the supplied strain domain",
+            "bar positions/areas are invalid or concrete/steel area is double-counted",
+            "mesh resolution is too coarse or fibre-integration result is not converged"
+          ],
+          "assessment_and_oracle": "Check uniform axial compression against closed-form net concrete area plus steel area stress sum; test symmetric bending moment cancellation and uniaxial/biaxial sign convention; run mesh refinement comparisons.",
+          "source_clause_map_status": "material constitutive law and design parameters must be mapped to exact lawful project standards and product sources; this generic solver contains no default code curve",
+          "deterministic_engine_status": "implemented_initial_fibre_section_response_pending_latest_ci_and_mesh_convergence_validation",
+          "worked_examples_status": "not_generated",
+          "test_fixture_status": "synthetic_solver_test_fixtures_present_not_training_records",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "rc-section-inverse-action-equilibrium",
+          "title": "Inverse RC section strain equilibrium for axial force and biaxial moments",
+          "competency": "Find a plane-strain state whose fibre-integrated concrete and reinforcement resultants match explicit N, Mx and My actions using a damped Newton method and source-supplied stress-strain curves.",
+          "engineering_reason": "This creates an auditable bridge from structural-analysis demands to the strain and stress state of a proposed reinforcement arrangement, without confusing material equilibrium with code resistance.",
+          "required_inputs": "A validated RC section model, explicit target N/Mx/My actions, source-referenced material curves, initial strain state if needed, tolerance and iteration limit.",
+          "explainable_outputs": "Converged epsilon_0/kappa_x/kappa_y, calculated action resultants, scaled residuals, iteration history and each reinforcement bar's strain/stress.",
+          "critical_failure_modes": [
+            "target actions cannot be equilibrated within the supplied material curve limits",
+            "tangent stiffness is singular or Newton iteration fails to reduce residual",
+            "equilibrium convergence is misrepresented as code resistance, column stability or construction approval"
+          ],
+          "assessment_and_oracle": "Recover known forward-generated uniform-compression and biaxial strain states; reject unattainable demands and test deterministic iteration convergence across mesh/material profiles.",
+          "source_clause_map_status": "no code capacity or partial factors are applied; exact project code strain limits and material laws must be separately sourced and reviewed",
+          "deterministic_engine_status": "implemented_initial_inverse_section_equilibrium_pending_latest_ci_and_independent_benchmark",
+          "worked_examples_status": "not_generated",
+          "test_fixture_status": "synthetic_solver_test_fixtures_present_not_training_records",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -3058,5 +3096,5 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 149
+  "topic_count": 151
 }
