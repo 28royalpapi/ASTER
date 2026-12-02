@@ -120,3 +120,22 @@ def test_node_loads_and_member_distributed_loads_use_declared_load_cases():
     raw["nodes"][1]["loads"]={"UNKNOWN":{"fy_n":-100}}
     with pytest.raises(FrameAnalysisError,match="unknown load case"):
         load_frame_model(raw)
+
+
+
+def test_vertical_column_under_horizontal_top_load_uses_correct_local_global_axes():
+    raw={
+        "schema_version":"1.0.0","model_id":"COLUMN-CANTILEVER","project_id":"P",
+        "units":{"length":"mm","force":"N","moment":"N*mm","stress":"N/mm2","area":"mm2","inertia":"mm4","distributed_load":"N/mm"},
+        "load_cases":[{"load_case_id":"W","name":"Horizontal lateral load"}],
+        "nodes":[
+            {"node_id":"BASE","x_mm":0,"y_mm":0,"restraints":{"ux":True,"uy":True,"rz":True},"loads":{}},
+            {"node_id":"TOP","x_mm":0,"y_mm":3000,"restraints":{"ux":False,"uy":False,"rz":False},"loads":{"W":{"fx_n":10000}}},
+        ],
+        "members":[{"member_id":"COL-1","start_node":"BASE","end_node":"TOP","elastic_modulus_n_per_mm2":200000,"area_mm2":10000,"inertia_mm4":800000000,"loads":[]}],
+    }
+    case=analyze_frame2d(_model(raw))["load_cases"][0]
+    expected=10000*3000**3/(3*200000*800000000)
+    assert case["displacements"]["TOP"]["ux_mm"]==pytest.approx(expected,rel=1e-9)
+    assert case["support_reactions"]["BASE"]["fx_n"]==pytest.approx(-10000,rel=1e-9)
+    assert case["equilibrium_check"]["status"]=="pass"
