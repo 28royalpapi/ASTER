@@ -175,3 +175,10 @@ The machine-readable catalogue maps the following subject families to learning t
 - **Supporting material/execution references:** BS EN 206, BS 8500, BS EN 13670, BS EN 10080 and BS EN 1090.
 
 This is a topic map, not a version/status determination. Before applying any provision, ASTER must verify the exact part, edition, amendments, jurisdictional adoption, applicable National Annex/NDPs, project contract requirements and lawful source access. Inclusion in the curriculum does not mean a corresponding calculation engine is implemented.
+
+
+## Answer-bearing example bank (supplements the blueprints)
+
+The 145 module blueprints specify example families; they must not be confused with worked training records. The separate `data/training/aster_foundational_worked_examples_v1.json` bank now contains 51 synthetic answer-bearing cases: 17 source-gated code-learning cases, 19 transparent numeric examples, 6 drawing/document cases, 8 planning/4D cases and 2 existing-structure/service-life cases. Every case carries inputs, worked reasoning, expected output, independent checks, negative variants and limitations.
+
+Run `aster-audit-examples` to validate the case-bank structure. A passing audit does not make these cases fine-tuning-ready: numeric oracles require independent validation, code records require lawful edition-specific sources and exact National Annex/parameter references, drawing cases require annotated source assets, and high-consequence labels require qualified review. The bank remains synthetic and pending review. Do not report its 51 cases as generated or approved training records.
