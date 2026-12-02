@@ -207,3 +207,5 @@ aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/d
 ```
 
 Outputs include a page-by-page `drawing-intake-manifest.json` and one PNG preview per successfully rendered page. This is not yet automatic PDF-to-BIM geometry recognition: arbitrary wall lines, doors/windows, room boundaries and dimensions must still be interpreted and validated in a later perception/vectorization stage. See `docs/ASTER_PDF_DRAWING_INTAKE.md` and `docs/ASTER_PDF_DEPENDENCY_LICENCE_AUDIT.md`.
+
+PDF intake also writes a raw vector-geometry sidecar for pages where the selected PDFium build exposes its path-segment API. Line and cubic Bezier paths are transformed into page coordinates, with bounded curve flattening and path/segment/vertex caps. These sidecars are **not** interpreted as walls or dimensions; they remain unscaled PDF points until calibrated against a trusted dimension or drawing scale. See `data/schemas/aster_pdf_vector_sidecar_v1.schema.json`.
