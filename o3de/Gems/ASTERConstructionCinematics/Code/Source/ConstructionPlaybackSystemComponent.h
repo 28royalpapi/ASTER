@@ -25,6 +25,31 @@ namespace ASTER::Cinematic
         float m_progress{};
     };
 
+    struct ElementSceneRequest
+    {
+        AZStd::string m_elementId;
+        AZStd::string m_storeyId;
+        AZStd::string m_kind;
+        AZStd::string m_geometryUri;
+        AZStd::string m_geometryStatus;
+        bool m_geometryAssetVerified{};
+        AZStd::string m_reinforcementGeometryUri;
+        AZStd::string m_reinforcementStatus;
+        bool m_reinforcementAssetVerified{};
+        AZStd::vector<float> m_boundsMetres;
+        AZStd::vector<AZStd::string> m_sourceReferences;
+    };
+
+    struct ElementPlaybackState
+    {
+        AZStd::string m_elementId;
+        AZStd::string m_state;
+        float m_progress{};
+        bool m_progressKnown{};
+        bool m_visible{};
+        AZStd::vector<AZStd::string> m_activeEventIds;
+    };
+
     struct ActorPlaybackRequest
     {
         AZStd::string m_requestId;
@@ -95,6 +120,7 @@ namespace ASTER::Cinematic
         float m_durationSeconds{};
         bool m_renderGateReady{};
         AZStd::vector<EventPlaybackState> m_events;
+        AZStd::vector<ElementPlaybackState> m_elementStates;
         AZStd::vector<ActorPlaybackRequest> m_activeActors;
         AZStd::vector<MachinePlaybackRequest> m_activeMachines;
         AZStd::vector<SharedEquipmentPlaybackRequest> m_activeSharedEquipment;
@@ -137,6 +163,7 @@ namespace ASTER::Cinematic
         static constexpr AZ::EBusHandlerPolicy HandlerPolicy = AZ::EBusHandlerPolicy::Multiple;
 
         virtual ~PlaybackNotifications() = default;
+        virtual void OnSceneElementsLoaded(const AZStd::vector<ElementSceneRequest>& elements) = 0;
         virtual void OnPlaybackStateChanged(const PlaybackSnapshot& snapshot) = 0;
         virtual void OnFrameCaptureCompleted(bool success, const AZStd::string& message) = 0;
         virtual void OnFrameSequenceProgress(AZ::u64 currentFrame, AZ::u64 capturedFrames, AZ::u64 totalFrames) = 0;
@@ -264,6 +291,7 @@ namespace ASTER::Cinematic
 
         AZStd::string m_manifestPath;
         AZStd::vector<EventClip> m_eventClips;
+        AZStd::vector<ElementSceneRequest> m_elementRequests;
         AZStd::vector<CameraShot> m_cameraShots;
         AZStd::vector<ActorRequest> m_actorRequests;
         AZStd::vector<MachineRequest> m_machineRequests;
