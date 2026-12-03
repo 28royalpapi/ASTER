@@ -72,6 +72,7 @@ namespace ASTER::Cinematic
             }
             if (instance)
             {
+                instance->m_cancelled = true;
                 instance->m_ticket.reset();
                 instance->m_entityIds.clear();
                 instance->m_spawned = false;
@@ -165,7 +166,7 @@ namespace ASTER::Cinematic
     void ConstructionSpawnableSceneBindingComponent::QueueElementAsset(
         const AZStd::shared_ptr<ElementInstance>& instance)
     {
-        if (!instance || instance->m_assetLoadQueued || instance->m_spawnStarted)
+        if (!instance || instance->m_cancelled || instance->m_assetLoadQueued || instance->m_spawnStarted)
         {
             return;
         }
@@ -220,7 +221,7 @@ namespace ASTER::Cinematic
     void ConstructionSpawnableSceneBindingComponent::QueueElementSpawn(
         const AZStd::shared_ptr<ElementInstance>& instance)
     {
-        if (!instance || instance->m_spawnStarted || !instance->m_spawnableAsset.IsReady())
+        if (!instance || instance->m_cancelled || instance->m_spawnStarted || !instance->m_spawnableAsset.IsReady())
         {
             return;
         }
@@ -234,7 +235,7 @@ namespace ASTER::Cinematic
     void ConstructionSpawnableSceneBindingComponent::SpawnElement(
         const AZStd::shared_ptr<ElementInstance>& instance)
     {
-        if (!instance || !instance->m_spawnableAsset.IsReady())
+        if (!instance || instance->m_cancelled || !instance->m_spawnableAsset.IsReady())
         {
             return;
         }
@@ -294,6 +295,10 @@ namespace ASTER::Cinematic
             }
             AZ::TickBus::QueueFunction([instance, entityIds = AZStd::move(entityIds)]() mutable
             {
+                if (instance->m_cancelled)
+                {
+                    return;
+                }
                 instance->m_entityIds = AZStd::move(entityIds);
                 instance->m_spawned = true;
                 SetElementVisibility(*instance, instance->m_visible);
