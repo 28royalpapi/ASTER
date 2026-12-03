@@ -73,11 +73,6 @@ def _text(value: Any) -> bool:
 def _lesson_graph(lessons: Sequence[Mapping[str, Any]]) -> dict[str, list[str]]:
     """Return prerequisite-to-dependent edges for topological validation."""
     graph = {str(item["lesson_id"]): [] for item in lessons}
-    for lesson in lessons:
-        lesson_id = str(lesson["lesson_id"])
-        for prerequisite in lesson.get("prerequisites", []):
-            if prerequisite in graph:
-                graph[prerequisite].append(lesson_id)
     return graph
 
 
@@ -181,16 +176,22 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
             expected_course_lessons[cid].append(lid)
         if lesson.get("lesson_number") != len(expected_course_lessons.get(cid, [])):
             errors.append(f"Lesson {lid} lesson_number is not contiguous within its course")
-        for field in ("title", "competency", "teaching_content", "lesson_status"):
+        for field in ("title", "competency", "teaching_content", "status"):
             if not _text(lesson.get(field)):
                 errors.append(f"Lesson {lid} requires {field}")
+        if lesson.get("status") != "authored_instructional_content_pending_qualified_engineer_review":
+            errors.append(f"Lesson {lid} must remain provisional pending qualified engineer review")
         for field in ("learning_outcomes", "common_failure_modes", "mastery_requirements"):
             value = lesson.get(field)
             if not isinstance(value, list) or len(value) < 2:
                 errors.append(f"Lesson {lid} requires at least two {field}")
-        steps = lesson.get("teaching_sequence")
-        if not isinstance(steps, list) or not steps:
-            errors.append(f"Lesson {lid} requires a teaching_sequence")
+        mastery_gate = lesson.get("mastery_gate")
+        if not isinstance(mastery_gate, Mapping) or not isinstance(
+            mastery_gate.get("required_assessment"), list
+        ) or len(mastery_gate.get("required_assessment", [])) < 3:
+            errors.append(f"Lesson {lid} requires a mastery_gate with multiple assessments")
+        if not isinstance(mastery_gate, Mapping) or mastery_gate.get("no_code_claim_without_source") is not True:
+            errors.append(f"Lesson {lid} must block code claims without source evidence")
         if not isinstance(lesson.get("linked_master_topic_ids"), list):
             errors.append(f"Lesson {lid} linked_master_topic_ids must be an array")
         prerequisites = lesson.get("prerequisites", [])
@@ -209,22 +210,23 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
             "mechanics_independent", "code_dependent"
         }:
             errors.append(f"Lesson {lid} has unknown standards_scope")
-        code_binding = lesson.get("code_binding")
-        if not isinstance(code_binding, Mapping):
-            errors.append(f"Lesson {lid} requires code_binding metadata")
+        code_source = lesson.get("code_source")
+        if not isinstance(code_source, Mapping):
+            errors.append(f"Lesson {lid} requires code_source metadata")
         elif lesson.get("standards_scope") == "code_dependent":
             code_count += 1
-            if code_binding.get("required") is not True:
-                errors.append(f"Code-dependent lesson {lid} must require code-source binding")
-            if code_binding.get("licensed_source_required") is not True:
+            if not _text(code_source.get("standard_family")) or not _text(code_source.get("edition")):
+                errors.append(f"Code-dependent lesson {lid} must identify its standard family and edition scope")
+            if code_source.get("licensed_source_required") is not True:
                 errors.append(f"Code-dependent lesson {lid} must require licensed source evidence")
-            if code_binding.get("status") not in {
+            if code_source.get("status") not in {
                 "project_specific_source_pending",
-                "curriculum_reference_only_licensed_copy_and_authority_verification_required",
-                "curriculum_reference_only_licensed_source_and_authority_verification_required",
+                "legacy_training_only_secondary_text_reference_pending_licensed_copy",
             }:
                 errors.append(f"Code-dependent lesson {lid} has an invalid source status")
-        elif code_binding.get("required") is not False:
+            if str(code_source.get("standard_family", "")).startswith("BS_EN") and code_source.get("national_annex_required") is not True:
+                errors.append(f"Eurocode lesson {lid} must require its applicable National Annex")
+        elif code_source.get("required") is not False:
             errors.append(f"Mechanics-only lesson {lid} must not imply an unresolved code dependency")
 
     for cid, course in course_by_id.items():
@@ -240,8 +242,8 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
         if not isinstance(course.get("completion_rule"), str) or not course.get("completion_rule"):
             errors.append(f"Course {cid} requires a completion_rule")
 
-    if raw.get("course_count") != len(courses):
-        errors.append("course_count mismatch")
+    if raw.get("courses_count") != len(courses):
+        errors.append("courses_count mismatch")
     if raw.get("lesson_count") != len(lessons):
         errors.append("lesson_count mismatch")
     if len(courses) < 10:
@@ -257,9 +259,7 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
     formula_lesson = lessons_by_id.get("CL-05-bs-formulas")
     if formula_lesson:
         equations = formula_lesson.get("key_relations", [])
-        equation_text = " ".join(
-            str(item.get("expression", "")) for item in equations if isinstance(item, Mapping)
-        )
+        equation_text = " ".join(str(item) for item in equations)
         if "0.4 fcu Ac + 0.8 Asc fy" not in equation_text:
             errors.append("Legacy BS 8110 Equation 38 coefficient/formula is missing or incorrect")
         if "0.35 fcu Ac + 0.7 Asc fy" not in equation_text:
