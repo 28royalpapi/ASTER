@@ -123,7 +123,7 @@ def audit_curriculum_expansion(master: Mapping[str, Any], teaching: Mapping[str,
             "legacy_training_only_secondary_text_reference_pending_licensed_copy",
         }:
             errors.append(f"Code-dependent lesson {lesson.get('lesson_id')} must remain source-gated")
-        if str(source.get("standard_family", "")).startswith("BS_EN") and source.get("national_annex_required") is not True:
+        if str(source.get("standard_family", "")).startswith("BS_EN_199") and source.get("national_annex_required") is not True:
             errors.append(f"Eurocode lesson {lesson.get('lesson_id')} must require applicable National Annex resolution")
 
     actual_count = 0
