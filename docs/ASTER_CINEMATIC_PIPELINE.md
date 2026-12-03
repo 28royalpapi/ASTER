@@ -115,3 +115,19 @@ To recalculate a programme, use `aster-replan-4d` with a workflow and resource-p
 - keeps unknown event times unresolved and produces the same state for the same manifest/time.
 
 This is still a renderer-neutral playback evaluator. A native O3DE runtime must consume its state, bind it to verified prefabs and skeletons, and implement the actual actor/prop animation and interactive controls.
+
+### One-command rebuild
+
+After the architectural/structural workflow, event quantities and project productivity inputs are available, the same user-selected resource plan can rebuild the Gantt and the cinematic scene together:
+
+```bash
+aster-rebuild-4d \
+  --workflow workflow.json \
+  --plan resource-plan.json \
+  --elements element-crosswalk.json \
+  --assets verified-asset-bindings.json \
+  --output rebuilt-4d-project.json \
+  --at-hours 0
+``
+
+The combined output contains the recalculated `schedule` (Gantt source), `resource_plan` (editable crew/method/equipment decisions), `cinematic_scene` (same allocations translated to actors, machinery, props and shots), and initial `playback_state`. A scene with missing or unverified assets is still exported for inspection but returns a non-zero review status; it is not treated as render-ready.
