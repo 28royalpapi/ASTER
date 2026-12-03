@@ -256,7 +256,7 @@ def audit_teaching_curriculum(
                 "legacy_training_only_secondary_text_reference_pending_licensed_copy",
             }:
                 errors.append(f"Code-dependent lesson {lid} has an invalid source status")
-            if str(code_source.get("standard_family", "")).startswith("BS_EN") and code_source.get("national_annex_required") is not True:
+            if str(code_source.get("standard_family", "")).startswith("BS_EN_199") and code_source.get("national_annex_required") is not True:
                 errors.append(f"Eurocode lesson {lid} must require its applicable National Annex")
         elif code_source.get("required") is not False:
             errors.append(f"Mechanics-only lesson {lid} must not imply an unresolved code dependency")
