@@ -7819,7 +7819,7 @@
         "edition": "BS EN 1008:2002; verify project adoption and current status",
         "status": "project_specific_source_pending",
         "licensed_source_required": true,
-        "national_annex_required": true
+        "national_annex_required": false
       },
       "learning_outcomes": [
         "Explain the engineering purpose and physical behaviour of mixing-water quality and suitability.",
@@ -7867,7 +7867,7 @@
         "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending",
         "status": "project_specific_source_pending",
         "licensed_source_required": true,
-        "national_annex_required": true
+        "national_annex_required": false
       },
       "learning_outcomes": [
         "Explain the engineering purpose and physical behaviour of effective water-to-cementitious-material ratio.",
@@ -7915,7 +7915,7 @@
         "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending",
         "status": "project_specific_source_pending",
         "licensed_source_required": true,
-        "national_annex_required": true
+        "national_annex_required": false
       },
       "learning_outcomes": [
         "Explain the engineering purpose and physical behaviour of concrete mix proportioning and trial mixes.",
@@ -7963,7 +7963,7 @@
         "edition": "BS EN 206-1:2026 metadata plus applicable test method; project adoption/licensed clauses pending",
         "status": "project_specific_source_pending",
         "licensed_source_required": true,
-        "national_annex_required": true
+        "national_annex_required": false
       },
       "learning_outcomes": [
         "Explain the engineering purpose and physical behaviour of fresh concrete workability and consistence.",
@@ -8011,7 +8011,7 @@
         "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; licensed acceptance criteria required",
         "status": "project_specific_source_pending",
         "licensed_source_required": true,
-        "national_annex_required": true
+        "national_annex_required": false
       },
       "learning_outcomes": [
         "Explain the engineering purpose and physical behaviour of concrete sampling, strength testing and conformity.",
