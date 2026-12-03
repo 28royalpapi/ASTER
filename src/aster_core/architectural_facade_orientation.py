@@ -237,7 +237,11 @@ def resolve_architectural_facades(
                 raise FacadeOrientationError(
                     f"{storey_id}:{wall_id} requires outward_normal when no footprint polygon is supplied"
                 )
-            normal = _wall_normal(wall, centroid or (0.0, 0.0), f"{storey_id}:{wall_id}")
+            try:
+                normal = _wall_normal(wall, centroid or (0.0, 0.0), f"{storey_id}:{wall_id}")
+            except FacadeOrientationError:
+                unclassified.append(f"{storey_id}:{wall_id}")
+                continue
             facade, confidence = _facade_for_normal(normal, front, minimum_alignment=minimum_alignment)
             if facade is None:
                 unclassified.append(f"{storey_id}:{wall_id}")
