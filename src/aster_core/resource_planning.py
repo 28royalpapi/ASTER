@@ -420,11 +420,19 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
     worker_colours = dict(catalogue.get("worker_vest_colours", {}))
     worker_colours.update(plan.get("worker_vest_colours", {}))
     access_method = _select_method({"method_family": "access_system"}, plan_for_selection, methods)
+    concrete_method = _select_method({"method_family": "concrete_vertical_transport"}, plan_for_selection, methods)
+    site_shared = list(access_method.get("shared_equipment", [])) if access_method else []
+    site_machine_profiles = list(access_method.get("machine_profiles", [])) if access_method else []
+    if concrete_method:
+        site_shared.extend(concrete_method.get("shared_equipment", []))
+        site_machine_profiles.extend(concrete_method.get("machine_profiles", []))
     site_equipment_setup = {
         "access_method_id": access_method.get("id") if access_method else None,
         "access_method_name": access_method.get("name") if access_method else None,
-        "shared_equipment": list(access_method.get("shared_equipment", [])) if access_method else [],
-        "machine_profile_ids": list(access_method.get("machine_profiles", [])) if access_method else [],
+        "concrete_method_id": concrete_method.get("id") if concrete_method else None,
+        "concrete_method_name": concrete_method.get("name") if concrete_method else None,
+        "shared_equipment": list(dict.fromkeys(site_shared)),
+        "machine_profile_ids": list(dict.fromkeys(site_machine_profiles)),
         "notes": list(access_method.get("notes", [])) if access_method else [],
     }
     resource_summary = {
