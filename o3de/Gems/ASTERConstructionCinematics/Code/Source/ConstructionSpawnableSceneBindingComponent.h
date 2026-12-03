@@ -48,6 +48,7 @@ namespace ASTER::Cinematic
             AZStd::unique_ptr<AzFramework::EntitySpawnTicket> m_ticket;
             AZ::Transform m_worldTransform{AZ::Transform::CreateIdentity()};
             AZStd::vector<AZ::EntityId> m_entityIds;
+            bool m_assetLoadQueued{};
             bool m_spawnStarted{};
             bool m_spawned{};
             bool m_visible{};
@@ -59,12 +60,12 @@ namespace ASTER::Cinematic
         void OnAssetError(AZ::Data::Asset<AZ::Data::AssetData> asset) override;
 
         void ResetBindings();
+        void QueueElementAsset(const AZStd::shared_ptr<ElementInstance>& instance);
         void QueueElementSpawn(const AZStd::shared_ptr<ElementInstance>& instance);
         static void SpawnElement(const AZStd::shared_ptr<ElementInstance>& instance);
         static void SetElementVisibility(ElementInstance& instance, bool visible);
         static bool BuildWorldTransform(const ElementSceneRequest& request, AZ::Transform& output);
 
         AZStd::vector<AZStd::shared_ptr<ElementInstance>> m_elements;
-        bool m_active{};
     };
 } // namespace ASTER::Cinematic
