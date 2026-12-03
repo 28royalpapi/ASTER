@@ -20,6 +20,7 @@ def element(**kw):
        "reinforcement_geometry_uri":"project://column-rebar.glb",
        "reinforcement_status":"engineering_reviewed","reinforcement_asset_verified":True,
        "spawnable_asset_uri":"project://o3de/column.spawnable","spawnable_asset_verified":True,
+       "spawnable_root_entity_index":0,"spawnable_root_entity_index_verified":True,
        "spawn_transform":{"translation_m":[0,0,0],"rotation_quaternion_xyzw":[0,0,0,1],
                           "scale":[1,1,1],"verified":True,"coordinate_basis":"project_world"},
        "bounds_mm":[0,0,0,300,300,3000],"source_references":["S-201:p2"]}
