@@ -5,6 +5,8 @@ ly_add_target(
         Source/ASTERConstructionCinematicsModule.cpp
         Source/ConstructionPlaybackSystemComponent.h
         Source/ConstructionPlaybackSystemComponent.cpp
+        Source/ConstructionSpawnableSceneBindingComponent.h
+        Source/ConstructionSpawnableSceneBindingComponent.cpp
     INCLUDE_DIRECTORIES
         PUBLIC
             Source
@@ -14,6 +16,7 @@ ly_add_target(
             AZ::AzFramework
         PRIVATE
             Gem::Atom_Feature_Common
+            Gem::AtomLyIntegration_CommonFeatures.Static
 )
 
 ly_add_source_properties(
