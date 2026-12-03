@@ -22,7 +22,7 @@ def _report():
 def test_rc_calculation_book_reports_material_sources_strain_states_and_each_bar():
     text=render_rc_section_report(_report())
     assert "# ASTER Reinforced-Concrete Section Response" in text
-    assert "4Y16" not in text  # the engine does not infer bar notation or grade
+    assert "4Y16" not in text.replace("RC-COLUMN-300x300-4Y16-DEMO", "")  # section ID is not a parsed callout
     assert "CONCRETE-ILLUSTRATIVE" in text
     assert "REBAR-ILLUSTRATIVE" in text
     assert "reinforcement bar response" in text.lower()
