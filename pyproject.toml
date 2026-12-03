@@ -44,6 +44,7 @@ aster-report-frame2d = "aster_core.frame2d_report_cli:main"
 aster-review-package = "aster_core.agent_review_cli:main"
 aster-build-multistorey-structure = "aster_core.multi_storey_structural_model_cli:main"
 aster-teach = "aster_core.teaching_curriculum_cli:main"
+aster-cinematic = "aster_core.cinematic_cli:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
@@ -52,6 +53,9 @@ dev = ["pytest>=8.0", "pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0", "reportla
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+aster_core = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
