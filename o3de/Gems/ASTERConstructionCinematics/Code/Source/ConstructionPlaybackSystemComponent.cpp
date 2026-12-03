@@ -182,6 +182,7 @@ namespace ASTER::Cinematic
     void ConstructionPlaybackSystemComponent::ResetManifest()
     {
         m_eventClips.clear();
+        m_elementRequests.clear();
         m_cameraShots.clear();
         m_actorRequests.clear();
         m_machineRequests.clear();
@@ -243,6 +244,53 @@ namespace ASTER::Cinematic
         if (document.HasMember("validation") && document["validation"].IsObject())
         {
             m_renderGateReady = ReadString(document["validation"], "status") == "ready_for_scene_assembly";
+        }
+
+        // Publish stable BIM-to-engine element bindings once per manifest load.
+        // Per-tick snapshots carry only lightweight element progress and IDs.
+        if (document.HasMember("elements") && document["elements"].IsArray())
+        {
+            for (const rapidjson::Value& raw : document["elements"].GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+                ElementSceneRequest element;
+                element.m_elementId = ReadString(raw, "element_id");
+                element.m_storeyId = ReadString(raw, "storey_id");
+                element.m_kind = ReadString(raw, "kind");
+                element.m_geometryUri = ReadString(raw, "geometry_uri");
+                element.m_geometryStatus = ReadString(raw, "geometry_status");
+                element.m_geometryAssetVerified = raw.HasMember("geometry_asset_verified")
+                    && raw["geometry_asset_verified"].IsBool() && raw["geometry_asset_verified"].GetBool();
+                element.m_reinforcementGeometryUri = ReadString(raw, "reinforcement_geometry_uri");
+                element.m_reinforcementStatus = ReadString(raw, "reinforcement_status");
+                element.m_reinforcementAssetVerified = raw.HasMember("reinforcement_asset_verified")
+                    && raw["reinforcement_asset_verified"].IsBool() && raw["reinforcement_asset_verified"].GetBool();
+                element.m_sourceReferences = ReadStringArray(raw, "source_references");
+                if (raw.HasMember("bounds_m") && raw["bounds_m"].IsArray() && raw["bounds_m"].Size() == 6)
+                {
+                    bool validBounds = true;
+                    for (const rapidjson::Value& bound : raw["bounds_m"].GetArray())
+                    {
+                        if (!bound.IsNumber() || !std::isfinite(bound.GetDouble()))
+                        {
+                            validBounds = false;
+                            break;
+                        }
+                        element.m_boundsMetres.push_back(static_cast<float>(bound.GetDouble()));
+                    }
+                    if (!validBounds)
+                    {
+                        element.m_boundsMetres.clear();
+                    }
+                }
+                if (!element.m_elementId.empty())
+                {
+                    m_elementRequests.push_back(AZStd::move(element));
+                }
+            }
         }
 
         if (document.HasMember("construction_events") && document["construction_events"].IsArray())
@@ -380,6 +428,9 @@ namespace ASTER::Cinematic
                 }
                 item.m_assetUri = ReadString(raw, "asset_uri");
                 item.m_assetStatus = ReadString(raw, "asset_status");
+                item.m_quantity = ReadUint(raw, "quantity", 1);
+                item.m_movingParts = ReadStringArray(raw, "moving_parts");
+                item.m_safeOperatingZone = ReadString(raw, "safe_operating_zone");
                 item.m_eventIds = ReadStringArray(raw, "event_ids");
                 item.m_siteSetup = raw.IsObject() && raw.HasMember("site_setup") && raw["site_setup"].IsBool()
                     && raw["site_setup"].GetBool();
@@ -424,8 +475,9 @@ namespace ASTER::Cinematic
 
         m_loaded = true;
         m_timeSeconds = 0.0f;
-        AZ_TracePrintf("ASTER.Cinematics", "Loaded %zu event clips, %zu camera shots and %zu worker requests from %s. Render gate: %s.\n",
-            m_eventClips.size(), m_cameraShots.size(), m_actorRequests.size(), manifestPath.c_str(),
+        PlaybackNotificationBus::Broadcast(&PlaybackNotifications::OnSceneElementsLoaded, m_elementRequests);
+        AZ_TracePrintf("ASTER.Cinematics", "Loaded %zu event clips, %zu elements, %zu camera shots and %zu worker requests from %s. Render gate: %s.\n",
+            m_eventClips.size(), m_elementRequests.size(), m_cameraShots.size(), m_actorRequests.size(), manifestPath.c_str(),
             m_renderGateReady ? "ready" : "review required");
         EvaluateAndBroadcast();
         return true;
@@ -675,7 +727,8 @@ namespace ASTER::Cinematic
             {
                 snapshot.m_activeMachines.push_back({
                     machine.m_requestId, machine.m_eventId, machine.m_machineProfileId,
-                    machine.m_assetUri, machine.m_assetStatus
+                    machine.m_assetUri, machine.m_assetStatus, machine.m_quantity,
+                    machine.m_movingParts, machine.m_safeOperatingZone, machine.m_siteSetup
                 });
             }
         }
