@@ -339,7 +339,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Jurisdiction, approving authority and document hierarchy without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Jurisdiction, approving authority and document hierarchy without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -560,7 +563,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Reliability, consequence, design working life and uncertainty without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Reliability, consequence, design working life and uncertainty without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -604,7 +610,10 @@
       "worked_example_refs": [
         "CASE-LOAD-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Permanent actions and self-weight without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Permanent actions and self-weight without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -739,7 +748,10 @@
       "worked_example_refs": [
         "CASE-LOAD-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Tributary areas, line loads and point reactions without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Tributary areas, line loads and point reactions without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -782,7 +794,10 @@
       "worked_example_refs": [
         "CASE-LOAD-02"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Floor-by-floor gravity load take-down without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Floor-by-floor gravity load take-down without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -925,7 +940,8 @@
         "CASE-LOAD-03"
       ],
       "common_failure_modes": [
-        "Designing all sections from one convenient load pattern."
+        "Designing all sections from one convenient load pattern.",
+        "Reporting a result from Critical load patterns and action envelopes without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -969,7 +985,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Structural versus non-structural elements without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Structural versus non-structural elements without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1010,7 +1029,10 @@
       "worked_example_refs": [
         "CASE-LOAD-02"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Continuous gravity load path without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Continuous gravity load path without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1049,7 +1071,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Lateral systems, diaphragms and stability elements without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Lateral systems, diaphragms and stability elements without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1088,7 +1113,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Setbacks, transfer floors, discontinuous columns and podiums without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Setbacks, transfer floors, discontinuous columns and podiums without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1127,7 +1155,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Compare and justify structural system alternatives without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Compare and justify structural system alternatives without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1168,7 +1199,10 @@
         "ΣFx = 0; ΣFy = 0; ΣM = 0"
       ],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Free-body diagrams and support reactions without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Free-body diagrams and support reactions without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1209,7 +1243,10 @@
         "dV/dx = -w(x); dM/dx = V(x)"
       ],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Axial force, shear force and bending moment diagrams without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Axial force, shear force and bending moment diagrams without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1251,7 +1288,10 @@
         "EI v''(x) = M(x)"
       ],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Elastic curve, integration, moment-area and conjugate-beam methods without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Elastic curve, integration, moment-area and conjugate-beam methods without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1290,7 +1330,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Slope-deflection method without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Slope-deflection method without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1329,7 +1372,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Moment distribution method without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Moment distribution method without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1419,7 +1465,10 @@
         "K d = F"
       ],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Direct-stiffness method and matrix assembly without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Direct-stiffness method and matrix assembly without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1459,7 +1508,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Plate/shell finite elements and mesh convergence without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Plate/shell finite elements and mesh convergence without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1499,7 +1551,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Second-order analysis, P-Delta and buckling without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Second-order analysis, P-Delta and buckling without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1542,7 +1597,10 @@
       "worked_example_refs": [
         "CASE-AN-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Solver verification, force envelopes and independent analytical checks without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Solver verification, force envelopes and independent analytical checks without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1582,7 +1640,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Recognise slab families from plans, sections and details without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Recognise slab families from plans, sections and details without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1625,7 +1686,10 @@
       "worked_example_refs": [
         "CASE-SLAB-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying One-way versus two-way action without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from One-way versus two-way action without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1668,7 +1732,10 @@
       "worked_example_refs": [
         "CASE-SLAB-02"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Solid one-way slab analysis without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Solid one-way slab analysis without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1707,7 +1774,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Solid two-way slab analysis without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Solid two-way slab analysis without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1746,7 +1816,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Flat plate and flat slab analysis without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Flat plate and flat slab analysis without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1785,7 +1858,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Ribbed, hollow-block and waffle slabs without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Ribbed, hollow-block and waffle slabs without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1824,7 +1900,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Precast hollowcore, composite deck and prestressed floors without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Precast hollowcore, composite deck and prestressed floors without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -1867,7 +1946,10 @@
       "worked_example_refs": [
         "CASE-SLAB-02"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Slab loads and load patterns without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Slab loads and load patterns without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -1910,7 +1992,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Copying coefficients or minimum steel values from a different code edition."
+        "Copying coefficients or minimum steel values from a different code edition.",
+        "Reporting a result from Slab flexural resistance and reinforcement without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -1999,7 +2082,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Claiming serviceability from thickness alone."
+        "Claiming serviceability from thickness alone.",
+        "Reporting a result from Slab deflection, cracking, vibration and long-term effects without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2043,7 +2127,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Slab openings, trimming, reinforcement zones and structural BIM without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Slab openings, trimming, reinforcement zones and structural BIM without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2082,7 +2169,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Beam families, support conditions and effective spans without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Beam families, support conditions and effective spans without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2122,7 +2212,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Beam load schedule, tributary width and point reactions without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Beam load schedule, tributary width and point reactions without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2164,7 +2257,10 @@
       "worked_example_refs": [
         "CASE-LOAD-03"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Continuous beam pattern loading and envelopes without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Continuous beam pattern loading and envelopes without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_8110",
         "edition": "BS 8110-1:1997",
@@ -2209,7 +2305,10 @@
       "worked_example_refs": [
         "CASE-AN-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Continuous beam analysis using three-moment and alternative methods without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Continuous beam analysis using three-moment and alternative methods without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2248,7 +2347,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Beam flexure: neutral axis, lever arm and tension/compression steel without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Beam flexure: neutral axis, lever arm and tension/compression steel without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2292,7 +2394,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Choosing links from templates rather than forces."
+        "Choosing links from templates rather than forces.",
+        "Reporting a result from Beam shear, link/stirrup design and torsion without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2336,7 +2439,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Redistributing moments merely to reduce bars."
+        "Redistributing moments merely to reduce bars.",
+        "Reporting a result from Beam deflection, crack width and moment redistribution without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2381,7 +2485,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Cutting bars at theoretical zero moment without development."
+        "Cutting bars at theoretical zero moment without development.",
+        "Reporting a result from Beam bars, anchorage, curtailment, joints and bar schedules without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2424,7 +2529,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Column shapes, orientation and section properties without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Column shapes, orientation and section properties without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2464,7 +2572,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Braced/unbraced and sway classification without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Braced/unbraced and sway classification without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2507,7 +2618,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Using clear height as effective length without checking end conditions."
+        "Using clear height as effective length without checking end conditions.",
+        "Reporting a result from Short/slender column classification and effective length without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2551,7 +2663,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Using axial capacity while moments are significant."
+        "Using axial capacity while moments are significant.",
+        "Reporting a result from Axial force, end moments and minimum eccentricity without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2647,7 +2760,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Column axial-flexural interaction and biaxial resistance without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Column axial-flexural interaction and biaxial resistance without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2690,7 +2806,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Column second-order effects, imperfections and buckling without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Column second-order effects, imperfections and buckling without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2733,7 +2852,8 @@
       "key_relations": [],
       "worked_example_refs": [],
       "common_failure_modes": [
-        "Using 4Y16 as a default without calculation."
+        "Using 4Y16 as a default without calculation.",
+        "Reporting a result from Column longitudinal bars: required area, count, diameter and fit without checking units, intermediate values, the governing case and an independent reference."
       ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
@@ -2822,7 +2942,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Shear walls, core walls, joints, laps and foundation interface without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Shear walls, core walls, joints, laps and foundation interface without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2865,7 +2988,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Floor-by-floor column design schedule without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Floor-by-floor column design schedule without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2905,7 +3031,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying High-rise behaviour, regularity and system selection without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from High-rise behaviour, regularity and system selection without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -2944,7 +3073,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Wind engineering for tall buildings without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Wind engineering for tall buildings without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -2986,7 +3118,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Seismic hazard, regularity, ductility and response without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Seismic hazard, regularity, ductility and response without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3028,7 +3163,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Diaphragms, collectors, chords and torsion without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Diaphragms, collectors, chords and torsion without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3067,7 +3205,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Outriggers, belt trusses, tube and mega-frame systems without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Outriggers, belt trusses, tube and mega-frame systems without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3107,7 +3248,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Global drift, P-Delta, modal periods and occupant response without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Global drift, P-Delta, modal periods and occupant response without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3150,7 +3294,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Transfer floors, podiums and construction-stage analysis without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Transfer floors, podiums and construction-stage analysis without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3189,7 +3336,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Steel grades, section classes and member resistance without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Steel grades, section classes and member resistance without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3232,7 +3382,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Steel buckling, lateral torsional buckling and connections without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Steel buckling, lateral torsional buckling and connections without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3274,7 +3427,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Composite beams, columns, slabs and shear connectors without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Composite beams, columns, slabs and shear connectors without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3317,7 +3473,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Load-bearing masonry walls, lintels and bearings without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Load-bearing masonry walls, lintels and bearings without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3360,7 +3519,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Timber roof members, moisture/service classes and connections without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Timber roof members, moisture/service classes and connections without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3402,7 +3564,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Boreholes, trial pits, SPT, CPT and laboratory investigation without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Boreholes, trial pits, SPT, CPT and laboratory investigation without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3444,7 +3609,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Ground model and characteristic geotechnical parameters without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Ground model and characteristic geotechnical parameters without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3486,7 +3654,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Bearing resistance and total/differential settlement without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Bearing resistance and total/differential settlement without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3530,7 +3701,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Pad, combined, strap and strip foundation design without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Pad, combined, strap and strip foundation design without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3574,7 +3748,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Rafts, piles, pile groups and pile caps without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Rafts, piles, pile groups and pile caps without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3617,7 +3794,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Groundwater, excavation, retaining and neighbour effects without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Groundwater, excavation, retaining and neighbour effects without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3660,7 +3840,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Foundation durability and lifespan evidence without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Foundation durability and lifespan evidence without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3700,7 +3883,10 @@
       "standards_scope": "code_dependent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Cover, clear spacing, bends, hooks, anchorage and laps without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Cover, clear spacing, bends, hooks, anchorage and laps without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "standard_family": "BS_EN_EUROCODE_FAMILY",
         "edition": "exact project-adopted part and generation required",
@@ -3743,7 +3929,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Bar bending schedules and reinforcement notation without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Bar bending schedules and reinforcement notation without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3783,7 +3972,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Concrete placing, vibration, curing, testing and early loading without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Concrete placing, vibration, curing, testing and early loading without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3824,7 +4016,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Structural GA, sections, details, schedules and revision control without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Structural GA, sections, details, schedules and revision control without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3867,7 +4062,10 @@
         "CASE-SLAB-02",
         "CASE-COL-01"
       ],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Manual calculation book and downloadable PDF without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Manual calculation book and downloadable PDF without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3907,7 +4105,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Structural-only 4D building sequence without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Structural-only 4D building sequence without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3947,7 +4148,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Structural durability and existing-building condition assessment without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Structural durability and existing-building condition assessment without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -3986,7 +4190,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Independent numerical and analytical oracles without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Independent numerical and analytical oracles without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -4025,7 +4232,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Whole-building drawing ground truth and leakage-safe evaluation without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Whole-building drawing ground truth and leakage-safe evaluation without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -4065,7 +4275,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Critical-error taxonomy, stop conditions and not-assessable decisions without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Critical-error taxonomy, stop conditions and not-assessable decisions without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -4105,7 +4318,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Independent check, qualified reviewer and approval boundary without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Independent check, qualified reviewer and approval boundary without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -4145,7 +4361,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Topic-by-topic student mastery and model release gate without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Topic-by-topic student mastery and model release gate without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
@@ -4185,7 +4404,10 @@
       "standards_scope": "mechanics_independent",
       "key_relations": [],
       "worked_example_refs": [],
-      "common_failure_modes": [],
+      "common_failure_modes": [
+        "Applying Cross-code and cross-structure qualification report without first verifying its required inputs, boundary conditions and evidence.",
+        "Reporting a result from Cross-code and cross-structure qualification report without checking units, intermediate values, the governing case and an independent reference."
+      ],
       "code_source": {
         "required": false,
         "status": "mechanics_or_document_learning_only"
