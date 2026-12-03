@@ -1,0 +1,1414 @@
+{
+  "schema_version": "1.0.0",
+  "floor_system": "beam_slab",
+  "column_sections_by_storey": [
+    {
+      "storey_id": "L01",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L02",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L03",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L04",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L05",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L06",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L07",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L08",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L09",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L10",
+      "default_section": {
+        "section_id": "C700",
+        "shape": "square",
+        "width_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L11",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L12",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L13",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L14",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L15",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L16",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L17",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L18",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L19",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L20",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L21",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L22",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L23",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L24",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L25",
+      "default_section": {
+        "section_id": "C550",
+        "shape": "square",
+        "width_mm": 550,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L26",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L27",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L28",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L29",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L30",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L31",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L32",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L33",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L34",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L35",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L36",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L37",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L38",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L39",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    },
+    {
+      "storey_id": "L40",
+      "default_section": {
+        "section_id": "C400",
+        "shape": "square",
+        "width_mm": 400,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed column"
+      }
+    }
+  ],
+  "beam_sections_by_storey": [
+    {
+      "storey_id": "L01",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L02",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L03",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L04",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L05",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L06",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L07",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L08",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L09",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L10",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L11",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L12",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L13",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L14",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L15",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L16",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L17",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L18",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L19",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L20",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L21",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L22",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L23",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L24",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L25",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L26",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L27",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L28",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L29",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L30",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L31",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L32",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L33",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L34",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L35",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L36",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L37",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L38",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L39",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    },
+    {
+      "storey_id": "L40",
+      "section": {
+        "section_id": "B400x700",
+        "shape": "rectangular",
+        "width_mm": 400,
+        "depth_mm": 700,
+        "concrete_density_kn_m3": 25,
+        "property_status": "illustrative",
+        "source_reference": "synthetic example assumption; not a code-designed beam"
+      }
+    }
+  ],
+  "slab_loads_by_storey": [
+    {
+      "storey_id": "L01",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L02",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L03",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L04",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L05",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L06",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L07",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L08",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L09",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L10",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L11",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L12",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L13",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L14",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L15",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L16",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L17",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L18",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L19",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L20",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L21",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L22",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L23",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L24",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L25",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L26",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L27",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L28",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L29",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L30",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L31",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L32",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L33",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L34",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L35",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L36",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L37",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L38",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L39",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    },
+    {
+      "storey_id": "L40",
+      "thickness_mm": 200,
+      "concrete_density_kn_m3": 25,
+      "finishes_kn_m2": 1.5,
+      "ceiling_services_kn_m2": 0.5,
+      "partitions_kn_m2": 1,
+      "other_permanent_kn_m2": 0.5,
+      "imposed_kn_m2": 3,
+      "property_status": "illustrative",
+      "source_reference": "synthetic example assumption; not an occupancy/code load schedule"
+    }
+  ],
+  "notes": [
+    "Synthetic software demonstration only. All sections and imposed actions are illustrative assumptions, not design recommendations or code-derived values.",
+    "The model uses regular grid columns, beam spans and rectangular slab panels. It does not represent setbacks, transfer structures, outriggers, cores, irregular grids or discontinuous columns."
+  ]
+}
