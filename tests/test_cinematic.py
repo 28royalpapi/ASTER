@@ -91,3 +91,57 @@ def test_cli_and_workflow_loader(tmp_path,monkeypatch):
                                    "--assets",str(assets),"--output",str(out)])
     assert main()==2
     assert json.loads(out.read_text())["machine_asset_requests"][0]["machine_profile_id"]=="concrete_pump"
+
+
+def test_headpan_method_drives_workers_vest_colour_scaffold_and_camera_beats():
+    resource_plan={
+      "crew_capacity":{"concrete_mixer_operator":1,"general_labourer":4,"concrete_finisher":1,
+                       "concrete_vibrator_operator":1,"foreman":1},
+      "equipment_capacity":{"site_concrete_mixer":1,"concrete_vibrator":1,"tube_scaffold":1,"head_pan_set":1},
+      "worker_vest_colours":{"general_labourer":{"name":"Slate grey","hex":"#607D8B"}},
+      "site_equipment_setup":{"shared_equipment":["tube_scaffold","head_pan_set"],
+                              "machine_profile_ids":["scaffold_system"]},
+      "event_allocations":{"POUR":{
+        "crew":{"concrete_mixer_operator":1,"general_labourer":4,"concrete_finisher":1,
+                "concrete_vibrator_operator":1,"foreman":1},
+        "method_id":"mixer_headpan","method_name":"Site mixer + head-pan carrying",
+        "machine_profile_ids":["site_concrete_mixer","concrete_vibrator"],
+        "equipment":{"site_concrete_mixer":1,"concrete_vibrator":1}
+      }}
+    }
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"s","status":"scheduled","events":[ev("POUR","COL-01","Pump concrete into column")]},
+      elements=[element(kind="reinforced_concrete_column")],project_name="Headpan demo",
+      library_path=LIB,resource_plan=resource_plan)
+    by_role={x["role_id"]:x for x in m["worker_actor_requests"]}
+    assert by_role["general_labourer"]["headcount"]==4
+    assert by_role["general_labourer"]["vest_colour"]["hex"]=="#607D8B"
+    clip=m["construction_events"][0]
+    carry=next(x for x in clip["beats"] if "head pans" in x["label"].lower())
+    assert "general_labourer" in carry["actor_roles"]
+    assert any(x["machine_profile_id"]=="scaffold_system" for x in m["machine_asset_requests"])
+    assert "head_pan_set" in {x["shared_equipment_id"] for x in m["shared_equipment_asset_requests"]}
+
+
+def test_surveyor_is_not_spawned_without_a_survey_or_setout_activity():
+    resource_plan={"event_allocations":{"EXCAVATE":{
+      "crew":{"excavator_operator":1,"general_labourer":1,"foreman":1},
+      "method_id":None,"machine_profile_ids":[]}},
+      "crew_capacity":{},"worker_vest_colours":{}}
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"s","status":"scheduled","events":[ev("EXCAVATE","COL-01","Excavate foundation formation")]},
+      elements=[element()],project_name="No setout in programme",library_path=LIB,
+      resource_plan=resource_plan)
+    assert "surveyor" not in {x["role_id"] for x in m["worker_actor_requests"]}
+
+
+def test_surveyor_is_spawned_for_an_explicit_setout_activity():
+    resource_plan={"event_allocations":{"SETOUT":{
+      "crew":{"surveyor":1,"site_engineer":1,"general_labourer":1},
+      "method_id":"total_station_setout","machine_profile_ids":["total_station"]}},
+      "crew_capacity":{},"worker_vest_colours":{}}
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"s","status":"scheduled","events":[ev("SETOUT","COL-01","Set out building grid and transfer levels")]},
+      elements=[element()],project_name="Setout",library_path=LIB,
+      resource_plan=resource_plan)
+    assert "surveyor" in {x["role_id"] for x in m["worker_actor_requests"]}
