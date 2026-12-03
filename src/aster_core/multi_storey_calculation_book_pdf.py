@@ -133,8 +133,9 @@ def render_calculation_book_pdf(model: Mapping[str, Any], output_path: str | Pat
     ))
 
     story.append(Paragraph("4. Storey-by-storey action summary", styles["ASTERHeading"]))
-    floor_rows = [["Storey", "Elevation bottom (m)", "Height (m)", "Columns", "Beams",
-                   "Slab panels", "Slab Gk (kN)", "Slab Qk (kN)"]]
+    floor_rows = [["Storey", "Bottom (m)", "Height (m)", "Cols", "Beams",
+                   "Slab panels", "Slab Gk", "Slab Qk", "Beam self Gk", "Column self Gk",
+                   "Floor Gk", "Floor Qk"]]
     for floor in model.get("storeys", []):
         floor_rows.append([
             str(floor.get("storey_id", "")),
@@ -145,9 +146,14 @@ def render_calculation_book_pdf(model: Mapping[str, Any], output_path: str | Pat
             str(floor.get("slab_panel_count", 0)),
             f"{floor.get('slab_characteristic_Gk_kn', 0):,.2f}",
             f"{floor.get('slab_characteristic_Qk_kn', 0):,.2f}",
+            f"{floor.get('beam_self_weight_Gk_kn', 0):,.2f}",
+            f"{floor.get('column_self_weight_Gk_kn', 0):,.2f}",
+            f"{floor.get('floor_total_Gk_kn', 0):,.2f}",
+            f"{floor.get('floor_total_Qk_kn', 0):,.2f}",
         ])
     floor_table = Table(floor_rows, repeatRows=1, colWidths=[
-        25*mm, 28*mm, 20*mm, 17*mm, 17*mm, 22*mm, 32*mm, 32*mm
+        19*mm, 19*mm, 16*mm, 12*mm, 13*mm, 18*mm,
+        22*mm, 22*mm, 24*mm, 25*mm, 24*mm, 24*mm
     ])
     floor_table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1F2937")),
