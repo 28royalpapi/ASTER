@@ -61,7 +61,7 @@ def render_frame2d_calculation_book(report: Mapping[str, Any]) -> str:
                 f"- I: {_fmt(member.get('inertia_mm4'), 'I')} mm⁴", "",
                 "| Stiffness term | Substitution result |", "|---|---:|",
                 f"| EA/L | {_fmt(terms.get('EA_over_L_n_per_mm'), 'EA/L')} N/mm |",
-                f"| 12EI/L³ | {_fmt(terms.get('12EI_over_L3_n_per_mm'), '12EI/L3')} N/mm |",
+                f"| 12EI/L^3 | {_fmt(terms.get('12EI_over_L3_n_per_mm'), '12EI/L3')} N/mm |",
                 f"| 6EI/L² | {_fmt(terms.get('6EI_over_L2_n'), '6EI/L2')} N |",
                 f"| 4EI/L | {_fmt(terms.get('4EI_over_L_n_mm'), '4EI/L')} N·mm |",
                 f"| 2EI/L | {_fmt(terms.get('2EI_over_L_n_mm'), '2EI/L')} N·mm |", "",
