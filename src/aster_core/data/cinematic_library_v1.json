@@ -20,7 +20,12 @@
         "gloves"
       ],
       "character_build_notes": "Adult professional; tablet or drawing set; realistic hands and grounded stance.",
-      "rig_requirements": "Humanoid full-body rig; hand grips; tablet and clipboard sockets."
+      "rig_requirements": "Humanoid full-body rig; hand grips; tablet and clipboard sockets.",
+      "vest_colour": {
+        "name": "Red",
+        "hex": "#D32F2F",
+        "editable_by_project": true
+      }
     },
     {
       "id": "foreman",
@@ -34,7 +39,12 @@
         "eye protection"
       ],
       "character_build_notes": "Distinct supervisor silhouette; radio and site plan.",
-      "rig_requirements": "Humanoid rig; walk, point, signal, radio and clipboard interactions."
+      "rig_requirements": "Humanoid rig; walk, point, signal, radio and clipboard interactions.",
+      "vest_colour": {
+        "name": "White",
+        "hex": "#F5F5F5",
+        "editable_by_project": true
+      }
     },
     {
       "id": "formworker_carpenter",
@@ -49,7 +59,12 @@
         "hearing protection"
       ],
       "character_build_notes": "Carpenter with tool belt, drill and hammer; articulated hands.",
-      "rig_requirements": "Humanoid rig; reach, drill, hammer, carry panel and fastening clips."
+      "rig_requirements": "Humanoid rig; reach, drill, hammer, carry panel and fastening clips.",
+      "vest_colour": {
+        "name": "Orange",
+        "hex": "#EF6C00",
+        "editable_by_project": true
+      }
     },
     {
       "id": "steel_fixer",
@@ -63,7 +78,12 @@
         "eye protection"
       ],
       "character_build_notes": "Steel fixer with tying pliers; realistic crouch, reach and wrist rotation.",
-      "rig_requirements": "Humanoid rig; hand-tool attachment; bar carry, placement and tying cycles."
+      "rig_requirements": "Humanoid rig; hand-tool attachment; bar carry, placement and tying cycles.",
+      "vest_colour": {
+        "name": "Yellow",
+        "hex": "#F9A825",
+        "editable_by_project": true
+      }
     },
     {
       "id": "concrete_finisher",
@@ -77,7 +97,12 @@
         "eye protection"
       ],
       "character_build_notes": "Concrete crew member with screed and hand float.",
-      "rig_requirements": "Humanoid rig; two-hand tool grips, push/pull and kneeling."
+      "rig_requirements": "Humanoid rig; two-hand tool grips, push/pull and kneeling.",
+      "vest_colour": {
+        "name": "Cyan",
+        "hex": "#00ACC1",
+        "editable_by_project": true
+      }
     },
     {
       "id": "pump_operator",
@@ -92,7 +117,12 @@
         "eye protection"
       ],
       "character_build_notes": "Plant operator near pump controls, outside moving boom exclusion zone.",
-      "rig_requirements": "Humanoid rig; controls, hose handling and radio gestures."
+      "rig_requirements": "Humanoid rig; controls, hose handling and radio gestures.",
+      "vest_colour": {
+        "name": "Orange-red",
+        "hex": "#E64A19",
+        "editable_by_project": true
+      }
     },
     {
       "id": "crane_operator",
@@ -105,7 +135,12 @@
         "hearing protection"
       ],
       "character_build_notes": "Cab-seated operator with believable seated posture.",
-      "rig_requirements": "Humanoid seated rig; control lever and visibility poses."
+      "rig_requirements": "Humanoid seated rig; control lever and visibility poses.",
+      "vest_colour": {
+        "name": "Charcoal / lime trim",
+        "hex": "#455A64",
+        "editable_by_project": true
+      }
     },
     {
       "id": "rigger_banksman",
@@ -119,7 +154,12 @@
         "eye protection"
       ],
       "character_build_notes": "Rigger with tag line and radio, shown clear of suspended-load path.",
-      "rig_requirements": "Humanoid rig; hand signals, tag-line grip and walking."
+      "rig_requirements": "Humanoid rig; hand signals, tag-line grip and walking.",
+      "vest_colour": {
+        "name": "Lime green",
+        "hex": "#7CB342",
+        "editable_by_project": true
+      }
     },
     {
       "id": "excavator_operator",
@@ -132,7 +172,12 @@
         "hearing protection"
       ],
       "character_build_notes": "Cab-seated operator; access platform and controls.",
-      "rig_requirements": "Humanoid seated rig; joysticks, pedals and cab entry."
+      "rig_requirements": "Humanoid seated rig; joysticks, pedals and cab entry.",
+      "vest_colour": {
+        "name": "Olive",
+        "hex": "#827717",
+        "editable_by_project": true
+      }
     },
     {
       "id": "surveyor",
@@ -145,7 +190,12 @@
         "eye protection"
       ],
       "character_build_notes": "Surveyor with total station, tripod and prism pole.",
-      "rig_requirements": "Humanoid rig; tripod setup, sighting, staff holding and walking."
+      "rig_requirements": "Humanoid rig; tripod setup, sighting, staff holding and walking.",
+      "vest_colour": {
+        "name": "Green",
+        "hex": "#2E7D32",
+        "editable_by_project": true
+      }
     },
     {
       "id": "quality_inspector",
@@ -159,7 +209,12 @@
         "eye protection"
       ],
       "character_build_notes": "Inspector with checklist, cover meter and sample kit.",
-      "rig_requirements": "Humanoid rig; inspect, measure, photograph, write and signoff gestures."
+      "rig_requirements": "Humanoid rig; inspect, measure, photograph, write and signoff gestures.",
+      "vest_colour": {
+        "name": "Purple",
+        "hex": "#7B1FA2",
+        "editable_by_project": true
+      }
     },
     {
       "id": "mason",
@@ -173,7 +228,12 @@
         "eye protection"
       ],
       "character_build_notes": "Mason with trowel, mortar board and level.",
-      "rig_requirements": "Humanoid rig; trowel stroke, lift block, place, align and joint."
+      "rig_requirements": "Humanoid rig; trowel stroke, lift block, place, align and joint.",
+      "vest_colour": {
+        "name": "Blue",
+        "hex": "#1565C0",
+        "editable_by_project": true
+      }
     },
     {
       "id": "machine_operator",
@@ -187,7 +247,56 @@
         "eye protection"
       ],
       "character_build_notes": "Operator matched to assigned plant, with access and control points.",
-      "rig_requirements": "Humanoid rig; cab seating, control operation and safe dismount."
+      "rig_requirements": "Humanoid rig; cab seating, control operation and safe dismount.",
+      "vest_colour": {
+        "name": "Amber",
+        "hex": "#FF8F00",
+        "editable_by_project": true
+      }
+    },
+    {
+      "id": "general_labourer",
+      "name": "General labourer / head-pan carrier",
+      "clothing": "Durable work shirt, work trousers and safety boots; secure load handling.",
+      "ppe": [
+        "safety helmet",
+        "reflective vest",
+        "safety boots",
+        "task-appropriate gloves",
+        "eye protection"
+      ],
+      "character_build_notes": "Physically varied labour crew; animate head-pan carrying, hand-to-hand pass, barrow handling and material staging. Use safe lifting poses.",
+      "rig_requirements": "Humanoid full-body rig; two-hand and head-pan prop sockets; walk, stairs, carry, set-down and pass animations."
+    },
+    {
+      "id": "concrete_mixer_operator",
+      "name": "Site concrete-mixer operator",
+      "clothing": "Workwear suitable for cement dust and wet concrete, close-fitting sleeves and boots.",
+      "ppe": [
+        "safety helmet",
+        "reflective vest",
+        "safety boots",
+        "gloves",
+        "eye protection",
+        "dust protection where assessed"
+      ],
+      "character_build_notes": "Operator at a site drum mixer with guarded controls; show batch preparation and discharge only.",
+      "rig_requirements": "Humanoid rig; machine-control and loading interactions; crouch, reach and pour."
+    },
+    {
+      "id": "concrete_vibrator_operator",
+      "name": "Concrete vibrator operator",
+      "clothing": "Cement-resistant workwear and safety boots.",
+      "ppe": [
+        "safety helmet",
+        "reflective vest",
+        "safety boots",
+        "gloves",
+        "eye protection",
+        "hearing protection"
+      ],
+      "character_build_notes": "Operator handling flexible shaft and poker with cable management.",
+      "rig_requirements": "Humanoid rig; two-hand tool socket, insert/withdraw, cable and movement cycles."
     }
   ],
   "machine_profiles": [
@@ -298,6 +407,55 @@
         "pump"
       ],
       "safe_operating_zone": "Calibrated toolpath and personnel exclusion zone."
+    },
+    {
+      "id": "site_concrete_mixer",
+      "name": "Site concrete mixer",
+      "moving_parts": [
+        "drum",
+        "mixing blades",
+        "motor",
+        "loading hopper",
+        "discharge chute",
+        "wheels"
+      ],
+      "safe_operating_zone": "Guarded drive, stable level base, safe loading and discharge, isolation before cleaning."
+    },
+    {
+      "id": "dumper",
+      "name": "Site dumper",
+      "moving_parts": [
+        "chassis",
+        "wheels",
+        "steering",
+        "skip body",
+        "hydraulic tipping ram"
+      ],
+      "safe_operating_zone": "Rated load, route gradients, pedestrian separation, reversing controls and banksman."
+    },
+    {
+      "id": "material_hoist",
+      "name": "Construction material hoist",
+      "moving_parts": [
+        "mast",
+        "carriage",
+        "winch",
+        "gate",
+        "landing platform",
+        "rope or rack drive"
+      ],
+      "safe_operating_zone": "Manufacturer-rated loads, inspected mast/ties, landing gates, exclusion zone and operator control."
+    },
+    {
+      "id": "total_station",
+      "name": "Survey total station",
+      "moving_parts": [
+        "tripod",
+        "instrument head",
+        "telescope",
+        "horizontal/vertical axes"
+      ],
+      "safe_operating_zone": "Stable tripod setup and controlled survey line of sight."
     }
   ],
   "action_playbooks": [
@@ -517,8 +675,11 @@
         "screed"
       ],
       "worker_roles": [
-        "pump_operator",
+        "concrete_mixer_operator",
+        "general_labourer",
         "concrete_finisher",
+        "concrete_vibrator_operator",
+        "pump_operator",
         "foreman",
         "quality_inspector"
       ],
@@ -713,7 +874,7 @@
       ],
       "worker_roles": [
         "excavator_operator",
-        "surveyor",
+        "general_labourer",
         "foreman"
       ],
       "requires_reinforcement_geometry": false,
@@ -726,9 +887,9 @@
           "start_fraction": 0,
           "end_fraction": 0.2,
           "actor_roles": [
-            "surveyor"
+            "foreman"
           ],
-          "animation_intent": "survey_setout",
+          "animation_intent": "review_excavation_setout_reference",
           "prop_tags": [
             "total_station",
             "stakes"
@@ -1161,6 +1322,109 @@
           "framing": "inspection record",
           "camera_move": "over shoulder",
           "start_fraction": 0.8,
+          "end_fraction": 1
+        }
+      ]
+    },
+    {
+      "id": "setting_out",
+      "match_any": [
+        "setting out",
+        "site setout",
+        "set out building",
+        "survey control",
+        "establish grid",
+        "transfer levels",
+        "survey formation"
+      ],
+      "worker_roles": [
+        "surveyor",
+        "site_engineer",
+        "general_labourer"
+      ],
+      "requires_reinforcement_geometry": false,
+      "safety_constraints": [
+        "Surveyor appears only when a set-out, control or level-check activity is actually scheduled.",
+        "Use reviewed coordinates, datums and control points; never invent site coordinates."
+      ],
+      "beats": [
+        {
+          "label": "Set up survey control",
+          "start_fraction": 0,
+          "end_fraction": 0.3,
+          "actor_roles": [
+            "surveyor"
+          ],
+          "animation_intent": "set_up_total_station",
+          "prop_tags": [
+            "total_station",
+            "tripod",
+            "survey_prism"
+          ],
+          "safety_constraints": [
+            "Use approved project control points."
+          ]
+        },
+        {
+          "label": "Set out building grid and levels",
+          "start_fraction": 0.3,
+          "end_fraction": 0.8,
+          "actor_roles": [
+            "surveyor",
+            "general_labourer"
+          ],
+          "animation_intent": "stake_grid_and_transfer_level",
+          "prop_tags": [
+            "prism_pole",
+            "stakes",
+            "string_line",
+            "level_staff"
+          ],
+          "safety_constraints": [
+            "Follow reviewed grid coordinates and orientation."
+          ]
+        },
+        {
+          "label": "Check and record set-out",
+          "start_fraction": 0.8,
+          "end_fraction": 1,
+          "actor_roles": [
+            "surveyor",
+            "site_engineer"
+          ],
+          "animation_intent": "check_and_record_setout",
+          "prop_tags": [
+            "field_book",
+            "tablet"
+          ],
+          "safety_constraints": [
+            "Record check readings and deviations."
+          ]
+        }
+      ],
+      "camera_shots": [
+        {
+          "shot_type": "site_establishing",
+          "lens_mm": 24,
+          "framing": "building footprint and survey team",
+          "camera_move": "slow crane-in",
+          "start_fraction": 0,
+          "end_fraction": 0.3
+        },
+        {
+          "shot_type": "instrument_detail",
+          "lens_mm": 85,
+          "framing": "total station and tripod",
+          "camera_move": "macro push",
+          "start_fraction": 0.3,
+          "end_fraction": 0.6
+        },
+        {
+          "shot_type": "grid_reveal",
+          "lens_mm": 35,
+          "framing": "strings and site grid",
+          "camera_move": "overhead rise",
+          "start_fraction": 0.6,
           "end_fraction": 1
         }
       ]
