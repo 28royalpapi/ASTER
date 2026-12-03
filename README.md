@@ -180,21 +180,9 @@ See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAIN
 
 ## Structural engineering teaching path (new)
 
-ASTER's 154-topic structural curriculum now has an ordered instructional path with 12 courses and 92 prerequisite-gated lessons. The courses teach design basis and code authority, actions and combinations, structural systems, analysis methods, slab families, beams, columns, high-rise systems, other materials, geotechnics, detailing/BIM/4D and independent assurance.
+ASTER's 154-topic structural master curriculum is now linked to an ordered teaching path with 13 courses and 159 lessons. It starts with architectural/structural drawing intelligence before design basis, actions and combinations, then proceeds through analysis, slab/beam/column design, high-rise systems, geotechnics, detailing, BIM/4D and assurance. Every master topic ID is linked to at least one lesson; the curriculum auditor checks this mapping.
 
-The teaching path includes the three-moment theorem, slope-deflection, moment distribution, direct stiffness, N/V/M diagrams and deflection; solid, one-way, two-way, flat, ribbed/waffle and precast floor systems; and short/slender, braced/unbraced, axial/biaxial column behaviour, main-bar selection and links/ties.
-
-Code lessons are explicitly bound to an exact standard family/edition and source gate. Legacy BS 8110 formulas are separated from Eurocode design and cannot be mixed. The new teaching cases are synthetic and pending independent engineer review. No model has been trained from them.
-
-Inspect the learning sequence:
-
-```bash
-aster-teach --audit
-aster-teach --next
-aster-teach --lesson CL-05-bs-formulas
-```
-
-To advance the student, provide a JSON mastery map with a lesson marked `passed` only after its explanation, new worked problem, negative cases and scope limits have been assessed. A code-dependent lesson remains blocked for project design until the licensed exact edition and applicable national parameters are verified.
+Run `aster-teach --audit`, `aster-teach --next` or `aster-teach --lesson CL-05-bs-formulas`. The lesson selector honours prerequisites. Code-dependent lessons remain blocked for project design until their licensed code source and national parameters are verified. Lesson content and synthetic cases are pending qualified engineer review; training has not started.
 
 ## Structural engineering intelligence (active workstream)
 
