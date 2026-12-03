@@ -16,7 +16,7 @@ DEFAULT_CURRICULUM_PATH = (
     / "data" / "curriculum" / "aster_structural_engineering_master_v1.json"
 )
 EXPECTED_PLATFORMS = ("Windows", "Linux", "macOS")
-EXPECTED_DATASET_TOTAL = 350_000
+EXPECTED_DATASET_TOTAL = 500_000
 
 
 @dataclass(frozen=True)
