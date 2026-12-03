@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "title": "ASTER Structural Design Teaching Curriculum — Detailed Core Path",
   "parent_curriculum_id": "aster-structural-engineering-master-v1",
-  "status": "expanded_instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
+  "status": "instructional_curriculum_authored_pending_engineer_review_training_not_started",
   "purpose": "Teach ASTER's local student the principles, load rules, analysis methods, code applicability, design checks, reinforcement detailing, structural BIM and structural construction sequencing needed for conventional buildings from low-rise to complex high-rise.",
   "scope": {
     "building_height_target": "Teach from single-storey structures through at least 40-storey prototypes and taller high-rise systems; no fixed story count implies design capability.",
