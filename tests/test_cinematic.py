@@ -145,3 +145,45 @@ def test_surveyor_is_spawned_for_an_explicit_setout_activity():
       elements=[element()],project_name="Setout",library_path=LIB,
       resource_plan=resource_plan)
     assert "surveyor" in {x["role_id"] for x in m["worker_actor_requests"]}
+
+
+def test_verified_worker_bindings_require_provenance_ppe_rig_and_enable_scene_assembly():
+    lib=json.loads(LIB.read_text())
+    roles={x["id"]:x for x in lib["worker_roles"]}
+    assets={}
+    for role_id in ["foreman","machine_operator"]:
+        role=roles[role_id]
+        assets[role_id]={
+          "uri":f"project://actors/{role_id}.actor",
+          "license_id":"CC0-1.0",
+          "provenance":f"ASTER verified asset record for {role_id}",
+          "import_verified":True,
+          "scale_verified":True,
+          "skeleton_id":"ASTER_HUMANOID_V1",
+          "rig_verified":True,
+          "vest_material_slot":"hi_vis_vest",
+          "ppe_items":role["ppe"]
+        }
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"demo","status":"scheduled",
+        "events":[ev("WORK","COL-01","Review work package")]},
+      elements=[element()],project_name="Verified asset demo",library_path=LIB,
+      worker_assets=assets)
+    assert m["validation"]["status"]=="ready_for_scene_assembly"
+    assert m["validation"]["verified_asset_count"]==2
+    assert all(x["asset_status"]=="verified" for x in m["worker_actor_requests"])
+
+
+def test_asset_uri_without_verification_cannot_be_final_rendered():
+    assets={"foreman":"project://actors/foreman.actor",
+            "machine_operator":"project://actors/operator.actor"}
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"demo","status":"scheduled",
+        "events":[ev("WORK","COL-01","Review work package")]},
+      elements=[element()],project_name="Unverified asset demo",library_path=LIB,
+      worker_assets=assets)
+    assert m["validation"]["status"]=="scene_assembly_requires_review"
+    state=__import__("aster_core.playback",fromlist=["evaluate_playback_state"]).evaluate_playback_state(m,0.5)
+    assert state["render_gate"]["render_blocked_for_final_output"] is True
+    assert state["renderable_workers"]==[]
+    assert len(state["active_workers"])==2
