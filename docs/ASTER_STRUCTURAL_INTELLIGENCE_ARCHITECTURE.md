@@ -107,3 +107,17 @@ A passing audit is not a design check, model benchmark or fine-tuning-readiness 
 - The output project can be passed to the existing semantic BIM builder and four-facade elevation generator. Doors/windows remain explicit host-wall openings; the resolver does not pretend to recognise them from a raw PDF image.
 
 This closes one concrete geometry gap between a reviewed floor plan and the existing multi-storey architectural BIM/elevation modules. It is not yet an automatic PDF-to-BIM perception system.
+
+### Reproducible two-storey architectural BIM demonstration
+
+The repository includes `examples/architectural_two_storey_house_facade_demo.json`. It is synthetic demonstration geometry, not a measured building or an approved design. It contains two storeys, exterior and internal walls, explicit door/window openings, slabs, a room, two floor-plan views and four multi-storey elevations with level/opening observations.
+
+Run the following local commands after installing ASTER:
+
+```bash
+aster-resolve-facades --project examples/architectural_two_storey_house_facade_demo.json --output build/facade-resolution.json --resolved-project-output build/reviewed-project.json
+aster-model --input build/reviewed-project.json --output-json build/house-bim.json --output-glb build/house-bim.glb
+aster-generate-facades --project build/reviewed-project.json --output-dir build/facades
+```
+
+The test pipeline checks that the two storeys are preserved, the main entrance establishes the front direction, the other three sides are assigned consistently, the elevation observations reconcile to plan openings and level datums, and a valid GLB is exported. This validates the structured-geometry BIM pipeline. It does **not** claim that arbitrary PDF drawings are already automatically converted into this input without vector/vision interpretation and user review.
