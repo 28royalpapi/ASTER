@@ -378,7 +378,13 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
         })
     unknown = [x for x in output_events if x["start_offset_hours"] is None or x["end_offset_hours"] is None]
     makespan = max((x["end_offset_hours"] for x in output_events if x["end_offset_hours"] is not None), default=0.0)
-    costs: dict[str, Any] = {"currency": plan.get("currency"), "labour": None, "equipment": None, "total": None}
+    costs: dict[str, Any] = {
+        "currency": plan.get("currency"), "labour": None, "equipment": None, "total": None,
+        "scope": "partial direct labour plus exclusive equipment hire/operating rates only",
+        "exclusions": ["materials", "waste", "transport and deliveries", "scaffold/access hire and erection",
+                       "fuel/power unless included in equipment rate", "mobilisation", "maintenance",
+                       "temporary works", "site overhead", "weather and delay risk"]
+    }
     labour_rates = plan.get("labour_cost_per_worker_shift", {})
     equipment_rates = plan.get("equipment_cost_per_shift", {})
     if labour_rates or equipment_rates:
@@ -453,11 +459,11 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
         } for x in output_events},
         "cost_estimate": costs, "issues": issues,
         "makespan_hours": result.makespan_hours,
-        "economy_status": "comparable_cost_estimate" if costs["total"] is not None else "cost_not_comparable_missing_project_rates",
+        "economy_status": "partial_direct_cost_comparison_only" if costs["total"] is not None else "cost_not_comparable_missing_project_rates",
         "notices": [
             "Starter crew counts are editable planning defaults, not a claimed national average.",
             "Crew-size productivity response is a capped planning heuristic until calibrated from project observations.",
-            "A faster method is not automatically more economical; compare labour, hire, mobilisation, fuel, power, access and logistics costs.",
+            "The displayed cost is only partial direct labour and exclusive-equipment cost. It is not a complete project-cost or lowest-cost verdict.",
             "The concrete-placement field benchmarks are observations from a restricted Lagos sample, not guaranteed project output.",
         ],
     }
