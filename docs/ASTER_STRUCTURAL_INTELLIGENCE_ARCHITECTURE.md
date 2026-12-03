@@ -121,3 +121,21 @@ aster-generate-facades --project build/reviewed-project.json --output-dir build/
 ```
 
 The test pipeline checks that the two storeys are preserved, the main entrance establishes the front direction, the other three sides are assigned consistently, the elevation observations reconcile to plan openings and level datums, and a valid GLB is exported. This validates the structured-geometry BIM pipeline. It does **not** claim that arbitrary PDF drawings are already automatically converted into this input without vector/vision interpretation and user review.
+
+## Detailed student teaching path
+
+An ordered teaching path supplements the 154-topic curriculum inventory. The path is stored in `data/curriculum/aster_structural_design_teaching_path_v1.json` and currently contains 12 courses and 92 lessons. Lessons are prerequisite-gated; the first stages teach jurisdiction, exact code edition and National Annex, characteristic/design values, limit states and action combinations before load paths, analysis or member design.
+
+Key subject sequence includes:
+
+- **Actions and combinations:** Gk/Qk separation, self-weight, occupancy loads, wind/seismic where applicable, tributary areas, floor-by-floor take-down, historical BS 8110 combinations and alternate-span loading, and Eurocode combination structures with project-specific factors.
+- **Structural analysis:** reactions, NFD/SFD/BMD, deflection by integration/moment-area/conjugate-beam methods, slope-deflection, moment distribution, Clapeyron three-moment theorem, direct stiffness, plate/shell finite elements, second-order response and independent solver checks.
+- **Slabs:** solid one-way/two-way, flat plates/flat slabs, drop panels and column heads, ribbed/waffle, precast hollowcore, composite and prestressed floors, then loading, flexure, shear, punching, deflection, reinforcement and BIM coordination.
+- **Beams and columns:** continuity and pattern loading, flexure, shear, torsion, links, column bracing/slenderness, effective length, axial/biaxial interaction, second-order effects, longitudinal bars, links/ties, confinement and schedules.
+- **High-rise, geotechnics and delivery:** core/frame/outrigger systems, wind/seismic, diaphragms, transfer floors, foundations and ground investigation, detailing, calculation books, structural drawings and structural-only 4D sequences.
+
+Run `aster-teach --audit` to validate lesson/course links and prerequisites, `aster-teach --next` to select the next eligible lesson, or `aster-teach --lesson LESSON-ID` to display a lesson. A mastery JSON may mark lessons `passed` after an assessment; this is a learning-progress input, not an automatic engineering qualification.
+
+Eight synthetic worked teaching cases are in `data/training/aster_structural_core_teaching_cases_v1.json`. They cover permanent/imposed actions, tributary load take-down, historical BS 8110 and supplied-factor Eurocode combination arithmetic, slab classification, a one-way slab strip, a three-span beam benchmark and the distinction between the two legacy BS 8110 short-column equations. All require independent engineer review. The code cases are not project design instructions.
+
+**Training status:** curriculum and exercises are authored but not engineer-approved, and not accepted training data. Fine-tuning has not started. Code design remains blocked until licensed source editions, national parameters, deterministic implementation and independent reference oracles are in place.
