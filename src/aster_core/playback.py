@@ -133,6 +133,11 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
             state = "awaiting_linked_activity"
         element_states.append({"element_id": element_id, "state": state})
 
+    renderable_workers = [x for x in active_workers if x.get("asset_status") == "verified" and x.get("asset_uri")]
+    renderable_machines = [x for x in active_machines if x.get("asset_status") == "verified" and x.get("asset_uri")]
+    renderable_props = [x for x in active_props if x.get("asset_status") == "verified" and x.get("asset_uri")]
+    validation = manifest.get("validation", {})
+    render_gate_ready = validation.get("status") == "ready_for_scene_assembly"
     return {
         "schema": "aster.playback-state.v1",
         "simulation_time_seconds": time_seconds,
@@ -148,6 +153,15 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
         "active_workers": active_workers,
         "active_machines": active_machines,
         "active_shared_equipment": active_props,
+        "renderable_workers": renderable_workers,
+        "renderable_machines": renderable_machines,
+        "renderable_shared_equipment": renderable_props,
+        "render_gate": {
+            "ready_for_scene_assembly": render_gate_ready,
+            "render_blocked_for_final_output": not render_gate_ready,
+            "validation_status": validation.get("status", "missing_validation"),
+            "issues": validation.get("issues", [])
+        },
         "active_element_ids": sorted(active_element_ids),
         "element_states": element_states,
         "determinism": "same_manifest_and_simulation_time_produce_same_state",
