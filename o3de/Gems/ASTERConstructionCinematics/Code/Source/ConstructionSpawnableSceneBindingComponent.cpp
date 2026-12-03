@@ -277,7 +277,19 @@ namespace ASTER::Cinematic
                     rootEntityIndex, view.size());
                 return;
             }
-            AZ::Entity* rootEntity = view[rootEntityIndex];
+            auto rootIterator = view.begin();
+            for (AZ::u32 index = 0; index < rootEntityIndex && rootIterator != view.end(); ++index)
+            {
+                ++rootIterator;
+            }
+            if (rootIterator == view.end())
+            {
+                AZ_Error("ASTER.Cinematics", false,
+                    "Spawnable root entity index %u could not be iterated for this prefab.",
+                    rootEntityIndex);
+                return;
+            }
+            AZ::Entity* rootEntity = *rootIterator;
             if (auto* transform = rootEntity->FindComponent<AzFramework::TransformComponent>())
             {
                 transform->SetWorldTM(worldTransform);
