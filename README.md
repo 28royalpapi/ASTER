@@ -180,7 +180,7 @@ See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAIN
 
 ## Structural engineering teaching path (new)
 
-ASTER's 154-topic structural master curriculum is now linked to an ordered teaching path with 13 courses and 159 lessons. It starts with architectural/structural drawing intelligence before design basis, actions and combinations, then proceeds through analysis, slab/beam/column design, high-rise systems, geotechnics, detailing, BIM/4D and assurance. Every master topic ID is linked to at least one lesson; the curriculum auditor checks this mapping.
+ASTER's 154-topic structural master curriculum is now linked to an ordered teaching path with 13 courses and 160 lessons. It starts with architectural/structural drawing intelligence before design basis, actions and combinations, then proceeds through analysis, slab/beam/column design, high-rise systems, geotechnics, detailing, BIM/4D and assurance. Every master topic ID is linked to at least one lesson; the curriculum auditor checks this mapping.
 
 Run `aster-teach --audit`, `aster-teach --next` or `aster-teach --lesson CL-05-bs-formulas`. The lesson selector honours prerequisites. Code-dependent lessons remain blocked for project design until their licensed code source and national parameters are verified. Lesson content and synthetic cases are pending qualified engineer review; training has not started.
 
