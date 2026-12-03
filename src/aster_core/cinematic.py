@@ -149,6 +149,12 @@ def _element(raw: Mapping[str, Any]) -> dict[str, Any]:
     elif spawnable_uri:
         transform_issues.append("explicit spawn transform is missing")
     spawnable_verified = bool(raw.get("spawnable_asset_verified", False))
+    root_index_raw = raw.get("spawnable_root_entity_index")
+    if root_index_raw is not None and (isinstance(root_index_raw, bool) or not isinstance(root_index_raw, int) or root_index_raw < 0):
+        raise ValueError(f"{element_id}: spawnable_root_entity_index must be a non-negative integer")
+    root_index_verified = raw.get("spawnable_root_entity_index_verified") is True
+    if spawnable_uri and (root_index_raw is None or not root_index_verified):
+        transform_issues.append("Spawnable root entity index is missing or unverified")
     if spawnable_uri and not spawnable_uri.lower().endswith(".spawnable"):
         transform_issues.append("O3DE runtime prefab URI must resolve to a compiled .spawnable asset")
     if spawnable_uri and not spawnable_verified:
@@ -162,8 +168,10 @@ def _element(raw: Mapping[str, Any]) -> dict[str, Any]:
         "reinforcement_asset_verified": bool(raw.get("reinforcement_asset_verified", False)),
         "spawnable_asset_uri": spawnable_uri,
         "spawnable_asset_verified": spawnable_verified,
+        "spawnable_root_entity_index": root_index_raw,
+        "spawnable_root_entity_index_verified": root_index_verified,
         "spawn_transform": transform_out,
-        "spawnable_binding_status": "ready" if spawnable_uri and spawnable_verified and transform_out and transform_out["verified"] and not transform_issues else "not_ready",
+        "spawnable_binding_status": "ready" if spawnable_uri and spawnable_verified and root_index_raw is not None and root_index_verified and transform_out and transform_out["verified"] and not transform_issues else "not_ready",
         "spawnable_binding_issues": transform_issues,
         "bounds_mm": bounds, "bounds_m": [round(x * .001, 6) for x in bounds] if bounds else None,
         "centre_m": [round((bounds[i] + bounds[i + 3]) * .0005, 6) for i in range(3)] if bounds else None,
