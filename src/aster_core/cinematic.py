@@ -323,6 +323,9 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
     resource_plan = dict(resource_plan or {})
     allocations = resource_plan.get("event_allocations", {})
     vest_colours = dict(resource_plan.get("worker_vest_colours", {}))
+    site_setup = dict(resource_plan.get("site_equipment_setup", {}))
+    site_machine_ids = set(site_setup.get("machine_profile_ids", []))
+    site_shared_ids = set(site_setup.get("shared_equipment", []))
     issues: list[dict[str, str]] = []
     clips, actors, equipment, shots = [], {}, {}, []
     fps = (output_profile or {}).get("frames_per_second", 24)
@@ -373,24 +376,35 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                            "clothing": role["clothing"], "ppe": role["ppe"], "vest_colour": vest,
                            "character_build_notes": role["character_build_notes"],
                            "rig_requirements": role["rig_requirements"]}
-        explicit_machines = list(dict.fromkeys(
-            event_machine_profiles.get(event_id, [])
-            + event.get("machine_profile_ids", [])
-            + allocation.get("machine_profile_ids", [])
-        ))
+        if resource_plan:
+            # A resource plan is authoritative. Do not leak old demo/example
+            # machine bindings (e.g. a pump) into a newly selected head-pan plan.
+            requested_machines = list(event.get("machine_profile_ids", [])) + list(allocation.get("machine_profile_ids", []))
+        else:
+            requested_machines = list(event_machine_profiles.get(event_id, [])) + list(event.get("machine_profile_ids", []))
+        explicit_machines = list(dict.fromkeys(requested_machines))
         for machine_id in explicit_machines:
             if machine_id not in machines:
                 raise ValueError(f"Unknown machine profile mapped to {event_id}: {machine_id}")
             machine = machines[machine_id]
-            key = f"{event.get('resource_id') or ('site:' + machine_id)}:{machine_id}"
+            is_site_machine = machine_id in site_machine_ids
+            resource_id = event.get("resource_id")
+            key = f"site:{machine_id}:{machine_id}" if is_site_machine else (
+                f"resource:{resource_id}:{machine_id}" if resource_id else f"event:{event_id}:{machine_id}"
+            )
             if key not in equipment:
                 binding = _asset_binding(machine_assets.get(machine_id), kind="machine")
-                equipment[key] = {"request_id": key, "event_id": event_id, "event_ids": [],
-                                  "resource_id": event.get("resource_id"),
+                equipment[key] = {"request_id": key,
+                                  "event_id": "SITE_SETUP" if is_site_machine else event_id,
+                                  "event_ids": [], "site_setup": is_site_machine,
+                                  "resource_id": resource_id,
                                   "machine_profile_id": machine_id, **binding,
                                   "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
                                   "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
             equipment[key]["event_ids"].append(event_id)
+            if is_site_machine:
+                equipment[key]["event_id"] = "SITE_SETUP"
+                equipment[key]["site_setup"] = True
         method_id = allocation.get("method_id", event.get("method_id"))
         method_choreography = _concrete_method_choreography(method_id) if playbook["id"] == "concrete_placement" else None
         source_beats = method_choreography[0] if method_choreography else playbook.get("beats", [])
@@ -441,7 +455,6 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                           "focus_target_m": element["centre_m"] if element else None,
                           "focus_mode": "element_bounds" if element and element["centre_m"] else "resolve_from_engine_scene"})
 
-    site_setup = resource_plan.get("site_equipment_setup", {})
     for machine_id in site_setup.get("machine_profile_ids", []):
         if machine_id not in machines:
             raise ValueError(f"Unknown site equipment machine profile: {machine_id}")
@@ -450,12 +463,15 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
         if key not in equipment:
             binding = _asset_binding(machine_assets.get(machine_id), kind="machine")
             equipment[key] = {
-                "request_id": key, "event_id": "SITE_SETUP", "event_ids": [],
+                "request_id": key, "event_id": "SITE_SETUP", "event_ids": [], "site_setup": True,
                 "resource_id": None, "machine_profile_id": machine_id, **binding,
                 "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
                 "moving_parts": machine["moving_parts"],
                 "safe_operating_zone": machine["safe_operating_zone"]
             }
+        else:
+            equipment[key]["event_id"] = "SITE_SETUP"
+            equipment[key]["site_setup"] = True
     shared_equipment: dict[str, dict[str, Any]] = {}
     shared_ids = list(site_setup.get("shared_equipment", []))
     for clip in clips:
@@ -464,16 +480,20 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             if shared_id not in shared_equipment:
                 binding = _asset_binding(prop_assets.get(shared_id), kind="prop")
                 shared_equipment[shared_id] = {
-                    "shared_equipment_id": shared_id, "event_ids": [], **binding,
+                    "shared_equipment_id": shared_id, "event_ids": [],
+                    "site_setup": shared_id in site_shared_ids, **binding,
                     "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
                 }
             entry = shared_equipment[shared_id]
             entry["event_ids"].append(clip["event_id"])
+            if shared_id in site_shared_ids:
+                entry["site_setup"] = True
     for shared_id in dict.fromkeys(shared_ids):
         if shared_id not in shared_equipment:
             binding = _asset_binding(prop_assets.get(shared_id), kind="prop")
             shared_equipment[shared_id] = {
-                "shared_equipment_id": shared_id, "event_ids": [], **binding,
+                "shared_equipment_id": shared_id, "event_ids": [],
+                "site_setup": shared_id in site_shared_ids, **binding,
                 "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
             }
     for prop_id in prop_assets:
