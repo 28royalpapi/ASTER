@@ -134,7 +134,8 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                               worker_assets: Mapping[str, str] | None = None,
                               machine_assets: Mapping[str, str] | None = None,
                               event_machine_profiles: Mapping[str, list[str]] | None = None,
-                              output_profile: Mapping[str, Any] | None = None) -> dict[str, Any]:
+                              output_profile: Mapping[str, Any] | None = None,
+                              resource_plan: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Translate ASTER schedule + explicit geometry crosswalk into an O3DE plan."""
     schedule_id, name = str(schedule.get("schedule_id", "")).strip(), project_name.strip()
     if not schedule_id or not name:
@@ -149,6 +150,9 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
     machines = {x["id"]: x for x in lib["machine_profiles"]}
     worker_assets, machine_assets = dict(worker_assets or {}), dict(machine_assets or {})
     event_machine_profiles = dict(event_machine_profiles or {})
+    resource_plan = dict(resource_plan or {})
+    allocations = resource_plan.get("event_allocations", {})
+    vest_colours = dict(resource_plan.get("worker_vest_colours", {}))
     issues: list[dict[str, str]] = []
     clips, actors, equipment, shots = [], {}, {}, []
     fps = (output_profile or {}).get("frames_per_second", 24)
@@ -176,19 +180,34 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             issues.append({"code": "reinforcement_visual_evidence_missing", "event_id": event_id, "message": f"{element_id} lacks reviewed, imported reinforcement geometry. Do not synthesize bars, links, laps or anchorage."})
         if not timed:
             issues.append({"code": "event_time_unknown", "event_id": event_id, "message": "No complete event time; leave storyboard timecode unresolved."})
-        role_ids = list(dict.fromkeys(playbook.get("worker_roles", [])))
+        allocation = allocations.get(event_id, {})
+        crew_map = dict(allocation.get("crew", event.get("crew_assignments", {})))
+        if resource_plan:
+            role_ids = [role_id for role_id, count in crew_map.items() if int(count) > 0]
+            if not role_ids:
+                issues.append({"code": "crew_assignment_missing", "event_id": event_id,
+                               "message": "No crew allocation was supplied for this event; do not populate the site with invented workers."})
+        else:
+            role_ids = list(dict.fromkeys(playbook.get("worker_roles", [])))
+            crew_map = {role_id: 1 for role_id in role_ids}
         for role_id in role_ids:
             if role_id not in roles:
-                raise ValueError(f"Unknown worker role in playbook: {role_id}")
+                raise ValueError(f"Unknown worker role in crew allocation/playbook: {role_id}")
             role = roles[role_id]
             key = f"{event_id}:{role_id}"
+            vest = vest_colours.get(role_id, role.get("vest_colour", {}))
             actors[key] = {"request_id": key, "event_id": event_id, "role_id": role_id,
-                           "role_name": role["name"], "asset_uri": worker_assets.get(role_id),
+                           "role_name": role["name"], "headcount": int(crew_map[role_id]),
+                           "asset_uri": worker_assets.get(role_id),
                            "asset_status": "reference_unverified" if worker_assets.get(role_id) else "asset_required",
-                           "clothing": role["clothing"], "ppe": role["ppe"],
+                           "clothing": role["clothing"], "ppe": role["ppe"], "vest_colour": vest,
                            "character_build_notes": role["character_build_notes"],
                            "rig_requirements": role["rig_requirements"]}
-        explicit_machines = list(dict.fromkeys(event_machine_profiles.get(event_id, [])))
+        explicit_machines = list(dict.fromkeys(
+            event_machine_profiles.get(event_id, [])
+            + event.get("machine_profile_ids", [])
+            + allocation.get("machine_profile_ids", [])
+        ))
         for machine_id in explicit_machines:
             if machine_id not in machines:
                 raise ValueError(f"Unknown machine profile mapped to {event_id}: {machine_id}")
@@ -222,7 +241,14 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                       "frame_range_exclusive": [round(start * fps), round(end * fps)] if timed else None,
                       "playbook_id": playbook["id"], "visual_state": "ready" if visual_ok else "review_required",
                       "source_references": element["source_references"] if element else [], "beats": beat_rows,
+                      "crew_assignments": crew_map,
+                      "equipment_assignments": allocation.get("equipment", event.get("equipment_assignments", {})),
+                      "method_id": allocation.get("method_id", event.get("method_id")),
+                      "method_name": allocation.get("method_name", event.get("method_name")),
+                      "quantity": allocation.get("quantity", event.get("quantity")),
+                      "quantity_unit": allocation.get("unit", event.get("quantity_unit")),
                       "explicit_machine_bindings": explicit_machines,
+                      "shared_equipment": event.get("shared_equipment", []),
                       "safety_constraints": playbook.get("safety_constraints", [])})
         for si, shot in enumerate(playbook.get("camera_shots", [])):
             a, b = float(shot["start_fraction"]), float(shot["end_fraction"])
@@ -254,6 +280,12 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
         "engine_target": {"name": "O3DE", "integration_mode": "renderer-neutral ASTER scene manifest; engine runtime bridge still required"},
         "coordinate_system": {"source_units": "millimetres", "runtime_units": "metres", "axis_transform": "explicit_project_transform_required"},
         "elements": parsed, "construction_events": clips, "worker_actor_requests": list(actors.values()),
+        "workforce_plan": {"crew_capacity": resource_plan.get("crew_capacity", {}),
+                           "vest_colours": vest_colours, "allocation_source": "resource_plan" if resource_plan else "single-role visual fallback"},
+        "equipment_strategy": {"equipment_capacity": resource_plan.get("equipment_capacity", {}),
+                               "selected_methods": resource_plan.get("selected_methods", {}),
+                               "cost_estimate": resource_plan.get("cost_estimate", {}),
+                               "economy_status": resource_plan.get("economy_status", "not_evaluated")},
         "machine_asset_requests": list(equipment.values()), "camera_shots": shots,
         "render_profile": {"renderer": "Atom PBR", "required_gems": ["Atom", "Maestro", "EMotionFX", "Camera", "PhysX5"],
                            "optional_gems": ["MotionMatching", "NvCloth", "OpenParticleSystem", "SkyAtmosphere"],
