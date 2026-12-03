@@ -265,7 +265,8 @@ namespace ASTER::Cinematic
         AzFramework::SpawnAllEntitiesOptionalArgs spawnArgs;
         const AZ::Transform worldTransform = instance->m_worldTransform;
         const AZ::u32 rootEntityIndex = instance->m_request.m_spawnableRootEntityIndex;
-        spawnArgs.m_preInsertionCallback = [worldTransform, rootEntityIndex](
+        instance->m_spawnTransformApplied.store(false, std::memory_order_release);
+        spawnArgs.m_preInsertionCallback = [worldTransform, rootEntityIndex, instance](
             [[maybe_unused]] AzFramework::EntitySpawnTicket::Id ticketId,
             AzFramework::SpawnableEntityContainerView view)
         {
@@ -280,6 +281,7 @@ namespace ASTER::Cinematic
             if (auto* transform = rootEntity->FindComponent<AzFramework::TransformComponent>())
             {
                 transform->SetWorldTM(worldTransform);
+                instance->m_spawnTransformApplied.store(true, std::memory_order_release);
             }
             else
             {
@@ -303,6 +305,20 @@ namespace ASTER::Cinematic
                 {
                     entityIds.push_back(entity->GetId());
                 }
+            }
+            if (!instance->m_spawnTransformApplied.load(std::memory_order_acquire))
+            {
+                AZ_Error("ASTER.Cinematics", false,
+                    "Spawnable root transform was not applied; refusing to expose misplaced geometry for element '%s'.",
+                    instance->m_request.m_elementId.c_str());
+                if (auto* spawnables = AzFramework::SpawnableEntitiesInterface::Get())
+                {
+                    if (instance->m_ticket && instance->m_ticket->IsValid())
+                    {
+                        spawnables->DespawnAllEntities(*instance->m_ticket);
+                    }
+                }
+                return;
             }
             AZ::TickBus::QueueFunction([instance, entityIds = AZStd::move(entityIds)]() mutable
             {
