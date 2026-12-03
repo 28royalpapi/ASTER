@@ -73,3 +73,45 @@ The first reviewable cinematic should show one complete reinforced-concrete cycl
 
 A real architectural drawing package must first pass ASTER's drawing intake, scale, level, orientation and geometry review. Architectural plans alone do not establish structural design or reinforcement. The supplied fixture is not a completed three-bedroom structural design.
 
+
+## Workforce, equipment and programme intelligence
+
+The resource planner is separate from the visual choreography. It prepares a reviewable resource plan first; the same selected plan is then passed to the cinematic manifest builder so the Gantt chart and visible scene cannot quietly use different assumptions.
+
+- `src/aster_core/resource_planning.py` recalculates event durations and dates from quantities, crew sizes, selected methods, equipment capacity and productivity evidence. It also checks resource contention and preserves unresolved durations instead of inventing them.
+- `data/resource_presets_v1.json` stores editable trade crew profiles, role-specific vest colours, equipment, access systems, material movement methods and the scope of any productivity evidence.
+- `tests/test_resource_planning.py` checks that increasing mason headcount changes the programme, selecting a crane-and-skip option changes equipment and duration, shared mixers serialize competing pours, and a one-storey Lagos benchmark cannot be silently applied to a three-storey project.
+
+### Initial workforce defaults
+
+The catalogue supplies editable starting crews, not a universal Nigerian average or statutory staffing schedule. For example, its masonry starter crew is three masons, two general labourers and one foreman; formwork starts with two carpenters, two labourers and one foreman; reinforcement starts with three steel fixers, two labourers, one foreman and one quality inspector. Users can increase/decrease the available crew within defined activity maxima. Actual headcounts should later be calibrated from ASTER project observations, work quantities, shifts, access and local contractor practice.
+
+Vest colours are configurable by trade: site engineer red, surveyor green, mason blue, carpenter orange, steel fixer yellow, foreman white, labourer slate-grey, inspector purple, mixer operator teal and other plant roles separately identified. Colours are visual identifiers, not safety certification or a substitute for required high-visibility garments. All actors retain task-appropriate PPE.
+
+### Equipment and method alternatives
+
+The catalogue includes scaffold access, manual block handling, conventional timber/plywood formwork, manual or mechanical rebar preparation, and alternative concrete vertical-transport methods:
+- site mixer + head pans + scaffold access;
+- site mixer + wheelbarrows;
+- site mixer + dumper;
+- site mixer + material hoist/skip;
+- site mixer + crane-lifted skip;
+- ready-mix + boom pump.
+
+Scaffold is an access/working-platform system; it does not itself lift concrete or materials. ASTER must show the selected material-transfer equipment and the actual task sequence. A tower crane is not a default for a low-rise Nigerian house. Higher buildings may make a hoist or crane worth considering, but height alone is not a lift plan; access, load, capacity, ground support, reach, cost and approved method must be checked. Construction printing is not part of the default residential workflow and should only appear when explicitly selected in a suitable project.
+
+### Duration and economy honesty
+
+A larger crew does not produce a linear productivity increase. The planner uses a capped crew-response assumption and exposes it in the output. It requires quantities and either project-supplied output rates or a benchmark whose scope matches the project. Existing Lagos concrete-placement observations in the catalogue are explicitly limited to bungalow/single-storey projects; they are not applied automatically to a three-storey house. The planner cannot call a method cheapest without comparable local labour, equipment, material, access, transport and operating costs. Its current direct-cost estimate is explicitly partial and lists exclusions.
+
+To recalculate a programme, use `aster-replan-4d` with a workflow and resource-plan JSON. The resulting schedule is the source of truth for the Gantt and the next cinematic manifest. Changing crew or method requires rerunning the planner and rebuilding the scene manifest; it is not a cosmetic dropdown change.
+
+## Deterministic 4D playback state
+
+`src/aster_core/playback.py` evaluates a scene manifest at an exact simulation time. It now:
+- activates workers only during the animation beats assigned to their trade, rather than showing the entire crew idle throughout the event;
+- exposes the active camera shot for camera switching;
+- calculates per-element construction progress from linked event intervals and marks visibility/state for the runtime;
+- keeps unknown event times unresolved and produces the same state for the same manifest/time.
+
+This is still a renderer-neutral playback evaluator. A native O3DE runtime must consume its state, bind it to verified prefabs and skeletons, and implement the actual actor/prop animation and interactive controls.
