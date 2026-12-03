@@ -24,6 +24,7 @@ def main() -> int:
     manifest = build_cinematic_manifest(schedule=schedule, elements=elements, project_name=project_name,
         library_path=args.library, worker_assets=assets.get("worker_roles", {}),
         machine_assets=assets.get("machine_profiles", {}),
+        prop_assets=assets.get("shared_equipment", {}),
         event_machine_profiles=assets.get("event_machine_profiles", {}),
         output_profile=assets.get("output_profile", {}),
         resource_plan=workflow_doc.get("resource_plan", {}))
