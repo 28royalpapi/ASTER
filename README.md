@@ -90,6 +90,21 @@ mapped = map_dxf_layers(drawing, (
 print(len(mapped.wall_paths), mapped.unmapped_layers)
 ```
 
+## Multi-storey structural inventory (new)
+
+ASTER now has a scalable structural topology generator for reviewed regular-grid projects. The default configured ceiling is 80 storeys (configurable up to 120). It creates floor-by-floor column segments, beam spans and slab panels, supports column section changes by storey and computes a transparent preliminary Gk/Qk gravity-load ledger with a global balance check. It is not yet a coupled 3D analysis or a code-based member design engine; see [the multi-storey structural model scope](docs/ASTER_MULTISTOREY_STRUCTURAL_MODEL.md).
+
+```bash
+python -m pip install -e ".[reports]"
+aster-build-multistorey-structure \
+  --project examples/multi_storey_40_storey_structural_demo_project.json \
+  --spec examples/multi_storey_40_storey_structural_demo_spec.json \
+  --output build/tower-structure.json \
+  --pdf build/tower-preliminary-calculations.pdf
+```
+
+The 40-storey example is a synthetic software fixture. Its dimensions and loads are illustrative, not engineering recommendations. The PDF is a preliminary gravity-ledger calculation book, not a design certificate.
+
 ## 4DBIM schedule exchange
 
 ASTER can export its existing dependency-aware construction schedule to the JSON interchange format accepted by the open-source 4DBIM viewer. This is a first integration seam; it does not yet embed the 4DBIM graphical viewer or provide the final native desktop application.
