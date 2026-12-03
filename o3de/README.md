@@ -5,7 +5,10 @@ This folder contains ASTER's first native O3DE playback/runtime bridge.
 ## Implemented runtime surface
 
 - `ConstructionPlaybackSystemComponent` loads an `aster.cinematic.scene.v1` JSON manifest.
-- One O3DE TickBus clock evaluates the ASTER event schedule and broadcasts active event, element, beat, camera, worker, machine and shared-equipment requests.
+- One O3DE TickBus clock evaluates the ASTER event schedule and broadcasts active event, beat, camera, worker, machine and shared-equipment requests.
+- Manifest element geometry and reinforcement crosswalks (stable element IDs, storeys, source references, verified asset state and metric bounds) are published once through `OnSceneElementsLoaded`; lightweight per-time element progress/visibility is then included in playback snapshots.
+- Worker requests preserve role clothing, vest colour, PPE, rig requirements and headcount. An actor request becomes active only while a current beat assigns its role, and the snapshot carries the active animation-intent ID(s).
+- Machine snapshots preserve requested quantity, moving-part tags and the safe-operating-zone note. These are scene-binding instructions, not a kinematic simulation by themselves.
 - External scene-binding components can subscribe to `PlaybackNotificationBus` and use event/element IDs to drive visible entities, EMotionFX actors, props, machine animation and camera rails.
 - `PlaybackRequestBus` exposes manifest load, play/pause, exact time scrub, exact frame-index scrub and playback speed.
 - The deterministic frame-sequence controller sets exact simulation time, publishes scene state, gives the renderer a tick, captures a screenshot and waits for Atom readback completion before advancing.
@@ -29,7 +32,7 @@ The component is registered as a required system component by the Gem module. Th
 - `BeginFrameSequence(outputDirectory, startFrame, endFrame, filenamePrefix)`
 - `CancelFrameSequence()`
 
-Subscribe to `PlaybackNotificationBus` to receive snapshots and frame-capture progress/completion. A worker request contains its event ID, role ID, headcount, asset URI and verification status. Scene-binding code should spawn only a verified asset; a request marked `asset_required` or `reference_unverified` is not permission to create a final-render actor.
+Subscribe to `PlaybackNotificationBus` before loading the manifest. `OnSceneElementsLoaded` supplies the stable element/geometry crosswalk once; `OnPlaybackStateChanged` supplies active events, per-element construction progress/visibility, active animation-beat workers, machines, props and camera shots. A worker request contains its event/role IDs, requested headcount, clothing, vest colour, PPE, rig requirements and active animation intent(s). Scene-binding code should spawn only a verified asset; a request marked `asset_required` or `reference_unverified` is not permission to create a final-render actor.
 
 ## Render and export
 
