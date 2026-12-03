@@ -18,7 +18,7 @@ def manifest():
          "time_seconds":None,"beats":[]}
       ],
       "camera_shots":[
-        {"shot_id":"A:wide","event_id":"A","time_seconds":[0,5],"shot_type":"wide"},
+        {"shot_id":"A:wide","event_id":"A","time_seconds":[0,8],"shot_type":"wide"},
         {"shot_id":"B:wide","event_id":"B","time_seconds":[10,20],"shot_type":"wide"}
       ],
       "worker_actor_requests":[
