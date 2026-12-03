@@ -97,7 +97,8 @@ def _select_method(activity: Mapping[str, Any], plan: Mapping[str, Any],
 
 def _build_activity(event: Mapping[str, Any], activity: Mapping[str, Any],
                     method: Mapping[str, Any] | None, crew_capacity: Mapping[str, int],
-                    shift_hours: float, project_context: Mapping[str, Any]) -> dict[str, Any]:
+                    crew_overrides: Mapping[str, int], shift_hours: float,
+                    project_context: Mapping[str, Any]) -> dict[str, Any]:
     event_id = str(event["event_id"])
     quantity = _finite_positive(activity.get("quantity"), f"{event_id}.quantity", allow_zero=True)
     unit = str(activity.get("unit", "")).strip()
@@ -115,7 +116,7 @@ def _build_activity(event: Mapping[str, Any], activity: Mapping[str, Any],
         if role not in max_crew or max_crew[role] < base_count:
             raise ValueError(f"{event_id}.max_crew.{role} cannot be below its baseline crew")
         available = crew_capacity.get(role, base_count)
-        used = min(available, max_crew[role])
+        used = min(available, max_crew[role]) if role in crew_overrides else min(base_count, available)
         if base_count > 0 and used == 0:
             raise ValueError(f"{event_id} needs at least one {role}; increase its crew count")
         allocations[role] = used
@@ -272,7 +273,7 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
                     if equipment not in equipment_overrides:
                         equipment_capacity[equipment] = max(equipment_capacity.get(equipment, 0), count)
                 activity_input.setdefault("method_family", activity.get("method_family"))
-            prepared[event_id] = _build_activity(event, activity_input, method, crew_capacity, shift_hours, project_context)
+            prepared[event_id] = _build_activity(event, activity_input, method, crew_capacity, crew_overrides, shift_hours, project_context)
         else:
             duration = event.get("duration_hours")
             if duration is not None:
