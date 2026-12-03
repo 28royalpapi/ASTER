@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://aster.local/schemas/aster_cinematic_scene_v1.schema.json",
+  "title":"ASTER cinematic scene manifest v1",
+  "type":"object",
+  "required":["schema","project","engine_target","coordinate_system","elements","construction_events","worker_actor_requests","machine_asset_requests","camera_shots","render_profile","validation","asset_licence_policy"],
+  "properties":{
+    "schema":{"const":"aster.cinematic.scene.v1"},
+    "project":{"type":"object","required":["name","schedule_id","schedule_status"]},
+    "engine_target":{"type":"object"},
+    "coordinate_system":{"type":"object"},
+    "elements":{"type":"array"},
+    "construction_events":{"type":"array"},
+    "worker_actor_requests":{"type":"array"},
+    "machine_asset_requests":{"type":"array"},
+    "camera_shots":{"type":"array"},
+    "render_profile":{"type":"object","required":["renderer","required_gems","resolution","frames_per_second","capture"]},
+    "validation":{"type":"object","required":["status","issues","engineering_approval"]},
+    "asset_licence_policy":{"type":"object"}
+  },
+  "additionalProperties":true
+}
