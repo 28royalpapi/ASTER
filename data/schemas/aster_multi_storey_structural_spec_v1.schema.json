@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_multi_storey_structural_spec_v1.schema.json",
+  "title": "ASTER multi-storey structural specification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "floor_system",
+    "column_sections_by_storey",
+    "slab_loads_by_storey"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "floor_system": {
+      "enum": [
+        "beam_slab",
+        "flat_slab"
+      ]
+    },
+    "column_sections_by_storey": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/columnStorey"
+      }
+    },
+    "beam_sections_by_storey": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beamStorey"
+      }
+    },
+    "slab_loads_by_storey": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slabStorey"
+      }
+    },
+    "excluded_slab_panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x_bay_index",
+          "y_bay_index",
+          "reason"
+        ],
+        "properties": {
+          "x_bay_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y_bay_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "additional_column_loads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "storey_id",
+          "x_grid_index",
+          "y_grid_index",
+          "load_type",
+          "load_kn",
+          "source_reference"
+        ],
+        "properties": {
+          "storey_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x_grid_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y_grid_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "load_type": {
+            "enum": [
+              "Gk",
+              "Qk"
+            ]
+          },
+          "load_kn": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "property_status",
+        "source_reference"
+      ],
+      "properties": {
+        "property_status": {
+          "enum": [
+            "verified",
+            "assumed",
+            "illustrative"
+          ]
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "squareSection": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/provenance"
+        },
+        {
+          "type": "object",
+          "required": [
+            "section_id",
+            "shape",
+            "width_mm",
+            "concrete_density_kn_m3"
+          ],
+          "properties": {
+            "section_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "const": "square"
+            },
+            "width_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "concrete_density_kn_m3": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "rectSection": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/provenance"
+        },
+        {
+          "type": "object",
+          "required": [
+            "section_id",
+            "shape",
+            "width_mm",
+            "depth_mm",
+            "concrete_density_kn_m3"
+          ],
+          "properties": {
+            "section_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "const": "rectangular"
+            },
+            "width_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "depth_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "concrete_density_kn_m3": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "circleSection": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/provenance"
+        },
+        {
+          "type": "object",
+          "required": [
+            "section_id",
+            "shape",
+            "diameter_mm",
+            "concrete_density_kn_m3"
+          ],
+          "properties": {
+            "section_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "const": "circular"
+            },
+            "diameter_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "concrete_density_kn_m3": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "columnSection": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/squareSection"
+        },
+        {
+          "$ref": "#/$defs/rectSection"
+        },
+        {
+          "$ref": "#/$defs/circleSection"
+        }
+      ]
+    },
+    "beamSection": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/squareSection"
+        },
+        {
+          "$ref": "#/$defs/rectSection"
+        }
+      ]
+    },
+    "columnStorey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storey_id",
+        "default_section"
+      ],
+      "properties": {
+        "storey_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default_section": {
+          "$ref": "#/$defs/columnSection"
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x_grid_index",
+              "y_grid_index",
+              "section"
+            ],
+            "properties": {
+              "x_grid_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y_grid_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "section": {
+                "$ref": "#/$defs/columnSection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "beamStorey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storey_id",
+        "section"
+      ],
+      "properties": {
+        "storey_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "$ref": "#/$defs/beamSection"
+        }
+      }
+    },
+    "slabStorey": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/provenance"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "storey_id",
+            "thickness_mm",
+            "concrete_density_kn_m3",
+            "imposed_kn_m2"
+          ],
+          "properties": {
+            "storey_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "thickness_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "concrete_density_kn_m3": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "finishes_kn_m2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ceiling_services_kn_m2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "partitions_kn_m2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "other_permanent_kn_m2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "imposed_kn_m2": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
