@@ -65,7 +65,7 @@ def test_curriculum_rejects_prerequisite_cycle():
 def test_curriculum_rejects_broken_column_formula_lesson():
     raw = deepcopy(load_teaching_curriculum())
     lesson = next(item for item in raw["lessons"] if item["lesson_id"] == "CL-05-bs-formulas")
-    lesson["key_relations"] = [{"expression": "N = 0.4 fcu Ac + 0.7 Asc fy"}]
+    lesson["key_relations"] = ["N = 0.4 fcu Ac + 0.7 Asc fy"]
     result = audit_teaching_curriculum(raw)
     assert not result.specification_valid
     assert any("Equation 38" in error for error in result.errors)
@@ -75,7 +75,7 @@ def test_curriculum_rejects_broken_column_formula_lesson():
 def test_curriculum_rejects_code_lesson_without_licensed_source_gate():
     raw = deepcopy(load_teaching_curriculum())
     lesson = next(item for item in raw["lessons"] if item["lesson_id"] == "LD-06-bs8110")
-    lesson["code_binding"]["licensed_source_required"] = False
+    lesson["code_source"]["licensed_source_required"] = False
     result = audit_teaching_curriculum(raw)
     assert not result.specification_valid
     assert any("licensed source evidence" in error for error in result.errors)
