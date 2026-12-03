@@ -112,8 +112,11 @@ def _facade_for_normal(
     *,
     minimum_alignment: float,
 ) -> tuple[str | None, float]:
-    left = (-front[1], front[0])
-    right = (front[1], -front[0])
+    # front points outward from the building. The observer stands outside
+    # and looks inward (-front); their left is the CCW perpendicular to that
+    # viewing direction, i.e. (front_y, -front_x).
+    left = (front[1], -front[0])
+    right = (-front[1], front[0])
     directions = {
         "front": front,
         "rear": (-front[0], -front[1]),
