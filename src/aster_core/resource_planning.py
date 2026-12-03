@@ -97,7 +97,7 @@ def _select_method(activity: Mapping[str, Any], plan: Mapping[str, Any],
 
 def _build_activity(event: Mapping[str, Any], activity: Mapping[str, Any],
                     method: Mapping[str, Any] | None, crew_capacity: Mapping[str, int],
-                    shift_hours: float) -> dict[str, Any]:
+                    shift_hours: float, project_context: Mapping[str, Any]) -> dict[str, Any]:
     event_id = str(event["event_id"])
     quantity = _finite_positive(activity.get("quantity"), f"{event_id}.quantity", allow_zero=True)
     unit = str(activity.get("unit", "")).strip()
@@ -139,6 +139,10 @@ def _build_activity(event: Mapping[str, Any], activity: Mapping[str, Any],
     if input_rate is not None:
         output_per_shift = _finite_positive(input_rate, f"{event_id}.output_per_shift")
     elif benchmark_rate is not None:
+        storeys = project_context.get("storey_count")
+        max_storeys = (method or {}).get("benchmark_max_storeys")
+        if storeys is None or (max_storeys is not None and int(storeys) > int(max_storeys)):
+            raise ValueError(f"{event_id} is outside the published benchmark scope; enter a project-specific output_per_shift")
         if benchmark_unit != unit:
             raise ValueError(f"{event_id} unit {unit!r} does not match selected method benchmark unit {benchmark_unit!r}")
         output_per_shift = _finite_positive(benchmark_rate, f"{event_id}.benchmark_output_per_shift")
@@ -216,9 +220,14 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
     shift_hours = _finite_positive(plan.get("calendar", {}).get("shift_hours", 8), "calendar.shift_hours")
     if shift_hours > 24:
         raise ValueError("calendar.shift_hours cannot exceed 24")
-    crew_capacity = _count_map(plan.get("crew_capacity", catalogue.get("default_crew_capacity", {})), "crew_capacity")
-    equipment_capacity = _count_map(plan.get("equipment_capacity", catalogue.get("default_equipment_capacity", {})), "equipment_capacity")
+    crew_overrides = _count_map(plan.get("crew_capacity", {}), "crew_capacity")
+    crew_capacity = dict(catalogue.get("default_crew_capacity", {}))
+    crew_capacity.update(crew_overrides)
+    equipment_overrides = _count_map(plan.get("equipment_capacity", {}), "equipment_capacity")
+    equipment_capacity = dict(catalogue.get("default_equipment_capacity", {}))
+    equipment_capacity.update(equipment_overrides)
     methods = catalogue.get("method_families", {})
+    project_context = dict(plan.get("project", {}))
     activities_raw = plan.get("activities", [])
     if not isinstance(activities_raw, list):
         raise ValueError("activities must be a list")
@@ -243,7 +252,27 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
         activity = activity_by_id.get(event_id)
         method = _select_method(activity, plan, methods) if activity else None
         if activity:
-            prepared[event_id] = _build_activity(event, activity, method, crew_capacity, shift_hours)
+            activity_input = dict(activity)
+            if method and method.get("crew_profile"):
+                profile = catalogue.get("trade_crew_defaults", {}).get(method["crew_profile"])
+                if not profile:
+                    raise ValueError(f"Unknown crew profile: {method['crew_profile']}")
+                if not activity_input.get("base_crew"):
+                    activity_input["base_crew"] = profile["base_crew"]
+                if not activity_input.get("max_crew"):
+                    activity_input["max_crew"] = profile["max_crew"]
+                if "max_crew_speedup" not in activity_input:
+                    activity_input["max_crew_speedup"] = profile.get("max_crew_speedup", method.get("max_crew_speedup", 1.4))
+                # A selected method can auto-stage its baseline crew and kit.
+                # An explicit user zero remains a deliberate unavailable-resource choice.
+                for role, count in activity_input["base_crew"].items():
+                    if role not in crew_overrides:
+                        crew_capacity[role] = max(crew_capacity.get(role, 0), count)
+                for equipment, count in (method.get("equipment_requirements", {}) | activity_input.get("equipment_requirements", {})).items():
+                    if equipment not in equipment_overrides:
+                        equipment_capacity[equipment] = max(equipment_capacity.get(equipment, 0), count)
+                activity_input.setdefault("method_family", activity.get("method_family"))
+            prepared[event_id] = _build_activity(event, activity_input, method, crew_capacity, shift_hours, project_context)
         else:
             duration = event.get("duration_hours")
             if duration is not None:
