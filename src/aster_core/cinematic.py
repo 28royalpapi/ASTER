@@ -239,6 +239,7 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                               project_name: str, library_path: str | Path | None = None,
                               worker_assets: Mapping[str, str] | None = None,
                               machine_assets: Mapping[str, str] | None = None,
+                              prop_assets: Mapping[str, str] | None = None,
                               event_machine_profiles: Mapping[str, list[str]] | None = None,
                               output_profile: Mapping[str, Any] | None = None,
                               resource_plan: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -255,6 +256,7 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
     roles = {x["id"]: x for x in lib["worker_roles"]}
     machines = {x["id"]: x for x in lib["machine_profiles"]}
     worker_assets, machine_assets = dict(worker_assets or {}), dict(machine_assets or {})
+    prop_assets = dict(prop_assets or {})
     event_machine_profiles = dict(event_machine_profiles or {})
     resource_plan = dict(resource_plan or {})
     allocations = resource_plan.get("event_allocations", {})
@@ -318,12 +320,13 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             if machine_id not in machines:
                 raise ValueError(f"Unknown machine profile mapped to {event_id}: {machine_id}")
             machine = machines[machine_id]
-            key = f"{event.get('resource_id') or event_id}:{machine_id}"
+            key = f"{event.get('resource_id') or ('site:' + machine_id)}:{machine_id}"
             if key not in equipment:
                 equipment[key] = {"request_id": key, "event_id": event_id, "event_ids": [],
                                   "resource_id": event.get("resource_id"),
                                   "machine_profile_id": machine_id, "asset_uri": machine_assets.get(machine_id),
                                   "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
+                                  "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
                                   "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
             equipment[key]["event_ids"].append(event_id)
         method_id = allocation.get("method_id", event.get("method_id"))
@@ -376,6 +379,43 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                           "focus_target_m": element["centre_m"] if element else None,
                           "focus_mode": "element_bounds" if element and element["centre_m"] else "resolve_from_engine_scene"})
 
+    site_setup = resource_plan.get("site_equipment_setup", {})
+    for machine_id in site_setup.get("machine_profile_ids", []):
+        if machine_id not in machines:
+            raise ValueError(f"Unknown site equipment machine profile: {machine_id}")
+        machine = machines[machine_id]
+        key = f"site:{machine_id}:{machine_id}"
+        equipment.setdefault(key, {
+            "request_id": key, "event_id": "SITE_SETUP", "event_ids": [],
+            "resource_id": None, "machine_profile_id": machine_id,
+            "asset_uri": machine_assets.get(machine_id),
+            "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
+            "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
+            "moving_parts": machine["moving_parts"],
+            "safe_operating_zone": machine["safe_operating_zone"]
+        })
+    shared_equipment: dict[str, dict[str, Any]] = {}
+    shared_ids = list(site_setup.get("shared_equipment", []))
+    for clip in clips:
+        shared_ids.extend(clip.get("shared_equipment", []))
+        for shared_id in clip.get("shared_equipment", []):
+            entry = shared_equipment.setdefault(shared_id, {
+                "shared_equipment_id": shared_id, "event_ids": [],
+                "asset_uri": prop_assets.get(shared_id),
+                "asset_status": "reference_unverified" if prop_assets.get(shared_id) else "asset_required",
+                "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
+            })
+            entry["event_ids"].append(clip["event_id"])
+    for shared_id in dict.fromkeys(shared_ids):
+        shared_equipment.setdefault(shared_id, {
+            "shared_equipment_id": shared_id, "event_ids": [],
+            "asset_uri": prop_assets.get(shared_id),
+            "asset_status": "reference_unverified" if prop_assets.get(shared_id) else "asset_required",
+            "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
+        })
+    for prop_id in prop_assets:
+        if prop_id not in shared_equipment:
+            raise ValueError(f"Unknown or unused shared-equipment asset key: {prop_id}")
     for role_id in worker_assets:
         if role_id not in roles:
             raise ValueError(f"Unknown worker role asset key: {role_id}")
@@ -383,7 +423,8 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
         if machine_id not in machines:
             raise ValueError(f"Unknown machine asset key: {machine_id}")
     missing_assets = [x["request_id"] for x in actors.values() if x["asset_status"] == "asset_required"] + [x["request_id"] for x in equipment.values() if x["asset_status"] == "asset_required"]
-    unverified_assets = [x["request_id"] for x in actors.values() if x["asset_status"] == "reference_unverified"] + [x["request_id"] for x in equipment.values() if x["asset_status"] == "reference_unverified"]
+    missing_assets += [x["shared_equipment_id"] for x in shared_equipment.values() if x["asset_status"] == "asset_required"]
+    unverified_assets = [x["request_id"] for x in actors.values() if x["asset_status"] == "reference_unverified"] + [x["request_id"] for x in equipment.values() if x["asset_status"] == "reference_unverified"] + [x["shared_equipment_id"] for x in shared_equipment.values() if x["asset_status"] == "reference_unverified"]
     if missing_assets:
         issues.append({"code": "visual_assets_unbound", "event_id": "", "message": f"{len(missing_assets)} actor/equipment prefab references are not assigned."})
     if unverified_assets:
@@ -400,7 +441,10 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                                "selected_methods": resource_plan.get("selected_methods", {}),
                                "cost_estimate": resource_plan.get("cost_estimate", {}),
                                "economy_status": resource_plan.get("economy_status", "not_evaluated")},
-        "machine_asset_requests": list(equipment.values()), "camera_shots": shots,
+        "machine_asset_requests": list(equipment.values()),
+        "shared_equipment_asset_requests": list(shared_equipment.values()),
+        "site_equipment_setup": site_setup,
+        "camera_shots": shots,
         "render_profile": {"renderer": "Atom PBR", "required_gems": ["Atom", "Maestro", "EMotionFX", "Camera", "PhysX5"],
                            "optional_gems": ["MotionMatching", "NvCloth", "OpenParticleSystem", "SkyAtmosphere"],
                            "resolution": list(resolution), "frames_per_second": fps,
