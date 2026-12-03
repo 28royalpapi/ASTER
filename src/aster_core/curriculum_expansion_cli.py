@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from .curriculum_expansion import (
     audit_curriculum_expansion, build_student_lesson, load_curriculum_sources,
-    write_student_lesson, _read, FOUNDATIONAL_BANK_PATH, STRUCTURAL_CASES_PATH
+    write_student_lesson, _read, FOUNDATIONAL_BANK_PATH, STRUCTURAL_CASES_PATH,
+    CONVENTIONAL_CURRICULUM_PATH, MASTER_PATH, TEACHING_PATH, EXPANSION_PATH
 )
 
 
@@ -19,13 +20,14 @@ def audit_main() -> int:
     parser.add_argument("--output")
     args = parser.parse_args()
     master, teaching, expansion = load_curriculum_sources(
-        master_path=args.master or __import__("aster_core.curriculum_expansion", fromlist=["MASTER_PATH"]).MASTER_PATH,
-        teaching_path=args.teaching_path or __import__("aster_core.curriculum_expansion", fromlist=["TEACHING_PATH"]).TEACHING_PATH,
-        expansion_path=args.expansion or __import__("aster_core.curriculum_expansion", fromlist=["EXPANSION_PATH"]).EXPANSION_PATH)
+        master_path=args.master or MASTER_PATH,
+        teaching_path=args.teaching_path or TEACHING_PATH,
+        expansion_path=args.expansion or EXPANSION_PATH)
     audit = audit_curriculum_expansion(
         master, teaching, expansion,
         foundational_bank=_read(args.foundational_bank),
-        structural_cases=_read(args.structural_cases))
+        structural_cases=_read(args.structural_cases),
+        conventional_curriculum=_read(CONVENTIONAL_CURRICULUM_PATH))
     payload = audit.to_dict()
     output = json.dumps(payload, indent=2, ensure_ascii=False)
     if args.output:
@@ -43,9 +45,9 @@ def lesson_main() -> int:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     master, teaching, expansion = load_curriculum_sources(
-        master_path=args.master or __import__("aster_core.curriculum_expansion", fromlist=["MASTER_PATH"]).MASTER_PATH,
-        teaching_path=args.teaching_path or __import__("aster_core.curriculum_expansion", fromlist=["TEACHING_PATH"]).TEACHING_PATH,
-        expansion_path=args.expansion or __import__("aster_core.curriculum_expansion", fromlist=["EXPANSION_PATH"]).EXPANSION_PATH)
+        master_path=args.master or MASTER_PATH,
+        teaching_path=args.teaching_path or TEACHING_PATH,
+        expansion_path=args.expansion or EXPANSION_PATH)
     package = build_student_lesson(lesson_id=args.lesson_id, master=master, teaching=teaching, expansion=expansion)
     target = write_student_lesson(package, args.output)
     print(json.dumps({
