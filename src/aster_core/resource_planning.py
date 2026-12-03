@@ -302,7 +302,7 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
         earliest = max((x["end"] for x in dependencies if x["end"] is not None), default=0.0)
         duration = spec["duration_hours"]
         loads = {f"crew:{k}": v for k, v in spec.get("crew_assignments", {}).items() if v}
-        loads.update({f"equipment:{k}": v for k, v in spec.get("equipment_requirements", {}).items() if v}
+        loads.update({f"equipment:{k}": v for k, v in spec.get("equipment_requirements", {}).items() if v})
         legacy_resource = event.get("resource_id")
         if legacy_resource:
             resource_key = f"equipment:{legacy_resource}"
