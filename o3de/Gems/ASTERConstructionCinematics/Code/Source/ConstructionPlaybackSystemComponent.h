@@ -49,6 +49,9 @@ namespace ASTER::Cinematic
         AZStd::string m_eventId;
         AZStd::string m_animationIntent;
         AZStd::string m_elementId;
+        AZStd::vector<AZStd::string> m_actorRoles;
+        AZStd::vector<AZStd::string> m_propTags;
+        AZStd::vector<AZStd::string> m_safetyConstraints;
     };
 
     struct CameraPlaybackState
@@ -57,7 +60,17 @@ namespace ASTER::Cinematic
         AZStd::string m_eventId;
         AZStd::string m_targetElementId;
         AZStd::string m_shotType;
+        AZStd::string m_framing;
+        AZStd::string m_cameraMove;
         float m_lensMm{};
+    };
+
+    struct SharedEquipmentPlaybackRequest
+    {
+        AZStd::string m_equipmentId;
+        AZStd::string m_assetUri;
+        AZStd::string m_assetStatus;
+        AZ::u32 m_quantity{1};
     };
 
     struct PlaybackSnapshot
@@ -70,6 +83,7 @@ namespace ASTER::Cinematic
         AZStd::vector<EventPlaybackState> m_events;
         AZStd::vector<ActorPlaybackRequest> m_activeActors;
         AZStd::vector<MachinePlaybackRequest> m_activeMachines;
+        AZStd::vector<SharedEquipmentPlaybackRequest> m_activeSharedEquipment;
         AZStd::vector<BeatPlaybackState> m_activeBeats;
         AZStd::vector<CameraPlaybackState> m_activeCameraShots;
         AZStd::vector<AZStd::string> m_activeElementIds;
@@ -94,6 +108,10 @@ namespace ASTER::Cinematic
         virtual bool SetPlaybackSpeed(float speed) = 0;
         virtual float GetTimeSeconds() const = 0;
         virtual bool CaptureScreenshot(const AZStd::string& outputPath) = 0;
+        virtual bool BeginFrameSequence(const AZStd::string& outputDirectory, AZ::u64 startFrame,
+            AZ::u64 endFrame, const AZStd::string& filenamePrefix) = 0;
+        virtual void CancelFrameSequence() = 0;
+        virtual bool IsFrameSequenceRunning() const = 0;
     };
     using PlaybackRequestBus = AZ::EBus<PlaybackRequests>;
 
@@ -107,6 +125,9 @@ namespace ASTER::Cinematic
         virtual ~PlaybackNotifications() = default;
         virtual void OnPlaybackStateChanged(const PlaybackSnapshot& snapshot) = 0;
         virtual void OnFrameCaptureCompleted(bool success, const AZStd::string& message) = 0;
+        virtual void OnFrameSequenceProgress(AZ::u64 currentFrame, AZ::u64 capturedFrames, AZ::u64 totalFrames) = 0;
+        virtual void OnFrameSequenceCompleted(bool success, const AZStd::string& outputDirectory,
+            const AZStd::string& message) = 0;
     };
     using PlaybackNotificationBus = AZ::EBus<PlaybackNotifications>;
 
@@ -139,6 +160,10 @@ namespace ASTER::Cinematic
         bool SetPlaybackSpeed(float speed) override;
         float GetTimeSeconds() const override { return m_timeSeconds; }
         bool CaptureScreenshot(const AZStd::string& outputPath) override;
+        bool BeginFrameSequence(const AZStd::string& outputDirectory, AZ::u64 startFrame,
+            AZ::u64 endFrame, const AZStd::string& filenamePrefix) override;
+        void CancelFrameSequence() override;
+        bool IsFrameSequenceRunning() const override { return m_frameSequenceRunning; }
 
     private:
         struct TimeRange
@@ -153,6 +178,9 @@ namespace ASTER::Cinematic
             AZStd::string m_id;
             AZStd::string m_animationIntent;
             AZStd::string m_elementId;
+            AZStd::vector<AZStd::string> m_actorRoles;
+            AZStd::vector<AZStd::string> m_propTags;
+            AZStd::vector<AZStd::string> m_safetyConstraints;
             TimeRange m_time;
         };
 
@@ -172,6 +200,8 @@ namespace ASTER::Cinematic
             AZStd::string m_eventId;
             AZStd::string m_elementId;
             AZStd::string m_type;
+            AZStd::string m_framing;
+            AZStd::string m_cameraMove;
             float m_lensMm{};
             TimeRange m_time;
         };
@@ -201,6 +231,10 @@ namespace ASTER::Cinematic
 
         bool LoadManifestFromDisk(const AZStd::string& manifestPath);
         bool EvaluateAndBroadcast();
+        bool SetFrameIndexInternal(AZ::u64 frameIndex);
+        bool CaptureScreenshotInternal(const AZStd::string& outputPath);
+        bool CaptureCurrentSequenceFrame();
+        void CompleteFrameSequence(bool success, const AZStd::string& message);
         static bool ReadTimeRange(const rapidjson::Value& value, TimeRange& output);
         void ResetManifest();
 
@@ -219,5 +253,14 @@ namespace ASTER::Cinematic
         bool m_loaded{};
         bool m_renderGateReady{};
         bool m_captureInFlight{};
+        bool m_frameSequenceRunning{};
+        bool m_frameNeedsApply{};
+        bool m_frameReadyToCapture{};
+        AZStd::string m_frameSequenceDirectory;
+        AZStd::string m_frameSequencePrefix{"aster_frame"};
+        AZ::u64 m_frameSequenceStart{};
+        AZ::u64 m_frameSequenceEnd{};
+        AZ::u64 m_frameSequenceCurrent{};
+        AZ::u64 m_frameSequenceCaptured{};
     };
 } // namespace ASTER::Cinematic
