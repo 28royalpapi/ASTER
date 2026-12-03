@@ -243,7 +243,7 @@ namespace ASTER::Cinematic
         AZStd::vector<CameraShot> m_cameraShots;
         AZStd::vector<ActorRequest> m_actorRequests;
         AZStd::vector<MachineRequest> m_machineRequests;
-        AZStd::vector<MachineRequest> m_sharedEquipmentRequests;
+        AZStd::vector<SharedEquipmentPlaybackRequest> m_sharedEquipmentRequests;
 
         AZ::u32 m_framesPerSecond{24};
         float m_timeSeconds{};
