@@ -767,7 +767,7 @@ def _member_action_diagrams(
                 "station_reason": reason,
                 "N_local_n": n0 - qx * x,
                 "V_local_n": -v0 - qy * x,
-                "M_local_n_mm": m0 + v0 * x + qy * x * x / 2.0,
+                "M_local_n_mm": -m0 + v0 * x + qy * x * x / 2.0,
             })
         ns = [row["N_local_n"] for row in rows]
         vs = [row["V_local_n"] for row in rows]
