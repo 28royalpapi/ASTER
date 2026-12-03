@@ -365,7 +365,7 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
             "start_offset_hours": row["start"], "end_offset_hours": row["end"],
             "duration_hours": row["duration"],
             "prerequisites": list(event.get("prerequisites", [])),
-            "resource_id": event.get("resource_id"),
+            "resource_id": (event.get("resource_id") if not spec.get("method_id") else None),
             "schedule_status": row["status"],
             "crew_assignments": spec.get("crew_assignments", {}),
             "equipment_assignments": spec.get("equipment_requirements", {}),
