@@ -268,6 +268,46 @@ namespace ASTER::Cinematic
                 element.m_reinforcementStatus = ReadString(raw, "reinforcement_status");
                 element.m_reinforcementAssetVerified = raw.HasMember("reinforcement_asset_verified")
                     && raw["reinforcement_asset_verified"].IsBool() && raw["reinforcement_asset_verified"].GetBool();
+                element.m_spawnableAssetUri = ReadString(raw, "spawnable_asset_uri");
+                element.m_spawnableBindingStatus = ReadString(raw, "spawnable_binding_status");
+                element.m_spawnableAssetVerified = raw.HasMember("spawnable_asset_verified")
+                    && raw["spawnable_asset_verified"].IsBool() && raw["spawnable_asset_verified"].GetBool();
+                if (raw.HasMember("spawn_transform") && raw["spawn_transform"].IsObject())
+                {
+                    const rapidjson::Value& transform = raw["spawn_transform"];
+                    element.m_spawnTransformVerified = transform.HasMember("verified")
+                        && transform["verified"].IsBool() && transform["verified"].GetBool();
+                    if (transform.HasMember("translation_m") && transform["translation_m"].IsArray())
+                    {
+                        for (const rapidjson::Value& value : transform["translation_m"].GetArray())
+                        {
+                            if (value.IsNumber() && std::isfinite(value.GetDouble()))
+                            {
+                                element.m_spawnTranslationMetres.push_back(static_cast<float>(value.GetDouble()));
+                            }
+                        }
+                    }
+                    if (transform.HasMember("rotation_quaternion_xyzw") && transform["rotation_quaternion_xyzw"].IsArray())
+                    {
+                        for (const rapidjson::Value& value : transform["rotation_quaternion_xyzw"].GetArray())
+                        {
+                            if (value.IsNumber() && std::isfinite(value.GetDouble()))
+                            {
+                                element.m_spawnRotationQuaternionXyzw.push_back(static_cast<float>(value.GetDouble()));
+                            }
+                        }
+                    }
+                    if (transform.HasMember("scale") && transform["scale"].IsArray())
+                    {
+                        for (const rapidjson::Value& value : transform["scale"].GetArray())
+                        {
+                            if (value.IsNumber() && std::isfinite(value.GetDouble()))
+                            {
+                                element.m_spawnScale.push_back(static_cast<float>(value.GetDouble()));
+                            }
+                        }
+                    }
+                }
                 element.m_sourceReferences = ReadStringArray(raw, "source_references");
                 if (raw.HasMember("bounds_m") && raw["bounds_m"].IsArray() && raw["bounds_m"].Size() == 6)
                 {
