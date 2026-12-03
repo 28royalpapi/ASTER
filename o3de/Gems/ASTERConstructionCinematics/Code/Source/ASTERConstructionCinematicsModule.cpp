@@ -6,6 +6,7 @@
 #include <AzCore/Module/Module.h>
 
 #include "ConstructionPlaybackSystemComponent.h"
+#include "ConstructionSpawnableSceneBindingComponent.h"
 
 namespace ASTER::Cinematic
 {
@@ -20,14 +21,16 @@ namespace ASTER::Cinematic
             : AZ::Module()
         {
             m_descriptors.insert(m_descriptors.end(), {
-                ConstructionPlaybackSystemComponent::CreateDescriptor()
+                ConstructionPlaybackSystemComponent::CreateDescriptor(),
+                ConstructionSpawnableSceneBindingComponent::CreateDescriptor()
             });
         }
 
         AZ::ComponentTypeList GetRequiredSystemComponents() const override
         {
             return AZ::ComponentTypeList{
-                azrtti_typeid<ConstructionPlaybackSystemComponent>()
+                azrtti_typeid<ConstructionPlaybackSystemComponent>(),
+                azrtti_typeid<ConstructionSpawnableSceneBindingComponent>()
             };
         }
     };
