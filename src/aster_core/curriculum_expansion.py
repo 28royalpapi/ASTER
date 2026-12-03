@@ -17,6 +17,7 @@ TEACHING_PATH = ROOT / "data/curriculum/aster_structural_design_teaching_path_v1
 EXPANSION_PATH = ROOT / "data/curriculum/aster_structural_curriculum_expansion_v2.json"
 FOUNDATIONAL_BANK_PATH = ROOT / "data/training/aster_foundational_worked_examples_v1.json"
 STRUCTURAL_CASES_PATH = ROOT / "data/training/aster_structural_core_teaching_cases_v1.json"
+CONVENTIONAL_CURRICULUM_PATH = ROOT / "data/curriculum/aster_master_conventional_building_curriculum.json"
 
 @dataclass(frozen=True)
 class CurriculumExpansionAudit:
@@ -56,7 +57,8 @@ def load_curriculum_sources(*, master_path: str | Path = MASTER_PATH,
 def audit_curriculum_expansion(master: Mapping[str, Any], teaching: Mapping[str, Any],
                                expansion: Mapping[str, Any], *,
                                foundational_bank: Mapping[str, Any] | None = None,
-                               structural_cases: Mapping[str, Any] | None = None) -> CurriculumExpansionAudit:
+                               structural_cases: Mapping[str, Any] | None = None,
+                               conventional_curriculum: Mapping[str, Any] | None = None) -> CurriculumExpansionAudit:
     errors: list[str] = []
     warnings: list[str] = []
     master_topics = [topic for domain in master.get("curriculum_domains", [])
@@ -131,7 +133,10 @@ def audit_curriculum_expansion(master: Mapping[str, Any], teaching: Mapping[str,
         actual_count += len(structural_cases.get("cases", []))
     if expansion.get("generated_example_count") != actual_count:
         errors.append("Expansion generated_example_count does not match the loaded example banks")
-    blueprint_count = 0
+    blueprint_count = sum(
+        len(module.get("example_blueprints", []))
+        for module in (conventional_curriculum or {}).get("modules", [])
+    )
     warnings.append("Example blueprints are plans, not worked examples or accepted training records.")
     warnings.append("Generated examples are not accepted for training until independently checked and, where safety-critical, qualified-engineer reviewed.")
     warnings.append("The model has not been fine-tuned by this curriculum audit.")
