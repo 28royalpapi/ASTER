@@ -115,7 +115,7 @@ def test_cost_is_only_reported_when_all_used_role_and_machine_rates_exist():
                        equipment_cost_per_shift={"site_concrete_mixer":200,"concrete_vibrator":50})
     result=replan_schedule_with_resources(schedule=schedule,plan=with_cost)
     assert result["resource_plan"]["cost_estimate"]["total"] is not None
-    assert result["resource_plan"]["economy_status"]=="comparable_cost_estimate"
+    assert result["resource_plan"]["economy_status"]=="partial_direct_cost_comparison_only"
     without_machine_rate=plan_for(activity,labour_cost_per_worker_shift=rates,
                                   equipment_cost_per_shift={"site_concrete_mixer":200})
     result2=replan_schedule_with_resources(schedule=schedule,plan=without_machine_rate)
