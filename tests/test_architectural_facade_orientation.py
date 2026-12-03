@@ -32,10 +32,11 @@ def _project():
                 "height_mm": 3000,
                 "walls": [
                     {"id": "W-FRONT", "points_mm": [[0, 0], [10000, 0]], "exterior": True,
-                     "openings": [{"id": "D-MAIN", "kind": "door", "offset_mm": 1000, "width_mm": 1000}]},
-                    {"id": "W-REAR", "points_mm": [[10000, 8000], [0, 8000]], "exterior": True, "openings": []},
-                    {"id": "W-LEFT", "points_mm": [[0, 8000], [0, 0]], "exterior": True, "openings": []},
-                    {"id": "W-RIGHT", "points_mm": [[10000, 0], [10000, 8000]], "exterior": True, "openings": []},
+                     "thickness_mm": 225, "height_mm": 2800,
+                     "openings": [{"id": "D-MAIN", "kind": "door", "offset_mm": 1000, "width_mm": 1000, "height_mm": 2100}]},
+                    {"id": "W-REAR", "points_mm": [[10000, 8000], [0, 8000]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
+                    {"id": "W-LEFT", "points_mm": [[0, 8000], [0, 0]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
+                    {"id": "W-RIGHT", "points_mm": [[10000, 0], [10000, 8000]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
                     {"id": "W-INTERNAL", "points_mm": [[2000, 1000], [2000, 3000]], "exterior": False},
                 ],
             }]
@@ -126,6 +127,8 @@ def test_explicit_user_confirmed_front_vector_supports_walls_with_normals():
 def test_diagonal_or_irregular_facade_is_reported_not_forced_into_a_side():
     project = _project()
     project["building"]["storeys"][0]["walls"][0]["points_mm"] = [[0, 0], [10000, 8000]]
+    project["front_reference"] = {"outward_vector": [0, -1], "review_state": "user_confirmed"}
+    project["building"]["storeys"][0]["walls"][0]["outward_normal"] = [0.6, -0.8]
     result = resolve_architectural_facades(project, minimum_alignment=0.90)
     assert result["status"] == "facade_assignment_partial"
     assert "GF:W-FRONT" in result["unclassified_wall_ids"]
