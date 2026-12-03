@@ -104,7 +104,19 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
         if str(shot.get("event_id", "")) in active_ids and _state(time_seconds, interval) in {"active", "instant"}:
             active_shots.append(shot)
 
-    active_workers = [x for x in manifest.get("worker_actor_requests", []) if x.get("event_id") in active_ids]
+    # Workers are present only during the beats that actually assign their
+    # trade. This prevents every crew member standing idle for the full task.
+    roles_by_event: dict[str, set[str]] = {}
+    beats_by_event: dict[str, list[str]] = {}
+    for beat in active_beats:
+        event_id = str(beat["event_id"])
+        roles_by_event.setdefault(event_id, set()).update(str(x) for x in beat.get("actor_roles", []))
+        beats_by_event.setdefault(event_id, []).append(str(beat.get("beat_id", "")))
+    active_workers = []
+    for actor in manifest.get("worker_actor_requests", []):
+        event_id, role_id = str(actor.get("event_id", "")), str(actor.get("role_id", ""))
+        if event_id in active_ids and role_id in roles_by_event.get(event_id, set()):
+            active_workers.append({**actor, "active_beat_ids": beats_by_event.get(event_id, [])})
     active_machines = [
         x for x in manifest.get("machine_asset_requests", [])
         if x.get("site_setup") is True or x.get("event_id") == "SITE_SETUP"
@@ -124,16 +136,31 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
             event_states_by_element[element_id].append(item["status"])
     element_states = []
     for element_id in sorted(element_ids):
-        states = event_states_by_element[element_id]
+        linked = [x for x in events_out if x.get("element_id") == element_id]
+        states = [x["status"] for x in linked]
         if "active" in states or "instant" in states:
             state = "active_construction"
-        elif states and all(x == "completed" for x in states):
+        elif linked and all(x == "completed" for x in states):
             state = "all_linked_activities_completed"
         elif "time_unknown" in states:
             state = "time_unresolved"
         else:
             state = "awaiting_linked_activity"
-        element_states.append({"element_id": element_id, "state": state})
+        # Each linked task contributes an equal share of this element's
+        # construction progress. Unknown event timing makes progress unknown.
+        if not linked:
+            progress = 1.0
+        elif any(x == "time_unknown" for x in states):
+            progress = None
+        else:
+            fractions = [(1.0 if x["status"] == "completed" else
+                          (float(x["progress"]) if x["progress"] is not None else 0.0))
+                         for x in linked]
+            progress = round(sum(fractions) / len(fractions), 6)
+        element_states.append({"element_id": element_id, "state": state,
+                               "construction_progress": progress,
+                               "visible": bool(not linked or any(x in {"active", "completed"} for x in states)),
+                               "active_event_ids": [x["event_id"] for x in linked if x["status"] in {"active", "instant"}]})
 
     renderable_workers = [x for x in active_workers if x.get("asset_status") == "verified" and x.get("asset_uri")]
     renderable_machines = [x for x in active_machines if x.get("asset_status") == "verified" and x.get("asset_uri")]
@@ -152,6 +179,7 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
         "events": events_out,
         "active_beats": active_beats,
         "active_camera_shots": active_shots,
+        "current_camera_shot": active_shots[0] if active_shots else None,
         "active_workers": active_workers,
         "active_machines": active_machines,
         "active_shared_equipment": active_props,
