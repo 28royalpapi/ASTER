@@ -82,29 +82,25 @@ The resource planner is separate from the visual choreography. It prepares a rev
 - `data/resource_presets_v1.json` stores editable trade crew profiles, role-specific vest colours, equipment, access systems, material movement methods and the scope of any productivity evidence.
 - `tests/test_resource_planning.py` checks that increasing mason headcount changes the programme, selecting a crane-and-skip option changes equipment and duration, shared mixers serialize competing pours, and a one-storey Lagos benchmark cannot be silently applied to a three-storey project.
 
-### Initial workforce defaults
+### Workforce and productivity are not hard-coded defaults
 
-The catalogue supplies editable starting crews, not a universal Nigerian average or statutory staffing schedule. For example, its masonry starter crew is three masons, two general labourers and one foreman; formwork starts with two carpenters, two labourers and one foreman; reinforcement starts with three steel fixers, two labourers, one foreman and one quality inspector. Users can increase/decrease the available crew within defined activity maxima. Actual headcounts should later be calibrated from ASTER project observations, work quantities, shifts, access and local contractor practice.
+Do not use the old starter crew counts as a recommendation. A fixed number of masons cannot be chosen from the label "three-storey house" alone. ASTER must derive work quantities and separate work fronts from reviewed structural/architectural BIM and the BOQ, including wall area by floor, member volumes, reinforcement schedules/weights, formwork area, excavation quantity, access height and construction dependencies. Only then can workforce intelligence estimate suitable gang size from scope-matched Nigerian/site productivity evidence and the available shifts, access and plant.
 
-Vest colours are configurable by trade: site engineer red, surveyor green, mason blue, carpenter orange, steel fixer yellow, foreman white, labourer slate-grey, inspector purple, mixer operator teal and other plant roles separately identified. Colours are visual identifiers, not safety certification or a substitute for required high-visibility garments. All actors retain task-appropriate PPE.
+The current resource planner is an explicit-input prototype and its old example crew profiles are parked research fixtures, not ASTER's final staffing intelligence. It does not establish a minimum crew or a national average. Where no defensible production rate exists, the output should remain unknown/provisional and explain what site observations or project data are needed.
 
-### Equipment and method alternatives
+Vest colours remain configurable visual conventions: site engineer red, surveyor green, mason blue, carpenter orange, steel fixer yellow, foreman white, labourer slate-grey, inspector purple, mixer operator teal and other plant roles separately identified. These colours are not regulatory PPE classifications. All actors retain task-appropriate PPE.
 
-The catalogue includes scaffold access, manual block handling, conventional timber/plywood formwork, manual or mechanical rebar preparation, and alternative concrete vertical-transport methods:
-- site mixer + head pans + scaffold access;
-- site mixer + wheelbarrows;
-- site mixer + dumper;
-- site mixer + material hoist/skip;
-- site mixer + crane-lifted skip;
-- ready-mix + boom pump.
+### Equipment and method representation
 
-Scaffold is an access/working-platform system; it does not itself lift concrete or materials. ASTER must show the selected material-transfer equipment and the actual task sequence. A tower crane is not a default for a low-rise Nigerian house. Higher buildings may make a hoist or crane worth considering, but height alone is not a lift plan; access, load, capacity, ground support, reach, cost and approved method must be checked. Construction printing is not part of the default residential workflow and should only appear when explicitly selected in a suitable project.
+The 4D library can represent scaffold access, site mixers, head pans, wheelbarrows, dumpers, material hoists, crane/skip, pumps, vibrators, manual tools and mechanised plant. This is not a prescribed default setup. Each method must be selected from the reviewed construction package and supported by quantities, site access, ground conditions, lift/temporary-works checks, safety controls and evidence.
 
-### Duration and economy honesty
+Excavation can be manual with hoes and shovels or mechanised with suitable plant; ASTER must not assume an excavator in every scene. Scaffold is an access/working-platform system, not a hoist. Head-pan transport, a material hoist, crane/skip and concrete pump are distinct methods with different actors, machinery and choreography. A high building alone does not prove a crane is required. Construction printing is not part of the conventional residential default; show it only when explicitly selected and properly modelled.
 
-A larger crew does not produce a linear productivity increase. The planner uses a capped crew-response assumption and exposes it in the output. It requires quantities and either project-supplied output rates or a benchmark whose scope matches the project. Existing Lagos concrete-placement observations in the catalogue are explicitly limited to bungalow/single-storey projects; they are not applied automatically to a three-storey house. The planner cannot call a method cheapest without comparable local labour, equipment, material, access, transport and operating costs. Its current direct-cost estimate is explicitly partial and lists exclusions.
+### Schedule and economy boundaries
 
-To recalculate a programme, use `aster-replan-4d` with a workflow and resource-plan JSON. The resulting schedule is the source of truth for the Gantt and the next cinematic manifest. Changing crew or method requires rerunning the planner and rebuilding the scene manifest; it is not a cosmetic dropdown change.
+The native 4D clock consumes an accepted schedule; it does not decide labour productivity or prove a cheapest method. The resource-planning prototype can recalculate from explicit quantity/rate/crew/equipment inputs, but its capped crew-response relationship is a placeholder heuristic pending validated project data. Historic Lagos concrete-placement study rates in the catalogue are limited to the study's bungalow/single-storey sample and are not automatically applied to multi-storey buildings. No universal Nigerian labour average or method-cost conclusion is claimed here.
+
+The immediate 4D objective is faithful playback of the accepted method and schedule. Workforce sizing and cost optimisation remain future intelligence work after the expanded curriculum, worked examples and Nigerian evidence collection have been completed.
 
 ## Deterministic 4D playback state
 
