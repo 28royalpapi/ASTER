@@ -226,6 +226,7 @@ namespace ASTER::Cinematic
             AZStd::string m_assetUri;
             AZStd::string m_assetStatus;
             AZStd::vector<AZStd::string> m_eventIds;
+            bool m_siteSetup{};
         };
 
         void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
