@@ -19,6 +19,9 @@ def element(**kw):
        "geometry_status":"engineering_reviewed","geometry_asset_verified":True,
        "reinforcement_geometry_uri":"project://column-rebar.glb",
        "reinforcement_status":"engineering_reviewed","reinforcement_asset_verified":True,
+       "spawnable_asset_uri":"project://o3de/column.spawnable","spawnable_asset_verified":True,
+       "spawn_transform":{"translation_m":[0,0,0],"rotation_quaternion_xyzw":[0,0,0,1],
+                          "scale":[1,1,1],"verified":True,"coordinate_basis":"project_world"},
        "bounds_mm":[0,0,0,300,300,3000],"source_references":["S-201:p2"]}
     d.update(kw)
     return d
@@ -187,3 +190,26 @@ def test_asset_uri_without_verification_cannot_be_final_rendered():
     assert state["render_gate"]["render_blocked_for_final_output"] is True
     assert state["renderable_workers"]==[]
     assert [x["role_id"] for x in state["active_workers"]]==["foreman"]
+
+
+def test_o3de_scene_binding_requires_compiled_spawnable_and_verified_transform():
+    schedule={"schedule_id":"demo","status":"scheduled",
+      "events":[ev("WORK","COL-01","Review work package")]}
+    missing=element(spawnable_asset_uri=None,spawnable_asset_verified=False,spawn_transform=None)
+    m=build_cinematic_manifest(schedule=schedule,elements=[missing],project_name="No prefab",library_path=LIB)
+    assert m["o3de_scene_binding"]["status"]=="element_spawnables_pending"
+    assert "o3de_spawnable_binding_not_ready" in {x["code"] for x in m["validation"]["issues"]}
+    invalid=element(spawn_transform={"translation_m":[0,0,0],
+        "rotation_quaternion_xyzw":[0,0,0,2],"scale":[1,1,1],
+        "verified":True,"coordinate_basis":"project_world"})
+    with pytest.raises(ValueError,match="normalised"):
+        build_cinematic_manifest(schedule=schedule,elements=[invalid],project_name="Bad transform",library_path=LIB)
+
+
+def test_o3de_spawnable_binding_rejects_generic_glb_as_runtime_prefab():
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"demo","status":"scheduled","events":[ev("WORK","COL-01","Review work package")]},
+      elements=[element(spawnable_asset_uri="project://column.glb")],
+      project_name="GLB is not a spawnable",library_path=LIB)
+    assert m["elements"][0]["spawnable_binding_status"]=="not_ready"
+    assert m["o3de_scene_binding"]["spawnable_element_count"]==0
