@@ -1,0 +1,614 @@
+/*
+ * ASTER Construction Cinematics - O3DE runtime bridge.
+ * Copyright (c) ASTER contributors. SPDX-License-Identifier: Apache-2.0
+ */
+#include "ConstructionPlaybackSystemComponent.h"
+
+#include <AzCore/Serialization/EditContext.h>
+#include <AzCore/Serialization/SerializeContext.h>
+#include <AzCore/Debug/Trace.h>
+#include <AzCore/std/algorithm.h>
+
+#include <cmath>
+#include <fstream>
+#include <sstream>
+
+namespace ASTER::Cinematic
+{
+    namespace
+    {
+        AZStd::string ReadString(const rapidjson::Value& object, const char* key)
+        {
+            if (object.IsObject() && object.HasMember(key) && object[key].IsString())
+            {
+                return AZStd::string(object[key].GetString(), object[key].GetStringLength());
+            }
+            return {};
+        }
+
+        float ReadFloat(const rapidjson::Value& object, const char* key, float fallback = 0.0f)
+        {
+            if (object.IsObject() && object.HasMember(key) && object[key].IsNumber())
+            {
+                const double value = object[key].GetDouble();
+                if (std::isfinite(value))
+                {
+                    return static_cast<float>(value);
+                }
+            }
+            return fallback;
+        }
+
+        AZ::u32 ReadUint(const rapidjson::Value& object, const char* key, AZ::u32 fallback = 0)
+        {
+            if (object.IsObject() && object.HasMember(key) && object[key].IsUint())
+            {
+                return object[key].GetUint();
+            }
+            return fallback;
+        }
+
+        AZStd::vector<AZStd::string> ReadStringArray(const rapidjson::Value& object, const char* key)
+        {
+            AZStd::vector<AZStd::string> result;
+            if (!object.IsObject() || !object.HasMember(key) || !object[key].IsArray())
+            {
+                return result;
+            }
+
+            for (const rapidjson::Value& item : object[key].GetArray())
+            {
+                if (item.IsString())
+                {
+                    result.emplace_back(item.GetString(), item.GetStringLength());
+                }
+            }
+            return result;
+        }
+
+        bool Contains(const AZStd::vector<AZStd::string>& values, const AZStd::string& value)
+        {
+            return AZStd::find(values.begin(), values.end(), value) != values.end();
+        }
+
+        bool IsActiveAt(float timeSeconds, float start, float end)
+        {
+            if (std::abs(end - start) <= 1.0e-6f)
+            {
+                return std::abs(timeSeconds - start) <= 1.0e-6f;
+            }
+            return timeSeconds >= start && timeSeconds < end;
+        }
+    } // namespace
+
+    void ConstructionPlaybackSystemComponent::Reflect(AZ::ReflectContext* context)
+    {
+        if (AZ::SerializeContext* serialize = azrtti_cast<AZ::SerializeContext*>(context))
+        {
+            serialize->Class<ConstructionPlaybackSystemComponent, AZ::Component>()
+                ->Version(1)
+                ->Field("ManifestPath", &ConstructionPlaybackSystemComponent::m_manifestPath)
+                ->Field("FramesPerSecond", &ConstructionPlaybackSystemComponent::m_framesPerSecond)
+                ->Field("PlaybackSpeed", &ConstructionPlaybackSystemComponent::m_playbackSpeed);
+
+            if (AZ::EditContext* edit = serialize->GetEditContext())
+            {
+                edit->Class<ConstructionPlaybackSystemComponent>(
+                    "ASTER Construction Playback", "Manifest-driven 4D construction timeline and frame-capture bridge")
+                    ->ClassElement(AZ::Edit::ClassElements::EditorData, "")
+                    ->Attribute(AZ::Edit::Attributes::AutoExpand, true)
+                    ->DataElement(AZ::Edit::UIHandlers::Default, &ConstructionPlaybackSystemComponent::m_manifestPath,
+                        "Scene manifest", "Path to an ASTER aster.cinematic.scene.v1 JSON manifest")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &ConstructionPlaybackSystemComponent::m_framesPerSecond,
+                        "Frames per second", "Frame rate used by deterministic frame-index scrubbing")
+                    ->DataElement(AZ::Edit::UIHandlers::Slider, &ConstructionPlaybackSystemComponent::m_playbackSpeed,
+                        "Playback speed", "Playback multiplier for interactive real-time viewing");
+            }
+        }
+    }
+
+    void ConstructionPlaybackSystemComponent::GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
+    {
+        provided.push_back(AZ_CRC_CE("ASTERConstructionPlaybackService"));
+    }
+
+    void ConstructionPlaybackSystemComponent::GetIncompatibleServices(AZ::ComponentDescriptor::DependencyArrayType& incompatible)
+    {
+        incompatible.push_back(AZ_CRC_CE("ASTERConstructionPlaybackService"));
+    }
+
+    void ConstructionPlaybackSystemComponent::GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required)
+    {
+        AZ_UNUSED(required);
+    }
+
+    void ConstructionPlaybackSystemComponent::GetDependentServices(AZ::ComponentDescriptor::DependencyArrayType& dependent)
+    {
+        AZ_UNUSED(dependent);
+    }
+
+    void ConstructionPlaybackSystemComponent::Activate()
+    {
+        PlaybackRequestBus::Handler::BusConnect();
+        AZ::TickBus::Handler::BusConnect();
+
+        if (!m_manifestPath.empty())
+        {
+            LoadManifestFromDisk(m_manifestPath);
+        }
+    }
+
+    void ConstructionPlaybackSystemComponent::Deactivate()
+    {
+        m_playing = false;
+        AZ::TickBus::Handler::BusDisconnect();
+        PlaybackRequestBus::Handler::BusDisconnect();
+        if (m_captureInFlight)
+        {
+            AZ::Render::FrameCaptureNotificationBus::Handler::BusDisconnect();
+            m_captureInFlight = false;
+        }
+    }
+
+    bool ConstructionPlaybackSystemComponent::ReadTimeRange(const rapidjson::Value& value, TimeRange& output)
+    {
+        output = {};
+        if (value.IsNull())
+        {
+            return true;
+        }
+        if (!value.IsArray() || value.Size() != 2 || !value[0].IsNumber() || !value[1].IsNumber())
+        {
+            return false;
+        }
+
+        const double start = value[0].GetDouble();
+        const double end = value[1].GetDouble();
+        if (!std::isfinite(start) || !std::isfinite(end) || start < 0.0 || end < start)
+        {
+            return false;
+        }
+
+        output.m_timed = true;
+        output.m_start = static_cast<float>(start);
+        output.m_end = static_cast<float>(end);
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::ResetManifest()
+    {
+        m_eventClips.clear();
+        m_cameraShots.clear();
+        m_actorRequests.clear();
+        m_machineRequests.clear();
+        m_sharedEquipmentRequests.clear();
+        m_durationSeconds = 0.0f;
+        m_timeSeconds = 0.0f;
+        m_framesPerSecond = AZStd::max<AZ::u32>(1, m_framesPerSecond);
+        m_renderGateReady = false;
+        m_loaded = false;
+    }
+
+    bool ConstructionPlaybackSystemComponent::LoadManifest(const AZStd::string& manifestPath)
+    {
+        m_playing = false;
+        m_manifestPath = manifestPath;
+        return LoadManifestFromDisk(manifestPath);
+    }
+
+    bool ConstructionPlaybackSystemComponent::LoadManifestFromDisk(const AZStd::string& manifestPath)
+    {
+        ResetManifest();
+
+        std::ifstream input(manifestPath.c_str(), std::ios::binary);
+        if (!input)
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Cannot open ASTER scene manifest: %s", manifestPath.c_str());
+            return false;
+        }
+
+        std::ostringstream stream;
+        stream << input.rdbuf();
+        const AZStd::string jsonText = stream.str().c_str();
+
+        rapidjson::Document document;
+        document.Parse(jsonText.c_str());
+        if (document.HasParseError() || !document.IsObject())
+        {
+            AZ_Warning("ASTER.Cinematics", false, "ASTER scene manifest is not valid JSON: %s", manifestPath.c_str());
+            return false;
+        }
+
+        const AZStd::string schema = ReadString(document, "schema");
+        if (schema != "aster.cinematic.scene.v1")
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Unsupported ASTER scene manifest schema: %s", schema.c_str());
+            return false;
+        }
+
+        if (document.HasMember("render_profile") && document["render_profile"].IsObject())
+        {
+            m_framesPerSecond = ReadUint(document["render_profile"], "frames_per_second", 24);
+        }
+        if (m_framesPerSecond == 0 || m_framesPerSecond > 120)
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Invalid manifest frame rate; expected 1-120 fps.");
+            return false;
+        }
+
+        if (document.HasMember("validation") && document["validation"].IsObject())
+        {
+            m_renderGateReady = ReadString(document["validation"], "status") == "ready_for_scene_assembly";
+        }
+
+        if (document.HasMember("construction_events") && document["construction_events"].IsArray())
+        {
+            for (const rapidjson::Value& raw : document["construction_events"].GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+
+                EventClip clip;
+                clip.m_id = ReadString(raw, "event_id");
+                clip.m_elementId = ReadString(raw, "element_id");
+                clip.m_phase = ReadString(raw, "phase");
+                clip.m_action = ReadString(raw, "action");
+                if (clip.m_id.empty() || !raw.HasMember("time_seconds") || !ReadTimeRange(raw["time_seconds"], clip.m_time))
+                {
+                    AZ_Warning("ASTER.Cinematics", false, "Invalid event record in scene manifest.");
+                    ResetManifest();
+                    return false;
+                }
+
+                if (clip.m_time.m_timed)
+                {
+                    m_durationSeconds = AZStd::max(m_durationSeconds, clip.m_time.m_end);
+                }
+
+                if (raw.HasMember("beats") && raw["beats"].IsArray())
+                {
+                    for (const rapidjson::Value& rawBeat : raw["beats"].GetArray())
+                    {
+                        if (!rawBeat.IsObject())
+                        {
+                            continue;
+                        }
+                        BeatClip beat;
+                        beat.m_id = ReadString(rawBeat, "beat_id");
+                        beat.m_animationIntent = ReadString(rawBeat, "animation_intent");
+                        beat.m_elementId = ReadString(rawBeat, "interaction_target_element_id");
+                        if (beat.m_id.empty() || !rawBeat.HasMember("time_seconds") || !ReadTimeRange(rawBeat["time_seconds"], beat.m_time))
+                        {
+                            AZ_Warning("ASTER.Cinematics", false, "Invalid beat record in event %s.", clip.m_id.c_str());
+                            ResetManifest();
+                            return false;
+                        }
+                        clip.m_beats.push_back(AZStd::move(beat));
+                    }
+                }
+                m_eventClips.push_back(AZStd::move(clip));
+            }
+        }
+
+        if (document.HasMember("camera_shots") && document["camera_shots"].IsArray())
+        {
+            for (const rapidjson::Value& raw : document["camera_shots"].GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+                CameraShot shot;
+                shot.m_id = ReadString(raw, "shot_id");
+                shot.m_eventId = ReadString(raw, "event_id");
+                shot.m_elementId = ReadString(raw, "target_element_id");
+                shot.m_type = ReadString(raw, "shot_type");
+                shot.m_lensMm = ReadFloat(raw, "lens_mm", 35.0f);
+                if (shot.m_id.empty() || !raw.HasMember("time_seconds") || !ReadTimeRange(raw["time_seconds"], shot.m_time))
+                {
+                    AZ_Warning("ASTER.Cinematics", false, "Invalid camera shot record.");
+                    ResetManifest();
+                    return false;
+                }
+                m_cameraShots.push_back(AZStd::move(shot));
+            }
+        }
+
+        if (document.HasMember("worker_actor_requests") && document["worker_actor_requests"].IsArray())
+        {
+            for (const rapidjson::Value& raw : document["worker_actor_requests"].GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+                ActorRequest actor;
+                actor.m_requestId = ReadString(raw, "request_id");
+                actor.m_eventId = ReadString(raw, "event_id");
+                actor.m_roleId = ReadString(raw, "role_id");
+                actor.m_assetUri = ReadString(raw, "asset_uri");
+                actor.m_assetStatus = ReadString(raw, "asset_status");
+                actor.m_headcount = ReadUint(raw, "headcount", 1);
+                if (!actor.m_requestId.empty() && !actor.m_eventId.empty() && actor.m_headcount > 0)
+                {
+                    m_actorRequests.push_back(AZStd::move(actor));
+                }
+            }
+        }
+
+        const auto loadMachineRequests = [](const rapidjson::Value& rawArray, AZStd::vector<MachineRequest>& output,
+                                            const char* idKey, const char* eventKey)
+        {
+            if (!rawArray.IsArray())
+            {
+                return;
+            }
+            for (const rapidjson::Value& raw : rawArray.GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+                MachineRequest item;
+                item.m_requestId = ReadString(raw, idKey);
+                item.m_eventId = ReadString(raw, eventKey);
+                item.m_machineProfileId = ReadString(raw, "machine_profile_id");
+                if (item.m_machineProfileId.empty())
+                {
+                    item.m_machineProfileId = ReadString(raw, "shared_equipment_id");
+                }
+                item.m_assetUri = ReadString(raw, "asset_uri");
+                item.m_assetStatus = ReadString(raw, "asset_status");
+                item.m_eventIds = ReadStringArray(raw, "event_ids");
+                if (!item.m_requestId.empty())
+                {
+                    output.push_back(AZStd::move(item));
+                }
+            }
+        };
+
+        if (document.HasMember("machine_asset_requests"))
+        {
+            loadMachineRequests(document["machine_asset_requests"], m_machineRequests, "request_id", "event_id");
+        }
+        if (document.HasMember("shared_equipment_asset_requests"))
+        {
+            loadMachineRequests(document["shared_equipment_asset_requests"], m_sharedEquipmentRequests,
+                                "shared_equipment_id", "event_id");
+        }
+
+        m_loaded = true;
+        m_timeSeconds = 0.0f;
+        AZ_TracePrintf("ASTER.Cinematics", "Loaded %zu event clips, %zu camera shots and %zu worker requests from %s. Render gate: %s.\n",
+            m_eventClips.size(), m_cameraShots.size(), m_actorRequests.size(), manifestPath.c_str(),
+            m_renderGateReady ? "ready" : "review required");
+        EvaluateAndBroadcast();
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::SetPlaying(bool playing)
+    {
+        m_playing = m_loaded && playing;
+        EvaluateAndBroadcast();
+    }
+
+    bool ConstructionPlaybackSystemComponent::SetTimeSeconds(float timeSeconds)
+    {
+        if (!m_loaded || !std::isfinite(timeSeconds) || timeSeconds < 0.0f)
+        {
+            return false;
+        }
+        m_timeSeconds = timeSeconds;
+        EvaluateAndBroadcast();
+        return true;
+    }
+
+    bool ConstructionPlaybackSystemComponent::SetFrameIndex(AZ::u64 frameIndex)
+    {
+        if (!m_loaded || m_framesPerSecond == 0)
+        {
+            return false;
+        }
+        m_timeSeconds = static_cast<float>(static_cast<double>(frameIndex) / static_cast<double>(m_framesPerSecond));
+        EvaluateAndBroadcast();
+        return true;
+    }
+
+    bool ConstructionPlaybackSystemComponent::SetPlaybackSpeed(float speed)
+    {
+        if (!std::isfinite(speed) || speed < 0.05f || speed > 16.0f)
+        {
+            return false;
+        }
+        m_playbackSpeed = speed;
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::OnTick(float deltaTime, [[maybe_unused]] AZ::ScriptTimePoint time)
+    {
+        if (!m_loaded || !m_playing || m_captureInFlight || !std::isfinite(deltaTime) || deltaTime <= 0.0f)
+        {
+            return;
+        }
+
+        m_timeSeconds += deltaTime * m_playbackSpeed;
+        if (m_durationSeconds > 0.0f && m_timeSeconds >= m_durationSeconds)
+        {
+            m_timeSeconds = m_durationSeconds;
+            m_playing = false;
+        }
+        EvaluateAndBroadcast();
+    }
+
+    bool ConstructionPlaybackSystemComponent::EvaluateAndBroadcast()
+    {
+        if (!m_loaded)
+        {
+            return false;
+        }
+
+        PlaybackSnapshot snapshot;
+        snapshot.m_timeSeconds = m_timeSeconds;
+        snapshot.m_framesPerSecond = m_framesPerSecond;
+        snapshot.m_frameIndex = static_cast<AZ::u64>(std::floor(static_cast<double>(m_timeSeconds) * m_framesPerSecond));
+        snapshot.m_durationSeconds = m_durationSeconds;
+        snapshot.m_renderGateReady = m_renderGateReady;
+
+        AZStd::vector<AZStd::string> activeEventIds;
+        for (const EventClip& clip : m_eventClips)
+        {
+            EventPlaybackState state;
+            state.m_eventId = clip.m_id;
+            state.m_elementId = clip.m_elementId;
+            state.m_phase = clip.m_phase;
+            state.m_action = clip.m_action;
+
+            if (!clip.m_time.m_timed)
+            {
+                state.m_status = "time_unknown";
+                snapshot.m_unresolvedEventIds.push_back(clip.m_id);
+            }
+            else if (m_timeSeconds < clip.m_time.m_start)
+            {
+                state.m_status = "upcoming";
+                state.m_progress = 0.0f;
+                snapshot.m_upcomingEventIds.push_back(clip.m_id);
+            }
+            else if (IsActiveAt(m_timeSeconds, clip.m_time.m_start, clip.m_time.m_end))
+            {
+                state.m_status = "active";
+                const float duration = clip.m_time.m_end - clip.m_time.m_start;
+                state.m_progress = duration > 0.0f
+                    ? AZ::GetClamp((m_timeSeconds - clip.m_time.m_start) / duration, 0.0f, 1.0f)
+                    : 1.0f;
+                activeEventIds.push_back(clip.m_id);
+                if (!clip.m_elementId.empty() && !Contains(snapshot.m_activeElementIds, clip.m_elementId))
+                {
+                    snapshot.m_activeElementIds.push_back(clip.m_elementId);
+                }
+
+                for (const BeatClip& beat : clip.m_beats)
+                {
+                    if (beat.m_time.m_timed && IsActiveAt(m_timeSeconds, beat.m_time.m_start, beat.m_time.m_end))
+                    {
+                        snapshot.m_activeBeats.push_back({beat.m_id, clip.m_id, beat.m_animationIntent, beat.m_elementId});
+                    }
+                }
+            }
+            else
+            {
+                state.m_status = "completed";
+                state.m_progress = 1.0f;
+                snapshot.m_completedEventIds.push_back(clip.m_id);
+            }
+            snapshot.m_events.push_back(AZStd::move(state));
+        }
+
+        for (const CameraShot& shot : m_cameraShots)
+        {
+            if (Contains(activeEventIds, shot.m_eventId) && shot.m_time.m_timed
+                && IsActiveAt(m_timeSeconds, shot.m_time.m_start, shot.m_time.m_end))
+            {
+                snapshot.m_activeCameraShots.push_back({shot.m_id, shot.m_eventId, shot.m_elementId, shot.m_type, shot.m_lensMm});
+            }
+        }
+
+        for (const ActorRequest& actor : m_actorRequests)
+        {
+            if (Contains(activeEventIds, actor.m_eventId))
+            {
+                snapshot.m_activeActors.push_back({
+                    actor.m_requestId, actor.m_eventId, actor.m_roleId,
+                    actor.m_assetUri, actor.m_assetStatus, actor.m_headcount
+                });
+            }
+        }
+
+        const auto isMachineActive = [&activeEventIds](const MachineRequest& machine)
+        {
+            if (machine.m_eventId == "SITE_SETUP")
+            {
+                return true;
+            }
+            for (const AZStd::string& eventId : machine.m_eventIds)
+            {
+                if (Contains(activeEventIds, eventId))
+                {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        for (const MachineRequest& machine : m_machineRequests)
+        {
+            if (isMachineActive(machine))
+            {
+                snapshot.m_activeMachines.push_back({
+                    machine.m_requestId, machine.m_eventId, machine.m_machineProfileId,
+                    machine.m_assetUri, machine.m_assetStatus
+                });
+            }
+        }
+        for (const MachineRequest& prop : m_sharedEquipmentRequests)
+        {
+            if (prop.m_eventIds.empty() || isMachineActive(prop))
+            {
+                snapshot.m_activeMachines.push_back({
+                    prop.m_requestId, prop.m_eventId, prop.m_machineProfileId,
+                    prop.m_assetUri, prop.m_assetStatus
+                });
+            }
+        }
+
+        PlaybackNotificationBus::Broadcast(&PlaybackNotifications::OnPlaybackStateChanged, snapshot);
+        return true;
+    }
+
+    bool ConstructionPlaybackSystemComponent::CaptureScreenshot(const AZStd::string& outputPath)
+    {
+        if (!m_loaded || m_captureInFlight || outputPath.empty())
+        {
+            return false;
+        }
+        const bool supportedSuffix =
+            outputPath.ends_with(".ppm") || outputPath.ends_with(".PPM")
+            || outputPath.ends_with(".dds") || outputPath.ends_with(".DDS");
+        if (!supportedSuffix)
+        {
+            PlaybackNotificationBus::Broadcast(
+                &PlaybackNotifications::OnFrameCaptureCompleted, false,
+                AZStd::string("Atom FrameCaptureBus supports PPM and DDS output in the supplied O3DE source."));
+            return false;
+        }
+
+        AZ::Render::FrameCaptureOutcome outcome;
+        AZ::Render::FrameCaptureRequestBus::BroadcastResult(
+            outcome,
+            &AZ::Render::FrameCaptureRequestBus::Events::CaptureScreenshot,
+            outputPath);
+
+        if (!outcome.IsSuccess())
+        {
+            PlaybackNotificationBus::Broadcast(
+                &PlaybackNotifications::OnFrameCaptureCompleted, false,
+                outcome.GetError().m_errorMessage);
+            return false;
+        }
+
+        m_captureInFlight = true;
+        AZ::Render::FrameCaptureNotificationBus::Handler::BusConnect(outcome.GetValue());
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::OnFrameCaptureFinished(
+        AZ::Render::FrameCaptureResult result, const AZStd::string& info)
+    {
+        AZ::Render::FrameCaptureNotificationBus::Handler::BusDisconnect();
+        m_captureInFlight = false;
+        const bool success = result == AZ::Render::FrameCaptureResult::Success;
+        PlaybackNotificationBus::Broadcast(&PlaybackNotifications::OnFrameCaptureCompleted, success, info);
+    }
+} // namespace ASTER::Cinematic
