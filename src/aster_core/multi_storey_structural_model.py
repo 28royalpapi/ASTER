@@ -531,6 +531,21 @@ def build_multi_storey_structural_model(
     floor_summaries = []
     for story in storeys:
         sid = story["storey_id"]
+        si = story["storey_index"]
+        floor_gk = sum(
+            column_loads[(si, ix, iy)]["Gk_kn"]
+            for ix in range(len(x_axes)) for iy in range(len(y_axes))
+        )
+        floor_qk = sum(
+            column_loads[(si, ix, iy)]["Qk_kn"]
+            for ix in range(len(x_axes)) for iy in range(len(y_axes))
+        )
+        floor_beam_self_weight = sum(
+            item["self_weight_Gk_kn"] for item in beams if item["storey_id"] == sid
+        )
+        floor_column_self_weight = sum(
+            item["self_weight_Gk_kn"] for item in columns if item["storey_id"] == sid
+        )
         floor_summaries.append({
             **story,
             "column_count": sum(1 for item in columns if item["storey_id"] == sid),
@@ -542,6 +557,10 @@ def build_multi_storey_structural_model(
             "slab_characteristic_Qk_kn": sum(
                 item["total_panel_load_kn"]["Qk"] for item in slabs if item["storey_id"] == sid
             ),
+            "beam_self_weight_Gk_kn": floor_beam_self_weight,
+            "column_self_weight_Gk_kn": floor_column_self_weight,
+            "floor_total_Gk_kn": floor_gk,
+            "floor_total_Qk_kn": floor_qk,
         })
 
     calculation_book = {
@@ -556,10 +575,26 @@ def build_multi_storey_structural_model(
             "material_and_load_source_references": sorted({
                 str(value.get("source_reference", "")).strip()
                 for value in (
-                    list(column_inputs.values()) + list(beam_inputs.values()) + list(slab_inputs.values())
+                    [item["section"] for item in columns]
+                    + [item["section"] for item in beams]
+                    + slabs
                 )
                 if value.get("source_reference")
             }),
+            "column_section_ids_by_storey": {
+                story["storey_id"]: sorted({
+                    item["section"]["section_id"]
+                    for item in columns if item["storey_id"] == story["storey_id"]
+                })
+                for story in storeys
+            },
+            "beam_section_ids_by_storey": {
+                story["storey_id"]: sorted({
+                    item["section"]["section_id"]
+                    for item in beams if item["storey_id"] == story["storey_id"]
+                })
+                for story in storeys
+            },
         },
         "method": [
             "Convert each bay width and depth from mm to m; panel area A = bx × by.",
