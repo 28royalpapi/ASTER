@@ -11,6 +11,7 @@
 #include <AzCore/Component/Component.h>
 #include <AzCore/Math/Transform.h>
 #include <AzCore/std/containers/vector.h>
+#include <atomic>
 #include <AzCore/std/smart_ptr/shared_ptr.h>
 #include <AzCore/std/smart_ptr/unique_ptr.h>
 #include <AzFramework/Spawnable/Spawnable.h>
@@ -51,6 +52,7 @@ namespace ASTER::Cinematic
             bool m_assetLoadQueued{};
             bool m_spawnStarted{};
             bool m_cancelled{};
+            std::atomic_bool m_spawnTransformApplied{false};
             bool m_spawned{};
             bool m_visible{};
         };
