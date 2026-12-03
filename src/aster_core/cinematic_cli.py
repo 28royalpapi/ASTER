@@ -15,6 +15,7 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     schedule, project_name = load_workflow_schedule(args.workflow)
+    workflow_doc = json.loads(Path(args.workflow).read_text(encoding="utf-8"))
     elements_doc = json.loads(Path(args.elements).read_text(encoding="utf-8"))
     elements = elements_doc.get("elements") if isinstance(elements_doc, dict) else None
     if not isinstance(elements, list):
@@ -24,7 +25,8 @@ def main() -> int:
         library_path=args.library, worker_assets=assets.get("worker_roles", {}),
         machine_assets=assets.get("machine_profiles", {}),
         event_machine_profiles=assets.get("event_machine_profiles", {}),
-        output_profile=assets.get("output_profile", {}))
+        output_profile=assets.get("output_profile", {}),
+        resource_plan=workflow_doc.get("resource_plan", {}))
     output = write_cinematic_manifest(manifest, args.output)
     print(json.dumps({"output": str(output), "events": len(manifest["construction_events"]),
         "shots": len(manifest["camera_shots"]), "actors": len(manifest["worker_actor_requests"]),
