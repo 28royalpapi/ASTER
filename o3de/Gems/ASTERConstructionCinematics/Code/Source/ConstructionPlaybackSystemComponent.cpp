@@ -340,7 +340,17 @@ namespace ASTER::Cinematic
                 actor.m_assetUri = ReadString(raw, "asset_uri");
                 actor.m_assetStatus = ReadString(raw, "asset_status");
                 actor.m_headcount = ReadUint(raw, "headcount", 1);
-                if (!actor.m_requestId.empty() && !actor.m_eventId.empty() && actor.m_headcount > 0)
+                actor.m_clothing = ReadString(raw, "clothing");
+                actor.m_characterBuildNotes = ReadString(raw, "character_build_notes");
+                actor.m_rigRequirements = ReadString(raw, "rig_requirements");
+                if (raw.HasMember("vest_colour") && raw["vest_colour"].IsObject())
+                {
+                    actor.m_vestColourName = ReadString(raw["vest_colour"], "name");
+                    actor.m_vestColourHex = ReadString(raw["vest_colour"], "hex");
+                }
+                actor.m_ppe = ReadStringArray(raw, "ppe");
+                if (!actor.m_requestId.empty() && !actor.m_eventId.empty()
+                    && !actor.m_roleId.empty() && actor.m_headcount > 0)
                 {
                     m_actorRequests.push_back(AZStd::move(actor));
                 }
@@ -599,13 +609,48 @@ namespace ASTER::Cinematic
 
         for (const ActorRequest& actor : m_actorRequests)
         {
-            if (Contains(activeEventIds, actor.m_eventId))
+            if (!Contains(activeEventIds, actor.m_eventId))
             {
-                snapshot.m_activeActors.push_back({
-                    actor.m_requestId, actor.m_eventId, actor.m_roleId,
-                    actor.m_assetUri, actor.m_assetStatus, actor.m_headcount
-                });
+                continue;
             }
+
+            // A worker is active only while one of the current task beats
+            // explicitly assigns that trade. Do not leave every crew member
+            // standing idle for the full parent event.
+            AZStd::vector<AZStd::string> activeAnimationIntents;
+            for (const EventClip& clip : m_eventClips)
+            {
+                if (clip.m_id != actor.m_eventId)
+                {
+                    continue;
+                }
+                for (const BeatClip& beat : clip.m_beats)
+                {
+                    if (beat.m_time.m_timed && IsActiveAt(m_timeSeconds, beat.m_time.m_start, beat.m_time.m_end)
+                        && Contains(beat.m_actorRoles, actor.m_roleId)
+                        && !beat.m_animationIntent.empty())
+                    {
+                        if (!Contains(activeAnimationIntents, beat.m_animationIntent))
+                        {
+                            activeAnimationIntents.push_back(beat.m_animationIntent);
+                        }
+                    }
+                }
+                break;
+            }
+
+            if (activeAnimationIntents.empty())
+            {
+                continue;
+            }
+
+            snapshot.m_activeActors.push_back({
+                actor.m_requestId, actor.m_eventId, actor.m_roleId,
+                actor.m_assetUri, actor.m_assetStatus, actor.m_headcount,
+                actor.m_clothing, actor.m_vestColourName, actor.m_vestColourHex,
+                actor.m_ppe, actor.m_characterBuildNotes, actor.m_rigRequirements,
+                activeAnimationIntents
+            });
         }
 
         const auto isMachineActive = [&activeEventIds](const MachineRequest& machine)
