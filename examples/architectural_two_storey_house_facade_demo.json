@@ -1,0 +1,710 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ASTER-TWO-STOREY-ARCHITECTURAL-DEMO",
+  "project_name": "Two-storey residential house — architectural BIM demonstration",
+  "units": "mm",
+  "front_reference": {
+    "primary_entrance": {
+      "storey_id": "GF",
+      "wall_id": "GF-FRONT",
+      "opening_id": "D-MAIN",
+      "review_state": "user_confirmed"
+    }
+  },
+  "building": {
+    "storey_confirmation": "multi_storey_confirmed",
+    "footprint_polygon_mm": [
+      [
+        0,
+        0
+      ],
+      [
+        10000,
+        0
+      ],
+      [
+        10000,
+        8000
+      ],
+      [
+        0,
+        8000
+      ]
+    ],
+    "storeys": [
+      {
+        "storey_id": "GF",
+        "name": "Ground floor",
+        "elevation_mm": 0,
+        "height_mm": 3000,
+        "walls": [
+          {
+            "id": "GF-FRONT",
+            "name": "Ground floor front external wall",
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "D-MAIN",
+                "kind": "door",
+                "offset_mm": 1200,
+                "width_mm": 1000,
+                "height_mm": 2100,
+                "sill_mm": 0
+              },
+              {
+                "id": "W-GF-F",
+                "kind": "window",
+                "offset_mm": 4300,
+                "width_mm": 1500,
+                "height_mm": 1200,
+                "sill_mm": 900
+              }
+            ]
+          },
+          {
+            "id": "GF-REAR",
+            "name": "Ground floor rear external wall",
+            "points_mm": [
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-GF-R",
+                "kind": "window",
+                "offset_mm": 3200,
+                "width_mm": 1500,
+                "height_mm": 1200,
+                "sill_mm": 900
+              }
+            ]
+          },
+          {
+            "id": "GF-LEFT",
+            "name": "Ground floor left external wall",
+            "points_mm": [
+              [
+                0,
+                8000
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-GF-L",
+                "kind": "window",
+                "offset_mm": 1800,
+                "width_mm": 1200,
+                "height_mm": 1100,
+                "sill_mm": 1000
+              }
+            ]
+          },
+          {
+            "id": "GF-RIGHT",
+            "name": "Ground floor right external wall",
+            "points_mm": [
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-GF-S",
+                "kind": "window",
+                "offset_mm": 5000,
+                "width_mm": 1200,
+                "height_mm": 1100,
+                "sill_mm": 1000
+              }
+            ]
+          },
+          {
+            "id": "GF-PARTITION-01",
+            "name": "Ground floor internal partition",
+            "points_mm": [
+              [
+                2500,
+                1000
+              ],
+              [
+                2500,
+                7000
+              ]
+            ],
+            "thickness_mm": 150,
+            "height_mm": 2800,
+            "exterior": false,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": []
+          }
+        ],
+        "slabs": [
+          {
+            "id": "SLAB-GF",
+            "polygon_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 0,
+            "slab_type": "floor"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "GF-LIVING",
+            "name": "Living / dining",
+            "room_use": "residential_living",
+            "polygon_mm": [
+              [
+                500,
+                500
+              ],
+              [
+                5000,
+                500
+              ],
+              [
+                5000,
+                7500
+              ],
+              [
+                500,
+                7500
+              ]
+            ],
+            "height_mm": 2800
+          }
+        ]
+      },
+      {
+        "storey_id": "FF",
+        "name": "First floor",
+        "elevation_mm": 3000,
+        "height_mm": 3000,
+        "walls": [
+          {
+            "id": "FF-FRONT",
+            "name": "First floor front external wall",
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-FF-F1",
+                "kind": "window",
+                "offset_mm": 1800,
+                "width_mm": 1500,
+                "height_mm": 1200,
+                "sill_mm": 900
+              },
+              {
+                "id": "W-FF-F2",
+                "kind": "window",
+                "offset_mm": 6000,
+                "width_mm": 1500,
+                "height_mm": 1200,
+                "sill_mm": 900
+              }
+            ]
+          },
+          {
+            "id": "FF-REAR",
+            "name": "First floor rear external wall",
+            "points_mm": [
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-FF-R",
+                "kind": "window",
+                "offset_mm": 3200,
+                "width_mm": 1500,
+                "height_mm": 1200,
+                "sill_mm": 900
+              }
+            ]
+          },
+          {
+            "id": "FF-LEFT",
+            "name": "First floor left external wall",
+            "points_mm": [
+              [
+                0,
+                8000
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-FF-L",
+                "kind": "window",
+                "offset_mm": 1800,
+                "width_mm": 1200,
+                "height_mm": 1100,
+                "sill_mm": 1000
+              }
+            ]
+          },
+          {
+            "id": "FF-RIGHT",
+            "name": "First floor right external wall",
+            "points_mm": [
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 2800,
+            "exterior": true,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W-FF-S",
+                "kind": "window",
+                "offset_mm": 5000,
+                "width_mm": 1200,
+                "height_mm": 1100,
+                "sill_mm": 1000
+              }
+            ]
+          },
+          {
+            "id": "FF-PARTITION-01",
+            "name": "First floor internal partition",
+            "points_mm": [
+              [
+                2500,
+                1000
+              ],
+              [
+                2500,
+                7000
+              ]
+            ],
+            "thickness_mm": 150,
+            "height_mm": 2800,
+            "exterior": false,
+            "material": "blockwork-specification-to-be-confirmed",
+            "load_bearing_status": "unknown",
+            "openings": []
+          }
+        ],
+        "slabs": [
+          {
+            "id": "SLAB-FF",
+            "polygon_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 0,
+            "slab_type": "floor"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "FF-LIVING",
+            "name": "Living / dining",
+            "room_use": "residential_living",
+            "polygon_mm": [
+              [
+                500,
+                500
+              ],
+              [
+                5000,
+                500
+              ],
+              [
+                5000,
+                7500
+              ],
+              [
+                500,
+                7500
+              ]
+            ],
+            "height_mm": 2800
+          }
+        ]
+      }
+    ]
+  },
+  "views": [
+    {
+      "view_id": "A-GF-PLAN",
+      "view_type": "floor_plan",
+      "title": "Ground floor plan",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "scope_evidence": [
+        {
+          "evidence_id": "GF-level-marker",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-GF-PLAN REV A"
+    },
+    {
+      "view_id": "A-FF-PLAN",
+      "view_type": "floor_plan",
+      "title": "First floor plan",
+      "storey_ids": [
+        "FF"
+      ],
+      "scope": "single_storey",
+      "scope_evidence": [
+        {
+          "evidence_id": "FF-level-marker",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-FF-PLAN REV A"
+    },
+    {
+      "view_id": "A-ELEV-FRONT",
+      "view_type": "elevation",
+      "title": "front elevation",
+      "orientation": "front",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "scope_evidence": [
+        {
+          "evidence_id": "front-GF-level",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "front-FF-level",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-ELEV-FRONT REV A",
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-FRONT:D-MAIN",
+          "width_mm": 1000,
+          "height_mm": 2100,
+          "sill_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "GF:GF-FRONT:W-GF-F",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-FRONT:W-FF-F1",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-FRONT:W-FF-F2",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "A-ELEV-REAR",
+      "view_type": "elevation",
+      "title": "rear elevation",
+      "orientation": "rear",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "scope_evidence": [
+        {
+          "evidence_id": "rear-GF-level",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "rear-FF-level",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-ELEV-REAR REV A",
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-REAR:W-GF-R",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-REAR:W-FF-R",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "A-ELEV-LEFT",
+      "view_type": "elevation",
+      "title": "left elevation",
+      "orientation": "left",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "scope_evidence": [
+        {
+          "evidence_id": "left-GF-level",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "left-FF-level",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-ELEV-LEFT REV A",
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-LEFT:W-GF-L",
+          "width_mm": 1200,
+          "height_mm": 1100,
+          "sill_mm": 1000,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-LEFT:W-FF-L",
+          "width_mm": 1200,
+          "height_mm": 1100,
+          "sill_mm": 1000,
+          "tolerance_mm": 5
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "A-ELEV-RIGHT",
+      "view_type": "elevation",
+      "title": "right elevation",
+      "orientation": "right",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "scope_evidence": [
+        {
+          "evidence_id": "right-GF-level",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "right-FF-level",
+          "kind": "level_marker"
+        }
+      ],
+      "review_state": "user_confirmed",
+      "source_reference": "A-ELEV-RIGHT REV A",
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-RIGHT:W-GF-S",
+          "width_mm": 1200,
+          "height_mm": 1100,
+          "sill_mm": 1000,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-RIGHT:W-FF-S",
+          "width_mm": 1200,
+          "height_mm": 1100,
+          "sill_mm": 1000,
+          "tolerance_mm": 5
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000,
+          "tolerance_mm": 5
+        }
+      ]
+    }
+  ],
+  "elevation_cross_check_enabled": true,
+  "source_register": [
+    {
+      "source_reference": "synthetic-demonstration-geometry",
+      "source_type": "synthetic",
+      "review_state": "illustrative_only"
+    }
+  ],
+  "import_warnings": [
+    "Synthetic demonstration geometry; not a measured or approved building drawing."
+  ]
+}
