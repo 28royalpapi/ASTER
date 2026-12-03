@@ -186,4 +186,4 @@ def test_asset_uri_without_verification_cannot_be_final_rendered():
     state=__import__("aster_core.playback",fromlist=["evaluate_playback_state"]).evaluate_playback_state(m,0.5)
     assert state["render_gate"]["render_blocked_for_final_output"] is True
     assert state["renderable_workers"]==[]
-    assert len(state["active_workers"])==2
+    assert [x["role_id"] for x in state["active_workers"]]==["foreman"]
