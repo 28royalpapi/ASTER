@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_pdf_scale_calibration_v1.schema.json",
+  "title": "ASTER PDF Drawing Scale Calibration Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "page_number",
+    "dimension_id",
+    "source_reference",
+    "verified_by_user",
+    "page_point_a_pt",
+    "page_point_b_pt",
+    "model_point_a_mm",
+    "model_point_b_mm",
+    "max_control_residual_mm",
+    "control_points"
+  ],
+  "properties": {
+    "page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dimension_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verified_by_user": {
+      "const": true
+    },
+    "page_point_a_pt": {
+      "$ref": "#/$defs/point"
+    },
+    "page_point_b_pt": {
+      "$ref": "#/$defs/point"
+    },
+    "model_point_a_mm": {
+      "$ref": "#/$defs/point"
+    },
+    "model_point_b_mm": {
+      "$ref": "#/$defs/point"
+    },
+    "max_control_residual_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "control_points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "control_id",
+        "page_point_pt",
+        "model_point_mm"
+      ],
+      "properties": {
+        "control_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_point_pt": {
+          "$ref": "#/$defs/point"
+        },
+        "model_point_mm": {
+          "$ref": "#/$defs/point"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

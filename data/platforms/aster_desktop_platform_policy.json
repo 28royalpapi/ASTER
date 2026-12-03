@@ -1,0 +1,23 @@
+{
+  "product_id": "ASTER",
+  "supported_desktop_platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "excluded_platforms": [
+    "Android",
+    "iOS",
+    "iPadOS",
+    "phones",
+    "tablets"
+  ],
+  "packaging_targets": [
+    "Windows desktop installer",
+    "Linux desktop package",
+    "macOS desktop app"
+  ],
+  "offline_first": true,
+  "mobile_app": false,
+  "validation_rule": "Any mobile target or mobile-specific runtime dependency is out of scope and must not be introduced into the ASTER desktop release matrix."
+}

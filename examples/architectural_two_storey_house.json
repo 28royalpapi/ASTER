@@ -1,0 +1,1012 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "aster-two-storey-house-demo",
+  "project_name": "ASTER Two-Storey Architectural-to-BIM Demonstrator",
+  "units": "mm",
+  "elevation_cross_check_enabled": true,
+  "building": {
+    "storey_confirmation": "multi_storey_confirmed",
+    "footprint_polygon_mm": [
+      [
+        0,
+        0
+      ],
+      [
+        10000,
+        0
+      ],
+      [
+        10000,
+        8000
+      ],
+      [
+        0,
+        8000
+      ]
+    ],
+    "storeys": [
+      {
+        "storey_id": "GF",
+        "name": "Ground Floor",
+        "elevation_mm": 0,
+        "height_mm": 3000,
+        "floor_plan_source": {
+          "file_id": "ARCH-PDF-01",
+          "sheet": "A-101",
+          "page": 1,
+          "view_id": "GF-PLAN"
+        },
+        "slabs": [
+          {
+            "id": "GF-SLAB",
+            "name": "Ground floor slab",
+            "polygon_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "base_offset_mm": 0,
+            "thickness_mm": 150,
+            "slab_type": "ground_floor"
+          }
+        ],
+        "walls": [
+          {
+            "id": "GF-W-FRONT",
+            "name": "Front external wall",
+            "facade": "front",
+            "exterior": true,
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101",
+            "openings": [
+              {
+                "id": "GF-FRONT-D1",
+                "kind": "door",
+                "name": "Main entrance door",
+                "offset_mm": 1200,
+                "width_mm": 1000,
+                "sill_mm": 0,
+                "height_mm": 2100
+              },
+              {
+                "id": "GF-FRONT-W1",
+                "kind": "window",
+                "name": "Front living-room window",
+                "offset_mm": 3500,
+                "width_mm": 1500,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "GF-W-REAR",
+            "name": "Rear external wall",
+            "facade": "rear",
+            "exterior": true,
+            "points_mm": [
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101",
+            "openings": [
+              {
+                "id": "GF-REAR-W1",
+                "kind": "window",
+                "name": "Rear bedroom window",
+                "offset_mm": 1500,
+                "width_mm": 1800,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "GF-W-LEFT",
+            "name": "Left external wall",
+            "facade": "left",
+            "exterior": true,
+            "points_mm": [
+              [
+                0,
+                8000
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101",
+            "openings": [
+              {
+                "id": "GF-LEFT-W1",
+                "kind": "window",
+                "name": "Left side window",
+                "offset_mm": 2800,
+                "width_mm": 1200,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "GF-W-RIGHT",
+            "name": "Right external wall",
+            "facade": "right",
+            "exterior": true,
+            "points_mm": [
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101",
+            "openings": [
+              {
+                "id": "GF-RIGHT-W1",
+                "kind": "window",
+                "name": "Right side window",
+                "offset_mm": 2800,
+                "width_mm": 1200,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "GF-W-PARTITION",
+            "name": "Internal room partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                5000,
+                0
+              ],
+              [
+                5000,
+                8000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-W-PARTITION-Y",
+            "name": "Internal transverse partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                0,
+                4000
+              ],
+              [
+                10000,
+                4000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "GF-SPACE-LIVING",
+            "name": "Living room",
+            "room_use": "living_room",
+            "polygon_mm": [
+              [
+                112.5,
+                112.5
+              ],
+              [
+                4925,
+                112.5
+              ],
+              [
+                4925,
+                3925
+              ],
+              [
+                112.5,
+                3925
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-KITCHEN",
+            "name": "Kitchen",
+            "room_use": "kitchen",
+            "polygon_mm": [
+              [
+                5075,
+                112.5
+              ],
+              [
+                9887.5,
+                112.5
+              ],
+              [
+                9887.5,
+                3925
+              ],
+              [
+                5075,
+                3925
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-BED1",
+            "name": "Bedroom 1",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                112.5,
+                4075
+              ],
+              [
+                4925,
+                4075
+              ],
+              [
+                4925,
+                7887.5
+              ],
+              [
+                112.5,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          },
+          {
+            "id": "GF-SPACE-BED2",
+            "name": "Bedroom 2",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                5075,
+                4075
+              ],
+              [
+                9887.5,
+                4075
+              ],
+              [
+                9887.5,
+                7887.5
+              ],
+              [
+                5075,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 150,
+            "height_mm": 2850,
+            "source_reference": "ARCH-PDF-01:p1:A-101"
+          }
+        ]
+      },
+      {
+        "storey_id": "FF",
+        "name": "First Floor",
+        "elevation_mm": 3000,
+        "height_mm": 3000,
+        "floor_plan_source": {
+          "file_id": "ARCH-PDF-01",
+          "sheet": "A-102",
+          "page": 2,
+          "view_id": "FF-PLAN"
+        },
+        "slabs": [
+          {
+            "id": "FF-SLAB",
+            "name": "First floor suspended slab",
+            "polygon_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "base_offset_mm": 0,
+            "thickness_mm": 180,
+            "slab_type": "suspended_floor"
+          }
+        ],
+        "walls": [
+          {
+            "id": "FF-W-FRONT",
+            "name": "Front external wall",
+            "facade": "front",
+            "exterior": true,
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                10000,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102",
+            "openings": [
+              {
+                "id": "FF-FRONT-W1",
+                "kind": "window",
+                "name": "Front bedroom window",
+                "offset_mm": 3500,
+                "width_mm": 1600,
+                "sill_mm": 900,
+                "height_mm": 1200
+              },
+              {
+                "id": "FF-FRONT-W2",
+                "kind": "window",
+                "name": "Front lounge window",
+                "offset_mm": 7100,
+                "width_mm": 1800,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "FF-W-REAR",
+            "name": "Rear external wall",
+            "facade": "rear",
+            "exterior": true,
+            "points_mm": [
+              [
+                10000,
+                8000
+              ],
+              [
+                0,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102",
+            "openings": [
+              {
+                "id": "FF-REAR-W1",
+                "kind": "window",
+                "name": "Rear bedroom window",
+                "offset_mm": 1500,
+                "width_mm": 1800,
+                "sill_mm": 900,
+                "height_mm": 1200
+              }
+            ]
+          },
+          {
+            "id": "FF-W-LEFT",
+            "name": "Left external wall",
+            "facade": "left",
+            "exterior": true,
+            "points_mm": [
+              [
+                0,
+                8000
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-W-RIGHT",
+            "name": "Right external wall",
+            "facade": "right",
+            "exterior": true,
+            "points_mm": [
+              [
+                10000,
+                0
+              ],
+              [
+                10000,
+                8000
+              ]
+            ],
+            "thickness_mm": 225,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-W-PARTITION",
+            "name": "Internal room partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                5000,
+                0
+              ],
+              [
+                5000,
+                8000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-W-PARTITION-Y",
+            "name": "Internal transverse partition",
+            "exterior": false,
+            "points_mm": [
+              [
+                0,
+                4000
+              ],
+              [
+                10000,
+                4000
+              ]
+            ],
+            "thickness_mm": 150,
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "material": "specified_blockwork_pending",
+            "load_bearing_status": "unknown",
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          }
+        ],
+        "spaces": [
+          {
+            "id": "FF-SPACE-LIVING",
+            "name": "Living room",
+            "room_use": "living_room",
+            "polygon_mm": [
+              [
+                112.5,
+                112.5
+              ],
+              [
+                4925,
+                112.5
+              ],
+              [
+                4925,
+                3925
+              ],
+              [
+                112.5,
+                3925
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-KITCHEN",
+            "name": "Kitchen",
+            "room_use": "kitchen",
+            "polygon_mm": [
+              [
+                5075,
+                112.5
+              ],
+              [
+                9887.5,
+                112.5
+              ],
+              [
+                9887.5,
+                3925
+              ],
+              [
+                5075,
+                3925
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-BED1",
+            "name": "Bedroom 1",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                112.5,
+                4075
+              ],
+              [
+                4925,
+                4075
+              ],
+              [
+                4925,
+                7887.5
+              ],
+              [
+                112.5,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          },
+          {
+            "id": "FF-SPACE-BED2",
+            "name": "Bedroom 2",
+            "room_use": "bedroom",
+            "polygon_mm": [
+              [
+                5075,
+                4075
+              ],
+              [
+                9887.5,
+                4075
+              ],
+              [
+                9887.5,
+                7887.5
+              ],
+              [
+                5075,
+                7887.5
+              ]
+            ],
+            "base_offset_mm": 180,
+            "height_mm": 2820,
+            "source_reference": "ARCH-PDF-01:p2:A-102"
+          }
+        ]
+      }
+    ]
+  },
+  "views": [
+    {
+      "view_id": "GF-PLAN",
+      "view_type": "floor_plan",
+      "title": "Ground Floor Plan",
+      "storey_ids": [
+        "GF"
+      ],
+      "scope": "single_storey",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p1",
+      "scope_evidence": [
+        {
+          "evidence_id": "GF-LEVEL",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "GF-DIMS",
+          "kind": "dimension"
+        }
+      ]
+    },
+    {
+      "view_id": "FF-PLAN",
+      "view_type": "floor_plan",
+      "title": "First Floor Plan",
+      "storey_ids": [
+        "FF"
+      ],
+      "scope": "single_storey",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p2",
+      "scope_evidence": [
+        {
+          "evidence_id": "FF-LEVEL",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "FF-DIMS",
+          "kind": "dimension"
+        }
+      ]
+    },
+    {
+      "view_id": "FRONT-ELEV",
+      "view_type": "elevation",
+      "title": "Front Elevation",
+      "orientation": "front",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p3",
+      "scope_evidence": [
+        {
+          "evidence_id": "FRONT-LVL-GF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "FRONT-LVL-FF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "FRONT-EXT",
+          "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-FRONT:GF-FRONT-D1",
+          "width_mm": 1000,
+          "height_mm": 2100,
+          "sill_mm": 0,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "GF:GF-W-FRONT:GF-FRONT-W1",
+          "width_mm": 1500,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-FRONT:FF-FRONT-W1",
+          "width_mm": 1600,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-FRONT:FF-FRONT-W2",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "REAR-ELEV",
+      "view_type": "elevation",
+      "title": "Rear Elevation",
+      "orientation": "rear",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p4",
+      "scope_evidence": [
+        {
+          "evidence_id": "REAR-LVL-GF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "REAR-LVL-FF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "REAR-EXT",
+          "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-REAR:GF-REAR-W1",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        },
+        {
+          "element_id": "FF:FF-W-REAR:FF-REAR-W1",
+          "width_mm": 1800,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "LEFT-ELEV",
+      "view_type": "elevation",
+      "title": "Left Elevation",
+      "orientation": "left",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p5",
+      "scope_evidence": [
+        {
+          "evidence_id": "LEFT-LVL-GF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "LEFT-LVL-FF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "LEFT-EXT",
+          "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-LEFT:GF-LEFT-W1",
+          "width_mm": 1200,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ]
+    },
+    {
+      "view_id": "RIGHT-ELEV",
+      "view_type": "elevation",
+      "title": "Right Elevation",
+      "orientation": "right",
+      "storey_ids": [
+        "GF",
+        "FF"
+      ],
+      "scope": "whole_building",
+      "review_state": "source_verified",
+      "source_reference": "ARCH-PDF-01:p6",
+      "scope_evidence": [
+        {
+          "evidence_id": "RIGHT-LVL-GF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "RIGHT-LVL-FF",
+          "kind": "level_marker"
+        },
+        {
+          "evidence_id": "RIGHT-EXT",
+          "kind": "view_extent"
+        }
+      ],
+      "level_observations": [
+        {
+          "storey_id": "GF",
+          "elevation_mm": 0
+        },
+        {
+          "storey_id": "FF",
+          "elevation_mm": 3000
+        }
+      ],
+      "opening_observations": [
+        {
+          "element_id": "GF:GF-W-RIGHT:GF-RIGHT-W1",
+          "width_mm": 1200,
+          "height_mm": 1200,
+          "sill_mm": 900,
+          "tolerance_mm": 5
+        }
+      ]
+    }
+  ],
+  "roof_panels": [
+    {
+      "id": "ROOF-LEFT",
+      "name": "Left roof slope",
+      "roof_type": "pitched_roof_covering",
+      "thickness_mm": 50,
+      "storey_id": "ROOF",
+      "source_reference": "ARCH-PDF-01:p7",
+      "vertices_mm": [
+        [
+          0,
+          0,
+          6000
+        ],
+        [
+          5000,
+          0,
+          7200
+        ],
+        [
+          5000,
+          8000,
+          7200
+        ],
+        [
+          0,
+          8000,
+          6000
+        ]
+      ]
+    },
+    {
+      "id": "ROOF-RIGHT",
+      "name": "Right roof slope",
+      "roof_type": "pitched_roof_covering",
+      "thickness_mm": 50,
+      "storey_id": "ROOF",
+      "source_reference": "ARCH-PDF-01:p7",
+      "vertices_mm": [
+        [
+          5000,
+          0,
+          7200
+        ],
+        [
+          10000,
+          0,
+          6000
+        ],
+        [
+          10000,
+          8000,
+          6000
+        ],
+        [
+          5000,
+          8000,
+          7200
+        ]
+      ]
+    }
+  ],
+  "structural_grid": {
+    "x_axes_mm": [
+      0,
+      5000,
+      10000
+    ],
+    "y_axes_mm": [
+      0,
+      4000,
+      8000
+    ],
+    "storey_ids": [
+      "GF",
+      "FF"
+    ],
+    "basis": "Illustrative architectural grid candidate for engineer review; not a designed structural grid."
+  },
+  "source_register": [
+    {
+      "file_id": "ARCH-PDF-01",
+      "filename": "two-storey-house-architectural-package.pdf",
+      "status": "synthetic_demonstrator_source_reference_only",
+      "page_count": 7,
+      "sha256": null
+    }
+  ]
+}

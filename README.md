@@ -90,6 +90,21 @@ mapped = map_dxf_layers(drawing, (
 print(len(mapped.wall_paths), mapped.unmapped_layers)
 ```
 
+## Multi-storey structural inventory (new)
+
+ASTER now has a scalable structural topology generator for reviewed regular-grid projects. The default configured ceiling is 80 storeys (configurable up to 120). It creates floor-by-floor column segments, beam spans and slab panels, supports column section changes by storey and computes a transparent preliminary Gk/Qk gravity-load ledger with a global balance check. It is not yet a coupled 3D analysis or a code-based member design engine; see [the multi-storey structural model scope](docs/ASTER_MULTISTOREY_STRUCTURAL_MODEL.md).
+
+```bash
+python -m pip install -e ".[reports]"
+aster-build-multistorey-structure \
+  --project examples/multi_storey_40_storey_structural_demo_project.json \
+  --spec examples/multi_storey_40_storey_structural_demo_spec.json \
+  --output build/tower-structure.json \
+  --pdf build/tower-preliminary-calculations.pdf
+```
+
+The 40-storey example is a synthetic software fixture. Its dimensions and loads are illustrative, not engineering recommendations. The PDF is a preliminary gravity-ledger calculation book, not a design certificate.
+
 ## 4DBIM schedule exchange
 
 ASTER can export its existing dependency-aware construction schedule to the JSON interchange format accepted by the open-source 4DBIM viewer. This is a first integration seam; it does not yet embed the 4DBIM graphical viewer or provide the final native desktop application.
@@ -161,3 +176,132 @@ Evaluate reviewer packets against an unchanged project artifact with:
 The review command returns a hold unless all required discipline packets cover the same artifact revision and satisfy the evidence and finding rules. A ready result is only readiness for human review, never construction approval.
 
 See [the agent panel and training design](docs/ENGINEERING_AGENT_PANEL_AND_TRAINING.md) for architecture, training gates and current limitations.
+
+
+## Structural engineering teaching path (new)
+
+ASTER's 154-topic structural master curriculum is now linked to an ordered teaching path with 13 courses and 160 lessons. It starts with architectural/structural drawing intelligence before design basis, actions and combinations, then proceeds through analysis, slab/beam/column design, high-rise systems, geotechnics, detailing, BIM/4D and assurance. Every master topic ID is linked to at least one lesson; the curriculum auditor checks this mapping.
+
+Run `aster-teach --audit`, `aster-teach --next` or `aster-teach --lesson CL-05-bs-formulas`. The lesson selector honours prerequisites. Code-dependent lessons remain blocked for project design until their licensed code source and national parameters are verified. Lesson content and synthetic cases are pending qualified engineer review; training has not started.
+
+## Structural engineering intelligence (active workstream)
+
+ASTER's structural engineering curriculum, drawing-evidence graph contract, local-model evaluation policy and solver candidate audit are documented in [`docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md`](docs/ASTER_STRUCTURAL_INTELLIGENCE_ARCHITECTURE.md). The machine-readable curriculum contains 148 topics across 13 domains and a **target**, not generated data, of 350,000 quality-controlled records. Audit it with `aster-audit-structural-intelligence`. ASTER targets Windows, Linux and macOS desktop only; mobile devices are excluded. 4D video/animation is parked while the structural intelligence core is developed.
+
+## Architectural drawing geometry to multi-storey BIM (structural-first workstream)
+
+ASTER now has a first executable semantic architectural BIM reconstruction core. It accepts an evidence-reviewed, millimetre-based architectural project model with explicit storeys, floor-plan geometry, wall thicknesses, hosted door/window openings, slabs, roof panels, elevations and optional structural grid axes. It creates semantic building elements and exports a binary glTF 2.0 (GLB) scene with stable element IDs and properties in node extras. Elevation observations can be checked against floor-plan-derived opening dimensions and storey levels. An unconfirmed one-floor upload remains in `storey_confirmation_required` so the application can ask whether the drawing shows the entire building or only one storey.
+
+Example:
+
+```bash
+python -m pip install -e ".[dev]"
+aster-model --input examples/architectural_two_storey_house.json --output-json build/house-model.json --output-glb build/house-model.glb
+```
+
+The two-storey example is a synthetic geometry demonstrator, not an uploaded or automatically recognised PDF. PDF/image perception and extraction of the canonical geometry from arbitrary drawings are separate implementation tasks. The generated model is an architectural BIM foundation, not a verified structural design: structural grid intersections are explicitly preliminary, and no column/beam sizing, reinforcement design, structural solver or code approval is implied. See docs/ASTER_ARCHITECTURAL_BIM_RECONSTRUCTION.md.
+
+### Direct, layer-mapped DXF intake
+
+A second entry point converts actual supported ASCII DXF floor-plan linework into the same BIM model. It supports explicit wall-centreline layers with thickness/height/facade metadata and closed room-boundary layers. Unmapped layers and unsupported entities are reported rather than guessed.
+
+```bash
+aster-dxf-model --config examples/dxf_architectural_import.json --output-json build/dxf-house.json --output-glb build/dxf-house.glb
+```
+
+This currently covers LINE/LWPOLYLINE data through ASTER's conservative offline DXF reader. It does not automatically recognise conventional door-swing blocks, arbitrary PDF drawings or every CAD entity.
+
+### Multi-page architectural PDF intake
+
+ASTER now has an offline PDF intake command that enumerates every page, extracts layout text, classifies drawing clues (floor plans, elevations, sections, roof plans, details and structural sheets), records floor/facade/sheet/revision candidates, inspects PDFium text/path/image objects and renders page previews. Pages with little extractable text or large raster image content are explicitly queued for visual review/OCR; unclassified pages are not discarded. A single detected floor plan triggers a storey-confirmation question.
+
+Install the optional PDF dependency set:
+
+```bash
+python -m pip install -e ".[pdf]"
+```
+
+Run:
+
+```bash
+aster-pdf-intake --input drawings/architectural-package.pdf --output-dir build/drawing-intake --dpi 150
+```
+
+Outputs include a page-by-page `drawing-intake-manifest.json` and one PNG preview per successfully rendered page. This is not yet automatic PDF-to-BIM geometry recognition: arbitrary wall lines, doors/windows, room boundaries and dimensions must still be interpreted and validated in a later perception/vectorization stage. See `docs/ASTER_PDF_DRAWING_INTAKE.md` and `docs/ASTER_PDF_DEPENDENCY_LICENCE_AUDIT.md`.
+
+PDF intake also writes a raw vector-geometry sidecar for pages where the selected PDFium build exposes its path-segment API. Line and cubic Bezier paths are transformed into page coordinates, with bounded curve flattening and path/segment/vertex caps. These sidecars are **not** interpreted as walls or dimensions; they remain unscaled PDF points until calibrated against a trusted dimension or drawing scale. See `data/schemas/aster_pdf_vector_sidecar_v1.schema.json`.
+
+Once a vector sidecar is available, the next stages are separate and evidence-gated:
+
+```bash
+aster-calibrate-pdf-vectors --sidecar build/drawing-intake/pages/page-0001-vectors.json --calibration project/calibration-page-1.json --output build/page-1-calibrated.json
+aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output build/page-1-wall-candidates.json
+```
+
+The calibration requires a user/source-verified known dimension plus independent control points; unvalidated or inconsistent scales are blocked. Wall-boundary pairs are only candidates for human review, not confirmed architectural walls or structural members. They preserve source path IDs, estimated thickness and candidate centrelines.
+
+### Evidence-gated PDF vector to wall candidates
+
+After PDF intake, ASTER can extract raw vector path sidecars, calibrate one page using a verified dimension and independent control points, and detect possible parallel wall boundaries. The resulting wall candidates include estimated centre lines and separations, but are not accepted walls until reviewed.
+
+```bash
+aster-calibrate-pdf-vectors --sidecar build/drawing-intake/pages/page-0001-vectors.json --calibration project/calibration-page-1.json --output build/page-1-calibrated.json
+aster-pdf-wall-candidates --calibrated build/page-1-calibrated.json --output build/page-1-wall-candidates.json
+```
+
+Calibration and wall detection schemas are in `data/schemas/aster_pdf_scale_calibration_v1.schema.json` and `data/schemas/aster_pdf_wall_candidates_v1.schema.json`. The geometry remains provisional until user/reviewer acceptance and semantic BIM reconciliation.
+
+
+### Human-reviewed wall promotion into BIM
+
+A detected vector wall boundary pair remains a candidate until a reviewer accepts it. The acceptance command requires a confirmed storey, wall ID, height, thickness, exterior/facade classification and reviewer confirmation. It creates a semantic architectural wall while keeping load-bearing status unknown.
+
+\`\`\`bash
+aster-accept-pdf-walls --project build/architectural-project.json --candidates build/page-1-wall-candidates.json --decisions project/wall-decisions.json --output build/architectural-project-reviewed.json
+\`\`\`
+
+Only accepted candidates are added; rejected and unreviewed candidates are preserved in the decision report. Door/window opening records are validated and then checked against the host wall by the BIM generator.
+
+
+
+### Room/space boundary extraction and promotion
+
+Closed, scale-calibrated vector loops can be screened for possible room outlines. ASTER calculates area/perimeter and keeps ambiguous loops as candidates until the user confirms the storey and room use. Accepted loops become semantic `IfcSpace` objects in the architectural BIM model.
+
+```bash
+aster-pdf-space-candidates --calibrated build/page-1-calibrated.json --output build/page-1-space-candidates.json
+aster-accept-pdf-spaces --project build/architectural-project.json --candidates build/page-1-space-candidates.json --decisions project/space-decisions.json --output build/architectural-project-with-spaces.json
+```
+
+This is candidate geometry, not automatic room naming, occupancy classification or code-load selection.
+
+
+## Deterministic 2D frame analysis (initial structural solver)
+
+ASTER now includes an initial linear-elastic 2D plane-frame stiffness solver. It takes explicit nodes, support restraints, E/A/I member properties, nodal actions, local uniform member loads, load cases and user-supplied linear combinations. It outputs node displacements, support reactions, member local end axial/shear/moment actions, equilibrium residuals and member calculation traces.
+
+```bash
+python -m pip install -e ".[dev]"
+aster-analyse-frame2d --input examples/frame2d_cantilever.json --output build/frame2d-results.json
+```
+
+The solver has closed-form regression fixtures for a cantilever, simply supported beam and axial bar. Its current boundary is linear-elastic, small-displacement Euler-Bernoulli 2D frame analysis. It does **not** implement Eurocode/BS design resistance checks, column/beam/slab reinforcement design, P-Delta, buckling, foundations or 3D frames. It is a numerical analysis foundation, not a construction-approval tool. Input schema: `data/schemas/aster_frame2d_model_v1.schema.json`. Details: `docs/ASTER_FRAME2D_ANALYSIS.md`.
+
+## Deterministic structural analysis
+
+ASTER includes an initial linear-elastic 2D plane-frame direct-stiffness solver. It assembles a unit-explicit model from nodes, restraints, member E/A/I properties, nodal actions and member-local constant distributed loads; solves displacements; recovers support reactions/member end forces; checks global equilibrium; and records the actual E/A/I/L stiffness substitutions.
+
+Build a 2D analysis elevation from a confirmed architectural grid using explicit section properties and explicit loads:
+
+```bash
+aster-build-frame2d --project examples/frame2d_builder_architectural_project.json --scheme examples/frame2d_builder_scheme.json --output build/frame2d-from-grid.json
+aster-analyse-frame2d --input build/frame2d-from-grid.json --output build/frame2d-from-grid-results.json
+aster-report-frame2d --input build/frame2d-from-grid-results.json --output build/frame2d-calculation-book.md
+```
+
+The solver's current scope is small-displacement, linear-elastic Euler-Bernoulli 2D frame analysis. It does not perform BS/Eurocode member resistance checks, reinforcement design, P-Delta/buckling analysis, foundation design or full 3D building analysis. A successful solve is analysis-only, not construction approval. See `docs/ASTER_FRAME2D_ANALYSIS.md`.
+
+
+### Architectural facade orientation
+
+ASTER can resolve front/rear/left/right exterior wall orientation from a reviewed primary entrance and footprint, or a user-confirmed front vector. It applies the orientation across storeys and fails closed on missing entrance evidence, irregular-footprint ambiguity and conflicting facade labels. Run `aster-resolve-facades --project project.json --output facade-report.json`. This prepares reviewed geometry for the existing BIM builder and four-facade elevation generator; it does not claim raw-PDF door recognition.

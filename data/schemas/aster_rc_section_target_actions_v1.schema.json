@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_rc_section_target_actions_v1.schema.json",
+  "title": "ASTER RC Section Axial and Biaxial Moment Demand",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "N_n"
+  ],
+  "properties": {
+    "N_n": {
+      "type": "number",
+      "description": "Axial action in N; compression positive."
+    },
+    "Mx_n_mm": {
+      "type": "number",
+      "default": 0
+    },
+    "My_n_mm": {
+      "type": "number",
+      "default": 0
+    },
+    "source_reference": {
+      "type": "string"
+    },
+    "engineering_use": {
+      "type": "string"
+    }
+  }
+}

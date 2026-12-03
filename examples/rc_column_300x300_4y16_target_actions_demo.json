@@ -1,0 +1,7 @@
+{
+  "N_n": 1093019.4528,
+  "Mx_n_mm": 0,
+  "My_n_mm": 0,
+  "source_reference": "Forward response of examples/rc_column_300x300_4y16_section_demo.json uniform strain case",
+  "engineering_use": "illustrative inverse-solver test only"
+}

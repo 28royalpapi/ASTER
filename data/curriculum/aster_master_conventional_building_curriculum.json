@@ -6,7 +6,7 @@
   "status": "curriculum_specification_under_audit",
   "purpose": "Specify what ASTER must learn to read multi-page drawings, establish code-specific design bases, design or assess conventional superstructures, generate structural BIM and drawings, calculate unpriced quantities, plan construction and validate operation-level 4D.",
   "scope": {
-    "primary": "Conventional building construction, phase-one emphasis on superstructure from ground floor through upper floors and roof.",
+    "primary": "Structural engineering design and assessment of conventional buildings, including complete architectural/structural drawing understanding, structural analysis, geotechnical investigation, foundation option assessment, detailed design and structural drawing generation.",
     "included": [
       "Multi-page architectural and structural drawing intake",
       "Structural design code and jurisdiction selection",
@@ -16,11 +16,16 @@
       "Concrete materials and blockwork quantities",
       "Unpriced BOQ",
       "Workforce, productivity and working-day schedules",
-      "Operation-level conventional 4D"
+      "Operation-level conventional 4D",
+      "Geotechnical investigation, soil profile interpretation and foundation option comparison",
+      "Existing structural drawing assessment and evidence-based durability/service-life assessment",
+      "Reproducible member-by-member manual calculation books",
+      "Engineering solver validation and independent calculation oracles"
     ],
     "deferred": [
-      "Detailed geotechnical and substructure design curriculum is a later phase; retain ground-condition inputs as design-basis dependencies.",
-      "3D concrete printing and additive/hybrid construction are deferred research tracks, not phase-one training priorities."
+      "Geotechnical investigation and foundation design are core design dependencies and must be developed with the structural engineering workflow; do not defer them.",
+      "3D concrete printing and additive/hybrid construction are deferred research tracks, not phase-one training priorities.",
+      "Operational 4D construction animation and video rendering are temporarily parked while the structural intelligence core is developed; preserve the long-term product requirements without making 4D a dependency of this workstream."
     ],
     "desktop_platforms": [
       "Windows",
@@ -9820,5 +9825,6 @@
     "scope": "Clause-grounded design topic specifications for phase-one conventional superstructure, plus EC7 ground-information dependency.",
     "training_ready": false,
     "requirement": "Each topic needs edition-specific licensed clauses, applicability inputs, deterministic solver, independent oracle, negative cases and qualified review."
-  }
+  },
+  "implementation_priority": "Structural drawing intelligence, structural analysis/design, geotechnical/foundation engineering, transparent calculations, structural detailing/drawing generation and lifespan evidence. 4D implementation is parked for this workstream."
 }

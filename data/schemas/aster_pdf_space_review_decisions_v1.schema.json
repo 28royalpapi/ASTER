@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_pdf_space_review_decisions_v1.schema.json",
+  "title": "ASTER PDF Room/Space Review Decisions",
+  "type": "object",
+  "required": [
+    "decisions"
+  ],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "decision"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "reject"
+          ]
+        },
+        "confirmed_by_user": {
+          "type": "boolean"
+        },
+        "storey_id": {
+          "type": "string"
+        },
+        "space_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "room_use": {
+          "type": "string"
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "base_offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

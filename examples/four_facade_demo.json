@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "ASTER-FOUR-FACADE-DEMO",
+  "project_name": "Single-storey four-facade demonstration",
+  "units": "mm",
+  "building": {
+    "storey_confirmation": "single_storey_confirmed",
+    "storeys": [
+      {
+        "storey_id": "GF",
+        "name": "Ground floor",
+        "elevation_mm": 0,
+        "height_mm": 3000,
+        "walls": [
+          {
+            "id": "GF-FRONT",
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                4000,
+                0
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 3000,
+            "base_offset_mm": 0,
+            "exterior": true,
+            "facade": "front",
+            "material": "blockwork-demo",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "D1",
+                "kind": "door",
+                "offset_mm": 1000,
+                "width_mm": 900,
+                "height_mm": 2100,
+                "sill_mm": 0
+              },
+              {
+                "id": "W1",
+                "kind": "window",
+                "offset_mm": 2500,
+                "width_mm": 1200,
+                "height_mm": 1200,
+                "sill_mm": 900
+              }
+            ]
+          },
+          {
+            "id": "GF-REAR",
+            "points_mm": [
+              [
+                0,
+                5000
+              ],
+              [
+                4000,
+                5000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 3000,
+            "base_offset_mm": 0,
+            "exterior": true,
+            "facade": "rear",
+            "material": "blockwork-demo",
+            "load_bearing_status": "unknown",
+            "openings": []
+          },
+          {
+            "id": "GF-LEFT",
+            "points_mm": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                5000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 3000,
+            "base_offset_mm": 0,
+            "exterior": true,
+            "facade": "left",
+            "material": "blockwork-demo",
+            "load_bearing_status": "unknown",
+            "openings": [
+              {
+                "id": "W2",
+                "kind": "window",
+                "offset_mm": 1500,
+                "width_mm": 1000,
+                "height_mm": 1000,
+                "sill_mm": 1000
+              }
+            ]
+          },
+          {
+            "id": "GF-RIGHT",
+            "points_mm": [
+              [
+                4000,
+                0
+              ],
+              [
+                4000,
+                5000
+              ]
+            ],
+            "thickness_mm": 225,
+            "height_mm": 3000,
+            "base_offset_mm": 0,
+            "exterior": true,
+            "facade": "right",
+            "material": "blockwork-demo",
+            "load_bearing_status": "unknown",
+            "openings": []
+          }
+        ]
+      }
+    ]
+  },
+  "structural_grid": {
+    "x_axes_mm": [
+      0,
+      4000
+    ],
+    "y_axes_mm": [
+      0,
+      5000
+    ]
+  }
+}

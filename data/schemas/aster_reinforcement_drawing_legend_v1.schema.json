@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_reinforcement_drawing_legend_v1.schema.json",
+  "title": "ASTER Project Reinforcement Drawing Legend",
+  "type": "object",
+  "required": [
+    "longitudinal_bars",
+    "transverse_links"
+  ],
+  "properties": {
+    "longitudinal_bars": {
+      "$ref": "#/$defs/notation"
+    },
+    "transverse_links": {
+      "$ref": "#/$defs/notation"
+    }
+  },
+  "$defs": {
+    "material": {
+      "type": "object",
+      "required": [
+        "material_id",
+        "material_grade",
+        "product_standard",
+        "legend_reference"
+      ],
+      "properties": {
+        "material_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_grade": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legend_reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "notation": {
+      "type": "object",
+      "required": [
+        "pattern",
+        "bar_types"
+      ],
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bar_types": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/material"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

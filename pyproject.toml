@@ -13,17 +13,42 @@ authors = [{ name = "ASTER contributors" }]
 dependencies = []
 
 [project.scripts]
+aster-generate-facades = "aster_core.architectural_elevations_cli:main"
+aster-analyse-building-frames = "aster_core.building_frame_set_cli:main"
+aster-parse-rebar-callouts = "aster_core.rebar_callouts_cli:main"
+aster-audit-rc-section-mesh = "aster_core.rc_section_convergence_cli:main"
+aster-report-rc-section-equilibrium = "aster_core.rc_section_equilibrium_report_cli:main"
+aster-solve-rc-section-equilibrium = "aster_core.rc_section_equilibrium_cli:main"
+aster-report-rc-section = "aster_core.rc_section_report_cli:main"
+aster-analyse-rc-section = "aster_core.rc_section_cli:main"
 aster-plan = "aster_core.cli:main"
 aster-mesh-plan = "aster_core.mesh_cli:main"
 aster-build = "aster_core.building_cli:main"
+aster-model = "aster_core.architectural_bim_cli:main"
+aster-dxf-model = "aster_core.architectural_dxf_cli:main"
+aster-pdf-intake = "aster_core.pdf_drawing_intake_cli:main"
+aster-calibrate-pdf-vectors = "aster_core.drawing_scale_calibration_cli:main"
+aster-pdf-wall-candidates = "aster_core.pdf_wall_candidates_cli:main"
+aster-pdf-space-candidates = "aster_core.pdf_space_candidates_cli:main"
+aster-accept-pdf-walls = "aster_core.pdf_wall_candidate_acceptance_cli:main"
+aster-accept-pdf-spaces = "aster_core.pdf_space_candidate_acceptance_cli:main"
+aster-analyse-frame2d = "aster_core.frame2d_cli:main"
+aster-build-frame2d = "aster_core.frame2d_builder_cli:main"
 aster-export-4dbim = "aster_core.fourdbim_cli:main"
 aster-export-boq = "aster_core.boq_cli:main"
 aster-audit-curriculum = "aster_core.curriculum_cli:main"
 aster-audit-examples = "aster_core.training_examples_cli:main"
+aster-audit-structural-intelligence = "aster_core.structural_intelligence_cli:main"
+aster-resolve-facades = "aster_core.architectural_facade_orientation_cli:main"
+aster-report-frame2d = "aster_core.frame2d_report_cli:main"
 aster-review-package = "aster_core.agent_review_cli:main"
+aster-build-multistorey-structure = "aster_core.multi_storey_structural_model_cli:main"
+aster-teach = "aster_core.teaching_curriculum_cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
+reports = ["reportlab>=4.0"]
+dev = ["pytest>=8.0", "pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0", "reportlab>=4.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

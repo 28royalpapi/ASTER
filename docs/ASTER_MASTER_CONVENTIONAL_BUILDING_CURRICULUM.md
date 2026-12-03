@@ -15,9 +15,9 @@ The model may explain, plan, select tools and request information. Safety-critic
 
 ## Phase-one scope
 
-Phase one concentrates on conventional building construction, especially the superstructure from ground floor through upper floors and roof. It includes drawing-package reading, design-basis capture, structural analysis/design within implemented scope, structural BIM, reinforcement detail, blockwork, concrete specification, roof structure/drainage, unpriced BOQ, workforce planning, calendars/Gantt and operation-level 4D.
+Phase one concentrates on conventional building construction, especially the superstructure from ground floor through upper floors and roof. It includes drawing-package reading, design-basis capture, structural analysis/design within implemented scope, structural BIM, reinforcement detail, blockwork, concrete specification, roof structure/drainage, unpriced BOQ, workforce planning, calendars/Gantt and operation-level 4D (long-term product scope; implementation currently parked).
 
-Detailed substructure/geotechnical design is a later curriculum phase. The current workflow must still recognise that ground investigation and foundation information can be mandatory dependencies for a complete building design. 3D concrete printing and additive/hybrid construction are explicitly deferred research tracks, not active phase-one training priorities.
+Geotechnical investigation and foundation engineering are core dependencies of the structural design workflow, not a later optional phase. ASTER must build an evidence-based ground model and compare feasible foundation solutions before a complete building design can be defended. 3D concrete printing and additive/hybrid construction are explicitly deferred research tracks, not active phase-one training priorities.
 
 ## Learning-school structure
 

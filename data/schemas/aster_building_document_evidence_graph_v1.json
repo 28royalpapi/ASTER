@@ -1,0 +1,89 @@
+{
+  "schema_id": "aster-building-document-evidence-graph-v1",
+  "status": "implementation_contract_not_yet_implemented",
+  "entities": [
+    "Project",
+    "SourceFile",
+    "DrawingSheet",
+    "Page",
+    "View",
+    "Revision",
+    "Storey",
+    "LevelDatum",
+    "GridAxis",
+    "Room",
+    "Wall",
+    "Opening",
+    "Stair",
+    "RoofZone",
+    "Dimension",
+    "Annotation",
+    "ElementCandidate",
+    "EvidenceRegion",
+    "Conflict",
+    "UserDecision"
+  ],
+  "relationships": [
+    "file_contains_sheet",
+    "sheet_contains_page",
+    "page_contains_view",
+    "view_depicts_storey",
+    "view_references_grid",
+    "view_references_level",
+    "view_corresponds_to_view",
+    "view_cites_detail",
+    "dimension_constrains_geometry",
+    "annotation_describes_candidate",
+    "candidate_supported_by_evidence",
+    "revision_supersedes_revision",
+    "conflict_affects_entity",
+    "user_decision_resolves_conflict"
+  ],
+  "evidence_record_required": [
+    "source_file_sha256",
+    "file_id",
+    "page_number",
+    "page_coordinate_system",
+    "region_geometry",
+    "raw_text_or_symbol",
+    "normalized_value",
+    "unit",
+    "extraction_method",
+    "confidence",
+    "review_status"
+  ],
+  "view_scope_required": [
+    "view_type",
+    "orientation_or_cut_direction",
+    "horizontal_extent",
+    "vertical_extent",
+    "associated_storey_ids",
+    "level_datums",
+    "source_sheet_revision",
+    "scope_confidence",
+    "scope_evidence"
+  ],
+  "cross_view_rules": [
+    "A plan, elevation or section may correspond to multiple storeys; represent the full supported extent.",
+    "A front/rear/side label defines orientation, not an automatic floor assignment.",
+    "Associate a view with a specific floor only when explicit level labels, extents, section references or verified user decisions support that mapping.",
+    "Cross-check dimensions across plans, elevations, sections and schedules; do not average conflicting values.",
+    "Keep architectural and structural element candidates in distinct evidence classes.",
+    "Preserve every superseded value and mark downstream calculations stale when a source revision changes."
+  ],
+  "mandatory_states": [
+    "extracted_unverified",
+    "ambiguous",
+    "user_confirmed",
+    "source_verified",
+    "superseded",
+    "rejected"
+  ],
+  "fail_closed_conditions": [
+    "unreadable relevant sheet",
+    "unresolved critical dimension conflict",
+    "unknown floor datum",
+    "unresolved facade orientation",
+    "missing design basis for code-dependent structural calculation"
+  ]
+}

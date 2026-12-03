@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_pdf_vector_sidecar_v1.json",
+  "title": "ASTER PDF Vector Geometry Sidecar",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "page_number",
+    "status",
+    "coordinate_space",
+    "paths",
+    "path_object_count",
+    "subpath_count",
+    "segment_count",
+    "vertex_count",
+    "scale_status",
+    "warnings",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "extracted",
+        "no_vector_paths",
+        "no_extractable_paths",
+        "unsupported_pdfium_api",
+        "partial_path_object_limit",
+        "partial_segment_limit",
+        "partial_vertex_limit"
+      ]
+    },
+    "coordinate_space": {
+      "const": "pdf_page_points_origin_bottom_left"
+    },
+    "bezier_subdivisions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "path_object_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subpath_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segment_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vertex_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scale_status": {
+      "type": "string"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "object",
+      "required": [
+        "subpath_id",
+        "closed",
+        "points_page_pt",
+        "point_count",
+        "coordinate_space",
+        "source_page_number",
+        "source_object_index",
+        "source_object_type",
+        "source_bounds_page_pt",
+        "source_transform"
+      ],
+      "properties": {
+        "subpath_id": {
+          "type": "string"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "points_page_pt": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2
+        },
+        "point_count": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "coordinate_space": {
+          "const": "pdf_page_points_origin_bottom_left"
+        },
+        "source_page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_object_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_object_type": {
+          "const": "path"
+        },
+        "source_bounds_page_pt": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "source_transform": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      }
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

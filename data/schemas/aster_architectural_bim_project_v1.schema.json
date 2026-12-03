@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_architectural_bim_project_v1.json",
+  "title": "ASTER Architectural BIM Project Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "units",
+    "building",
+    "views"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "const": "mm"
+    },
+    "elevation_cross_check_enabled": {
+      "type": "boolean"
+    },
+    "building": {
+      "type": "object",
+      "required": [
+        "storeys"
+      ],
+      "properties": {
+        "storey_confirmation": {
+          "enum": [
+            "single_storey_confirmed",
+            "multi_storey_confirmed",
+            "unknown"
+          ]
+        },
+        "footprint_polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          },
+          "minItems": 3
+        },
+        "storeys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/storey"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "roof_panels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roofPanel"
+      }
+    },
+    "structural_grid": {
+      "type": "object",
+      "required": [
+        "x_axes_mm",
+        "y_axes_mm"
+      ],
+      "properties": {
+        "x_axes_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2
+        },
+        "y_axes_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2
+        },
+        "storey_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "basis": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "source_register": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "point2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "offset_mm",
+        "width_mm",
+        "height_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "door",
+            "window"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sill_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "wall": {
+      "type": "object",
+      "required": [
+        "id",
+        "points_mm",
+        "thickness_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "points_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          },
+          "minItems": 2
+        },
+        "thickness_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "base_offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "exterior": {
+          "type": "boolean"
+        },
+        "facade": {
+          "enum": [
+            "front",
+            "rear",
+            "left",
+            "right"
+          ]
+        },
+        "material": {
+          "type": "string"
+        },
+        "load_bearing_status": {
+          "enum": [
+            "unknown",
+            "not_load_bearing",
+            "proposed",
+            "verified"
+          ]
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "slab": {
+      "type": "object",
+      "required": [
+        "id",
+        "polygon_mm",
+        "thickness_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          },
+          "minItems": 3
+        },
+        "base_offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thickness_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "slab_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "storey": {
+      "type": "object",
+      "required": [
+        "storey_id",
+        "elevation_mm",
+        "height_mm"
+      ],
+      "properties": {
+        "storey_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "elevation_mm": {
+          "type": "number"
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "repeated_from_storey_id": {
+          "type": "string"
+        },
+        "floor_plan_source": {
+          "type": "object"
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wall"
+          }
+        },
+        "slabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slab"
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "beams": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "spaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/space"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "view_id",
+        "view_type",
+        "storey_ids",
+        "scope"
+      ],
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view_type": {
+          "enum": [
+            "floor_plan",
+            "elevation",
+            "section",
+            "roof_plan",
+            "detail"
+          ]
+        },
+        "orientation": {
+          "enum": [
+            "front",
+            "rear",
+            "left",
+            "right"
+          ]
+        },
+        "storey_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "enum": [
+            "single_storey",
+            "multi_storey",
+            "whole_building",
+            "partial",
+            "unknown"
+          ]
+        },
+        "review_state": {
+          "enum": [
+            "extracted_unverified",
+            "ambiguous",
+            "user_confirmed",
+            "source_verified",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "scope_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "level_observations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "opening_observations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "source_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "roofPanel": {
+      "type": "object",
+      "required": [
+        "id",
+        "vertices_mm",
+        "thickness_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vertices_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "thickness_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "roof_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "space": {
+      "type": "object",
+      "required": [
+        "id",
+        "polygon_mm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "room_use": {
+          "type": "string"
+        },
+        "polygon_mm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          },
+          "minItems": 3
+        },
+        "base_offset_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source_reference": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

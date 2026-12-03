@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_pdf_drawing_intake_manifest_v1.json",
+  "title": "ASTER PDF Drawing Intake Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_file",
+    "source_sha256",
+    "page_count",
+    "pages",
+    "storey_intake_status",
+    "storey_candidates",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "render_dpi": {
+      "type": "integer",
+      "minimum": 36,
+      "maximum": 600
+    },
+    "max_page_pixels": {
+      "type": "integer",
+      "minimum": 100000
+    },
+    "max_page_content_bytes": {
+      "type": "integer",
+      "minimum": 1000000
+    },
+    "storey_intake_status": {
+      "enum": [
+        "no_floor_plan_label_found",
+        "storey_confirmation_required",
+        "multi_storey_candidates_found",
+        "floor_plan_set_requires_review"
+      ]
+    },
+    "storey_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "duplicate_sheet_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duplicate_page_texts": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interpretation_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_vector_path_objects": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_vector_segments_per_page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_vector_vertices_per_page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bezier_subdivisions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    }
+  },
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": [
+        "page_number",
+        "page_id",
+        "page_orientation",
+        "extracted_text_characters",
+        "extracted_text_sha256",
+        "page_type",
+        "view_candidates",
+        "floor_candidates",
+        "facade_candidates",
+        "classification_confidence",
+        "extraction_status",
+        "render_status",
+        "review_flags",
+        "vector_geometry_file",
+        "vector_extraction_status",
+        "vector_path_object_count",
+        "vector_subpath_count",
+        "vector_segment_count",
+        "vector_vertex_count"
+      ],
+      "properties": {
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_id": {
+          "type": "string"
+        },
+        "width_points": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "height_points": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rotation_degrees": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            "square",
+            "unknown"
+          ]
+        },
+        "extracted_text_characters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content_stream_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pdfium_text_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pdfium_path_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pdfium_image_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pdfium_other_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dominant_page_content": {
+          "type": "string"
+        },
+        "extracted_text_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "extracted_text_preview": {
+          "type": "string"
+        },
+        "page_type": {
+          "enum": [
+            "floor_plan",
+            "roof_plan",
+            "elevation",
+            "section",
+            "structural_drawing",
+            "schedule",
+            "detail",
+            "unknown"
+          ]
+        },
+        "view_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "floor_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facade_candidates": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "front",
+              "rear",
+              "left",
+              "right"
+            ]
+          }
+        },
+        "sheet_number_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "classification_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "classification_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preview_image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_status": {
+          "type": "string"
+        },
+        "render_status": {
+          "type": "string"
+        },
+        "review_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vector_geometry_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vector_extraction_status": {
+          "type": "string"
+        },
+        "vector_path_object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vector_subpath_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vector_segment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vector_vertex_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

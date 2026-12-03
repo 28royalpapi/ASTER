@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_four_facade_elevations_v1.schema.json",
+  "title": "ASTER Four Facade Elevation Output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "status",
+    "storey_levels",
+    "facades",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "const": "four_facade_generation_complete"
+    },
+    "storey_levels": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "facades": {
+      "type": "object",
+      "required": [
+        "front",
+        "rear",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "front": {
+          "$ref": "#/$defs/facade"
+        },
+        "rear": {
+          "$ref": "#/$defs/facade"
+        },
+        "left": {
+          "$ref": "#/$defs/facade"
+        },
+        "right": {
+          "$ref": "#/$defs/facade"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "facade": {
+      "type": "object",
+      "required": [
+        "facade",
+        "status",
+        "wall_count",
+        "opening_count",
+        "walls",
+        "skipped_wall_candidates",
+        "svg"
+      ],
+      "properties": {
+        "facade": {
+          "enum": [
+            "front",
+            "rear",
+            "left",
+            "right"
+          ]
+        },
+        "status": {
+          "enum": [
+            "elevation_generated",
+            "facade_unavailable_no_confirmed_aligned_walls"
+          ]
+        },
+        "wall_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "opening_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "skipped_wall_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "svg": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

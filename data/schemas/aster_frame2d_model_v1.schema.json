@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_frame2d_model_v1.schema.json",
+  "title": "ASTER Frame2D Analysis Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_id",
+    "project_id",
+    "units",
+    "load_cases",
+    "nodes",
+    "members"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "const": {
+        "length": "mm",
+        "force": "N",
+        "moment": "N*mm",
+        "stress": "N/mm2",
+        "area": "mm2",
+        "inertia": "mm4",
+        "distributed_load": "N/mm"
+      }
+    },
+    "load_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/loadCase"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/member"
+      }
+    },
+    "load_combinations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/combination"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "loadCase": {
+      "type": "object",
+      "required": [
+        "load_case_id"
+      ],
+      "properties": {
+        "load_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodeLoad": {
+      "type": "object",
+      "properties": {
+        "fx_n": {
+          "type": "number"
+        },
+        "fy_n": {
+          "type": "number"
+        },
+        "mz_n_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "node_id",
+        "x_mm",
+        "y_mm",
+        "restraints"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x_mm": {
+          "type": "number"
+        },
+        "y_mm": {
+          "type": "number"
+        },
+        "restraints": {
+          "type": "object",
+          "required": [
+            "ux",
+            "uy",
+            "rz"
+          ],
+          "properties": {
+            "ux": {
+              "type": "boolean"
+            },
+            "uy": {
+              "type": "boolean"
+            },
+            "rz": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "loads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/nodeLoad"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "memberLoad": {
+      "type": "object",
+      "required": [
+        "load_case_id"
+      ],
+      "properties": {
+        "load_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qx_n_per_mm": {
+          "type": "number"
+        },
+        "qy_n_per_mm": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "required": [
+        "member_id",
+        "start_node",
+        "end_node",
+        "elastic_modulus_n_per_mm2",
+        "area_mm2",
+        "inertia_mm4"
+      ],
+      "properties": {
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_node": {
+          "type": "string",
+          "minLength": 1
+        },
+        "end_node": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elastic_modulus_n_per_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "area_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "inertia_mm4": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "loads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memberLoad"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "combination": {
+      "type": "object",
+      "required": [
+        "combination_id",
+        "factors"
+      ],
+      "properties": {
+        "combination_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "factors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "combination_basis": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

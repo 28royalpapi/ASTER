@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "units": "mm",
+  "project_id": "aster-synthetic-40-storey-structural-demo",
+  "building": {
+    "storey_confirmation": "multi_storey_confirmed",
+    "storeys": [
+      {
+        "storey_id": "L01",
+        "elevation_mm": 0,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L02",
+        "elevation_mm": 3200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L03",
+        "elevation_mm": 6400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L04",
+        "elevation_mm": 9600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L05",
+        "elevation_mm": 12800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L06",
+        "elevation_mm": 16000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L07",
+        "elevation_mm": 19200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L08",
+        "elevation_mm": 22400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L09",
+        "elevation_mm": 25600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L10",
+        "elevation_mm": 28800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L11",
+        "elevation_mm": 32000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L12",
+        "elevation_mm": 35200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L13",
+        "elevation_mm": 38400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L14",
+        "elevation_mm": 41600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L15",
+        "elevation_mm": 44800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L16",
+        "elevation_mm": 48000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L17",
+        "elevation_mm": 51200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L18",
+        "elevation_mm": 54400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L19",
+        "elevation_mm": 57600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L20",
+        "elevation_mm": 60800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L21",
+        "elevation_mm": 64000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L22",
+        "elevation_mm": 67200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L23",
+        "elevation_mm": 70400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L24",
+        "elevation_mm": 73600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L25",
+        "elevation_mm": 76800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L26",
+        "elevation_mm": 80000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L27",
+        "elevation_mm": 83200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L28",
+        "elevation_mm": 86400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L29",
+        "elevation_mm": 89600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L30",
+        "elevation_mm": 92800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L31",
+        "elevation_mm": 96000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L32",
+        "elevation_mm": 99200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L33",
+        "elevation_mm": 102400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L34",
+        "elevation_mm": 105600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L35",
+        "elevation_mm": 108800,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L36",
+        "elevation_mm": 112000,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L37",
+        "elevation_mm": 115200,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L38",
+        "elevation_mm": 118400,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L39",
+        "elevation_mm": 121600,
+        "height_mm": 3200
+      },
+      {
+        "storey_id": "L40",
+        "elevation_mm": 124800,
+        "height_mm": 3200
+      }
+    ]
+  },
+  "structural_grid": {
+    "x_axes_mm": [
+      0,
+      8000,
+      16000
+    ],
+    "y_axes_mm": [
+      0,
+      8000,
+      16000
+    ]
+  }
+}
