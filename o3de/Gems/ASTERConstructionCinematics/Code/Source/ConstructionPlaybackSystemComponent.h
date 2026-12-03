@@ -8,6 +8,7 @@
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/Memory/SystemAllocator.h>
+#include <AzCore/std/containers/vector.h>
 #include <AzCore/JSON/document.h>
 
 #include <Atom/Feature/Utils/FrameCaptureBus.h>
@@ -71,6 +72,7 @@ namespace ASTER::Cinematic
         AZStd::string m_assetUri;
         AZStd::string m_assetStatus;
         AZ::u32 m_quantity{1};
+        AZStd::vector<AZStd::string> m_eventIds;
     };
 
     struct PlaybackSnapshot
