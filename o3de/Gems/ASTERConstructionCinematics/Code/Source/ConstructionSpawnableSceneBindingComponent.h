@@ -50,6 +50,7 @@ namespace ASTER::Cinematic
             AZStd::vector<AZ::EntityId> m_entityIds;
             bool m_assetLoadQueued{};
             bool m_spawnStarted{};
+            bool m_cancelled{};
             bool m_spawned{};
             bool m_visible{};
         };
