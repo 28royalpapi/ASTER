@@ -181,7 +181,7 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
                 errors.append(f"Lesson {lid} requires {field}")
         if lesson.get("status") != "authored_instructional_content_pending_qualified_engineer_review":
             errors.append(f"Lesson {lid} must remain provisional pending qualified engineer review")
-        for field in ("learning_outcomes", "common_failure_modes", "mastery_requirements"):
+        for field in ("learning_outcomes", "common_failure_modes"):
             value = lesson.get(field)
             if not isinstance(value, list) or len(value) < 2:
                 errors.append(f"Lesson {lid} requires at least two {field}")
@@ -241,6 +241,17 @@ def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit
                 errors.append(f"Course {cid} references unknown prerequisite course {prerequisite_course!r}")
         if not isinstance(course.get("completion_rule"), str) or not course.get("completion_rule"):
             errors.append(f"Course {cid} requires a completion_rule")
+        for prerequisite_course in course.get("prerequisites", []):
+            if prerequisite_course in course_by_id:
+                if course_by_id[prerequisite_course].get("sequence", 0) >= course.get("sequence", 0):
+                    errors.append(f"Course {cid} prerequisite must appear earlier in the sequence")
+        if course.get("prerequisites"):
+            prior = course_by_id.get(course.get("prerequisites")[0])
+            first_lesson = lessons_by_id.get(declared[0]) if declared else None
+            if prior and first_lesson:
+                prior_lessons = prior.get("lesson_ids", [])
+                if prior_lessons and prior_lessons[-1] not in first_lesson.get("prerequisites", []):
+                    errors.append(f"Course {cid} first lesson must depend on the prior course's last lesson")
 
     if raw.get("courses_count") != len(courses):
         errors.append("courses_count mismatch")
