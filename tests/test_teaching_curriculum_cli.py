@@ -16,7 +16,7 @@ def test_teaching_cli_selects_first_lesson_by_default_mastery(capsys):
     result = main(["--next"])
     output = json.loads(capsys.readouterr().out)
     assert result == 0
-    assert output["lesson_id"] == "DB-01-jurisdiction"
+    assert output["lesson_id"] == "DR-01-package"
 
 
 def test_teaching_cli_audit_reports_course_and_lesson_counts(capsys):
@@ -24,14 +24,14 @@ def test_teaching_cli_audit_reports_course_and_lesson_counts(capsys):
     output = json.loads(capsys.readouterr().out)
     assert result == 0
     assert output["specification_valid"] is True
-    assert output["course_count"] == 12
-    assert output["lesson_count"] == 92
+    assert output["course_count"] == 13
+    assert output["lesson_count"] == 159
 
 
 def test_teaching_cli_uses_passed_prerequisites(tmp_path, capsys):
     mastery = tmp_path / "mastery.json"
-    mastery.write_text(json.dumps({"DB-01-jurisdiction": "passed"}), encoding="utf-8")
+    mastery.write_text(json.dumps({"DR-01-package": "passed"}), encoding="utf-8")
     result = main(["--next", "--mastery", str(mastery)])
     output = json.loads(capsys.readouterr().out)
     assert result == 0
-    assert output["lesson_id"] == "DB-02-edition"
+    assert output["lesson_id"] == "DR-02-titleblock"
