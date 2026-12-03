@@ -20,7 +20,7 @@ def render_rc_section_report(report: Mapping[str, Any]) -> str:
     if report.get("status") != "section_response_complete" or not report.get("responses"):
         raise RCSectionReportError("Unsupported or incomplete RC section response status")
     use = str(report.get("engineering_use_status", "")).lower()
-    if "material_section_response_only" not in use or "code_resistance" in use:
+    if not use.startswith("material_section_response_only_not_a_code_resistance"):
         raise RCSectionReportError("RC section report accepts material-response-only results")
     geometry, materials = report.get("geometry"), report.get("material_profiles")
     if not isinstance(geometry, Mapping) or not isinstance(materials, Mapping):
