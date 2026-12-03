@@ -272,6 +272,10 @@ namespace ASTER::Cinematic
                 element.m_spawnableBindingStatus = ReadString(raw, "spawnable_binding_status");
                 element.m_spawnableAssetVerified = raw.HasMember("spawnable_asset_verified")
                     && raw["spawnable_asset_verified"].IsBool() && raw["spawnable_asset_verified"].GetBool();
+                element.m_spawnableRootEntityIndex = ReadUint(raw, "spawnable_root_entity_index", 0);
+                element.m_spawnableRootEntityIndexVerified = raw.HasMember("spawnable_root_entity_index_verified")
+                    && raw["spawnable_root_entity_index_verified"].IsBool()
+                    && raw["spawnable_root_entity_index_verified"].GetBool();
                 if (raw.HasMember("spawn_transform") && raw["spawn_transform"].IsObject())
                 {
                     const rapidjson::Value& transform = raw["spawn_transform"];
