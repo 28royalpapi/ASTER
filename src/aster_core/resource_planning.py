@@ -318,7 +318,11 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
         duration = spec["duration_hours"]
         loads = {f"crew:{k}": v for k, v in spec.get("crew_assignments", {}).items() if v}
         loads.update({f"equipment:{k}": v for k, v in spec.get("equipment_requirements", {}).items() if v})
-        legacy_resource = event.get("resource_id")
+        # An input schedule can contain an old machine resource (for example,
+        # pump-01). Once the user selects a method, that old assignment is no
+        # longer authoritative; the selected method's equipment requirements
+        # and capacities now drive contention.
+        legacy_resource = event.get("resource_id") if not spec.get("method_id") else None
         if legacy_resource:
             resource_key = f"equipment:{legacy_resource}"
             capacities.setdefault(resource_key, 1)
