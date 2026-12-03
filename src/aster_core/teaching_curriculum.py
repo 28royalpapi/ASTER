@@ -44,6 +44,8 @@ class TeachingCurriculumAudit:
     curriculum_id: str
     course_count: int
     lesson_count: int
+    master_topic_count: int
+    mapped_master_topic_count: int
     code_dependent_lesson_count: int
     prerequisite_count: int
     required_lesson_coverage: tuple[str, ...]
@@ -195,6 +197,8 @@ def audit_teaching_curriculum(
     expected_course_lessons: dict[str, list[str]] = {cid: [] for cid in course_by_id}
     prerequisite_count = 0
     code_count = 0
+    master_topic_count = 0
+    mapped_master_topic_count = 0
     for index, lesson in enumerate(lessons):
         lid = str(lesson.get("lesson_id", f"lesson[{index}]"))
         cid = str(lesson.get("course_id", "")).strip()
@@ -327,6 +331,8 @@ def audit_teaching_curriculum(
         curriculum_id=curriculum_id,
         course_count=len(courses),
         lesson_count=len(lessons),
+        master_topic_count=master_topic_count,
+        mapped_master_topic_count=mapped_master_topic_count,
         code_dependent_lesson_count=code_count,
         prerequisite_count=prerequisite_count,
         required_lesson_coverage=present_required,
