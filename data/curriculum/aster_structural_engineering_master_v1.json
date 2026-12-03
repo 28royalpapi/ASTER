@@ -3153,5 +3153,19 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 154
+  "topic_count": 154,
+  "student_teaching_path": {
+    "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
+    "audit_module": "src/aster_core/teaching_curriculum.py",
+    "cli": "aster-teach",
+    "course_count": 12,
+    "lesson_count": 92,
+    "status": "instructional_content_authored_pending_qualified_engineer_review_model_training_not_started",
+    "teaching_order": "Prerequisite-gated: each lesson's prerequisites must be passed before it can be selected as the next lesson.",
+    "core_rule": "Teach code basis, actions and combinations before structural analysis and member design; teach slab/beam/column behaviour and design conditions before allowing the corresponding tools.",
+    "worked_examples_file": "data/training/aster_structural_core_teaching_cases_v1.json",
+    "worked_example_count": 8,
+    "training_ready": false,
+    "note": "This detailed lesson path supplements the 154-topic master inventory; it is not a completed training corpus or evidence of model competency."
+  }
 }
