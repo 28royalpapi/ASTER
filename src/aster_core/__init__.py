@@ -11,6 +11,7 @@ from .mixes import MixQualification, evaluate_print_exposure
 from .local_store import LocalProjectStore
 from .construction_catalogues import ConstructionSystemDefinition, load_wall_system_catalogue, load_stair_system_catalogue
 from .schedule_4d import ScheduledEvent, Project4DSchedule, schedule_construction_events
+from .fourdbim_export import to_4dbim_schedule, write_4dbim_schedule
 from .wall_systems import WallSystemOption, assess_wall_system, build_wall_construction_sequence
 from .construction import build_hybrid_slab_sequence, build_stair_sequence, validate_event_dependencies
 from .site_index import OfflineStreetIndex
@@ -68,6 +69,8 @@ __all__ = [
     "ScheduledEvent",
     "Project4DSchedule",
     "schedule_construction_events",
+    "to_4dbim_schedule",
+    "write_4dbim_schedule",
     "OfflineStreetIndex",
     "TriangleMesh",
     "MeshSlice",

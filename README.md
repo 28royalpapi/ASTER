@@ -1,8 +1,10 @@
 # ASTER — Local 4D Construction Intelligence
 
-ASTER is an engineering-first, local-first platform for designing and preparing additive-construction projects. It aims to connect building geometry, site context, structural concepts, material qualification, printer capabilities and a time-based construction process.
+ASTER is an engineering-first, local-first construction intelligence platform. Users bring an existing building design—such as a multi-sheet architectural drawing set, CAD drawing, IFC/BIM model or supported 3D model—into ASTER. ASTER interprets the available design and engineering evidence, identifies missing inputs, develops reviewable construction and engineering models, and turns the resulting plan into an inspectable 4D construction process.
 
-The distinctive goal is not only to show a finished 3D building. ASTER must make the construction process inspectable over time: what is printed or assembled, in what order, by which machine, with which material, and under which verified constraints.
+ASTER is method-neutral: it must support conventional construction, 3D concrete printing and hybrid construction workflows. The shared project, geometry, site, engineering-evidence and schedule foundations are common; construction methods contribute their own validated process templates, materials, machines, crews and acceptance gates.
+
+The distinctive goal is not only to show a finished 3D building. ASTER must let users inspect the building being constructed over time: excavation and filling levels, reinforcement placement, formwork, concrete operations, block laying, assembly, printing layers, material deliveries, human crews and machine actions—in the correct sequence and tied to quantities, dependencies and evidence. The user should be able to pause, replay, inspect and change simulation speed without losing the engineering traceability behind what is shown.
 
 ASTER is not a chat window attached to a 3D viewer. Its model must operate the engineering application through code and validated tools. Calculations, geometry processing and checks live in versioned software; the model coordinates these tools, explains results and exposes evidence.
 
@@ -87,6 +89,25 @@ mapped = map_dxf_layers(drawing, (
 ))
 print(len(mapped.wall_paths), mapped.unmapped_layers)
 ```
+
+## 4DBIM schedule exchange
+
+ASTER can export its existing dependency-aware construction schedule to the JSON interchange format accepted by the open-source 4DBIM viewer. This is a first integration seam; it does not yet embed the 4DBIM graphical viewer or provide the final native desktop application.
+
+```bash
+aster-build --config examples/lagos_two_storey_workflow.json --output /tmp/aster-lagos-4d.json
+aster-export-4dbim --workflow /tmp/aster-lagos-4d.json --project-start 2026-12-01 --output /tmp/aster-lagos-4dbim.json
+```
+
+The exporter preserves ASTER's exact event-hour offsets, resources, dependencies, evidence-relevant status and untimed events in ASTER metadata. 4DBIM's present Gantt importer projects tasks to calendar dates; it does not yet offer ASTER's desired high-resolution operation playback. An IFC GlobalId crosswalk must be supplied explicitly before element links are generated.
+
+See [the 4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) and [the pinned upstream source revision](docs/4DBIM_SOURCE_PIN.md).
+
+## Product and integration source of truth
+
+- [ASTER product requirements](docs/ASTER_PRODUCT_REQUIREMENTS.md) — desktop-only scope, drawing-set ingestion, engineering, geotechnical, conventional/additive/hybrid construction and 4D simulation acceptance requirements.
+- [4DBIM integration and desktop audit](docs/4DBIM_DESKTOP_INTEGRATION.md) — what the uploaded source provides, what must be adapted, offline caveats and desktop workspace structure.
+- [Pinned 4DBIM upstream revision](docs/4DBIM_SOURCE_PIN.md) — exact public source repository and commit, so future sessions can recover it without another upload.
 
 ## Repository map
 
