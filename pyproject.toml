@@ -49,6 +49,8 @@ aster-replan-4d = "aster_core.resource_planning_cli:main"
 aster-playback-state = "aster_core.playback_cli:main"
 aster-mux-cinematic = "aster_core.cinematic_video:main"
 aster-rebuild-4d = "aster_core.four_d_pipeline_cli:main"
+aster-audit-curriculum-expansion = "aster_core.curriculum_expansion_cli:audit_main"
+aster-student-lesson = "aster_core.curriculum_expansion_cli:lesson_main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
