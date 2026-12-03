@@ -160,3 +160,13 @@ def test_rejects_missing_storey_section_or_load_inputs():
     spec["column_sections_by_storey"].pop()
     with pytest.raises(MultiStoreyStructuralError, match="must match the confirmed storeys"):
         build_multi_storey_structural_model(project, spec)
+
+
+def test_prints_preliminary_calculation_book_pdf(tmp_path):
+    from aster_core.multi_storey_calculation_book_pdf import render_calculation_book_pdf
+
+    project, spec = _tower(3)
+    model = build_multi_storey_structural_model(project, spec)
+    output = render_calculation_book_pdf(model, tmp_path / "tower-calculations.pdf")
+    assert output.exists()
+    assert output.read_bytes().startswith(b"%PDF-")
