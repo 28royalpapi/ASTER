@@ -47,7 +47,9 @@
           "spawnable_asset_verified",
           "spawn_transform",
           "spawnable_binding_status",
-          "spawnable_binding_issues"
+          "spawnable_binding_issues",
+          "spawnable_root_entity_index",
+          "spawnable_root_entity_index_verified"
         ],
         "properties": {
           "element_id": {
@@ -177,6 +179,16 @@
             "items": {
               "type": "string"
             }
+          },
+          "spawnable_root_entity_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "spawnable_root_entity_index_verified": {
+            "type": "boolean"
           }
         },
         "additionalProperties": true
