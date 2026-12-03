@@ -47,6 +47,7 @@ aster-teach = "aster_core.teaching_curriculum_cli:main"
 aster-cinematic = "aster_core.cinematic_cli:main"
 aster-replan-4d = "aster_core.resource_planning_cli:main"
 aster-playback-state = "aster_core.playback_cli:main"
+aster-mux-cinematic = "aster_core.cinematic_video:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
