@@ -11,8 +11,8 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.course_count == 12
-    assert result.lesson_count == 92
+    assert result.course_count == 13
+    assert result.lesson_count == 159
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
@@ -21,13 +21,19 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
 def test_student_cannot_skip_prerequisite_lesson():
     raw = load_teaching_curriculum()
     lesson = select_next_lesson(raw, {})
-    assert lesson["lesson_id"] == "DB-01-jurisdiction"
+    assert lesson["lesson_id"] == "DR-01-package"
     assert lesson["selection_status"] == "next_unmastered_lesson"
 
 
 def test_next_lesson_advances_only_when_prior_lesson_is_passed():
     raw = load_teaching_curriculum()
-    lesson = select_next_lesson(raw, {"DB-01-jurisdiction": "passed"})
+    passed = {f"DR-{i:02d}-" + [
+        "package","titleblock","view-type","levels","grids","dimensions",
+        "plan-geometry","elevation-link","view-scope","sections-details",
+        "stairs-roofs","conflicts"
+    ][i-1]: "passed" for i in range(1,13)}
+    passed["DB-01-jurisdiction"] = "passed"
+    lesson = select_next_lesson(raw, passed)
     assert lesson["lesson_id"] == "DB-02-edition"
     assert lesson["project_code_execution_status"].startswith("blocked_until_licensed")
 
@@ -44,6 +50,13 @@ def test_next_course_requires_previous_course_mastery():
     }
     lesson = select_next_lesson(raw, mastery)
     assert lesson["lesson_id"] == "LD-01-self-weight"
+
+
+def test_every_master_topic_has_a_teaching_lesson():
+    raw = load_teaching_curriculum()
+    result = audit_teaching_curriculum(raw)
+    assert result.specification_valid, result.errors
+    assert result.lesson_count == 159
 
 
 def test_curriculum_rejects_unknown_prerequisite():
