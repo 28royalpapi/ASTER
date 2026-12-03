@@ -39,6 +39,8 @@ namespace ASTER::Cinematic
         AZStd::string m_spawnableAssetUri;
         AZStd::string m_spawnableBindingStatus;
         bool m_spawnableAssetVerified{};
+        AZ::u32 m_spawnableRootEntityIndex{};
+        bool m_spawnableRootEntityIndexVerified{};
         bool m_spawnTransformVerified{};
         AZStd::vector<float> m_spawnTranslationMetres;
         AZStd::vector<float> m_spawnRotationQuaternionXyzw;
