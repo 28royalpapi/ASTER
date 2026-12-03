@@ -194,10 +194,13 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                 raise ValueError(f"Unknown machine profile mapped to {event_id}: {machine_id}")
             machine = machines[machine_id]
             key = f"{event.get('resource_id') or event_id}:{machine_id}"
-            equipment[key] = {"request_id": key, "event_id": event_id, "resource_id": event.get("resource_id"),
-                              "machine_profile_id": machine_id, "asset_uri": machine_assets.get(machine_id),
-                              "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
-                              "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
+            if key not in equipment:
+                equipment[key] = {"request_id": key, "event_id": event_id, "event_ids": [],
+                                  "resource_id": event.get("resource_id"),
+                                  "machine_profile_id": machine_id, "asset_uri": machine_assets.get(machine_id),
+                                  "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
+                                  "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
+            equipment[key]["event_ids"].append(event_id)
         beat_rows = []
         for bi, beat in enumerate(playbook.get("beats", [])):
             a, b = float(beat["start_fraction"]), float(beat["end_fraction"])
