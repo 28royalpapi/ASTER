@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", required=True, help="Output facade-resolution report JSON")
     parser.add_argument("--minimum-alignment", type=float, default=0.50)
     parser.add_argument("--overwrite-existing", action="store_true")
+    parser.add_argument("--resolved-project-output", help="Optional path to write the resolved architectural project JSON for aster-model.")
     args = parser.parse_args(argv)
     try:
         output = resolve_architectural_facades_file(
@@ -31,6 +32,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     report = json.loads(output.read_text(encoding="utf-8"))
+    if args.resolved_project_output:
+        resolved_path = Path(args.resolved_project_output)
+        resolved_path.parent.mkdir(parents=True, exist_ok=True)
+        resolved_path.write_text(json.dumps(report.get("project", {}), indent=2) + "\\n", encoding="utf-8")
     print(json.dumps({
         "output": str(output),
         "status": report.get("status"),
@@ -38,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         "unclassified_wall_ids": report.get("unclassified_wall_ids", []),
         "conflicts": report.get("conflicts", []),
         "question": report.get("question"),
+        "resolved_project_output": args.resolved_project_output,
     }, indent=2))
     return 0
 
