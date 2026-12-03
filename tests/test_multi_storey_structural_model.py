@@ -170,3 +170,24 @@ def test_prints_preliminary_calculation_book_pdf(tmp_path):
     output = render_calculation_book_pdf(model, tmp_path / "tower-calculations.pdf")
     assert output.exists()
     assert output.read_bytes().startswith(b"%PDF-")
+
+
+def test_committed_forty_storey_example_files_generate_expected_inventory():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    project = json.loads(
+        (root / "examples/multi_storey_40_storey_structural_demo_project.json").read_text(encoding="utf-8")
+    )
+    spec = json.loads(
+        (root / "examples/multi_storey_40_storey_structural_demo_spec.json").read_text(encoding="utf-8")
+    )
+    model = build_multi_storey_structural_model(project, spec)
+    assert model["storey_count"] == 40
+    assert model["element_counts"]["total_structural_elements"] == 1000
+    assert model["calculation_book"]["global_equilibrium_check"]["status"] == "passed"
+    assert all(
+        item["property_status"] == "illustrative"
+        for item in (column["section"] for column in model["columns"])
+    )
