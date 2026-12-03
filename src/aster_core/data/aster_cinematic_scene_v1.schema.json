@@ -1,22 +1,252 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"https://aster.local/schemas/aster_cinematic_scene_v1.schema.json",
-  "title":"ASTER cinematic scene manifest v1",
-  "type":"object",
-  "required":["schema","project","engine_target","coordinate_system","elements","construction_events","worker_actor_requests","machine_asset_requests","camera_shots","render_profile","validation","asset_licence_policy"],
-  "properties":{
-    "schema":{"const":"aster.cinematic.scene.v1"},
-    "project":{"type":"object","required":["name","schedule_id","schedule_status"]},
-    "engine_target":{"type":"object"},
-    "coordinate_system":{"type":"object"},
-    "elements":{"type":"array"},
-    "construction_events":{"type":"array"},
-    "worker_actor_requests":{"type":"array"},
-    "machine_asset_requests":{"type":"array"},
-    "camera_shots":{"type":"array"},
-    "render_profile":{"type":"object","required":["renderer","required_gems","resolution","frames_per_second","capture"]},
-    "validation":{"type":"object","required":["status","issues","engineering_approval"]},
-    "asset_licence_policy":{"type":"object"}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aster.local/schemas/aster_cinematic_scene_v1.schema.json",
+  "title": "ASTER cinematic scene manifest v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "project",
+    "engine_target",
+    "coordinate_system",
+    "elements",
+    "construction_events",
+    "worker_actor_requests",
+    "machine_asset_requests",
+    "camera_shots",
+    "render_profile",
+    "validation",
+    "asset_licence_policy",
+    "o3de_scene_binding"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aster.cinematic.scene.v1"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "schedule_id",
+        "schedule_status"
+      ]
+    },
+    "engine_target": {
+      "type": "object"
+    },
+    "coordinate_system": {
+      "type": "object"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "element_id",
+          "kind",
+          "spawnable_asset_uri",
+          "spawnable_asset_verified",
+          "spawn_transform",
+          "spawnable_binding_status",
+          "spawnable_binding_issues"
+        ],
+        "properties": {
+          "element_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "geometry_uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "geometry_status": {
+            "type": "string"
+          },
+          "geometry_asset_verified": {
+            "type": "boolean"
+          },
+          "reinforcement_geometry_uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reinforcement_status": {
+            "type": "string"
+          },
+          "reinforcement_asset_verified": {
+            "type": "boolean"
+          },
+          "spawnable_asset_uri": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri-reference"
+          },
+          "spawnable_asset_verified": {
+            "type": "boolean"
+          },
+          "spawn_transform": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "translation_m": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotation_quaternion_xyzw": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "scale": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "verified": {
+                "type": "boolean"
+              },
+              "coordinate_basis": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "translation_m",
+              "rotation_quaternion_xyzw",
+              "scale",
+              "verified",
+              "coordinate_basis"
+            ]
+          },
+          "spawnable_binding_status": {
+            "enum": [
+              "ready",
+              "not_ready"
+            ]
+          },
+          "spawnable_binding_issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bounds_mm": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "bounds_m": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "source_references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "construction_events": {
+      "type": "array"
+    },
+    "worker_actor_requests": {
+      "type": "array"
+    },
+    "machine_asset_requests": {
+      "type": "array"
+    },
+    "camera_shots": {
+      "type": "array"
+    },
+    "render_profile": {
+      "type": "object",
+      "required": [
+        "renderer",
+        "required_gems",
+        "resolution",
+        "frames_per_second",
+        "capture"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "issues",
+        "engineering_approval"
+      ]
+    },
+    "asset_licence_policy": {
+      "type": "object"
+    },
+    "o3de_scene_binding": {
+      "type": "object",
+      "required": [
+        "status",
+        "spawnable_element_count",
+        "element_count",
+        "spawn_policy",
+        "not_a_generic_glb_loader"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "elements_spawnable_ready",
+            "element_spawnables_pending"
+          ]
+        },
+        "spawnable_element_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "element_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spawn_policy": {
+          "type": "string"
+        },
+        "not_a_generic_glb_loader": {
+          "const": true
+        }
+      }
+    }
   },
-  "additionalProperties":true
+  "additionalProperties": true
 }
