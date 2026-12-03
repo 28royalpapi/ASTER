@@ -1,5 +1,7 @@
 import pytest
 
+from aster_core.architectural_bim import build_architectural_bim
+from aster_core.architectural_elevations import generate_four_facade_elevations
 from aster_core.architectural_facade_orientation import (
     FacadeOrientationError,
     resolve_architectural_facades,
@@ -22,6 +24,7 @@ def _project():
         },
         "building": {
             "footprint_polygon_mm": [[0, 0], [10000, 0], [10000, 8000], [0, 8000]],
+            "storey_confirmation": "single_storey_confirmed",
             "storeys": [{
                 "storey_id": "GF",
                 "name": "Ground floor",
@@ -134,3 +137,31 @@ def test_overwrite_existing_requires_explicit_flag():
     result = resolve_architectural_facades(project, overwrite_existing=True)
     assert result["status"] == "facades_resolved_from_reviewed_front"
     assert result["project"]["building"]["storeys"][0]["walls"][0]["facade"] == "front"
+
+
+def test_reviewed_plan_orientation_flows_into_bim_and_four_elevation_generation():
+    project = _project()
+    project["views"] = [{
+        "view_id": "A-101",
+        "view_type": "floor_plan",
+        "title": "Ground floor plan",
+        "storey_ids": ["GF"],
+        "scope": "single_storey",
+        "scope_evidence": [{"evidence_id": "A-101-level-0", "kind": "level_marker"}],
+        "review_state": "user_confirmed",
+        "source_reference": "A-101 REV A",
+    }]
+    resolved = resolve_architectural_facades(project)
+    assert resolved["status"] == "facades_resolved_from_reviewed_front"
+
+    model = build_architectural_bim(resolved["project"])
+    assert model.status == "model_generated"
+    assert len(model.elements) >= 4
+    assert {wall.properties["facade"] for wall in model.elements if wall.ifc_class == "IfcWall"} == {
+        "front", "rear", "left", "right"
+    }
+
+    elevations = generate_four_facade_elevations(resolved["project"])
+    assert set(elevations["facades"]) == {"front", "rear", "left", "right"}
+    assert all(item["status"] == "elevation_generated" for item in elevations["facades"].values())
+    assert elevations["facades"]["front"]["opening_count"] == 1
