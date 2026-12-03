@@ -20,13 +20,15 @@ def test_expansion_covers_every_master_topic_and_allocates_500k():
     audit=audit_curriculum_expansion(
         master,teaching,expansion,
         foundational_bank=json.loads((ROOT/"data/training/aster_foundational_worked_examples_v1.json").read_text()),
-        structural_cases=json.loads((ROOT/"data/training/aster_structural_core_teaching_cases_v1.json").read_text()))
+        structural_cases=json.loads((ROOT/"data/training/aster_structural_core_teaching_cases_v1.json").read_text()),
+        conventional_curriculum=json.loads((ROOT/"data/curriculum/aster_master_conventional_building_curriculum.json").read_text()))
     assert audit.specification_valid, audit.errors
     assert audit.topic_count==187
     assert audit.lesson_count==193
     assert audit.dataset_target==500_000
     assert audit.per_topic_quota_total==500_000
     assert audit.generated_example_count==59
+    assert audit.example_blueprint_count==145
     assert audit.training_ready is False
 
 
