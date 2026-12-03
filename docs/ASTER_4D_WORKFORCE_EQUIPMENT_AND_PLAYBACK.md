@@ -6,19 +6,19 @@ ASTER's construction simulation must be derived from reviewed building geometry,
 
 This layer is intentionally ready for the later ASTER intelligence system without implementing an AI optimiser here. The current resource planner accepts explicit candidate choices, computes their effects deterministically and exposes evidence/assumption status. The future intelligence layer can propose or compare candidates through this interface.
 
-## Editable starter plan
+## Workforce intelligence is deliberately deferred
 
-For a conventional low-rise reinforced-concrete residence, ASTER currently supplies this editable starting setup:
+ASTER must not prescribe a fixed mason/carpenter/steel-fixer headcount from storey count alone, nor publish the current resource preset as a Nigerian workforce average. A small building with a very large floor plate and a compact multi-storey building can require materially different gangs, access and production arrangements.
 
-- Access: tube-and-fitting scaffold as a working/access platform.
-- Concrete batching: a site concrete mixer located at ground level.
-- Vertical concrete movement: head pans carried by assigned general labourers using a reviewed access route.
-- Compaction: immersion vibrator.
-- Crane, skip bucket, concrete pump, material hoist, dumper, mechanical rebar cutting/bending and construction printer: optional selections, not automatically placed in the scene.
+The future workforce-intelligence path must first derive accepted quantities and work fronts from the reviewed architectural/structural model and BOQ: wall area/volume by level, structural concrete volumes, reinforcement weights and bar operations, formwork areas, excavation quantities, member geometry, access constraints and sequence dependencies. It must then bind a productivity basis whose Nigerian/site/project scope is actually applicable. Without measured or defensible productivity evidence, ASTER should report a provisional range or unknown, not fabricate a minimum crew.
 
-**Scaffold is not a hoist.** It provides access and a working platform; the resource planner does not treat it as a machine that lifts concrete. Head-pan carrying has its own worker count and animated handoff. A material hoist, crane/skip, dumper or pump is a separate method choice with its own operators, resource requirements and production inputs.
+The resource-planning code in this branch is a deterministic prototype for consuming explicit project inputs. Its historic starter numbers and one-storey research rates are not authoritative recommendations and are not the intelligence model. Workforce sizing, cost optimisation and Nigerian average productivity inference are parked until the curriculum and reviewed training examples support those capabilities.
 
-The current starter trade crews are editable planning presets, not a statistically verified Nigerian national average. Examples include three masons with two labourers for a masonry gang, two formwork carpenters with two labourers, and three steel fixers with two labourers. Concrete head-pan placement uses one mixer operator, four labourers, one finisher, one vibrator operator and a shared foreman. The project-level available headcount and activity crew assignments can be increased or reduced. A capped response model prevents unlimited linear productivity gains when more workers are added; its parameters are explicit heuristics pending calibration from measured project output.
+Excavation is similarly method-dependent. Hoe/shovel/manual excavation can be suitable for smaller or constrained work, while an excavator may suit a larger accessible excavation; neither is universally correct. ASTER must infer candidate methods from quantity, depth, ground conditions, access, services, spoil handling, groundwater, safety and project evidence.
+
+The method alternatives currently catalogued—site mixer/head pans, wheelbarrows, dumper, material hoist/skip, crane/skip and concrete pump—are vocabulary for scene representation, not a predetermined site setup. The selected, reviewed method must determine the actors, machines and sequence shown in 4D. Construction printing is not a default conventional building method.
+
+**Scaffold is not a hoist.** It is an access/working platform. If head pans are carried, the scene must show labourers carrying them along an approved scaffold access route; if a material hoist, crane/skip, dumper or pump is selected, its own equipment and safe operation must be shown.
 
 ## Role appearance and deployment
 
@@ -43,7 +43,7 @@ The default project visual vest palette is:
 
 These are ASTER's editable visual role conventions, not a claim that vest colours are mandated by Nigerian safety regulations. The role still requires the PPE list, clothing and task hazards defined in the worker library. Site-specific PPE rules and applicable safety requirements take precedence.
 
-Actors are not spawned merely because a role exists in a library. With a resource plan attached, the scene uses its actual event crew allocation. A worker role with no assigned headcount is not silently filled with a fake actor. The scene should spawn the requested headcount, instantiate the role's rigged asset and give each instance the role's vest-colour material, PPE and tool sockets.
+Actors are not spawned merely because a role exists in a library. The scene consumes the crew that the reviewed work package actually assigns; until workforce intelligence is validated, ASTER must not infer a headcount. A worker role with no explicit assignment is not silently filled with a fake actor. Each actor instance needs a verified rigged asset, role vest material, PPE layers and tool sockets.
 
 A surveyor appears only for scheduled setting-out, survey-control or level-transfer activities. If the construction sequence contains no such activity, the surveyor is not placed on site for decoration. The same principle applies to engineers, inspectors, riggers and operators: the work package must call for them.
 
