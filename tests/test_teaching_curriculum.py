@@ -40,26 +40,10 @@ def test_next_lesson_advances_only_when_prior_lesson_is_passed():
 
 def test_next_course_requires_previous_course_mastery():
     raw = load_teaching_curriculum()
-    mastery = {
-        "DR-01-package": "passed",
-        "DR-02-titleblock": "passed",
-        "DR-03-view-type": "passed",
-        "DR-04-levels": "passed",
-        "DR-05-grids": "passed",
-        "DR-06-dimensions": "passed",
-        "DR-07-plan-geometry": "passed",
-        "DR-08-elevation-link": "passed",
-        "DR-09-view-scope": "passed",
-        "DR-10-sections-details": "passed",
-        "DR-11-stairs-roofs": "passed",
-        "DR-12-conflicts": "passed",
-        "DB-01-jurisdiction": "passed",
-        "DB-02-edition": "passed",
-        "DB-03-national-annex": "passed",
-        "DB-04-values": "passed",
-        "DB-05-limit-states": "passed",
-        "DB-06-reliability-life": "passed",
-    }
+    mastery = {}
+    for course in raw["courses"]:
+        if course["course_id"] in {"C00_drawing_intelligence", "C00_design_basis"}:
+            mastery.update({lesson_id: "passed" for lesson_id in course["lesson_ids"]})
     lesson = select_next_lesson(raw, mastery)
     assert lesson["lesson_id"] == "LD-01-self-weight"
 
