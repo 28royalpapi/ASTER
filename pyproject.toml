@@ -42,9 +42,11 @@ aster-audit-structural-intelligence = "aster_core.structural_intelligence_cli:ma
 aster-resolve-facades = "aster_core.architectural_facade_orientation_cli:main"
 aster-report-frame2d = "aster_core.frame2d_report_cli:main"
 aster-review-package = "aster_core.agent_review_cli:main"
+aster-build-multistorey-structure = "aster_core.multi_storey_structural_model_cli:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
+reports = ["reportlab>=4.0"]
 dev = ["pytest>=8.0", "pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0", "reportlab>=4.0"]
 
 [tool.setuptools.packages.find]
