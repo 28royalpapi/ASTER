@@ -94,3 +94,16 @@ The audit command validates specification structure only:
 `aster-audit-structural-intelligence`
 
 A passing audit is not a design check, model benchmark or fine-tuning-readiness result.
+
+## Implemented architectural facade-orientation step
+
+`aster-resolve-facades --project project.json --output facade-report.json` resolves front/rear/left/right wall labels from a reviewed primary entrance or a user-confirmed front outward vector.
+
+- If a reviewed main entrance door is supplied, the resolver derives the exterior normal of its host wall from the footprint and uses that direction as the front.
+- Rear is the opposite direction. Left and right are defined from the viewpoint of a person standing outside and facing the front.
+- Exterior wall normals are derived from the footprint for simple convex footprints. Concave/irregular footprints must supply reviewed per-wall outward normals.
+- The resolver applies one building orientation across all storeys, detects pre-existing facade-label conflicts and reports walls that cannot be classified.
+- If no reviewed front reference is supplied, it asks the user which exterior door is the main entrance instead of guessing.
+- The output project can be passed to the existing semantic BIM builder and four-facade elevation generator. Doors/windows remain explicit host-wall openings; the resolver does not pretend to recognise them from a raw PDF image.
+
+This closes one concrete geometry gap between a reviewed floor plan and the existing multi-storey architectural BIM/elevation modules. It is not yet an automatic PDF-to-BIM perception system.
