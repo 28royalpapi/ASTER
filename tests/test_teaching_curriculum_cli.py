@@ -24,8 +24,8 @@ def test_teaching_cli_audit_reports_course_and_lesson_counts(capsys):
     output = json.loads(capsys.readouterr().out)
     assert result == 0
     assert output["specification_valid"] is True
-    assert output["course_count"] == 13
-    assert output["lesson_count"] == 160
+    assert output["course_count"] == 15
+    assert output["lesson_count"] == 193
 
 
 def test_teaching_cli_uses_passed_prerequisites(tmp_path, capsys):
