@@ -12,7 +12,7 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
     assert result.course_count == 13
-    assert result.lesson_count == 159
+    assert result.lesson_count == 160
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
@@ -41,6 +41,18 @@ def test_next_lesson_advances_only_when_prior_lesson_is_passed():
 def test_next_course_requires_previous_course_mastery():
     raw = load_teaching_curriculum()
     mastery = {
+        "DR-01-package": "passed",
+        "DR-02-titleblock": "passed",
+        "DR-03-view-type": "passed",
+        "DR-04-levels": "passed",
+        "DR-05-grids": "passed",
+        "DR-06-dimensions": "passed",
+        "DR-07-plan-geometry": "passed",
+        "DR-08-elevation-link": "passed",
+        "DR-09-view-scope": "passed",
+        "DR-10-sections-details": "passed",
+        "DR-11-stairs-roofs": "passed",
+        "DR-12-conflicts": "passed",
         "DB-01-jurisdiction": "passed",
         "DB-02-edition": "passed",
         "DB-03-national-annex": "passed",
@@ -56,7 +68,7 @@ def test_every_master_topic_has_a_teaching_lesson():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.lesson_count == 159
+    assert result.lesson_count == 160
 
 
 def test_curriculum_rejects_unknown_prerequisite():
