@@ -39,6 +39,7 @@ namespace ASTER::Cinematic
         AZStd::vector<AZStd::string> m_ppe;
         AZStd::string m_characterBuildNotes;
         AZStd::string m_rigRequirements;
+        AZStd::vector<AZStd::string> m_activeAnimationIntents;
     };
 
     struct MachinePlaybackRequest
