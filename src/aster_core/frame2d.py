@@ -728,6 +728,64 @@ def _combine_results(
     }
 
 
+
+def _member_action_diagrams(
+    model: FrameModel,
+    member_end_actions: Mapping[str, Mapping[str, Any]],
+    case_factors: Mapping[str, float],
+    *,
+    regular_divisions: int = 20,
+) -> dict[str, Any]:
+    """Reconstruct exact local N/V/M polynomials and interior moment extrema."""
+    if not isinstance(regular_divisions, int) or not 2 <= regular_divisions <= 500:
+        raise FrameAnalysisError("regular_divisions must be an integer from 2 to 500")
+    node_lookup = {node.node_id: node for node in model.nodes}
+    output: dict[str, Any] = {}
+    for member in model.members:
+        end_actions = member_end_actions.get(member.member_id)
+        if not isinstance(end_actions, Mapping) or not isinstance(end_actions.get("start"), Mapping):
+            raise FrameAnalysisError(f"{member.member_id}: start member end actions are required")
+        dx = node_lookup[member.end_node].x_mm - node_lookup[member.start_node].x_mm
+        dy = node_lookup[member.end_node].y_mm - node_lookup[member.start_node].y_mm
+        length = math.hypot(dx, dy)
+        if length <= 1e-9:
+            raise FrameAnalysisError(f"{member.member_id}: member length is zero")
+        qx = sum(load.qx_n_per_mm * case_factors.get(load.load_case_id, 0.0) for load in member.loads)
+        qy = sum(load.qy_n_per_mm * case_factors.get(load.load_case_id, 0.0) for load in member.loads)
+        start = end_actions["start"]
+        n0, v0, m0 = float(start["n_axial_n"]), float(start["v_local_n"]), float(start["m_local_n_mm"])
+        stations = {round(length * i / regular_divisions, 9): "regular_sample" for i in range(regular_divisions + 1)}
+        # With V(x)=V0-qy*x and M'(x)=-V(x), dM/dx=0 at x=V0/qy.
+        if abs(qy) > 1e-12:
+            critical = v0 / qy
+            if 1e-9 < critical < length - 1e-9:
+                stations[round(critical, 9)] = "moment_stationary_point"
+        rows = []
+        for x, reason in sorted(stations.items()):
+            rows.append({
+                "x_from_start_mm": x,
+                "station_reason": reason,
+                "N_local_n": n0 - qx * x,
+                "V_local_n": v0 - qy * x,
+                "M_local_n_mm": m0 - v0 * x + qy * x * x / 2.0,
+            })
+        ns = [row["N_local_n"] for row in rows]
+        vs = [row["V_local_n"] for row in rows]
+        ms = [row["M_local_n_mm"] for row in rows]
+        output[member.member_id] = {
+            "local_axis_length_mm": length,
+            "uniform_distributed_loads": {"qx_n_per_mm": qx, "qy_n_per_mm": qy},
+            "stations": rows,
+            "envelopes": {
+                "N_min_n": min(ns), "N_max_n": max(ns),
+                "V_min_n": min(vs), "V_max_n": max(vs),
+                "M_min_n_mm": min(ms), "M_max_n_mm": max(ms),
+            },
+            "diagram_basis": "exact linear axial/shear and quadratic moment expressions for constant local UDLs",
+        }
+    return output
+
+
 def analyze_frame2d(
     model: FrameModel,
     *,
@@ -749,14 +807,21 @@ def analyze_frame2d(
     }
     case_results: dict[str, dict[str, Any]] = {}
     for load_case in model.load_cases:
-        case_results[load_case.load_case_id] = _solve_case(
-            model, load_case.load_case_id, {load_case.load_case_id: 1.0},
+        case_id = load_case.load_case_id
+        case_results[case_id] = _solve_case(
+            model, case_id, {case_id: 1.0},
             free_dof_limit=free_dof_limit,
         )
-    combinations = [
-        _combine_results(combo, case_results)
-        for combo in model.combinations
-    ]
+        case_results[case_id]["member_action_diagrams"] = _member_action_diagrams(
+            model, case_results[case_id]["member_end_actions"], {case_id: 1.0}
+        )
+    combinations = []
+    for combo in model.combinations:
+        combined = _combine_results(combo, case_results)
+        combined["member_action_diagrams"] = _member_action_diagrams(
+            model, combined["member_end_actions"], combo["factors"]
+        )
+        combinations.append(combined)
     return {
         "schema_version": "1.0.0",
         "solver_id": SOLVER_VERSION,
