@@ -8,6 +8,7 @@
 #include <AzCore/Component/TickBus.h>
 #include <AzCore/EBus/EBus.h>
 #include <AzCore/Memory/SystemAllocator.h>
+#include <AzCore/JSON/document.h>
 
 #include <Atom/Feature/Utils/FrameCaptureBus.h>
 
@@ -200,7 +201,7 @@ namespace ASTER::Cinematic
 
         bool LoadManifestFromDisk(const AZStd::string& manifestPath);
         bool EvaluateAndBroadcast();
-        static bool ReadTimeRange(const class rapidjsonValueProxy& value, TimeRange& output);
+        static bool ReadTimeRange(const rapidjson::Value& value, TimeRange& output);
         void ResetManifest();
 
         AZStd::string m_manifestPath;
