@@ -131,6 +131,7 @@ namespace ASTER::Cinematic
             // is permitted to enter this runtime path.
             if (request.m_spawnableBindingStatus != "ready"
                 || !request.m_spawnableAssetVerified
+                || !request.m_spawnableRootEntityIndexVerified
                 || request.m_spawnableAssetUri.empty()
                 || request.m_spawnableAssetUri.size() < 10
                 || request.m_spawnableAssetUri.substr(request.m_spawnableAssetUri.size() - 10) != ".spawnable")
@@ -263,18 +264,28 @@ namespace ASTER::Cinematic
 
         AzFramework::SpawnAllEntitiesOptionalArgs spawnArgs;
         const AZ::Transform worldTransform = instance->m_worldTransform;
-        spawnArgs.m_preInsertionCallback = [worldTransform](
+        const AZ::u32 rootEntityIndex = instance->m_request.m_spawnableRootEntityIndex;
+        spawnArgs.m_preInsertionCallback = [worldTransform, rootEntityIndex](
             [[maybe_unused]] AzFramework::EntitySpawnTicket::Id ticketId,
             AzFramework::SpawnableEntityContainerView view)
         {
-            if (view.empty())
+            if (rootEntityIndex >= view.size())
             {
+                AZ_Error("ASTER.Cinematics", false,
+                    "Spawnable root entity index %u exceeds the prefab entity count %zu.",
+                    rootEntityIndex, view.size());
                 return;
             }
-            AZ::Entity* rootEntity = *view.begin();
+            AZ::Entity* rootEntity = view[rootEntityIndex];
             if (auto* transform = rootEntity->FindComponent<AzFramework::TransformComponent>())
             {
                 transform->SetWorldTM(worldTransform);
+            }
+            else
+            {
+                AZ_Error("ASTER.Cinematics", false,
+                    "Configured Spawnable root entity %u does not contain a TransformComponent.",
+                    rootEntityIndex);
             }
         };
 
