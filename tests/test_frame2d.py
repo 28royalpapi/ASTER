@@ -86,7 +86,7 @@ def test_linear_load_combination_is_superposed_from_named_load_cases():
     report=analyze_frame2d(_model(raw))
     combo=report["load_combinations"][0]
     assert combo["support_reactions"]["N1"]["fy_n"]==pytest.approx(60000,rel=1e-9)
-    assert combo["displacements"]["N2"]["uy_mm"]==pytest.approx(-3*10*3000**4/(8*200000*800000000),rel=1e-9)
+    assert combo["displacements"]["N2"]["uy_mm"]==pytest.approx(-2*10*3000**4/(8*200000*800000000),rel=1e-9)
 
 
 def test_unrestrained_mechanism_is_rejected():
