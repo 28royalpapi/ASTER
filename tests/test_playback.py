@@ -75,3 +75,32 @@ def test_invalid_simulation_times_are_rejected(t):
 def test_unrecognised_manifest_schema_is_rejected():
     with pytest.raises(ValueError,match="Unsupported"):
         evaluate_playback_state({"schema":"other"},0)
+
+
+def test_workers_only_appear_during_their_assigned_animation_beats():
+    m=manifest()
+    before=evaluate_playback_state(m,1)
+    during=evaluate_playback_state(m,5)
+    after=evaluate_playback_state(m,9)
+    assert before["active_workers"]==[]
+    assert [x["role_id"] for x in during["active_workers"]]==["steel_fixer"]
+    assert after["active_workers"]==[]
+
+
+def test_element_construction_progress_and_visibility_follow_linked_events():
+    m=manifest()
+    before=evaluate_playback_state(m,0)
+    during=evaluate_playback_state(m,5)
+    after=evaluate_playback_state(m,20)
+    states=lambda result:{x["element_id"]:x for x in result["element_states"]}
+    assert states(before)["COL-01"]["construction_progress"]==0
+    assert states(during)["COL-01"]["construction_progress"]==0.5
+    assert states(after)["COL-01"]["construction_progress"]==1
+    assert states(after)["COL-01"]["visible"] is True
+    assert states(during)["SLAB-01"]["construction_progress"] is None
+
+
+def test_current_camera_is_selected_from_active_shot_only():
+    m=manifest()
+    assert evaluate_playback_state(m,5)["current_camera_shot"]["shot_id"]=="A:wide"
+    assert evaluate_playback_state(m,9)["current_camera_shot"] is None
