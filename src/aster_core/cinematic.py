@@ -106,6 +106,53 @@ def _element(raw: Mapping[str, Any]) -> dict[str, Any]:
         bounds = [float(x) for x in bounds]
         if any(not math.isfinite(x) for x in bounds) or any(bounds[i] > bounds[i + 3] for i in range(3)):
             raise ValueError(f"{element_id}: invalid bounds_mm")
+    spawnable_uri = raw.get("spawnable_asset_uri")
+    if spawnable_uri is not None and not isinstance(spawnable_uri, str):
+        raise ValueError(f"{element_id}: spawnable_asset_uri must be a string or null")
+    spawnable_uri = spawnable_uri.strip() if isinstance(spawnable_uri, str) else None
+    spawn_transform = raw.get("spawn_transform")
+    transform_out = None
+    transform_issues: list[str] = []
+    if spawn_transform is not None:
+        if not isinstance(spawn_transform, Mapping):
+            raise ValueError(f"{element_id}: spawn_transform must be an object")
+        translation = spawn_transform.get("translation_m")
+        rotation = spawn_transform.get("rotation_quaternion_xyzw")
+        scale = spawn_transform.get("scale")
+        if not isinstance(translation, (list, tuple)) or len(translation) != 3:
+            raise ValueError(f"{element_id}: spawn_transform.translation_m must have 3 values")
+        if not isinstance(rotation, (list, tuple)) or len(rotation) != 4:
+            raise ValueError(f"{element_id}: spawn_transform.rotation_quaternion_xyzw must have 4 values")
+        if not isinstance(scale, (list, tuple)) or len(scale) != 3:
+            raise ValueError(f"{element_id}: spawn_transform.scale must have 3 values")
+        translation = [float(x) for x in translation]
+        rotation = [float(x) for x in rotation]
+        scale = [float(x) for x in scale]
+        if any(not math.isfinite(x) for x in translation + rotation + scale):
+            raise ValueError(f"{element_id}: spawn_transform contains non-finite values")
+        qnorm = math.sqrt(sum(x*x for x in rotation))
+        if not math.isclose(qnorm, 1.0, rel_tol=0.0, abs_tol=1e-4):
+            raise ValueError(f"{element_id}: spawn rotation quaternion must be normalised")
+        if any(x <= 0 for x in scale):
+            raise ValueError(f"{element_id}: spawn scale values must be positive")
+        transform_out = {
+            "translation_m": translation,
+            "rotation_quaternion_xyzw": rotation,
+            "scale": scale,
+            "verified": spawn_transform.get("verified") is True,
+            "coordinate_basis": str(spawn_transform.get("coordinate_basis", "unresolved")),
+        }
+        if transform_out["verified"] is not True:
+            transform_issues.append("spawn transform lacks project coordinate/axis verification")
+        if transform_out["coordinate_basis"] in {"", "unresolved", "unknown"}:
+            transform_issues.append("coordinate basis/axis conversion is unresolved")
+    elif spawnable_uri:
+        transform_issues.append("explicit spawn transform is missing")
+    spawnable_verified = bool(raw.get("spawnable_asset_verified", False))
+    if spawnable_uri and not spawnable_uri.lower().endswith(".spawnable"):
+        transform_issues.append("O3DE runtime prefab URI must resolve to a compiled .spawnable asset")
+    if spawnable_uri and not spawnable_verified:
+        transform_issues.append("O3DE spawnable asset import/build is not verified")
     return {
         "element_id": element_id, "kind": kind, "storey_id": raw.get("storey_id"),
         "geometry_uri": raw.get("geometry_uri"), "geometry_status": str(raw.get("geometry_status", "missing")),
@@ -113,6 +160,11 @@ def _element(raw: Mapping[str, Any]) -> dict[str, Any]:
         "reinforcement_geometry_uri": raw.get("reinforcement_geometry_uri"),
         "reinforcement_status": str(raw.get("reinforcement_status", "missing")),
         "reinforcement_asset_verified": bool(raw.get("reinforcement_asset_verified", False)),
+        "spawnable_asset_uri": spawnable_uri,
+        "spawnable_asset_verified": spawnable_verified,
+        "spawn_transform": transform_out,
+        "spawnable_binding_status": "ready" if spawnable_uri and spawnable_verified and transform_out and transform_out["verified"] and not transform_issues else "not_ready",
+        "spawnable_binding_issues": transform_issues,
         "bounds_mm": bounds, "bounds_m": [round(x * .001, 6) for x in bounds] if bounds else None,
         "centre_m": [round((bounds[i] + bounds[i + 3]) * .0005, 6) for i in range(3)] if bounds else None,
         "source_references": [str(x) for x in raw.get("source_references", [])],
@@ -348,6 +400,10 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             issues.append({"code": "element_geometry_missing", "event_id": event_id, "message": f"No geometry crosswalk for {element_id}; do not invent its mesh."})
         elif not visual_ok:
             issues.append({"code": "element_geometry_review_required", "event_id": event_id, "message": f"{element_id} geometry or imported asset is unverified."})
+        if element and element["spawnable_binding_status"] != "ready":
+            for binding_issue in element["spawnable_binding_issues"] or ["O3DE .spawnable asset and verified world transform are not supplied."]:
+                issues.append({"code": "o3de_spawnable_binding_not_ready", "event_id": event_id,
+                               "message": f"{element_id}: {binding_issue}"})
         rebar_ok = bool(element and element["reinforcement_geometry_uri"] and element["reinforcement_asset_verified"] and element["reinforcement_status"] in _REBAR_REVIEWED)
         if playbook.get("requires_reinforcement_geometry") and not rebar_ok:
             issues.append({"code": "reinforcement_visual_evidence_missing", "event_id": event_id, "message": f"{element_id} lacks reviewed, imported reinforcement geometry. Do not synthesize bars, links, laps or anchorage."})
@@ -519,6 +575,13 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
         "engine_target": {"name": "O3DE", "integration_mode": "renderer-neutral ASTER scene manifest; engine runtime bridge still required"},
         "coordinate_system": {"source_units": "millimetres", "runtime_units": "metres", "axis_transform": "explicit_project_transform_required"},
         "elements": parsed, "construction_events": clips, "worker_actor_requests": list(actors.values()),
+        "o3de_scene_binding": {
+            "status": "elements_spawnable_ready" if all(x["spawnable_binding_status"] == "ready" for x in parsed) and bool(parsed) else "element_spawnables_pending",
+            "spawnable_element_count": sum(x["spawnable_binding_status"] == "ready" for x in parsed),
+            "element_count": len(parsed),
+            "spawn_policy": "spawn only explicitly verified .spawnable assets with verified project-space transforms; keep hidden until linked construction activity becomes visible",
+            "not_a_generic_glb_loader": True
+        },
         "workforce_plan": {"crew_capacity": resource_plan.get("crew_capacity", {}),
                            "vest_colours": vest_colours, "allocation_source": "resource_plan" if resource_plan else "single-role visual fallback"},
         "equipment_strategy": {"equipment_capacity": resource_plan.get("equipment_capacity", {}),
