@@ -33,6 +33,12 @@ namespace ASTER::Cinematic
         AZStd::string m_assetUri;
         AZStd::string m_assetStatus;
         AZ::u32 m_headcount{};
+        AZStd::string m_clothing;
+        AZStd::string m_vestColourName;
+        AZStd::string m_vestColourHex;
+        AZStd::vector<AZStd::string> m_ppe;
+        AZStd::string m_characterBuildNotes;
+        AZStd::string m_rigRequirements;
     };
 
     struct MachinePlaybackRequest
@@ -42,6 +48,10 @@ namespace ASTER::Cinematic
         AZStd::string m_machineProfileId;
         AZStd::string m_assetUri;
         AZStd::string m_assetStatus;
+        AZ::u32 m_quantity{1};
+        AZStd::vector<AZStd::string> m_movingParts;
+        AZStd::string m_safeOperatingZone;
+        bool m_siteSetup{};
     };
 
     struct BeatPlaybackState
@@ -217,6 +227,12 @@ namespace ASTER::Cinematic
             AZStd::string m_assetUri;
             AZStd::string m_assetStatus;
             AZ::u32 m_headcount{};
+            AZStd::string m_clothing;
+            AZStd::string m_vestColourName;
+            AZStd::string m_vestColourHex;
+            AZStd::vector<AZStd::string> m_ppe;
+            AZStd::string m_characterBuildNotes;
+            AZStd::string m_rigRequirements;
         };
 
         struct MachineRequest
@@ -227,6 +243,9 @@ namespace ASTER::Cinematic
             AZStd::string m_assetUri;
             AZStd::string m_assetStatus;
             AZStd::vector<AZStd::string> m_eventIds;
+            AZ::u32 m_quantity{1};
+            AZStd::vector<AZStd::string> m_movingParts;
+            AZStd::string m_safeOperatingZone;
             bool m_siteSetup{};
         };
 
