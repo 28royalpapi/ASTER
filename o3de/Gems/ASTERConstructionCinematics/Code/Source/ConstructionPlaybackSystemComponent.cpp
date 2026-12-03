@@ -371,6 +371,8 @@ namespace ASTER::Cinematic
                 item.m_assetUri = ReadString(raw, "asset_uri");
                 item.m_assetStatus = ReadString(raw, "asset_status");
                 item.m_eventIds = ReadStringArray(raw, "event_ids");
+                item.m_siteSetup = raw.IsObject() && raw.HasMember("site_setup") && raw["site_setup"].IsBool()
+                    && raw["site_setup"].GetBool();
                 if (!item.m_requestId.empty())
                 {
                     output.push_back(AZStd::move(item));
@@ -397,6 +399,8 @@ namespace ASTER::Cinematic
                 item.m_assetStatus = ReadString(raw, "asset_status");
                 item.m_quantity = ReadUint(raw, "quantity", 1);
                 const AZStd::vector<AZStd::string> eventIds = ReadStringArray(raw, "event_ids");
+                item.m_siteSetup = raw.HasMember("site_setup") && raw["site_setup"].IsBool()
+                    && raw["site_setup"].GetBool();
                 if (item.m_equipmentId.empty())
                 {
                     continue;
@@ -606,7 +610,7 @@ namespace ASTER::Cinematic
 
         const auto isMachineActive = [&activeEventIds](const MachineRequest& machine)
         {
-            if (machine.m_eventId == "SITE_SETUP")
+            if (machine.m_siteSetup || machine.m_eventId == "SITE_SETUP")
             {
                 return true;
             }
@@ -632,7 +636,7 @@ namespace ASTER::Cinematic
         }
         for (const SharedEquipmentPlaybackRequest& prop : m_sharedEquipmentRequests)
         {
-            const bool active = prop.m_eventIds.empty()
+            const bool active = prop.m_siteSetup || prop.m_eventIds.empty()
                 || AZStd::any_of(prop.m_eventIds.begin(), prop.m_eventIds.end(),
                     [&activeEventIds](const AZStd::string& eventId) { return Contains(activeEventIds, eventId); });
             if (active)
