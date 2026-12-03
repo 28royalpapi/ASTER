@@ -52,6 +52,21 @@ aster-cinematic \
 
 The example demonstrates excavation, column steel fixing, column formwork, column casting, three slab reinforcement/placement cycles, actor role assignment, PPE briefs, machinery and camera-shot planning. Its geometry and asset URIs are placeholders. The verification flags intentionally remain false, so the command writes the manifest but returns review-required status (exit code 2). The durations are illustrative fixture values, not a construction programme or engineering recommendation.
 
+
+## Native O3DE building-element scene binding
+
+The native Gem now contains `ConstructionSpawnableSceneBindingComponent`, which consumes the one-time `OnSceneElementsLoaded` crosswalk and the per-tick `ElementPlaybackState` from the authoritative 4D clock.
+
+The runtime accepts only an explicit O3DE `.spawnable` asset URI, a verified asset build/import flag and a verified project-space world transform (translation in metres, normalised quaternion, positive scale and coordinate-basis declaration). It creates an `EntitySpawnTicket`, applies the transform before the entities enter the world, then changes Atom mesh visibility from the element's 4D visibility state. It lazy-loads an element the first time a linked construction operation makes it visible, rather than loading every future floor at project open. Spawn completion is marshalled back to the O3DE tick thread before mesh visibility updates. Reset/unload cancels queued instances and releases tickets.
+
+This deliberately does not treat a GLB or IFC path as if it were an O3DE runtime prefab. The ASTER pipeline must still import/convert reviewed source geometry into real Spawnable prefab assets, validate the element-to-prefab crosswalk and supply accurate transforms for each member. The current three-storey fixture has no actual compiled Spawnable assets, so the Gem will leave those elements in a review state rather than invent meshes.
+
+### Native runtime implementation status
+
+Implemented in source: schedule clock, beat-aware worker requests, per-element visibility/progress, one-time element registry, explicit Spawnable prefab instantiation/visibility, camera-shot state, Atom frame capture calls and local PPM-to-MP4 muxing.
+
+Not yet implemented or verified: MakeHuman worker actor spawning, PPE/clothing mesh assembly, IK/contact/tool grips, procedural or motion-captured trade animation, machine prefab motion tracks, collision/clearance/safety simulation, camera rail control and final material/light/look-dev. The O3DE Gem source has not yet been compiled or run against the uploaded O3DE 26.10 source/build tree. Python CI does not compile the C++ Gem. No actual cinematic rendered frame from this Gem is claimed.
+
 ## Render target
 
 Default target: O3DE Atom PBR, 3840×2160, 24 fps, physically based exposure, shot-specific depth of field and deterministic frame-sequence capture before local video muxing. This is an output target, not a real-time performance guarantee. Quality depends on the GPU, geometry, materials, rigged characters, animation, lighting, camera direction, and render configuration.
