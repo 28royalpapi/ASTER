@@ -112,14 +112,25 @@ def _build_activity(event: Mapping[str, Any], activity: Mapping[str, Any],
     }
     max_crew = _count_map(max_crew_raw, f"{event_id}.max_crew")
     allocations: dict[str, int] = {}
+    requested_crew = _count_map(activity.get("crew_assignments", {}), f"{event_id}.crew_assignments")
     for role, base_count in base_crew.items():
         if role not in max_crew or max_crew[role] < base_count:
             raise ValueError(f"{event_id}.max_crew.{role} cannot be below its baseline crew")
         available = crew_capacity.get(role, base_count)
-        used = min(available, max_crew[role]) if role in crew_overrides else min(base_count, available)
+        if role in requested_crew:
+            used = requested_crew[role]
+            if used > available:
+                raise ValueError(f"{event_id} assigns {used} {role}, but only {available} are available on site")
+            if used > max_crew[role]:
+                raise ValueError(f"{event_id} assignment for {role} exceeds the activity maximum {max_crew[role]}")
+        else:
+            used = min(available, max_crew[role]) if role in crew_overrides else min(base_count, available)
         if base_count > 0 and used == 0:
             raise ValueError(f"{event_id} needs at least one {role}; increase its crew count")
         allocations[role] = used
+    extra_roles = set(requested_crew) - set(base_crew)
+    if extra_roles:
+        raise ValueError(f"{event_id} crew assignments contain roles outside its baseline: {', '.join(sorted(extra_roles))}")
 
     base_total = sum(base_crew.values())
     used_total = sum(allocations.values())
@@ -229,6 +240,10 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
     equipment_capacity.update(equipment_overrides)
     methods = catalogue.get("method_families", {})
     project_context = dict(plan.get("project", {}))
+    selected_methods = dict(catalogue.get("starter_site_setup", {}).get("default_selected_methods", {}))
+    selected_methods.update(plan.get("selected_methods", {}))
+    plan_for_selection = dict(plan)
+    plan_for_selection["selected_methods"] = selected_methods
     activities_raw = plan.get("activities", [])
     if not isinstance(activities_raw, list):
         raise ValueError("activities must be a list")
@@ -251,7 +266,7 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
     for event in ordered:
         event_id = str(event["event_id"])
         activity = activity_by_id.get(event_id)
-        method = _select_method(activity, plan, methods) if activity else None
+        method = _select_method(activity, plan_for_selection, methods) if activity else None
         if activity:
             activity_input = dict(activity)
             if method and method.get("crew_profile"):
@@ -404,13 +419,22 @@ def replan_schedule_with_resources(*, schedule: Mapping[str, Any], plan: Mapping
     )
     worker_colours = dict(catalogue.get("worker_vest_colours", {}))
     worker_colours.update(plan.get("worker_vest_colours", {}))
+    access_method = _select_method({"method_family": "access_system"}, plan_for_selection, methods)
+    site_equipment_setup = {
+        "access_method_id": access_method.get("id") if access_method else None,
+        "access_method_name": access_method.get("name") if access_method else None,
+        "shared_equipment": list(access_method.get("shared_equipment", [])) if access_method else [],
+        "machine_profile_ids": list(access_method.get("machine_profiles", [])) if access_method else [],
+        "notes": list(access_method.get("notes", [])) if access_method else [],
+    }
     resource_summary = {
         "schema": "aster.resource-plan.result.v1",
         "status": "review_required" if issues else "planned",
         "calendar": {"shift_hours": shift_hours, "time_basis": "working_hours; calendar non-working periods not yet expanded"},
         "crew_capacity": crew_capacity, "equipment_capacity": equipment_capacity,
         "worker_vest_colours": worker_colours,
-        "selected_methods": dict(plan.get("selected_methods", {})),
+        "selected_methods": selected_methods,
+        "site_equipment_setup": site_equipment_setup,
         "event_allocations": {x["event_id"]: {
             "crew": x["crew_assignments"], "equipment": x["equipment_assignments"],
             "method_id": x["method_id"], "method_name": x["method_name"],
