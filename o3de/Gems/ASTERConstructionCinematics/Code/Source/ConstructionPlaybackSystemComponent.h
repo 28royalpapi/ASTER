@@ -36,6 +36,13 @@ namespace ASTER::Cinematic
         AZStd::string m_reinforcementGeometryUri;
         AZStd::string m_reinforcementStatus;
         bool m_reinforcementAssetVerified{};
+        AZStd::string m_spawnableAssetUri;
+        AZStd::string m_spawnableBindingStatus;
+        bool m_spawnableAssetVerified{};
+        bool m_spawnTransformVerified{};
+        AZStd::vector<float> m_spawnTranslationMetres;
+        AZStd::vector<float> m_spawnRotationQuaternionXyzw;
+        AZStd::vector<float> m_spawnScale;
         AZStd::vector<float> m_boundsMetres;
         AZStd::vector<AZStd::string> m_sourceReferences;
     };
