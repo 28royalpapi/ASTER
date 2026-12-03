@@ -129,6 +129,112 @@ def _playbook(event: Mapping[str, Any], playbooks: list[dict[str, Any]]) -> dict
     return next((x for x in playbooks if x["id"] == "general_construction"), playbooks[0])
 
 
+
+def _concrete_method_choreography(method_id: str | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]] | None:
+    """Method-specific beats prevent a selected machine from producing generic pump animation."""
+    common_safety = ["Follow the reviewed project method statement and the actual site route.",
+                     "Do not animate a machine or worker outside its assigned safe operating zone."]
+    templates: dict[str, tuple[list[tuple[str, float, float, str, list[str], list[str]]], list[tuple[str, int, str, str, float, float]]]] = {
+        "mixer_headpan": (
+            [
+                ("Batch concrete at the ground-level site mixer", 0.00, 0.18, "load_mix_and_discharge_site_mixer", ["concrete_mixer_operator"], ["site_concrete_mixer", "cement_bags", "aggregate"]),
+                ("Fill and stage head pans at the loading point", 0.18, 0.34, "fill_and_stage_head_pans", ["general_labourer", "concrete_mixer_operator"], ["head_pan", "mixing_tray"]),
+                ("Carry head pans using the reviewed scaffold access route", 0.34, 0.68, "carry_head_pans_on_scaffold_access", ["general_labourer"], ["head_pan", "scaffold_system"]),
+                ("Discharge, place and compact the concrete", 0.68, 0.86, "discharge_concrete_and_use_immersion_vibrator", ["general_labourer", "concrete_vibrator_operator"], ["head_pan", "concrete_vibrator", "wet_concrete"]),
+                ("Screed, finish and inspect the pour", 0.86, 1.00, "screed_finish_and_inspect_concrete", ["concrete_finisher", "quality_inspector"], ["screed", "float", "inspection_sheet"])
+            ],
+            [
+                ("site_wide",24,"mixer, scaffold and active pour","slow crane reveal",0.00,0.18),
+                ("mixer_detail",50,"site mixer drum and discharge","short push-in",0.18,0.34),
+                ("headpan_tracking",35,"workers carrying head pans on scaffold access","parallel tracking shot",0.34,0.68),
+                ("vibration_macro",85,"poker vibrator consolidating concrete","macro tracking shot",0.68,0.86),
+                ("finishing_low_track",50,"screed team and wet surface","low lateral dolly",0.86,1.00)
+            ]),
+        "mixer_wheelbarrow": (
+            [
+                ("Batch concrete at the site mixer",0.00,0.22,"load_mix_and_discharge_site_mixer",["concrete_mixer_operator"],["site_concrete_mixer"]),
+                ("Load and wheel concrete to the pour area",0.22,0.62,"load_and_push_wheelbarrow",["general_labourer"],["wheelbarrow","wet_concrete"]),
+                ("Discharge and compact the concrete",0.62,0.84,"discharge_and_vibrate_concrete",["general_labourer","concrete_vibrator_operator"],["concrete_vibrator"]),
+                ("Screed, finish and inspect",0.84,1.00,"screed_finish_and_inspect_concrete",["concrete_finisher","quality_inspector"],["screed","float"])
+            ],
+            [
+                ("site_wide",24,"mixer and wheelbarrow route","crane reveal",0.00,0.22),
+                ("wheelbarrow_track",35,"loaded wheelbarrow moving along access route","low tracking shot",0.22,0.62),
+                ("vibration_detail",85,"concrete consolidation","macro push",0.62,0.84),
+                ("finish_reveal",50,"finished concrete surface","slow dolly",0.84,1.00)
+            ]),
+        "mixer_dumper": (
+            [
+                ("Batch and discharge concrete into the dumper",0.00,0.22,"load_dumper_at_site_mixer",["concrete_mixer_operator","machine_operator"],["site_concrete_mixer","dumper"]),
+                ("Drive and tip the dumper at the workface",0.22,0.62,"drive_and_tip_dumper",["machine_operator","general_labourer"],["dumper"]),
+                ("Place and compact concrete",0.62,0.84,"place_and_vibrate_concrete",["general_labourer","concrete_vibrator_operator"],["concrete_vibrator"]),
+                ("Screed and inspect the pour",0.84,1.00,"screed_finish_and_inspect_concrete",["concrete_finisher","quality_inspector"],["screed","float"])
+            ],
+            [
+                ("site_wide",24,"mixer, dumper and pour zone","crane reveal",0.00,0.22),
+                ("dumper_tracking",35,"dumper travel and tipping","follow tracking shot",0.22,0.62),
+                ("compaction_detail",85,"vibrator insertion and concrete","macro tracking shot",0.62,0.84),
+                ("finish_reveal",50,"screed crew","low dolly",0.84,1.00)
+            ]),
+        "mixer_crane_skip": (
+            [
+                ("Batch and discharge concrete into the skip",0.00,0.18,"load_crane_skip_at_site_mixer",["concrete_mixer_operator","general_labourer"],["site_concrete_mixer","skip_bucket"]),
+                ("Attach and inspect the skip and rigging",0.18,0.32,"rig_and_check_skip_bucket",["rigger_banksman"],["skip_bucket","certified_rigging"]),
+                ("Hoist, slew and land the skip at the workface",0.32,0.68,"crane_hoist_and_land_skip",["crane_operator","rigger_banksman"],["tower_crane","skip_bucket","tag_line"]),
+                ("Discharge and compact concrete",0.68,0.86,"discharge_and_vibrate_concrete",["general_labourer","concrete_vibrator_operator"],["concrete_vibrator"]),
+                ("Screed, finish and inspect",0.86,1.00,"screed_finish_and_inspect_concrete",["concrete_finisher","quality_inspector"],["screed","float"])
+            ],
+            [
+                ("crane_establishing",24,"crane, skip and construction bay","crane follow",0.00,0.18),
+                ("rigging_detail",85,"skip lifting points and rigging","telephoto detail",0.18,0.32),
+                ("skip_lift",50,"skip travel to floor workface","crane-mounted follow",0.32,0.68),
+                ("concrete_discharge",35,"skip discharge and vibrator team","tracking shot",0.68,0.86),
+                ("finish_reveal",50,"finishing crew","slow dolly",0.86,1.00)
+            ]),
+        "boom_pump": (
+            [
+                ("Position and stabilise the concrete pump",0.00,0.18,"position_and_stabilise_concrete_pump",["pump_operator","foreman"],["concrete_pump","stabiliser_pads"]),
+                ("Deploy boom and place concrete through hose",0.18,0.68,"deploy_boom_and_place_concrete",["pump_operator","general_labourer"],["concrete_pump","pump_hose"]),
+                ("Compact concrete at the placement zone",0.68,0.84,"vibrate_concrete",["concrete_vibrator_operator"],["concrete_vibrator"]),
+                ("Screed, finish and inspect",0.84,1.00,"screed_finish_and_inspect_concrete",["concrete_finisher","quality_inspector"],["screed","float"])
+            ],
+            [
+                ("pump_site_wide",24,"pump vehicle, boom and workface","crane reveal",0.00,0.18),
+                ("boom_tracking",35,"boom articulation and hose at workface","boom follow",0.18,0.68),
+                ("vibration_detail",85,"concrete consolidation","macro push",0.68,0.84),
+                ("finish_reveal",50,"finishing crew","low dolly",0.84,1.00)
+            ]),
+        "mixer_material_hoist": (
+            [
+                ("Batch concrete at ground-level mixer",0.00,0.18,"load_mix_and_discharge_site_mixer",["concrete_mixer_operator"],["site_concrete_mixer"]),
+                ("Load the rated skip or hoist bucket",0.18,0.34,"fill_material_hoist_carriage",["general_labourer","machine_operator"],["material_hoist","skip_bucket"]),
+                ("Raise and land the material hoist carriage",0.34,0.66,"raise_and_land_material_hoist",["machine_operator","general_labourer"],["material_hoist"]),
+                ("Discharge and compact concrete",0.66,0.86,"discharge_and_vibrate_concrete",["general_labourer","concrete_vibrator_operator"],["concrete_vibrator"]),
+                ("Screed, finish and inspect",0.86,1.00,"screed_finish_and_inspect_concrete",["concrete_finisher","quality_inspector"],["screed","float"])
+            ],
+            [
+                ("hoist_site_wide",24,"mixer, hoist and scaffold","crane reveal",0.00,0.18),
+                ("skip_loading_detail",50,"material skip being loaded","push-in",0.18,0.34),
+                ("hoist_tracking",35,"carriage moving up hoist mast","vertical tracking shot",0.34,0.66),
+                ("concrete_vibration",85,"compaction at workface","macro",0.66,0.86),
+                ("finish_reveal",50,"finishing crew","slow dolly",0.86,1.00)
+            ])
+    }
+    selected = templates.get(str(method_id))
+    if not selected:
+        return None
+    beats, shots = selected
+    beat_rows = [{
+        "label": label, "start_fraction": start, "end_fraction": end,
+        "animation_intent": intent, "actor_roles": roles, "prop_tags": props,
+        "safety_constraints": common_safety
+    } for label, start, end, intent, roles, props in beats]
+    shot_rows = [{
+        "shot_type": kind, "lens_mm": lens, "framing": framing, "camera_move": move,
+        "start_fraction": start, "end_fraction": end
+    } for kind, lens, framing, move, start, end in shots]
+    return beat_rows, shot_rows
+
 def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapping[str, Any]],
                               project_name: str, library_path: str | Path | None = None,
                               worker_assets: Mapping[str, str] | None = None,
@@ -220,14 +326,22 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                                   "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
                                   "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
             equipment[key]["event_ids"].append(event_id)
+        method_id = allocation.get("method_id", event.get("method_id"))
+        method_choreography = _concrete_method_choreography(method_id) if playbook["id"] == "concrete_placement" else None
+        source_beats = method_choreography[0] if method_choreography else playbook.get("beats", [])
+        source_shots = method_choreography[1] if method_choreography else playbook.get("camera_shots", [])
         beat_rows = []
-        for bi, beat in enumerate(playbook.get("beats", [])):
+        for bi, beat in enumerate(source_beats):
             a, b = float(beat["start_fraction"]), float(beat["end_fraction"])
             if not (0 <= a < b <= 1):
                 raise ValueError(f"Invalid beat time window in playbook {playbook['id']}")
             time_range = [round(start + (end - start) * a, 4), round(start + (end - start) * b, 4)] if timed else None
+            requested_roles = list(beat.get("actor_roles", role_ids))
+            beat_roles = [role_id for role_id in requested_roles if role_id in role_ids]
+            if resource_plan and not beat_roles:
+                beat_roles = role_ids[:1]
             beat_rows.append({"beat_id": f"{event_id}:beat:{bi+1}", "label": beat["label"],
-                              "actor_roles": beat.get("actor_roles", role_ids), "animation_intent": beat["animation_intent"],
+                              "actor_roles": beat_roles, "animation_intent": beat["animation_intent"],
                               "interaction_target_element_id": element_id, "prop_tags": beat.get("prop_tags", []),
                               "safety_constraints": beat.get("safety_constraints", []),
                               "relative_interval": [a, b], "time_seconds": time_range,
@@ -250,7 +364,7 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                       "explicit_machine_bindings": explicit_machines,
                       "shared_equipment": event.get("shared_equipment", []),
                       "safety_constraints": playbook.get("safety_constraints", [])})
-        for si, shot in enumerate(playbook.get("camera_shots", [])):
+        for si, shot in enumerate(source_shots):
             a, b = float(shot["start_fraction"]), float(shot["end_fraction"])
             if not (0 <= a < b <= 1):
                 raise ValueError(f"Invalid camera time window in playbook {playbook['id']}")
