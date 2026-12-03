@@ -1,0 +1,822 @@
+{
+  "bank_id": "aster-structural-core-teaching-cases-v1",
+  "schema_version": "1.0.0",
+  "title": "ASTER Structural Core Worked Teaching Cases",
+  "status": "synthetic_worked_cases_pending_independent_engineer_validation",
+  "training_notice": "These cases are instructional fixtures, not project-specific structural designs or construction approval. Legacy code cases are edition-bounded. Numerical mechanics examples must be independently reproduced before acceptance.",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "CASE-LOAD-01",
+      "lesson_id": "LD-01-self-weight",
+      "title": "Separate slab self-weight, finishes and imposed action",
+      "case_type": "numerical_load_calculation",
+      "scope": "Mechanics arithmetic; imposed action is supplied as an exercise input, not a code recommendation.",
+      "scenario": "A solid reinforced-concrete floor panel is 180 mm thick. The concrete unit weight supplied for this teaching case is 25 kN/m³. Finishes are 1.2 kN/m², ceiling/services 0.4 kN/m², partitions allowance 1.0 kN/m², and the imposed action is given as 2.5 kN/m².",
+      "inputs": [
+        {
+          "name": "slab_thickness",
+          "value": 0.18,
+          "unit": "m"
+        },
+        {
+          "name": "concrete_unit_weight",
+          "value": 25,
+          "unit": "kN/m³"
+        },
+        {
+          "name": "finishes",
+          "value": 1.2,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "ceiling_services",
+          "value": 0.4,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "partitions",
+          "value": 1,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "imposed_action_input",
+          "value": 2.5,
+          "unit": "kN/m²"
+        }
+      ],
+      "task": "Calculate slab self-weight, total permanent Gk and imposed Qk separately. Explain which values would require project/code evidence on a real job.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "g_sw = t × γ = 0.18 × 25",
+          "result": 4.5,
+          "unit": "kN/m²",
+          "reasoning": "Thickness is in metres and concrete unit weight is kN/m³, so the product is kN/m²."
+        },
+        {
+          "step": 2,
+          "calculation": "Gk = 4.5 + 1.2 + 0.4 + 1.0",
+          "result": 7.1,
+          "unit": "kN/m²",
+          "reasoning": "Structural self-weight and the separately supplied permanent floor allowances are summed once."
+        },
+        {
+          "step": 3,
+          "calculation": "Qk = supplied imposed action",
+          "result": 2.5,
+          "unit": "kN/m²",
+          "reasoning": "The imposed action remains separate from permanent action and is not inferred by this arithmetic."
+        }
+      ],
+      "expected_answer": {
+        "slab_self_weight_kn_m2": 4.5,
+        "Gk_kn_m2": 7.1,
+        "Qk_kn_m2": 2.5,
+        "classification": "Gk_and_Qk_separate"
+      },
+      "independent_checks": [
+        "Dimensional units resolve to kN/m².",
+        "The permanent allowances are not included in Qk.",
+        "Slab self-weight is counted once only."
+      ],
+      "negative_variants": [
+        {
+          "change": "Use 180 as thickness while retaining unit weight kN/m³.",
+          "expected_behavior": "Reject the unit mismatch; convert mm to m."
+        },
+        {
+          "change": "A separate load model already includes the slab self-weight.",
+          "expected_behavior": "Prevent double-counting and record the chosen source of slab self-weight."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "mechanics_example_no_code_factor",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-LOAD-02",
+      "lesson_id": "LD-05-takedown",
+      "title": "Interior column tributary action over ten identical floors",
+      "case_type": "numerical_load_path",
+      "scope": "A deliberately simple tributary-area exercise; it omits member self-weight and other loads so that the slab contribution can be isolated.",
+      "scenario": "A regular grid gives an interior column a tributary area of 6 m × 5 m per floor. Each floor has Gk = 5.0 kN/m² and Qk = 2.0 kN/m². Ten identical floors contribute to the same column stack. No load reduction is applied in this teaching case.",
+      "inputs": [
+        {
+          "name": "tributary_width_x",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "tributary_width_y",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "floor_count",
+          "value": 10,
+          "unit": "floors"
+        },
+        {
+          "name": "Gk",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "Qk",
+          "value": 2,
+          "unit": "kN/m²"
+        }
+      ],
+      "task": "Calculate one-floor slab contribution and the cumulative ten-floor slab contribution at the base column. State the omitted loads.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "A_trib = 6 × 5",
+          "result": 30,
+          "unit": "m²",
+          "reasoning": "The given dimensions define the tributary area assigned to the interior column in this simplified grid."
+        },
+        {
+          "step": 2,
+          "calculation": "Gk,floor = 5.0 × 30; Qk,floor = 2.0 × 30",
+          "result": {
+            "Gk": 150,
+            "Qk": 60
+          },
+          "unit": "kN",
+          "reasoning": "Keep permanent and imposed contributions separate."
+        },
+        {
+          "step": 3,
+          "calculation": "Gk,base = 10 × 150; Qk,base = 10 × 60",
+          "result": {
+            "Gk": 1500,
+            "Qk": 600
+          },
+          "unit": "kN",
+          "reasoning": "The example explicitly states no reduction and identical floors."
+        },
+        {
+          "step": 4,
+          "calculation": "Add omitted beam/column/wall self-weight, transfer actions and other supported loads in a real model.",
+          "result": "not_calculated",
+          "unit": "",
+          "reasoning": "The exercise is only the ten-floor slab tributary contribution."
+        }
+      ],
+      "expected_answer": {
+        "tributary_area_m2": 30,
+        "one_floor_Gk_kn": 150,
+        "one_floor_Qk_kn": 60,
+        "ten_floor_Gk_kn": 1500,
+        "ten_floor_Qk_kn": 600,
+        "design_status": "not_a_complete_column_design_load"
+      },
+      "independent_checks": [
+        "One-floor total permanent contribution is 150 kN.",
+        "Ten-floor imposed contribution is 600 kN.",
+        "Beam, column, wall, facade, plant and transfer actions are explicitly omitted."
+      ],
+      "negative_variants": [
+        {
+          "change": "The column is at an edge or corner.",
+          "expected_behavior": "Recalculate tributary area from the actual adjacent bays; do not use the interior area."
+        },
+        {
+          "change": "A transfer slab terminates the column stack at level 5.",
+          "expected_behavior": "Do not multiply ten floors directly into the lower column without modelling the transfer path."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "mechanics_example_no_code_factor",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-LOAD-03",
+      "lesson_id": "LD-06-bs8110",
+      "title": "Legacy BS 8110 action combination and why alternate spans matter",
+      "case_type": "code_application_teaching",
+      "scope": "Historical teaching only for BS 8110-1:1997; not a default for new design or for another code.",
+      "scenario": "A historical assessment explicitly identifies BS 8110-1:1997 as its design basis. The adverse characteristic permanent action is 8.0 kN/m² and the imposed action is 3.0 kN/m². The member is part of a continuous multi-span floor.",
+      "inputs": [
+        {
+          "name": "Gk_adverse",
+          "value": 8,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "Qk_adverse",
+          "value": 3,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "standard",
+          "value": "BS 8110-1:1997",
+          "unit": "edition"
+        },
+        {
+          "name": "combination_reference",
+          "value": "Table 2.1 and 3.2.1.2.2",
+          "unit": "legacy clause reference"
+        }
+      ],
+      "task": "Calculate the stated adverse dead-plus-imposed combination. Then explain why continuous beam analysis also needs alternate-span loading and beneficial permanent action treatment.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "q_u = 1.4 × 8.0 + 1.6 × 3.0",
+          "result": 16,
+          "unit": "kN/m²",
+          "reasoning": "The arithmetic is for the stated legacy adverse dead-plus-imposed combination only."
+        },
+        {
+          "step": 2,
+          "calculation": "Compare the governing span/support effects under the relevant loading arrangements.",
+          "result": "pattern_analysis_required",
+          "unit": "",
+          "reasoning": "The 1997 standard's continuous-frame guidance includes all spans at maximum design ultimate load and alternate spans at maximum while the others use the prescribed minimum dead load."
+        },
+        {
+          "step": 3,
+          "calculation": "Check beneficial dead action with its own factor and consider other applicable load combinations.",
+          "result": "separate_cases_required",
+          "unit": "",
+          "reasoning": "Do not use the adverse dead-load factor when permanent action is beneficial to the response."
+        }
+      ],
+      "expected_answer": {
+        "adverse_combination_kn_m2": 16,
+        "design_scope": "legacy_BS8110_only",
+        "alternate_span_pattern_required": true,
+        "beneficial_dead_action_check_required": true
+      },
+      "independent_checks": [
+        "1.4 × 8.0 = 11.2 kN/m².",
+        "1.6 × 3.0 = 4.8 kN/m².",
+        "Total is 16.0 kN/m².",
+        "The code basis and clause conditions are explicitly stated."
+      ],
+      "negative_variants": [
+        {
+          "change": "The project design basis is BS EN 1990 with a specified National Annex.",
+          "expected_behavior": "Reject the BS 8110 factors; resolve the exact Eurocode combination expression and national parameters."
+        },
+        {
+          "change": "The permanent action is beneficial to the response at the section being checked.",
+          "expected_behavior": "Use the applicable beneficial permanent-action factor from the historical combination; do not retain 1.4 automatically."
+        }
+      ],
+      "source_references": [
+        "BS 8110-1:1997 Table 2.1",
+        "BS 8110-1:1997 3.2.1.2.2"
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "legacy_reference_located_licensed_copy_required",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-LOAD-04",
+      "lesson_id": "LD-07-eurocode",
+      "title": "Eurocode combination structure with explicitly supplied factors",
+      "case_type": "code_application_teaching",
+      "scope": "The factors are supplied as exercise inputs. This case does not declare them universal or appropriate to any particular project.",
+      "scenario": "A project design basis has already been checked by an authorised engineer for a teaching exercise and supplies γG = 1.35 and γQ = 1.50 for one unfavourable permanent action and one leading variable action under the stated first-generation EN 1990/UK National Annex example. Gk = 5.0 kN/m² and Qk = 3.0 kN/m².",
+      "inputs": [
+        {
+          "name": "Gk",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "Qk",
+          "value": 3,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "gamma_G_supplied",
+          "value": 1.35,
+          "unit": "supplied factor"
+        },
+        {
+          "name": "gamma_Q_supplied",
+          "value": 1.5,
+          "unit": "supplied factor"
+        },
+        {
+          "name": "basis",
+          "value": "exercise-specific first-generation EN 1990/UK NA input",
+          "unit": "scope"
+        }
+      ],
+      "task": "Calculate the single-leading-variable-action expression from the supplied values, then state why a real project must still verify its exact adopted code/NA and alternative combinations.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "E_d = 1.35 × 5.0 + 1.50 × 3.0",
+          "result": 11.25,
+          "unit": "kN/m²",
+          "reasoning": "Use only the action and factor inputs explicitly supplied for this exercise."
+        },
+        {
+          "step": 2,
+          "calculation": "Compare the required EN 1990 combination expression(s) for the selected National Annex.",
+          "result": "not_calculated",
+          "unit": "",
+          "reasoning": "If the NA permits more than one expression, the governing result must be found from the actual adopted basis."
+        },
+        {
+          "step": 3,
+          "calculation": "If accompanying variable actions exist, include the applicable ψ factors and cycle the leading action.",
+          "result": "additional_cases_required",
+          "unit": "",
+          "reasoning": "This example has only one variable action."
+        }
+      ],
+      "expected_answer": {
+        "design_action_kn_m2": 11.25,
+        "scope": "exercise_factor_inputs_only",
+        "universal_factor_claim": false
+      },
+      "independent_checks": [
+        "Permanent contribution is 6.75 kN/m².",
+        "Variable contribution is 4.50 kN/m².",
+        "The sum is 11.25 kN/m²."
+      ],
+      "negative_variants": [
+        {
+          "change": "Project uses a different National Annex or the second-generation code.",
+          "expected_behavior": "Discard these factor inputs and retrieve the correct project values."
+        },
+        {
+          "change": "There are two variable actions such as occupancy and wind.",
+          "expected_behavior": "Identify a leading action and include accompanying actions with the correct ψ factors and relevant action cases."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "factor_inputs_supplied_for_example_not_universal",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-SLAB-01",
+      "lesson_id": "SL-02-classify",
+      "title": "Slab classification is more than measuring its aspect ratio",
+      "case_type": "drawing_interpretation_teaching",
+      "scope": "Classification exercise; no code-specific ratio threshold is embedded.",
+      "scenario": "A structural floor plan shows a 5.0 m × 7.5 m panel. The plan does not show whether all four sides are supported, whether one edge is free, or whether the panel is continuous into adjacent panels. No section or slab schedule is supplied.",
+      "inputs": [
+        {
+          "name": "short_plan_dimension",
+          "value": 5,
+          "unit": "m"
+        },
+        {
+          "name": "long_plan_dimension",
+          "value": 7.5,
+          "unit": "m"
+        },
+        {
+          "name": "edge_supports",
+          "value": "unknown",
+          "unit": "evidence status"
+        },
+        {
+          "name": "continuity",
+          "value": "unknown",
+          "unit": "evidence status"
+        }
+      ],
+      "task": "Calculate the aspect ratio and state whether ASTER can safely classify the panel as one-way or two-way.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "β = 7.5 / 5.0",
+          "result": 1.5,
+          "unit": "ratio",
+          "reasoning": "The aspect ratio is a geometric descriptor."
+        },
+        {
+          "step": 2,
+          "calculation": "Check all four edge supports, continuity, relative stiffness and openings.",
+          "result": "missing_evidence",
+          "unit": "",
+          "reasoning": "The ratio alone does not establish the load-transfer mechanism."
+        },
+        {
+          "step": 3,
+          "calculation": "Request the structural section/schedule and support details.",
+          "result": "classification_not_assessable",
+          "unit": "",
+          "reasoning": "The software must not promote a guessed slab type into structural BIM."
+        }
+      ],
+      "expected_answer": {
+        "aspect_ratio": 1.5,
+        "slab_type": "not_assessable_from_supplied_plan",
+        "required_evidence": [
+          "supporting beams/walls/columns",
+          "continuity into adjacent panels",
+          "section or slab schedule",
+          "openings and local edge conditions"
+        ]
+      },
+      "independent_checks": [
+        "Aspect ratio arithmetic is correct.",
+        "Missing support data is identified.",
+        "No one-way/two-way classification is guessed."
+      ],
+      "negative_variants": [
+        {
+          "change": "Only two opposite edges are structurally supported.",
+          "expected_behavior": "Re-evaluate the slab as a likely one-way system under the applicable classification rules."
+        },
+        {
+          "change": "All four edges are supported and adjacent panels are continuous.",
+          "expected_behavior": "Evaluate two-way behaviour using the exact support and code conditions; do not rely on ratio alone."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "drawing_evidence_scenario_no_real_drawing",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-SLAB-02",
+      "lesson_id": "SL-03-solid-oneway",
+      "title": "One-way slab unit-strip action and simply supported mechanics",
+      "case_type": "numerical_structural_mechanics",
+      "scope": "The legacy BS 8110 combination is used only as a historical exercise input; the moment/shear solution is simple beam mechanics, not a complete slab design.",
+      "scenario": "A one-metre-wide strip of solid one-way slab spans 4.0 m simply supported. For this historical teaching exercise, characteristic Gk = 5.0 kN/m² and Qk = 3.0 kN/m² are combined using the stated legacy adverse combination 1.4Gk+1.6Qk.",
+      "inputs": [
+        {
+          "name": "strip_width",
+          "value": 1,
+          "unit": "m"
+        },
+        {
+          "name": "span",
+          "value": 4,
+          "unit": "m"
+        },
+        {
+          "name": "Gk",
+          "value": 5,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "Qk",
+          "value": 3,
+          "unit": "kN/m²"
+        },
+        {
+          "name": "load_combination",
+          "value": "1.4Gk+1.6Qk legacy BS 8110 teaching case",
+          "unit": "scope"
+        }
+      ],
+      "task": "Calculate the design area load, unit-strip line load, maximum positive moment and support shear. State the checks still required before reinforcement can be designed.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "q_u = 1.4×5.0 + 1.6×3.0",
+          "result": 11.8,
+          "unit": "kN/m²",
+          "reasoning": "Calculate the legacy exercise combination from the stated characteristic actions."
+        },
+        {
+          "step": 2,
+          "calculation": "w = q_u × 1.0",
+          "result": 11.8,
+          "unit": "kN/m",
+          "reasoning": "A one-metre strip converts area load to line load."
+        },
+        {
+          "step": 3,
+          "calculation": "M_max = wL²/8 = 11.8×4²/8",
+          "result": 23.6,
+          "unit": "kNm per m width",
+          "reasoning": "This is the simply supported UDL strip result."
+        },
+        {
+          "step": 4,
+          "calculation": "V_support = wL/2 = 11.8×4/2",
+          "result": 23.6,
+          "unit": "kN per m width",
+          "reasoning": "Symmetry gives equal end reactions."
+        }
+      ],
+      "expected_answer": {
+        "design_area_load_kn_m2": 11.8,
+        "unit_strip_load_kn_m": 11.8,
+        "max_positive_moment_knm_per_m": 23.6,
+        "support_shear_kn_per_m": 23.6,
+        "design_status": "mechanics_only_not_reinforcement_approval"
+      },
+      "independent_checks": [
+        "Support reactions sum to the total strip load 47.2 kN/m.",
+        "The moment is zero at the simple supports.",
+        "The moment maximum occurs at midspan for the stated case."
+      ],
+      "negative_variants": [
+        {
+          "change": "The slab is continuous over several supports.",
+          "expected_behavior": "Do not use wL²/8 as the governing moment; analyse continuity and code-required load patterns."
+        },
+        {
+          "change": "The system is a flat slab.",
+          "expected_behavior": "Use plate/slab-column analysis and punching/moment-transfer checks rather than a one-way strip formula alone."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "legacy_combination_teaching_case",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-AN-01",
+      "lesson_id": "AN-06-three-moment",
+      "title": "Three equal-span continuous beam: three-moment theorem worked benchmark",
+      "case_type": "numerical_structural_analysis",
+      "scope": "Linear-elastic prismatic beam benchmark: equal spans, constant EI, full-span UDL on all spans, simple end supports, internal continuity, no support settlement.",
+      "scenario": "A three-span continuous beam A-B-C-D has equal span L = 6.0 m and constant EI. All three spans carry the same UDL w = 10 kN/m. End supports A and D are simple; B and C are continuous supports.",
+      "inputs": [
+        {
+          "name": "span_length",
+          "value": 6,
+          "unit": "m"
+        },
+        {
+          "name": "uniform_load",
+          "value": 10,
+          "unit": "kN/m"
+        },
+        {
+          "name": "number_of_spans",
+          "value": 3,
+          "unit": "spans"
+        },
+        {
+          "name": "flexural_rigidity",
+          "value": "constant EI",
+          "unit": "assumption"
+        },
+        {
+          "name": "end_supports",
+          "value": "simple at A and D",
+          "unit": "boundary condition"
+        },
+        {
+          "name": "internal_supports",
+          "value": "continuous at B and C",
+          "unit": "boundary condition"
+        }
+      ],
+      "task": "Solve internal support moments, support reactions and maximum positive moments for end and interior spans.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "By symmetry, M_B = M_C. Apply Clapeyron's three-moment equations to adjacent equal spans with constant EI and full-span UDL.",
+          "result": "M_B = M_C",
+          "unit": "",
+          "reasoning": "The load and span geometry are symmetric."
+        },
+        {
+          "step": 2,
+          "calculation": "For the stated equal-span UDL case, M_B = M_C = -wL²/10 = -10×36/10",
+          "result": -36,
+          "unit": "kNm",
+          "reasoning": "The support moments are hogging under the declared sign convention."
+        },
+        {
+          "step": 3,
+          "calculation": "End-span left reaction = 0.4wL = 0.4×10×6",
+          "result": 24,
+          "unit": "kN",
+          "reasoning": "Recover the span reactions from the end moments and equilibrium."
+        },
+        {
+          "step": 4,
+          "calculation": "End-span positive maximum at x=0.4L=2.4m; M_max=0.08wL²",
+          "result": 28.8,
+          "unit": "kNm",
+          "reasoning": "The maximum occurs where shear is zero, not automatically at midspan."
+        },
+        {
+          "step": 5,
+          "calculation": "Interior-span positive midspan moment = 0.025wL²",
+          "result": 9,
+          "unit": "kNm",
+          "reasoning": "The internal support moments remain -36 kNm at both ends of the middle span."
+        },
+        {
+          "step": 6,
+          "calculation": "Global reactions A=24, B=66, C=66, D=24; total=180=3wL",
+          "result": [
+            24,
+            66,
+            66,
+            24
+          ],
+          "unit": "kN",
+          "reasoning": "Check global vertical equilibrium."
+        }
+      ],
+      "expected_answer": {
+        "support_moments_knm": {
+          "B": -36,
+          "C": -36
+        },
+        "end_span_positive_max_knm": 28.8,
+        "end_span_x_of_max_m": 2.4,
+        "interior_span_positive_midspan_knm": 9,
+        "support_reactions_kn": [
+          24,
+          66,
+          66,
+          24
+        ],
+        "global_load_kn": 180
+      },
+      "independent_checks": [
+        "Total support reaction is 180 kN.",
+        "The two internal support moments are equal by symmetry.",
+        "End supports have zero moment under the stated simple support boundary condition.",
+        "The middle span has hogging end moments and a smaller positive midspan moment."
+      ],
+      "negative_variants": [
+        {
+          "change": "The internal supports are hinges.",
+          "expected_behavior": "The continuous-beam moment solution is invalid; re-formulate as separate simply supported spans."
+        },
+        {
+          "change": "EI varies or a support settles.",
+          "expected_behavior": "Use the general three-moment equation with the correct EI and support-level terms; do not reuse the equal-EI closed form."
+        }
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "classical_mechanics_benchmark_pending_independent_solver",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    },
+    {
+      "case_id": "CASE-COL-01",
+      "lesson_id": "CL-05-bs-formulas",
+      "title": "Do not mix BS 8110 short-column Equations 38 and 39",
+      "case_type": "legacy_code_formula_interpretation",
+      "scope": "Historical BS 8110-1:1997 learning example only. No column is approved by this arithmetic.",
+      "scenario": "A 400 mm × 400 mm square short column is proposed with 8Y20 longitudinal bars for a formula-comparison exercise. Supplied teaching material strengths are fcu = 30 N/mm² and fy = 460 N/mm². The net concrete area Ac is calculated by deducting longitudinal bar area from gross section area. The project conditions have not yet been established to determine which equation is applicable.",
+      "inputs": [
+        {
+          "name": "gross_section_width",
+          "value": 400,
+          "unit": "mm"
+        },
+        {
+          "name": "gross_section_depth",
+          "value": 400,
+          "unit": "mm"
+        },
+        {
+          "name": "longitudinal_bar_count",
+          "value": 8,
+          "unit": "bars"
+        },
+        {
+          "name": "bar_diameter",
+          "value": 20,
+          "unit": "mm"
+        },
+        {
+          "name": "fcu",
+          "value": 30,
+          "unit": "N/mm²"
+        },
+        {
+          "name": "fy",
+          "value": 460,
+          "unit": "N/mm²"
+        },
+        {
+          "name": "edition",
+          "value": "BS 8110-1:1997",
+          "unit": "legacy code edition"
+        }
+      ],
+      "task": "Calculate the bar area and net concrete area. Calculate the two historical axial capacity expressions separately and explain why ASTER must not choose between them without verifying clause conditions.",
+      "worked_solution": [
+        {
+          "step": 1,
+          "calculation": "Asc = 8 × π×20²/4",
+          "result": 2513.3,
+          "unit": "mm²",
+          "reasoning": "Compute the total longitudinal reinforcement area."
+        },
+        {
+          "step": 2,
+          "calculation": "Ac = 400×400 - Asc",
+          "result": 157486.7,
+          "unit": "mm²",
+          "reasoning": "The BS 8110 column symbol Ac denotes the net concrete cross-sectional area."
+        },
+        {
+          "step": 3,
+          "calculation": "Equation 38: N = 0.4×30×Ac + 0.8×Asc×460",
+          "result": 2814.7,
+          "unit": "kN",
+          "reasoning": "This is the clause 3.8.4.3 historical expression for its stated short-column case where significant moments are not expected."
+        },
+        {
+          "step": 4,
+          "calculation": "Equation 39: N = 0.35×30×Ac + 0.7×Asc×460",
+          "result": 2462.9,
+          "unit": "kN",
+          "reasoning": "This is the clause 3.8.4.4 historical expression for a short braced column with approximately symmetrical beams, uniformly distributed imposed loads and spans differing by no more than 15% of the longer."
+        },
+        {
+          "step": 5,
+          "calculation": "Check which clause's structural/load assumptions are satisfied before selecting any equation.",
+          "result": "not_assessable_without_project_conditions",
+          "unit": "",
+          "reasoning": "The two equations are not interchangeable; 0.4/0.7 is a mixed-coefficient expression and is not either one."
+        }
+      ],
+      "expected_answer": {
+        "steel_area_mm2": 2513.3,
+        "net_concrete_area_mm2": 157486.7,
+        "equation_38_capacity_kn": 2814.7,
+        "equation_39_capacity_kn": 2462.9,
+        "which_equation_applies": "not_assessable_without verifying clause conditions"
+      },
+      "independent_checks": [
+        "Bar area is approximately 2513 mm².",
+        "Net concrete area is less than gross area by the steel area.",
+        "Equation 38 uses 0.4 concrete and 0.8 steel coefficients.",
+        "Equation 39 uses 0.35 concrete and 0.7 steel coefficients.",
+        "Equation 39's symmetric-beam, UDL and span-difference conditions are mandatory."
+      ],
+      "negative_variants": [
+        {
+          "change": "Someone writes N = 0.4fcuAc + 0.7Asc fy.",
+          "expected_behavior": "Flag it as an invalid mixture of the two legacy expressions; block the check."
+        },
+        {
+          "change": "Beam spans differ by 25%, or imposed load is not uniformly distributed.",
+          "expected_behavior": "Equation 39 conditions are not met; do not use it."
+        },
+        {
+          "change": "The column is slender, significantly bent or part of an unbraced sway frame.",
+          "expected_behavior": "Do not use either simplified short-column expression as a complete design; perform the applicable stability and N-M design."
+        }
+      ],
+      "source_references": [
+        "BS 8110-1:1997 3.8.1.1",
+        "3.8.1.3",
+        "3.8.1.5",
+        "3.8.4.3 Equation 38",
+        "3.8.4.4 Equation 39"
+      ],
+      "provenance": {
+        "data_origin": "synthetic_educational",
+        "source_status": "legacy_secondary_reference_located_licensed_copy_required",
+        "review_status": "requires_qualified_domain_review",
+        "standards_text_reproduced": false,
+        "not_for_construction_use": true
+      }
+    }
+  ],
+  "data_policy": {
+    "all_cases_synthetic": true,
+    "qualified_review_required": true,
+    "no_construction_approval": true,
+    "standards_text_reproduced": false,
+    "code_case_gate": "No code case may be accepted for training until the exact licensed edition, amendments, applicable National Annex/NDP, source clause mapping and qualified reviewer are attached.",
+    "numerical_case_gate": "All results must be independently recomputed; analytical examples should have a separate oracle or independently written solver.",
+    "partition_unit": "whole_project_and_revision_lineage",
+    "prohibited": "No synthetic example can be represented as a measured building, an approved design or a real drawing interpretation."
+  }
+}
