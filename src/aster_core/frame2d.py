@@ -757,7 +757,7 @@ def _member_action_diagrams(
         stations = {round(length * i / regular_divisions, 9): "regular_sample" for i in range(regular_divisions + 1)}
         # With V(x)=V0-qy*x and M'(x)=-V(x), dM/dx=0 at x=V0/qy.
         if abs(qy) > 1e-12:
-            critical = v0 / qy
+            critical = -v0 / qy
             if 1e-9 < critical < length - 1e-9:
                 stations[round(critical, 9)] = "moment_stationary_point"
         rows = []
@@ -766,8 +766,8 @@ def _member_action_diagrams(
                 "x_from_start_mm": x,
                 "station_reason": reason,
                 "N_local_n": n0 - qx * x,
-                "V_local_n": v0 - qy * x,
-                "M_local_n_mm": m0 - v0 * x + qy * x * x / 2.0,
+                "V_local_n": -v0 - qy * x,
+                "M_local_n_mm": m0 + v0 * x + qy * x * x / 2.0,
             })
         ns = [row["N_local_n"] for row in rows]
         vs = [row["V_local_n"] for row in rows]
