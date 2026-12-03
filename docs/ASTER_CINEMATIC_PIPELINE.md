@@ -57,7 +57,7 @@ The example demonstrates excavation, column steel fixing, column formwork, colum
 
 The native Gem now contains `ConstructionSpawnableSceneBindingComponent`, which consumes the one-time `OnSceneElementsLoaded` crosswalk and the per-tick `ElementPlaybackState` from the authoritative 4D clock.
 
-The runtime accepts only an explicit O3DE `.spawnable` asset URI, a verified asset build/import flag and a verified project-space world transform (translation in metres, normalised quaternion, positive scale and coordinate-basis declaration). It creates an `EntitySpawnTicket`, applies the transform before the entities enter the world, then changes Atom mesh visibility from the element's 4D visibility state. It lazy-loads an element the first time a linked construction operation makes it visible, rather than loading every future floor at project open. Spawn completion is marshalled back to the O3DE tick thread before mesh visibility updates. Reset/unload cancels queued instances and releases tickets.
+The runtime accepts only an explicit O3DE `.spawnable` asset URI, a verified asset build/import flag, a verified root-entity index and a verified project-space world transform (translation in metres, normalised quaternion, positive scale and coordinate-basis declaration). It creates an `EntitySpawnTicket`, applies the transform to the configured prefab root before the entities enter the world, then changes Atom mesh visibility from the element's 4D visibility state. It lazy-loads an element the first time a linked construction operation makes it visible, rather than loading every future floor at project open. Spawn completion is marshalled back to the O3DE tick thread before mesh visibility updates. A root-index/transform failure prevents the prefab from being exposed. Reset/unload cancels queued instances and releases tickets.
 
 This deliberately does not treat a GLB or IFC path as if it were an O3DE runtime prefab. The ASTER pipeline must still import/convert reviewed source geometry into real Spawnable prefab assets, validate the element-to-prefab crosswalk and supply accurate transforms for each member. The current three-storey fixture has no actual compiled Spawnable assets, so the Gem will leave those elements in a review state rather than invent meshes.
 
@@ -77,7 +77,7 @@ Default target: O3DE Atom PBR, 3840×2160, 24 fps, physically based exposure, sh
 2. Build O3DE Gems/components for ASTER event playback, stable element-to-entity binding and time scrubbing.
 3. Convert each beat to validated character state transitions, locomotion, reach, tool grips/contact and retargeted animation.
 4. Add explicit crane, pump, mixer, vibrator and excavator kinematics from reviewed method/lift plans; do not invent machine routes.
-5. Add work-zone, collision, support, suspended-load and PPE checks; stop or flag an invalid scene rather than animate unsafe actions.
+5. Add worker Actor/Spawnable binding with beat-specific placement anchors and verified rigs; then add work-zone, collision, support, suspended-load and PPE checks. Stop or flag an invalid scene rather than animate unsafe actions.
 6. Add cinematic camera rails, lighting, materials, atmosphere, shadows, motion blur and colour management.
 7. Implement standalone deterministic O3DE frame capture with checksums and resumable render jobs; connect the existing `aster-mux-cinematic` PPM validator/FFmpeg muxer to that capture output.
 8. Validate frame accuracy, deterministic replay and actual visual quality on supported desktop GPUs.
