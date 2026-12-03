@@ -37,7 +37,7 @@ def _project():
                     {"id": "W-REAR", "points_mm": [[10000, 8000], [0, 8000]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
                     {"id": "W-LEFT", "points_mm": [[0, 8000], [0, 0]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
                     {"id": "W-RIGHT", "points_mm": [[10000, 0], [10000, 8000]], "exterior": True, "thickness_mm": 225, "height_mm": 2800, "openings": []},
-                    {"id": "W-INTERNAL", "points_mm": [[2000, 1000], [2000, 3000]], "exterior": False},
+                    {"id": "W-INTERNAL", "points_mm": [[2000, 1000], [2000, 3000]], "exterior": False, "thickness_mm": 150, "height_mm": 2800},
                 ],
             }]
         },
