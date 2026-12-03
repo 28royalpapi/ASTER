@@ -12,7 +12,7 @@ This branch adds the first schedule-to-scene interface for an O3DE runtime. It i
 
 The supplied source archive includes the Atom physically based renderer, EMotionFX actor/animation systems, Maestro/Track View cinematic sequencing, Camera and PhysX Gems. This is a suitable open-source engine base for an ASTER-specific construction visualisation layer.
 
-The archive is source code, not a built editor or runtime. The inspected Track View Python API exposes sequence and playback operations, but ASTER still needs a fixed-clock event evaluator and runtime components to bind schedule beats to workers, machines and element visibility. The inspected frame-capture tool is editor-side; standalone frame capture, verification, resume and local video muxing remain to be implemented.
+The archive is source code, not a built editor or runtime. The inspected Track View Python API exposes sequence and playback operations, but ASTER still needs a fixed-clock event evaluator and runtime components to bind schedule beats to workers, machines and element visibility. The inspected frame-capture tool is editor-side; a local PPM-sequence validator and FFmpeg MP4 muxer now exist (`aster-mux-cinematic`). Standalone O3DE frame capture, render-job resume/checkpointing and end-to-end rendered-frame validation remain to be implemented.
 
 ### MakeHuman
 
@@ -64,7 +64,7 @@ Default target: O3DE Atom PBR, 3840×2160, 24 fps, physically based exposure, sh
 4. Add explicit crane, pump, mixer, vibrator and excavator kinematics from reviewed method/lift plans; do not invent machine routes.
 5. Add work-zone, collision, support, suspended-load and PPE checks; stop or flag an invalid scene rather than animate unsafe actions.
 6. Add cinematic camera rails, lighting, materials, atmosphere, shadows, motion blur and colour management.
-7. Implement deterministic frame capture with checksums, resumable render jobs and local video muxing.
+7. Implement standalone deterministic O3DE frame capture with checksums and resumable render jobs; connect the existing `aster-mux-cinematic` PPM validator/FFmpeg muxer to that capture output.
 8. Validate frame accuracy, deterministic replay and actual visual quality on supported desktop GPUs.
 
 ## Acceptance target
