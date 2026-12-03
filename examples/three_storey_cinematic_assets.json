@@ -1,31 +1,12 @@
 {
-  "event_machine_profiles": {
-    "GF-COL-POUR": [
-      "concrete_pump",
-      "transit_mixer",
-      "concrete_vibrator"
-    ],
-    "GF-SLAB-POUR": [
-      "concrete_pump",
-      "transit_mixer",
-      "concrete_vibrator"
-    ],
-    "FF-SLAB-POUR": [
-      "concrete_pump",
-      "transit_mixer",
-      "concrete_vibrator"
-    ],
-    "SF-SLAB-POUR": [
-      "concrete_pump",
-      "transit_mixer",
-      "concrete_vibrator"
-    ]
-  },
   "output_profile": {
     "resolution": [
       3840,
       2160
     ],
     "frames_per_second": 24
-  }
+  },
+  "notes": [
+    "When a resource plan is supplied, its selected method and event machine_profile_ids are authoritative. This fixture intentionally contains no independent machine overrides."
+  ]
 }
