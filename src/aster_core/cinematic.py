@@ -119,6 +119,68 @@ def _element(raw: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+
+def _asset_binding(raw: Any, *, kind: str, required_ppe: list[str] | None = None) -> dict[str, Any]:
+    """Accept only asset references with auditable import, scale and rig/kinematic evidence."""
+    if raw is None or raw == "":
+        return {"asset_uri": None, "asset_status": "asset_required",
+                "asset_validation": {"missing_requirements": ["asset URI"]}}
+    if isinstance(raw, str):
+        uri = raw.strip()
+        if not uri:
+            return {"asset_uri": None, "asset_status": "asset_required",
+                    "asset_validation": {"missing_requirements": ["asset URI"]}}
+        return {"asset_uri": uri, "asset_status": "reference_unverified",
+                "asset_validation": {"missing_requirements": [
+                    "structured provenance and licence", "import verification", "scale verification"
+                ] + (["skeleton and rig verification", "role PPE coverage", "vest material slot"] if kind == "worker"
+                     else ["kinematics and collision verification"] if kind == "machine"
+                     else ["interaction/assembly verification"])}}
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"{kind} asset binding must be a URI string or object")
+    uri = str(raw.get("uri", "")).strip()
+    if not uri:
+        raise ValueError(f"{kind} asset binding requires a non-empty uri")
+    missing: list[str] = []
+    for key, label in (("license_id", "licence identifier"), ("provenance", "asset provenance")):
+        if not str(raw.get(key, "")).strip():
+            missing.append(label)
+    for key, label in (("import_verified", "engine import verification"), ("scale_verified", "unit/scale verification")):
+        if raw.get(key) is not True:
+            missing.append(label)
+    if kind == "worker":
+        if not str(raw.get("skeleton_id", "")).strip():
+            missing.append("skeleton/rig identifier")
+        if raw.get("rig_verified") is not True:
+            missing.append("humanoid rig validation")
+        if not str(raw.get("vest_material_slot", "")).strip():
+            missing.append("reflective-vest material slot")
+        ppe_items = {str(x).strip().lower() for x in raw.get("ppe_items", [])}
+        for item in required_ppe or []:
+            if item.lower() not in ppe_items:
+                missing.append(f"PPE asset layer: {item}")
+    elif kind == "machine":
+        if raw.get("kinematics_verified") is not True:
+            missing.append("machine kinematics validation")
+        if raw.get("collision_verified") is not True:
+            missing.append("machine collision-envelope validation")
+    elif kind == "prop":
+        if raw.get("interaction_verified") is not True:
+            missing.append("prop interaction/assembly validation")
+    else:
+        raise ValueError(f"Unsupported asset binding kind: {kind}")
+    return {
+        "asset_uri": uri,
+        "asset_status": "verified" if not missing else "reference_unverified",
+        "asset_validation": {
+            "kind": kind, "license_id": raw.get("license_id"),
+            "provenance": raw.get("provenance"),
+            "unit": raw.get("unit", "not_recorded"),
+            "skeleton_id": raw.get("skeleton_id"),
+            "missing_requirements": missing
+        }
+    }
+
 def _playbook(event: Mapping[str, Any], playbooks: list[dict[str, Any]]) -> dict[str, Any]:
     text = f"{event.get('phase', '')} {event.get('action', '')}".lower().replace("-", " ").replace("_", " ")
     for item in playbooks:
@@ -237,9 +299,9 @@ def _concrete_method_choreography(method_id: str | None) -> tuple[list[dict[str,
 
 def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapping[str, Any]],
                               project_name: str, library_path: str | Path | None = None,
-                              worker_assets: Mapping[str, str] | None = None,
-                              machine_assets: Mapping[str, str] | None = None,
-                              prop_assets: Mapping[str, str] | None = None,
+                              worker_assets: Mapping[str, Any] | None = None,
+                              machine_assets: Mapping[str, Any] | None = None,
+                              prop_assets: Mapping[str, Any] | None = None,
                               event_machine_profiles: Mapping[str, list[str]] | None = None,
                               output_profile: Mapping[str, Any] | None = None,
                               resource_plan: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -304,10 +366,10 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             role = roles[role_id]
             key = f"{event_id}:{role_id}"
             vest = vest_colours.get(role_id, role.get("vest_colour", {}))
+            binding = _asset_binding(worker_assets.get(role_id), kind="worker", required_ppe=role["ppe"])
             actors[key] = {"request_id": key, "event_id": event_id, "role_id": role_id,
                            "role_name": role["name"], "headcount": int(crew_map[role_id]),
-                           "asset_uri": worker_assets.get(role_id),
-                           "asset_status": "reference_unverified" if worker_assets.get(role_id) else "asset_required",
+                           **binding,
                            "clothing": role["clothing"], "ppe": role["ppe"], "vest_colour": vest,
                            "character_build_notes": role["character_build_notes"],
                            "rig_requirements": role["rig_requirements"]}
@@ -322,10 +384,10 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             machine = machines[machine_id]
             key = f"{event.get('resource_id') or ('site:' + machine_id)}:{machine_id}"
             if key not in equipment:
+                binding = _asset_binding(machine_assets.get(machine_id), kind="machine")
                 equipment[key] = {"request_id": key, "event_id": event_id, "event_ids": [],
                                   "resource_id": event.get("resource_id"),
-                                  "machine_profile_id": machine_id, "asset_uri": machine_assets.get(machine_id),
-                                  "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
+                                  "machine_profile_id": machine_id, **binding,
                                   "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
                                   "moving_parts": machine["moving_parts"], "safe_operating_zone": machine["safe_operating_zone"]}
             equipment[key]["event_ids"].append(event_id)
@@ -385,34 +447,35 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
             raise ValueError(f"Unknown site equipment machine profile: {machine_id}")
         machine = machines[machine_id]
         key = f"site:{machine_id}:{machine_id}"
-        equipment.setdefault(key, {
-            "request_id": key, "event_id": "SITE_SETUP", "event_ids": [],
-            "resource_id": None, "machine_profile_id": machine_id,
-            "asset_uri": machine_assets.get(machine_id),
-            "asset_status": "reference_unverified" if machine_assets.get(machine_id) else "asset_required",
-            "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
-            "moving_parts": machine["moving_parts"],
-            "safe_operating_zone": machine["safe_operating_zone"]
-        })
+        if key not in equipment:
+            binding = _asset_binding(machine_assets.get(machine_id), kind="machine")
+            equipment[key] = {
+                "request_id": key, "event_id": "SITE_SETUP", "event_ids": [],
+                "resource_id": None, "machine_profile_id": machine_id, **binding,
+                "quantity": int(resource_plan.get("equipment_capacity", {}).get(machine_id, 1)),
+                "moving_parts": machine["moving_parts"],
+                "safe_operating_zone": machine["safe_operating_zone"]
+            }
     shared_equipment: dict[str, dict[str, Any]] = {}
     shared_ids = list(site_setup.get("shared_equipment", []))
     for clip in clips:
         shared_ids.extend(clip.get("shared_equipment", []))
         for shared_id in clip.get("shared_equipment", []):
-            entry = shared_equipment.setdefault(shared_id, {
-                "shared_equipment_id": shared_id, "event_ids": [],
-                "asset_uri": prop_assets.get(shared_id),
-                "asset_status": "reference_unverified" if prop_assets.get(shared_id) else "asset_required",
-                "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
-            })
+            if shared_id not in shared_equipment:
+                binding = _asset_binding(prop_assets.get(shared_id), kind="prop")
+                shared_equipment[shared_id] = {
+                    "shared_equipment_id": shared_id, "event_ids": [], **binding,
+                    "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
+                }
+            entry = shared_equipment[shared_id]
             entry["event_ids"].append(clip["event_id"])
     for shared_id in dict.fromkeys(shared_ids):
-        shared_equipment.setdefault(shared_id, {
-            "shared_equipment_id": shared_id, "event_ids": [],
-            "asset_uri": prop_assets.get(shared_id),
-            "asset_status": "reference_unverified" if prop_assets.get(shared_id) else "asset_required",
-            "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
-        })
+        if shared_id not in shared_equipment:
+            binding = _asset_binding(prop_assets.get(shared_id), kind="prop")
+            shared_equipment[shared_id] = {
+                "shared_equipment_id": shared_id, "event_ids": [], **binding,
+                "quantity": int(resource_plan.get("equipment_capacity", {}).get(shared_id, 1))
+            }
     for prop_id in prop_assets:
         if prop_id not in shared_equipment:
             raise ValueError(f"Unknown or unused shared-equipment asset key: {prop_id}")
@@ -426,9 +489,9 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
     missing_assets += [x["shared_equipment_id"] for x in shared_equipment.values() if x["asset_status"] == "asset_required"]
     unverified_assets = [x["request_id"] for x in actors.values() if x["asset_status"] == "reference_unverified"] + [x["request_id"] for x in equipment.values() if x["asset_status"] == "reference_unverified"] + [x["shared_equipment_id"] for x in shared_equipment.values() if x["asset_status"] == "reference_unverified"]
     if missing_assets:
-        issues.append({"code": "visual_assets_unbound", "event_id": "", "message": f"{len(missing_assets)} actor/equipment prefab references are not assigned."})
+        issues.append({"code": "visual_assets_unbound", "event_id": "", "message": f"{len(missing_assets)} character, machine or prop asset references are not assigned."})
     if unverified_assets:
-        issues.append({"code": "visual_assets_unverified", "event_id": "", "message": "Supplied actor/equipment URIs have not passed O3DE import, skeleton or prefab validation."})
+        issues.append({"code": "visual_assets_unverified", "event_id": "", "message": "Supplied asset references lack complete provenance, licence, import, scale, rig, PPE, kinematic or interaction verification."})
     return {
         "schema": SCHEMA,
         "project": {"name": name, "schedule_id": schedule_id, "schedule_status": schedule.get("status"), "makespan_hours": schedule.get("makespan_hours")},
@@ -453,6 +516,7 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                            "performance_note": "4K/24 is a render target, not a real-time performance guarantee."},
         "validation": {"status": "ready_for_scene_assembly" if not issues else "scene_assembly_requires_review", "issues": issues,
                        "unbound_asset_count": len(missing_assets), "unverified_asset_count": len(unverified_assets),
+                       "verified_asset_count": sum(x["asset_status"] == "verified" for x in list(actors.values()) + list(equipment.values()) + list(shared_equipment.values())),
                        "engineering_approval": "not_provided_by_cinematic_manifest"},
         "asset_licence_policy": lib.get("asset_licence_policy", {})
     }
