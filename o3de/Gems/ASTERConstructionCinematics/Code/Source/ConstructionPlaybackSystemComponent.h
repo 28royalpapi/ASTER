@@ -73,6 +73,7 @@ namespace ASTER::Cinematic
         AZStd::string m_assetStatus;
         AZ::u32 m_quantity{1};
         AZStd::vector<AZStd::string> m_eventIds;
+        bool m_siteSetup{};
     };
 
     struct PlaybackSnapshot
