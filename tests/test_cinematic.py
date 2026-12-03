@@ -33,6 +33,7 @@ def test_rebar_manifest_roles_ppe_camera_and_frames():
       elements=[element()],project_name="Demo",library_path=LIB)
     clip=m["construction_events"][0]
     assert clip["visual_state"]=="ready" and clip["frame_range_exclusive"]==[0,86400]
+    assert m["o3de_scene_binding"]["status"]=="elements_spawnable_ready"
     assert any(b["requires_reinforcement_geometry"] and b["reinforcement_geometry_uri"]=="project://column-rebar.glb" for b in clip["beats"])
     fixer=next(x for x in m["worker_actor_requests"] if x["role_id"]=="steel_fixer")
     assert "safety helmet" in fixer["ppe"] and "cut-resistant gloves" in fixer["ppe"]
@@ -214,3 +215,12 @@ def test_o3de_spawnable_binding_rejects_generic_glb_as_runtime_prefab():
       project_name="GLB is not a spawnable",library_path=LIB)
     assert m["elements"][0]["spawnable_binding_status"]=="not_ready"
     assert m["o3de_scene_binding"]["spawnable_element_count"]==0
+
+
+def test_spawnable_root_entity_index_must_be_explicitly_verified():
+    m=build_cinematic_manifest(
+      schedule={"schedule_id":"demo","status":"scheduled","events":[ev("WORK","COL-01","Review work package")]},
+      elements=[element(spawnable_root_entity_index=None,spawnable_root_entity_index_verified=False)],
+      project_name="Missing root index",library_path=LIB)
+    assert m["elements"][0]["spawnable_binding_status"]=="not_ready"
+    assert "o3de_spawnable_binding_not_ready" in {x["code"] for x in m["validation"]["issues"]}
