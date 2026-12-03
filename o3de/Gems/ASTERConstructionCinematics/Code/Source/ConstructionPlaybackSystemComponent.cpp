@@ -9,8 +9,12 @@
 #include <AzCore/Debug/Trace.h>
 #include <AzCore/std/algorithm.h>
 
+#include <algorithm>
+#include <cctype>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <sstream>
 
 namespace ASTER::Cinematic
@@ -279,6 +283,9 @@ namespace ASTER::Cinematic
                         beat.m_id = ReadString(rawBeat, "beat_id");
                         beat.m_animationIntent = ReadString(rawBeat, "animation_intent");
                         beat.m_elementId = ReadString(rawBeat, "interaction_target_element_id");
+                        beat.m_actorRoles = ReadStringArray(rawBeat, "actor_roles");
+                        beat.m_propTags = ReadStringArray(rawBeat, "prop_tags");
+                        beat.m_safetyConstraints = ReadStringArray(rawBeat, "safety_constraints");
                         if (beat.m_id.empty() || !rawBeat.HasMember("time_seconds") || !ReadTimeRange(rawBeat["time_seconds"], beat.m_time))
                         {
                             AZ_Warning("ASTER.Cinematics", false, "Invalid beat record in event %s.", clip.m_id.c_str());
@@ -305,6 +312,8 @@ namespace ASTER::Cinematic
                 shot.m_eventId = ReadString(raw, "event_id");
                 shot.m_elementId = ReadString(raw, "target_element_id");
                 shot.m_type = ReadString(raw, "shot_type");
+                shot.m_framing = ReadString(raw, "framing");
+                shot.m_cameraMove = ReadString(raw, "camera_move");
                 shot.m_lensMm = ReadFloat(raw, "lens_mm", 35.0f);
                 if (shot.m_id.empty() || !raw.HasMember("time_seconds") || !ReadTimeRange(raw["time_seconds"], shot.m_time))
                 {
@@ -373,10 +382,30 @@ namespace ASTER::Cinematic
         {
             loadMachineRequests(document["machine_asset_requests"], m_machineRequests, "request_id", "event_id");
         }
-        if (document.HasMember("shared_equipment_asset_requests"))
+        if (document.HasMember("shared_equipment_asset_requests")
+            && document["shared_equipment_asset_requests"].IsArray())
         {
-            loadMachineRequests(document["shared_equipment_asset_requests"], m_sharedEquipmentRequests,
-                                "shared_equipment_id", "event_id");
+            for (const rapidjson::Value& raw : document["shared_equipment_asset_requests"].GetArray())
+            {
+                if (!raw.IsObject())
+                {
+                    continue;
+                }
+                SharedEquipmentPlaybackRequest item;
+                item.m_equipmentId = ReadString(raw, "shared_equipment_id");
+                item.m_assetUri = ReadString(raw, "asset_uri");
+                item.m_assetStatus = ReadString(raw, "asset_status");
+                item.m_quantity = ReadUint(raw, "quantity", 1);
+                const AZStd::vector<AZStd::string> eventIds = ReadStringArray(raw, "event_ids");
+                if (item.m_equipmentId.empty())
+                {
+                    continue;
+                }
+                // Site-level shared access/props have no event IDs and remain visible
+                // for the entire simulation; event props follow their linked work clip.
+                item.m_eventIds = eventIds;
+                m_sharedEquipmentRequests.push_back(AZStd::move(item));
+            }
         }
 
         m_loaded = true;
@@ -390,13 +419,13 @@ namespace ASTER::Cinematic
 
     void ConstructionPlaybackSystemComponent::SetPlaying(bool playing)
     {
-        m_playing = m_loaded && playing;
+        m_playing = m_loaded && !m_frameSequenceRunning && playing;
         EvaluateAndBroadcast();
     }
 
     bool ConstructionPlaybackSystemComponent::SetTimeSeconds(float timeSeconds)
     {
-        if (!m_loaded || !std::isfinite(timeSeconds) || timeSeconds < 0.0f)
+        if (!m_loaded || m_frameSequenceRunning || m_captureInFlight || !std::isfinite(timeSeconds) || timeSeconds < 0.0f)
         {
             return false;
         }
@@ -406,6 +435,15 @@ namespace ASTER::Cinematic
     }
 
     bool ConstructionPlaybackSystemComponent::SetFrameIndex(AZ::u64 frameIndex)
+    {
+        if (m_frameSequenceRunning || m_captureInFlight)
+        {
+            return false;
+        }
+        return SetFrameIndexInternal(frameIndex);
+    }
+
+    bool ConstructionPlaybackSystemComponent::SetFrameIndexInternal(AZ::u64 frameIndex)
     {
         if (!m_loaded || m_framesPerSecond == 0)
         {
@@ -428,7 +466,41 @@ namespace ASTER::Cinematic
 
     void ConstructionPlaybackSystemComponent::OnTick(float deltaTime, [[maybe_unused]] AZ::ScriptTimePoint time)
     {
-        if (!m_loaded || !m_playing || m_captureInFlight || !std::isfinite(deltaTime) || deltaTime <= 0.0f)
+        if (!m_loaded || !std::isfinite(deltaTime) || deltaTime <= 0.0f)
+        {
+            return;
+        }
+
+        // Deterministic sequence capture is a two-tick handshake:
+        // tick N applies an exact frame time and publishes it to scene consumers;
+        // the renderer draws that state; tick N+1 requests the rendered image.
+        // The next frame is not applied until Atom confirms the previous readback.
+        if (m_frameSequenceRunning)
+        {
+            if (m_captureInFlight)
+            {
+                return;
+            }
+            if (m_frameNeedsApply)
+            {
+                if (!SetFrameIndexInternal(m_frameSequenceCurrent))
+                {
+                    CompleteFrameSequence(false, "Could not set the requested simulation frame.");
+                    return;
+                }
+                m_frameNeedsApply = false;
+                m_frameReadyToCapture = true;
+                return;
+            }
+            if (m_frameReadyToCapture)
+            {
+                m_frameReadyToCapture = false;
+                CaptureCurrentSequenceFrame();
+            }
+            return;
+        }
+
+        if (!m_playing || m_captureInFlight)
         {
             return;
         }
@@ -481,7 +553,7 @@ namespace ASTER::Cinematic
                 state.m_status = "active";
                 const float duration = clip.m_time.m_end - clip.m_time.m_start;
                 state.m_progress = duration > 0.0f
-                    ? AZ::GetClamp((m_timeSeconds - clip.m_time.m_start) / duration, 0.0f, 1.0f)
+                    ? std::clamp((m_timeSeconds - clip.m_time.m_start) / duration, 0.0f, 1.0f)
                     : 1.0f;
                 activeEventIds.push_back(clip.m_id);
                 if (!clip.m_elementId.empty() && !Contains(snapshot.m_activeElementIds, clip.m_elementId))
@@ -493,7 +565,10 @@ namespace ASTER::Cinematic
                 {
                     if (beat.m_time.m_timed && IsActiveAt(m_timeSeconds, beat.m_time.m_start, beat.m_time.m_end))
                     {
-                        snapshot.m_activeBeats.push_back({beat.m_id, clip.m_id, beat.m_animationIntent, beat.m_elementId});
+                        snapshot.m_activeBeats.push_back({
+                            beat.m_id, clip.m_id, beat.m_animationIntent, beat.m_elementId,
+                            beat.m_actorRoles, beat.m_propTags, beat.m_safetyConstraints
+                        });
                     }
                 }
             }
@@ -511,7 +586,10 @@ namespace ASTER::Cinematic
             if (Contains(activeEventIds, shot.m_eventId) && shot.m_time.m_timed
                 && IsActiveAt(m_timeSeconds, shot.m_time.m_start, shot.m_time.m_end))
             {
-                snapshot.m_activeCameraShots.push_back({shot.m_id, shot.m_eventId, shot.m_elementId, shot.m_type, shot.m_lensMm});
+                snapshot.m_activeCameraShots.push_back({
+                    shot.m_id, shot.m_eventId, shot.m_elementId, shot.m_type,
+                    shot.m_framing, shot.m_cameraMove, shot.m_lensMm
+                });
             }
         }
 
@@ -552,13 +630,15 @@ namespace ASTER::Cinematic
                 });
             }
         }
-        for (const MachineRequest& prop : m_sharedEquipmentRequests)
+        for (const SharedEquipmentPlaybackRequest& prop : m_sharedEquipmentRequests)
         {
-            if (prop.m_eventIds.empty() || isMachineActive(prop))
+            const bool active = prop.m_eventIds.empty()
+                || AZStd::any_of(prop.m_eventIds.begin(), prop.m_eventIds.end(),
+                    [&activeEventIds](const AZStd::string& eventId) { return Contains(activeEventIds, eventId); });
+            if (active)
             {
-                snapshot.m_activeMachines.push_back({
-                    prop.m_requestId, prop.m_eventId, prop.m_machineProfileId,
-                    prop.m_assetUri, prop.m_assetStatus
+                snapshot.m_activeSharedEquipment.push_back({
+                    prop.m_equipmentId, prop.m_assetUri, prop.m_assetStatus, prop.m_quantity
                 });
             }
         }
@@ -569,18 +649,34 @@ namespace ASTER::Cinematic
 
     bool ConstructionPlaybackSystemComponent::CaptureScreenshot(const AZStd::string& outputPath)
     {
+        if (m_frameSequenceRunning || !m_renderGateReady)
+        {
+            PlaybackNotificationBus::Broadcast(
+                &PlaybackNotifications::OnFrameCaptureCompleted, false,
+                AZStd::string("Final capture is blocked until the scene manifest passes asset and engineering-geometry assembly gates."));
+            return false;
+        }
+        return CaptureScreenshotInternal(outputPath);
+    }
+
+    bool ConstructionPlaybackSystemComponent::CaptureScreenshotInternal(const AZStd::string& outputPath)
+    {
         if (!m_loaded || m_captureInFlight || outputPath.empty())
         {
             return false;
         }
-        const bool supportedSuffix =
-            outputPath.ends_with(".ppm") || outputPath.ends_with(".PPM")
-            || outputPath.ends_with(".dds") || outputPath.ends_with(".DDS");
+        const auto endsWith = [&outputPath](const char* suffix)
+        {
+            const size_t suffixLength = std::char_traits<char>::length(suffix);
+            return outputPath.size() >= suffixLength
+                && outputPath.compare(outputPath.size() - suffixLength, suffixLength, suffix) == 0;
+        };
+        const bool supportedSuffix = endsWith(".ppm") || endsWith(".PPM") || endsWith(".dds") || endsWith(".DDS");
         if (!supportedSuffix)
         {
             PlaybackNotificationBus::Broadcast(
                 &PlaybackNotifications::OnFrameCaptureCompleted, false,
-                AZStd::string("Atom FrameCaptureBus supports PPM and DDS output in the supplied O3DE source."));
+                AZStd::string("Atom FrameCaptureBus in the supplied O3DE source supports PPM and DDS output."));
             return false;
         }
 
@@ -603,6 +699,97 @@ namespace ASTER::Cinematic
         return true;
     }
 
+    bool ConstructionPlaybackSystemComponent::BeginFrameSequence(
+        const AZStd::string& outputDirectory, const AZ::u64 startFrame,
+        const AZ::u64 endFrame, const AZStd::string& filenamePrefix)
+    {
+        if (!m_loaded || !m_renderGateReady || m_frameSequenceRunning || m_captureInFlight
+            || outputDirectory.empty() || filenamePrefix.empty() || endFrame < startFrame
+            || (endFrame - startFrame) > 2000000)
+        {
+            return false;
+        }
+
+        const bool safePrefix = AZStd::all_of(filenamePrefix.begin(), filenamePrefix.end(), [](unsigned char value)
+        {
+            return std::isalnum(value) || value == '_' || value == '-';
+        });
+        if (!safePrefix)
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Frame sequence prefix may contain only letters, digits, '_' and '-'.");
+            return false;
+        }
+
+        bool canCapture = false;
+        AZ::Render::FrameCaptureRequestBus::BroadcastResult(
+            canCapture, &AZ::Render::FrameCaptureRequestBus::Events::CanCapture);
+        if (!canCapture)
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Atom frame capture is unavailable in the active renderer.");
+            return false;
+        }
+
+        try
+        {
+            std::filesystem::create_directories(outputDirectory.c_str());
+        }
+        catch (const std::filesystem::filesystem_error& error)
+        {
+            AZ_Warning("ASTER.Cinematics", false, "Cannot create frame output directory: %s", error.what());
+            return false;
+        }
+
+        m_playing = false;
+        m_frameSequenceDirectory = outputDirectory;
+        m_frameSequencePrefix = filenamePrefix;
+        m_frameSequenceStart = startFrame;
+        m_frameSequenceEnd = endFrame;
+        m_frameSequenceCurrent = startFrame;
+        m_frameSequenceCaptured = 0;
+        m_frameSequenceRunning = true;
+        m_frameNeedsApply = true;
+        m_frameReadyToCapture = false;
+
+        PlaybackNotificationBus::Broadcast(
+            &PlaybackNotifications::OnFrameSequenceProgress, m_frameSequenceCurrent, m_frameSequenceCaptured,
+            m_frameSequenceEnd - m_frameSequenceStart + 1);
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::CancelFrameSequence()
+    {
+        if (!m_frameSequenceRunning)
+        {
+            return;
+        }
+        CompleteFrameSequence(false, "Frame sequence capture was cancelled by the caller.");
+    }
+
+    bool ConstructionPlaybackSystemComponent::CaptureCurrentSequenceFrame()
+    {
+        std::ostringstream filename;
+        filename << m_frameSequenceDirectory.c_str() << std::filesystem::path::preferred_separator
+                 << m_frameSequencePrefix.c_str() << "_" << std::setw(6) << std::setfill('0')
+                 << m_frameSequenceCurrent << ".ppm";
+        if (!CaptureScreenshotInternal(filename.str().c_str()))
+        {
+            CompleteFrameSequence(false, "Atom screenshot request failed while capturing a frame.");
+            return false;
+        }
+        return true;
+    }
+
+    void ConstructionPlaybackSystemComponent::CompleteFrameSequence(bool success, const AZStd::string& message)
+    {
+        const AZStd::string outputDirectory = m_frameSequenceDirectory;
+        m_frameSequenceRunning = false;
+        m_frameNeedsApply = false;
+        m_frameReadyToCapture = false;
+        m_playing = false;
+        PlaybackNotificationBus::Broadcast(
+            &PlaybackNotifications::OnFrameSequenceCompleted, success, outputDirectory, message);
+    }
+
     void ConstructionPlaybackSystemComponent::OnFrameCaptureFinished(
         AZ::Render::FrameCaptureResult result, const AZStd::string& info)
     {
@@ -610,5 +797,31 @@ namespace ASTER::Cinematic
         m_captureInFlight = false;
         const bool success = result == AZ::Render::FrameCaptureResult::Success;
         PlaybackNotificationBus::Broadcast(&PlaybackNotifications::OnFrameCaptureCompleted, success, info);
+
+        if (!m_frameSequenceRunning)
+        {
+            return;
+        }
+        if (!success)
+        {
+            CompleteFrameSequence(false, info);
+            return;
+        }
+
+        ++m_frameSequenceCaptured;
+        const AZ::u64 totalFrames = m_frameSequenceEnd - m_frameSequenceStart + 1;
+        PlaybackNotificationBus::Broadcast(
+            &PlaybackNotifications::OnFrameSequenceProgress, m_frameSequenceCurrent,
+            m_frameSequenceCaptured, totalFrames);
+
+        if (m_frameSequenceCurrent >= m_frameSequenceEnd)
+        {
+            CompleteFrameSequence(true, "All deterministic PPM frames captured. Mux the numbered sequence locally to create the MP4.");
+            return;
+        }
+
+        ++m_frameSequenceCurrent;
+        m_frameNeedsApply = true;
+        m_frameReadyToCapture = false;
     }
 } // namespace ASTER::Cinematic
