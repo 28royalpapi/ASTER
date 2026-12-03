@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "title": "ASTER Structural Design Teaching Curriculum — Detailed Core Path",
   "parent_curriculum_id": "aster-structural-engineering-master-v1",
-  "status": "instructional_curriculum_authored_pending_engineer_review_training_not_started",
+  "status": "expanded_instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
   "purpose": "Teach ASTER's local student the principles, load rules, analysis methods, code applicability, design checks, reinforcement detailing, structural BIM and structural construction sequencing needed for conventional buildings from low-rise to complex high-rise.",
   "scope": {
     "building_height_target": "Teach from single-storey structures through at least 40-storey prototypes and taller high-rise systems; no fixed story count implies design capability.",
@@ -386,8 +386,67 @@
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     },
     {
-      "course_id": "C11_assurance",
+      "course_id": "C12_materials_special_structures",
       "sequence": 13,
+      "title": "Concrete technology, masonry, domes and special structural systems",
+      "purpose": "Teach concrete constituent control, water and mix design concepts, masonry materials/workmanship, shell and dome systems, long-span roofs, precast, prestress and water-retaining structures.",
+      "lesson_ids": [
+        "EXT-C12_materials_special_structures-001-masonry-unit-mortar-selection",
+        "EXT-C12_materials_special_structures-002-masonry-bond-workmanship-tolerances",
+        "EXT-C12_materials_special_structures-003-masonry-wall-restraint-stability",
+        "EXT-C12_materials_special_structures-004-concrete-constituent-materials",
+        "EXT-C12_materials_special_structures-005-mixing-water-suitability",
+        "EXT-C12_materials_special_structures-006-effective-water-cementitious-ratio",
+        "EXT-C12_materials_special_structures-007-concrete-mix-proportioning",
+        "EXT-C12_materials_special_structures-008-fresh-concrete-workability",
+        "EXT-C12_materials_special_structures-009-concrete-strength-sampling-acceptance",
+        "EXT-C12_materials_special_structures-010-concrete-curing-temperature-maturity",
+        "EXT-C12_materials_special_structures-011-arches-vaults-domes",
+        "EXT-C12_materials_special_structures-012-dome-geometry-structural-scheme",
+        "EXT-C12_materials_special_structures-013-dome-shell-membrane-bending-analysis",
+        "EXT-C12_materials_special_structures-014-dome-thrust-ring-beam-support",
+        "EXT-C12_materials_special_structures-015-shell-folded-plate-space-frame",
+        "EXT-C12_materials_special_structures-016-long-span-roof-truss-systems",
+        "EXT-C12_materials_special_structures-017-precast-concrete-systems-connections",
+        "EXT-C12_materials_special_structures-018-prestressed-concrete-design-principles",
+        "EXT-C12_materials_special_structures-019-water-retaining-structures",
+        "EXT-C12_materials_special_structures-020-structural-fire-resistance"
+      ],
+      "lesson_count": 20,
+      "prerequisites": [
+        "C10_detailing_bim_4d"
+      ],
+      "completion_rule": "Pass concept, fresh worked example, independent check and missing-evidence assessment for every lesson; code-dependent outputs remain source-gated."
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "sequence": 14,
+      "title": "Temporary works, construction methods and intelligent 4D projection",
+      "purpose": "Teach temporary works, construction-stage stability, access, lifting, manual/mechanised excavation, concrete placement, inspection and element-linked 4D animation.",
+      "lesson_ids": [
+        "EXT-C13_construction_methodology_4d-001-temporary-works-design-checking",
+        "EXT-C13_construction_methodology_4d-002-formwork-falsework-load-path-striking",
+        "EXT-C13_construction_methodology_4d-003-scaffold-access-stability-inspection",
+        "EXT-C13_construction_methodology_4d-004-construction-stage-stability",
+        "EXT-C13_construction_methodology_4d-005-lifting-plans-crane-support-load-path",
+        "EXT-C13_construction_methodology_4d-006-excavation-methods-manual-mechanised",
+        "EXT-C13_construction_methodology_4d-007-concrete-placement-pump-headpan-access",
+        "EXT-C13_construction_methodology_4d-008-concrete-compaction-defect-prevention",
+        "EXT-C13_construction_methodology_4d-009-masonry-work-sequence-quality-control",
+        "EXT-C13_construction_methodology_4d-010-construction-hold-points-testing-records",
+        "EXT-C13_construction_methodology_4d-011-structural-element-animation-binding",
+        "EXT-C13_construction_methodology_4d-012-worker-tool-prop-interaction",
+        "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture"
+      ],
+      "lesson_count": 13,
+      "prerequisites": [
+        "C12_materials_special_structures"
+      ],
+      "completion_rule": "Produce a traceable construction method and 4D work package with explicit evidence, resource inputs, scene bindings and safety hold points."
+    },
+    {
+      "course_id": "C11_assurance",
+      "sequence": 15,
       "title": "Independent assurance and student mastery",
       "purpose": "Require independent verification, abstention, qualified review and whole-project evaluation.",
       "lesson_ids": [
@@ -401,12 +460,12 @@
       ],
       "lesson_count": 7,
       "prerequisites": [
-        "C10_detailing_bim_4d"
+        "C13_construction_methodology_4d"
       ],
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     }
   ],
-  "lesson_count": 160,
+  "lesson_count": 193,
   "lessons": [
     {
       "course_id": "C00_drawing_intelligence",
@@ -7270,7 +7329,8 @@
       },
       "lesson_number": 1,
       "prerequisites": [
-        "TOPIC-maintenance-scenarios"
+        "TOPIC-maintenance-scenarios",
+        "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture"
       ],
       "learning_outcomes": [
         "Explain the physical behaviour and identify the assumptions and boundary conditions.",
@@ -7546,10 +7606,1522 @@
       },
       "status": "authored_instructional_content_pending_qualified_engineer_review",
       "teaching_material_status": "topic_lesson_scaffold_authored_dedicated_worked_example_not_yet_generated"
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-001-masonry-unit-mortar-selection",
+      "title": "Masonry unit, mortar and material selection",
+      "competency": "Match masonry unit type, strength, durability, absorption and mortar specification to structural role and exposure.",
+      "teaching_content": "WHY THIS MATTERS\nMasonry performance depends on the unit-mortar interaction, workmanship and exposure, not nominal block size alone.\n\nCOMPETENCY\nMatch masonry unit type, strength, durability, absorption and mortar specification to structural role and exposure.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nUnit type, declared/tested properties, dimensions, absorption, mortar designation, exposure and structural/non-structural role.\n\nEXPECTED ENGINEERING OUTPUT\nMasonry material schedule and acceptance checks.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming every block has the same strength 2. Using unsuitable mortar or incompatible unit properties 3. Treating non-loadbearing partition blocks as structural supports\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nSelect evidence required for loadbearing and partition wall scenarios. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_1996 (Applicable adopted BS EN 1996 parts and execution/material standards; exact edition/NA pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "masonry-unit-mortar-selection"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming every block has the same strength",
+        "Using unsuitable mortar or incompatible unit properties",
+        "Treating non-loadbearing partition blocks as structural supports",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_1996",
+        "edition": "Applicable adopted BS EN 1996 parts and execution/material standards; exact edition/NA pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of masonry unit, mortar and material selection.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 1,
+      "prerequisites": [
+        "TOPIC-maintenance-scenarios"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-002-masonry-bond-workmanship-tolerances",
+      "title": "Masonry bond, workmanship and construction tolerances",
+      "competency": "Interpret bond patterns, jointing, coursing, movement joints and workmanship evidence for a specified wall system.",
+      "teaching_content": "WHY THIS MATTERS\nBond, joint filling, alignment and construction tolerances affect load transfer, cracking and appearance.\n\nCOMPETENCY\nInterpret bond patterns, jointing, coursing, movement joints and workmanship evidence for a specified wall system.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nWall layout, unit dimensions, bond, mortar, opening locations, movement-joint layout and workmanship specification.\n\nEXPECTED ENGINEERING OUTPUT\nMasonry setting/inspection checklist and deviation record.\n\nFAILURE MODES TO RECOGNISE\n1. Leaving continuous vertical joints where the specified bond requires interlock 2. Poorly filled joints or misaligned courses 3. Closing movement joints or openings without authority\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nReview a marked-up wall elevation and identify unacceptable bond and tolerance defects. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_1996 (Applicable adopted BS EN 1996 parts and execution specification; exact edition/NA pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "masonry-bond-workmanship-tolerances"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Leaving continuous vertical joints where the specified bond requires interlock",
+        "Poorly filled joints or misaligned courses",
+        "Closing movement joints or openings without authority",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_1996",
+        "edition": "Applicable adopted BS EN 1996 parts and execution specification; exact edition/NA pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of masonry bond, workmanship and construction tolerances.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 2,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-001-masonry-unit-mortar-selection"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-003-masonry-wall-restraint-stability",
+      "title": "Masonry wall restraint, slenderness and stability",
+      "competency": "Identify restraint conditions, lateral support, eccentricity and stability checks for masonry walls.",
+      "teaching_content": "WHY THIS MATTERS\nWall capacity depends on actual support at top, bottom and edges and on openings and lateral loads.\n\nCOMPETENCY\nIdentify restraint conditions, lateral support, eccentricity and stability checks for masonry walls.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nWall height/length/thickness, support conditions, openings, lateral actions, unit/mortar properties and connection details.\n\nEXPECTED ENGINEERING OUTPUT\nWall stability model, restraint schedule and missing-evidence list.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming a slab restrains a wall without a verified connection 2. Ignoring eccentricity, openings or slenderness 3. Treating an architectural partition as a designed shear wall\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare a fully restrained wall with a free-top wall and identify the required design evidence. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_1996 (Project-adopted BS EN 1996 parts and National Annex, if applicable). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "masonry-wall-restraint-stability"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming a slab restrains a wall without a verified connection",
+        "Ignoring eccentricity, openings or slenderness",
+        "Treating an architectural partition as a designed shear wall",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_1996",
+        "edition": "Project-adopted BS EN 1996 parts and National Annex, if applicable",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of masonry wall restraint, slenderness and stability.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 3,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-002-masonry-bond-workmanship-tolerances"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-004-concrete-constituent-materials",
+      "title": "Concrete constituent materials and qualification",
+      "competency": "Assess cementitious materials, aggregates, water and admixtures as a compatible specified concrete system using test evidence and product documentation.",
+      "teaching_content": "WHY THIS MATTERS\nConcrete performance depends on the combined constituent system, not cement quantity alone.\n\nCOMPETENCY\nAssess cementitious materials, aggregates, water and admixtures as a compatible specified concrete system using test evidence and product documentation.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nProject specification, constituent product data, certificates, aggregate grading/moisture/absorption, water source, admixture data and trial-mix results.\n\nEXPECTED ENGINEERING OUTPUT\nConstituent acceptance register, missing evidence list and approved mix-design input set.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming a material is suitable from its name or appearance 2. Ignoring aggregate moisture, absorption or contamination 3. Mixing incompatible admixture/cement systems\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare two constituent submittal packs; identify rejected, conditional and accepted materials with evidence. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "concrete-constituent-materials"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming a material is suitable from its name or appearance",
+        "Ignoring aggregate moisture, absorption or contamination",
+        "Mixing incompatible admixture/cement systems",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete constituent materials and qualification.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 4,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-003-masonry-wall-restraint-stability"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-005-mixing-water-suitability",
+      "title": "Mixing-water quality and suitability",
+      "competency": "Classify water sources and require sampling/testing or accepted suitability evidence before concrete production.",
+      "teaching_content": "WHY THIS MATTERS\nDissolved salts, contaminants and unsuitable water can affect setting, strength, reinforcement corrosion and durability.\n\nCOMPETENCY\nClassify water sources and require sampling/testing or accepted suitability evidence before concrete production.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nWater source, sample identity, chemistry/test results, intended concrete use and applicable adopted water specification.\n\nEXPECTED ENGINEERING OUTPUT\nWater suitability decision, test requirements, restrictions and source record.\n\nFAILURE MODES TO RECOGNISE\n1. Treating clear-looking water as automatically suitable 2. Assuming all borehole, surface, recovered or industrial water is acceptable 3. Using saline or contaminated water with embedded steel without checking requirements\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nEvaluate potable, borehole, surface, recovered and saline-water scenarios; select test/abstention decisions. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_1008 (BS EN 1008:2002; verify project adoption and current status). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "mixing-water-suitability"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating clear-looking water as automatically suitable",
+        "Assuming all borehole, surface, recovered or industrial water is acceptable",
+        "Using saline or contaminated water with embedded steel without checking requirements",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_1008",
+        "edition": "BS EN 1008:2002; verify project adoption and current status",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of mixing-water quality and suitability.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 5,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-004-concrete-constituent-materials"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-006-effective-water-cementitious-ratio",
+      "title": "Effective water-to-cementitious-material ratio",
+      "competency": "Calculate and interpret effective water/binder ratio from corrected batch water and binder mass without imposing a universal design ratio.",
+      "teaching_content": "WHY THIS MATTERS\nThe water/binder ratio influences strength, permeability, workability and durability, but the acceptable value depends on specified performance and exposure.\n\nCOMPETENCY\nCalculate and interpret effective water/binder ratio from corrected batch water and binder mass without imposing a universal design ratio.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nSpecified mix, cementitious binder masses, added water, aggregate free moisture/absorption, admixture water contribution where applicable and batch records.\n\nEXPECTED ENGINEERING OUTPUT\nTransparent effective-water and binder balance with source assumptions and limits.\n\nFAILURE MODES TO RECOGNISE\n1. Using a remembered universal ratio without specification evidence 2. Ignoring aggregate surface moisture or water absorption 3. Adding uncontrolled water at site to restore slump\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nReconcile a batch sheet with wet aggregates and compare calculated effective ratio with a supplied project limit. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_206 (BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "effective-water-cementitious-ratio"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using a remembered universal ratio without specification evidence",
+        "Ignoring aggregate surface moisture or water absorption",
+        "Adding uncontrolled water at site to restore slump",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_206",
+        "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of effective water-to-cementitious-material ratio.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 6,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-005-mixing-water-suitability"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-007-concrete-mix-proportioning",
+      "title": "Concrete mix proportioning and trial mixes",
+      "competency": "Explain performance-based concrete specification and distinguish a trial mix from a project-approved production mix.",
+      "teaching_content": "WHY THIS MATTERS\nNominal volume ratios do not establish characteristic strength, durability, workability or production conformity.\n\nCOMPETENCY\nExplain performance-based concrete specification and distinguish a trial mix from a project-approved production mix.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nStrength/performance class, exposure, consistence, aggregate grading and moisture, binder options, water limits, admixture data and trial results.\n\nEXPECTED ENGINEERING OUTPUT\nMix design record, trial-mix test plan, batch corrections and approval hold point.\n\nFAILURE MODES TO RECOGNISE\n1. Treating a nominal 1:2:4 ratio as proof of a specified concrete class 2. Ignoring aggregate grading and moisture 3. Accepting a trial without testing and approval\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nPrepare a trial-mix plan from project requirements; reject unsupported nominal mix claims. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_206 (BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "concrete-mix-proportioning"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating a nominal 1:2:4 ratio as proof of a specified concrete class",
+        "Ignoring aggregate grading and moisture",
+        "Accepting a trial without testing and approval",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_206",
+        "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; project adoption/licensed clauses pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete mix proportioning and trial mixes.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 7,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-006-effective-water-cementitious-ratio"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-008-fresh-concrete-workability",
+      "title": "Fresh concrete workability and consistence",
+      "competency": "Select and interpret the specified consistence test and relate workability to placement geometry, reinforcement congestion and compaction.",
+      "teaching_content": "WHY THIS MATTERS\nWorkability must support placing and compaction without segregation, bleeding or uncontrolled water addition.\n\nCOMPETENCY\nSelect and interpret the specified consistence test and relate workability to placement geometry, reinforcement congestion and compaction.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nSpecified consistence class/test method, delivery time, temperature, reinforcement spacing, member geometry and test record.\n\nEXPECTED ENGINEERING OUTPUT\nConsistence decision and placement/compaction constraints.\n\nFAILURE MODES TO RECOGNISE\n1. Equating slump with strength 2. Adding water without authorisation 3. Using a test outside its applicability or ignoring segregation\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nInterpret a supplied slump/flow record and identify an invalid on-site adjustment. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_206 (BS EN 206-1:2026 metadata plus applicable test method; project adoption/licensed clauses pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "fresh-concrete-workability"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Equating slump with strength",
+        "Adding water without authorisation",
+        "Using a test outside its applicability or ignoring segregation",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_206",
+        "edition": "BS EN 206-1:2026 metadata plus applicable test method; project adoption/licensed clauses pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of fresh concrete workability and consistence.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 8,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-007-concrete-mix-proportioning"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-009-concrete-strength-sampling-acceptance",
+      "title": "Concrete sampling, strength testing and conformity",
+      "competency": "Trace fresh-concrete samples to a batch, test age, curing regime, specimen identity and acceptance criterion.",
+      "teaching_content": "WHY THIS MATTERS\nA cube result is meaningful only when sampling, making, curing, testing and conformity rules are controlled.\n\nCOMPETENCY\nTrace fresh-concrete samples to a batch, test age, curing regime, specimen identity and acceptance criterion.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nBatch ticket, sample time/location, specimen IDs, mould/compaction records, curing log, test age, test machine calibration and specified conformity rules.\n\nEXPECTED ENGINEERING OUTPUT\nTraceable test report and pass/hold/reject decision under the adopted specification.\n\nFAILURE MODES TO RECOGNISE\n1. Comparing a test at the wrong age with the specified criterion 2. Losing the link between specimen and pour location 3. Applying an acceptance rule from another edition or jurisdiction\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nAudit a test register with duplicate IDs, missing curing records and a late test. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_206 (BS EN 206-1:2026 and BS EN 206-2:2026 metadata; licensed acceptance criteria required). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "concrete-strength-sampling-acceptance"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Comparing a test at the wrong age with the specified criterion",
+        "Losing the link between specimen and pour location",
+        "Applying an acceptance rule from another edition or jurisdiction",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_206",
+        "edition": "BS EN 206-1:2026 and BS EN 206-2:2026 metadata; licensed acceptance criteria required",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete sampling, strength testing and conformity.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 9,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-008-fresh-concrete-workability"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-010-concrete-curing-temperature-maturity",
+      "title": "Concrete curing, temperature and maturity evidence",
+      "competency": "Explain curing objectives and distinguish elapsed time from measured strength or authorised formwork/prop release.",
+      "teaching_content": "WHY THIS MATTERS\nCuring conditions affect hydration, strength development, cracking and durability; time alone does not establish safe striking.\n\nCOMPETENCY\nExplain curing objectives and distinguish elapsed time from measured strength or authorised formwork/prop release.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nMix, cementitious system, member dimensions, ambient conditions, curing method/log, test results and project release criterion.\n\nEXPECTED ENGINEERING OUTPUT\nCuring record, test/evidence requirements and hold-point release recommendation.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming a fixed number of days proves stripping strength 2. Ignoring hot-weather moisture loss or cold-weather temperature 3. Removing props before authorised acceptance\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare two curing histories and decide whether evidence is sufficient for a release. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "concrete-curing-temperature-maturity"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming a fixed number of days proves stripping strength",
+        "Ignoring hot-weather moisture loss or cold-weather temperature",
+        "Removing props before authorised acceptance",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete curing, temperature and maturity evidence.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 10,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-009-concrete-strength-sampling-acceptance"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-011-arches-vaults-domes",
+      "title": "Arches, vaults and domes: structural families",
+      "competency": "Classify curved compression structures and distinguish arch, barrel vault, groin vault, spherical dome and other shell forms.",
+      "teaching_content": "WHY THIS MATTERS\nCurved geometry creates different membrane, bending, thrust and stability behaviour from ordinary slab-and-beam framing.\n\nCOMPETENCY\nClassify curved compression structures and distinguish arch, barrel vault, groin vault, spherical dome and other shell forms.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nGeometry, span, rise, thickness, supports, openings, material and loading.\n\nEXPECTED ENGINEERING OUTPUT\nStructural form classification and analysis-method selection.\n\nFAILURE MODES TO RECOGNISE\n1. Treating a dome as a flat slab 2. Ignoring horizontal thrust and support restraint 3. Using a geometric mesh as proof of structural capacity\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nClassify five curved structures and sketch the load path and support reactions. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "arches-vaults-domes"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating a dome as a flat slab",
+        "Ignoring horizontal thrust and support restraint",
+        "Using a geometric mesh as proof of structural capacity",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of arches, vaults and domes: structural families.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 11,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-010-concrete-curing-temperature-maturity"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-012-dome-geometry-structural-scheme",
+      "title": "Dome geometry, segmentation and structural scheme",
+      "competency": "Build a traceable dome geometry model and identify meridional, circumferential and support-system elements.",
+      "teaching_content": "WHY THIS MATTERS\nDome curvature, rise-to-span ratio, thickness variation, openings and edge conditions govern structural behaviour and constructability.\n\nCOMPETENCY\nBuild a traceable dome geometry model and identify meridional, circumferential and support-system elements.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nPlan diameter, rise, profile, thickness, base support, openings, ring beams, materials and construction method.\n\nEXPECTED ENGINEERING OUTPUT\nDome geometry schema, structural idealisation and review questions.\n\nFAILURE MODES TO RECOGNISE\n1. Confusing spherical cap, ellipsoid and pointed dome profiles 2. Omitting the base ring or support transition 3. Ignoring openings and construction joints\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCreate comparable section profiles and identify their support/load-path differences. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "dome-geometry-structural-scheme"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Confusing spherical cap, ellipsoid and pointed dome profiles",
+        "Omitting the base ring or support transition",
+        "Ignoring openings and construction joints",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of dome geometry, segmentation and structural scheme.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 12,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-011-arches-vaults-domes"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-013-dome-shell-membrane-bending-analysis",
+      "title": "Dome shell membrane forces, bending and stability",
+      "competency": "Explain membrane force resultants, bending boundary layers, buckling sensitivity and the need for a suitable shell analysis model.",
+      "teaching_content": "WHY THIS MATTERS\nReal domes experience bending, local effects, imperfections and support disturbances that simplified membrane-only assumptions can miss.\n\nCOMPETENCY\nExplain membrane force resultants, bending boundary layers, buckling sensitivity and the need for a suitable shell analysis model.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nSurface geometry, thickness, material stiffness, supports, openings, self-weight, imposed/environmental actions and imperfections.\n\nEXPECTED ENGINEERING OUTPUT\nShell model definition, resultants, critical regions and verification plan.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming pure membrane behaviour everywhere 2. Using an unverified mesh or element formulation 3. Ignoring asymmetrical loading and geometric imperfections\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare symmetric and asymmetric load cases and identify where membrane assumptions break down. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "dome-shell-membrane-bending-analysis"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming pure membrane behaviour everywhere",
+        "Using an unverified mesh or element formulation",
+        "Ignoring asymmetrical loading and geometric imperfections",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of dome shell membrane forces, bending and stability.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 13,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-012-dome-geometry-structural-scheme"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-014-dome-thrust-ring-beam-support",
+      "title": "Dome thrust, ring beams and support transitions",
+      "competency": "Trace horizontal thrust and circumferential forces into ring beams, buttresses, supporting walls and foundations.",
+      "teaching_content": "WHY THIS MATTERS\nA dome shell cannot be designed independently of the restraint and supporting structure.\n\nCOMPETENCY\nTrace horizontal thrust and circumferential forces into ring beams, buttresses, supporting walls and foundations.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nDome reactions, edge geometry, ring stiffness, support layout, material properties and foundation response.\n\nEXPECTED ENGINEERING OUTPUT\nSupport load path, ring-beam design actions and coordination requirements.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming the ring beam carries only vertical load 2. Ignoring opening/lantern discontinuities 3. Failing to transfer horizontal forces to supports/foundations\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nTrace a simplified dome-edge force path and identify missing design actions. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "dome-thrust-ring-beam-support"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming the ring beam carries only vertical load",
+        "Ignoring opening/lantern discontinuities",
+        "Failing to transfer horizontal forces to supports/foundations",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of dome thrust, ring beams and support transitions.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 14,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-013-dome-shell-membrane-bending-analysis"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-015-shell-folded-plate-space-frame",
+      "title": "Shells, folded plates and space-frame systems",
+      "competency": "Compare thin shells, folded plates and triangulated space frames and identify their analysis and stability needs.",
+      "teaching_content": "WHY THIS MATTERS\nLong-span structural forms rely on geometry, continuity and global stability rather than conventional beam-only reasoning.\n\nCOMPETENCY\nCompare thin shells, folded plates and triangulated space frames and identify their analysis and stability needs.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nSpan, supports, geometry, thickness/member layout, material, load patterns and erection method.\n\nEXPECTED ENGINEERING OUTPUT\nStructural-system comparison and analysis requirements.\n\nFAILURE MODES TO RECOGNISE\n1. Modelling a space frame as independent pin-ended bars without checking connection stiffness 2. Ignoring shell boundary conditions 3. Neglecting erection-stage stability\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nSelect an analysis approach for a shell, folded plate and space-frame roof. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "shell-folded-plate-space-frame"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Modelling a space frame as independent pin-ended bars without checking connection stiffness",
+        "Ignoring shell boundary conditions",
+        "Neglecting erection-stage stability",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of shells, folded plates and space-frame systems.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 15,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-014-dome-thrust-ring-beam-support"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-016-long-span-roof-truss-systems",
+      "title": "Long-span roofs, trusses and spatial roof systems",
+      "competency": "Compare trusses, portal frames, arches, space frames and cable-supported roofs against span, geometry, support and construction constraints.",
+      "teaching_content": "WHY THIS MATTERS\nRoof-system choice affects forces, deflections, stability, fabrication and lifting sequence.\n\nCOMPETENCY\nCompare trusses, portal frames, arches, space frames and cable-supported roofs against span, geometry, support and construction constraints.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nClear span, roof pitch/profile, grid, support locations, cladding, wind actions, drainage, material and erection access.\n\nEXPECTED ENGINEERING OUTPUT\nSystem shortlist and load-path/constructability comparison.\n\nFAILURE MODES TO RECOGNISE\n1. Ignoring lateral restraint and bracing 2. Using an unverified purlin or truss spacing 3. Ignoring temporary stability during lifting\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare two long-span roof solutions and state the missing inputs before design. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "long-span-roof-truss-systems"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Ignoring lateral restraint and bracing",
+        "Using an unverified purlin or truss spacing",
+        "Ignoring temporary stability during lifting",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of long-span roofs, trusses and spatial roof systems.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 16,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-015-shell-folded-plate-space-frame"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-017-precast-concrete-systems-connections",
+      "title": "Precast concrete systems, lifting and connections",
+      "competency": "Trace precast element design actions from manufacture through lifting, transport, erection, temporary bracing and final composite action.",
+      "teaching_content": "WHY THIS MATTERS\nPrecast elements experience different design situations before the completed building load path exists.\n\nCOMPETENCY\nTrace precast element design actions from manufacture through lifting, transport, erection, temporary bracing and final composite action.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nElement geometry/weight, lifting points, transport supports, temporary bracing, connection details, erection sequence and final design.\n\nEXPECTED ENGINEERING OUTPUT\nPrecast lifecycle action register and connection/temporary stability checks.\n\nFAILURE MODES TO RECOGNISE\n1. Checking only final in-service actions 2. Inventing lifting anchors or rigging positions 3. Removing temporary braces before connection acceptance\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nBuild an erection-stage checklist for a precast beam and wall panel. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "precast-concrete-systems-connections"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Checking only final in-service actions",
+        "Inventing lifting anchors or rigging positions",
+        "Removing temporary braces before connection acceptance",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of precast concrete systems, lifting and connections.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 17,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-016-long-span-roof-truss-systems"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-018-prestressed-concrete-design-principles",
+      "title": "Prestressed concrete systems and construction stages",
+      "competency": "Explain pre-tensioning/post-tensioning concepts, tendon profiles, losses, anchorage zones and staged effects.",
+      "teaching_content": "WHY THIS MATTERS\nPrestress introduces deliberate forces and time-dependent losses that interact with construction and service stages.\n\nCOMPETENCY\nExplain pre-tensioning/post-tensioning concepts, tendon profiles, losses, anchorage zones and staged effects.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nTendon system, concrete strength at stressing, tendon profile, jacking force, friction/anchorage data, losses and sequence.\n\nEXPECTED ENGINEERING OUTPUT\nPrestress action/stage model and source/evidence requirements.\n\nFAILURE MODES TO RECOGNISE\n1. Using jacking force as permanent effective prestress 2. Ignoring anchorage-zone bursting and local effects 3. Stressing before concrete acceptance\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nIdentify the sequence and evidence needed before stressing and release. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "prestressed-concrete-design-principles"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using jacking force as permanent effective prestress",
+        "Ignoring anchorage-zone bursting and local effects",
+        "Stressing before concrete acceptance",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of prestressed concrete systems and construction stages.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 18,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-017-precast-concrete-systems-connections"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-019-water-retaining-structures",
+      "title": "Water-retaining structures and serviceability",
+      "competency": "Recognise liquid pressure, crack control, watertightness, joints, uplift and durability requirements in tanks and reservoirs.",
+      "teaching_content": "WHY THIS MATTERS\nWater-retaining performance depends on serviceability and leakage control in addition to ultimate strength.\n\nCOMPETENCY\nRecognise liquid pressure, crack control, watertightness, joints, uplift and durability requirements in tanks and reservoirs.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nWater depth, geometry, restraint, exposure, joints, groundwater, crack/watertightness criteria and operating conditions.\n\nEXPECTED ENGINEERING OUTPUT\nLoad-case and serviceability checklist with structural model requirements.\n\nFAILURE MODES TO RECOGNISE\n1. Checking only ULS strength 2. Ignoring hydrostatic uplift and empty/full cases 3. Treating waterproofing as a substitute for structural crack control\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare full, empty and groundwater cases for an underground tank. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "water-retaining-structures"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Checking only ULS strength",
+        "Ignoring hydrostatic uplift and empty/full cases",
+        "Treating waterproofing as a substitute for structural crack control",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of water-retaining structures and serviceability.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 19,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-018-prestressed-concrete-design-principles"
+      ]
+    },
+    {
+      "course_id": "C12_materials_special_structures",
+      "lesson_id": "EXT-C12_materials_special_structures-020-structural-fire-resistance",
+      "title": "Structural fire design and robustness",
+      "competency": "Identify fire design situations and material/member resistance checks using the applicable fire strategy and adopted standards.",
+      "teaching_content": "WHY THIS MATTERS\nFire resistance is a structural design situation with material degradation, restraint and load combination implications.\n\nCOMPETENCY\nIdentify fire design situations and material/member resistance checks using the applicable fire strategy and adopted standards.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nFire strategy, required resistance period, member protection, exposure faces, load ratio, restraint, material and adopted fire code.\n\nEXPECTED ENGINEERING OUTPUT\nFire design basis and affected member/check register.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming a generic fire rating applies to every element 2. Ignoring connection, restraint and spalling considerations 3. Applying a fire clause from the wrong code edition\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nAudit a fire design brief and identify missing design-basis inputs. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nThis is a code-dependent learning topic. The source record is BS_EN_1992 (Applicable adopted structural fire parts and project fire strategy; exact edition/National Annex pending). Do not quote clauses, factors, limits or claim compliance until the exact licensed edition, amendment/corrigendum, project jurisdiction, authority adoption and applicable National Annex/NDP are verified. This course entry is a teaching scaffold pending source mapping and qualified review.",
+      "linked_master_topic_ids": [
+        "structural-fire-resistance"
+      ],
+      "standards_scope": "code_dependent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming a generic fire rating applies to every element",
+        "Ignoring connection, restraint and spalling considerations",
+        "Applying a fire clause from the wrong code edition",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "standard_family": "BS_EN_1992",
+        "edition": "Applicable adopted structural fire parts and project fire strategy; exact edition/National Annex pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of structural fire design and robustness.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 20,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-019-water-retaining-structures"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-001-temporary-works-design-checking",
+      "title": "Temporary works design, checking and control",
+      "competency": "Identify temporary works, design responsibility, design check category and release controls before construction tasks.",
+      "teaching_content": "WHY THIS MATTERS\nTemporary works can govern safety and stability before permanent elements are complete.\n\nCOMPETENCY\nIdentify temporary works, design responsibility, design check category and release controls before construction tasks.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nMethod statement, temporary works register, load cases, design sketches/calculations, ground/support data, checks and permits.\n\nEXPECTED ENGINEERING OUTPUT\nTemporary-works register, hold points and release status.\n\nFAILURE MODES TO RECOGNISE\n1. Treating temporary works as incidental props 2. Building from an unreviewed sketch 3. Loading or striking before an authorised release\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nAudit a temporary works package and identify missing design/check/permit evidence. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "temporary-works-design-checking"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating temporary works as incidental props",
+        "Building from an unreviewed sketch",
+        "Loading or striking before an authorised release",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of temporary works design, checking and control.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 1,
+      "prerequisites": [
+        "EXT-C12_materials_special_structures-020-structural-fire-resistance"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-002-formwork-falsework-load-path-striking",
+      "title": "Formwork, falsework load paths and striking",
+      "competency": "Model formwork pressures, support reactions, stability, erection sequence and authorised removal of temporary support.",
+      "teaching_content": "WHY THIS MATTERS\nFresh concrete, workers, equipment and construction operations impose loads before the permanent member achieves its release condition.\n\nCOMPETENCY\nModel formwork pressures, support reactions, stability, erection sequence and authorised removal of temporary support.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nPour rate/height, fresh concrete properties, member geometry, formwork layout, props, ties, braces, bearing, pour sequence and strength release evidence.\n\nEXPECTED ENGINEERING OUTPUT\nTemporary works model, pour/inspection stages and strike gate.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming props are adequately founded 2. Ignoring lateral bracing, eccentricity or pour rate 3. Striking because a fixed number of days has elapsed\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nTrace a slab pour load path through formwork and props to the ground; list acceptance gates. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "formwork-falsework-load-path-striking"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming props are adequately founded",
+        "Ignoring lateral bracing, eccentricity or pour rate",
+        "Striking because a fixed number of days has elapsed",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of formwork, falsework load paths and striking.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 2,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-001-temporary-works-design-checking"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-003-scaffold-access-stability-inspection",
+      "title": "Scaffold access, stability, loading and inspection",
+      "competency": "Distinguish access scaffold from lifting plant and identify foundation, tying, bracing, loading and inspection requirements.",
+      "teaching_content": "WHY THIS MATTERS\nScaffold is a temporary structure that provides access/working platforms; it does not automatically hoist materials.\n\nCOMPETENCY\nDistinguish access scaffold from lifting plant and identify foundation, tying, bracing, loading and inspection requirements.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nScaffold type, height, bay geometry, tie pattern, foundation, platform loading, sheeting, access, inspection and local requirements.\n\nEXPECTED ENGINEERING OUTPUT\nScaffold model, access routes, design/inspection gate and load limits source.\n\nFAILURE MODES TO RECOGNISE\n1. Treating scaffold as a material hoist 2. Ignoring base support, tie pattern or wind effects 3. Overloading platforms or removing ties without review\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCompare independent scaffold, tied scaffold and a material-hoist arrangement. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "scaffold-access-stability-inspection"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating scaffold as a material hoist",
+        "Ignoring base support, tie pattern or wind effects",
+        "Overloading platforms or removing ties without review",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of scaffold access, stability, loading and inspection.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 3,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-002-formwork-falsework-load-path-striking"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-004-construction-stage-stability",
+      "title": "Construction-stage stability and sequence effects",
+      "competency": "Check structural stability throughout erection, not only in the completed building state.",
+      "teaching_content": "WHY THIS MATTERS\nPartially built structures lack completed diaphragms, bracing, ties and composite action and may be more vulnerable than the final structure.\n\nCOMPETENCY\nCheck structural stability throughout erection, not only in the completed building state.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nErection sequence, temporary bracing, partially completed frame, wind/construction actions, connection release status and pour/striking stages.\n\nEXPECTED ENGINEERING OUTPUT\nStage-by-stage stability cases and temporary support requirements.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming final-state stability exists during erection 2. Removing temporary bracing before permanent systems connect 3. Ignoring construction wind and incomplete diaphragm action\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nIdentify the unstable stage in a multi-storey frame erection sequence. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "construction-stage-stability"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming final-state stability exists during erection",
+        "Removing temporary bracing before permanent systems connect",
+        "Ignoring construction wind and incomplete diaphragm action",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of construction-stage stability and sequence effects.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 4,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-003-scaffold-access-stability-inspection"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-005-lifting-plans-crane-support-load-path",
+      "title": "Lifting plans, crane support and load paths",
+      "competency": "Require a defined lift plan, load data, radius/capacity check, rigging, ground bearing and exclusion zone before crane animation.",
+      "teaching_content": "WHY THIS MATTERS\nA crane lift is a safety-critical temporary condition with equipment and ground-support constraints.\n\nCOMPETENCY\nRequire a defined lift plan, load data, radius/capacity check, rigging, ground bearing and exclusion zone before crane animation.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nLoad mass/centre of gravity, crane model/configuration, radius, boom, rigging, wind limits, outrigger reactions, ground bearing and lift route.\n\nEXPECTED ENGINEERING OUTPUT\nLift-plan data contract, machine/rigging model and hold-point state.\n\nFAILURE MODES TO RECOGNISE\n1. Choosing crane by building height alone 2. Ignoring crane capacity at working radius 3. Placing outriggers over unverified ground or allowing people under a suspended load\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nReject an incomplete lift plan and identify every missing critical input. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "lifting-plans-crane-support-load-path"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Choosing crane by building height alone",
+        "Ignoring crane capacity at working radius",
+        "Placing outriggers over unverified ground or allowing people under a suspended load",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of lifting plans, crane support and load paths.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 5,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-004-construction-stage-stability"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-006-excavation-methods-manual-mechanised",
+      "title": "Excavation methods: manual and mechanised",
+      "competency": "Compare manual tools and excavators against excavation volume, access, soil, services, support and logistics.",
+      "teaching_content": "WHY THIS MATTERS\nA site may use hoes and shovels for small or constrained excavations, or excavators for suitable larger work; the method is project-dependent.\n\nCOMPETENCY\nCompare manual tools and excavators against excavation volume, access, soil, services, support and logistics.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nExcavation volume/depth, soil/ground model, site access, underground services, groundwater, spoil location, temporary support and equipment constraints.\n\nEXPECTED ENGINEERING OUTPUT\nMethod alternatives and task sequence with safety gates.\n\nFAILURE MODES TO RECOGNISE\n1. Assuming every excavation uses an excavator 2. Ignoring underground services and edge stability 3. Treating manual excavation as automatically safe at depth\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nSelect a candidate excavation method for a narrow service trench and a large open excavation; state evidence required. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "excavation-methods-manual-mechanised"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming every excavation uses an excavator",
+        "Ignoring underground services and edge stability",
+        "Treating manual excavation as automatically safe at depth",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of excavation methods: manual and mechanised.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 6,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-005-lifting-plans-crane-support-load-path"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-007-concrete-placement-pump-headpan-access",
+      "title": "Concrete placement and vertical movement methods",
+      "competency": "Model site-mixer batching, head-pan handling, wheelbarrows, dumper, hoist, crane/skip and concrete pump as distinct alternatives.",
+      "teaching_content": "WHY THIS MATTERS\nDifferent sites use different material movement systems; a 4D scene must depict the actual selected method.\n\nCOMPETENCY\nModel site-mixer batching, head-pan handling, wheelbarrows, dumper, hoist, crane/skip and concrete pump as distinct alternatives.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nPour volume/location, storey level, access routes, lift height, available plant, crew, workability, pour rate, placement plan and site constraints.\n\nEXPECTED ENGINEERING OUTPUT\nSelected method package, worker/plant allocations and linked Gantt sequence.\n\nFAILURE MODES TO RECOGNISE\n1. Showing a pump when head pans were selected 2. Treating scaffold as the lifting mechanism 3. Using a multi-storey productivity benchmark outside its source scope\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nRebuild the same floor pour using head pans, material hoist and boom pump; compare dependencies and evidence. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "concrete-placement-pump-headpan-access"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Showing a pump when head pans were selected",
+        "Treating scaffold as the lifting mechanism",
+        "Using a multi-storey productivity benchmark outside its source scope",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete placement and vertical movement methods.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 7,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-006-excavation-methods-manual-mechanised"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-008-concrete-compaction-defect-prevention",
+      "title": "Concrete placing, vibration and defect prevention",
+      "competency": "Explain concrete discharge, layer placement, internal/external vibration, finishing and common defects in relation to the actual member and mix.",
+      "teaching_content": "WHY THIS MATTERS\nPoor placement and compaction can cause voids, honeycombing, segregation, cold joints and reinforcement exposure.\n\nCOMPETENCY\nExplain concrete discharge, layer placement, internal/external vibration, finishing and common defects in relation to the actual member and mix.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nMember geometry, reinforcement congestion, mix consistence, delivery, pour sequence, vibrator type, access and inspection records.\n\nEXPECTED ENGINEERING OUTPUT\nPlacement/compaction choreography and quality hold point.\n\nFAILURE MODES TO RECOGNISE\n1. Over-vibration or under-compaction 2. Blocking vibrator access with congested reinforcement 3. Pouring in a sequence that causes segregation or cold joints\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nIdentify compaction access and likely defects for a congested column and a slab. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "concrete-compaction-defect-prevention"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Over-vibration or under-compaction",
+        "Blocking vibrator access with congested reinforcement",
+        "Pouring in a sequence that causes segregation or cold joints",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of concrete placing, vibration and defect prevention.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 8,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-007-concrete-placement-pump-headpan-access"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-009-masonry-work-sequence-quality-control",
+      "title": "Masonry construction sequence and inspection",
+      "competency": "Sequence setting, first course, lifts, bond, openings, lintels, movement joints, curing/protection and inspection.",
+      "teaching_content": "WHY THIS MATTERS\nMasonry progress is controlled by geometry, workmanship, material delivery, support and interface dependencies.\n\nCOMPETENCY\nSequence setting, first course, lifts, bond, openings, lintels, movement joints, curing/protection and inspection.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nAccepted wall layout, unit/mortar specification, openings/lintels, restraints, scaffold access, work rates and inspection requirements.\n\nEXPECTED ENGINEERING OUTPUT\nWork-package schedule, visible courses and hold-point list.\n\nFAILURE MODES TO RECOGNISE\n1. Starting without accepted setting-out/reference geometry 2. Closing openings or omitting specified lintels 3. Building too high/fast for the specified mortar and site limits\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nCreate a work sequence for a ground-floor blockwork wall with two openings. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "masonry-work-sequence-quality-control"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Starting without accepted setting-out/reference geometry",
+        "Closing openings or omitting specified lintels",
+        "Building too high/fast for the specified mortar and site limits",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of masonry construction sequence and inspection.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 9,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-008-concrete-compaction-defect-prevention"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-010-construction-hold-points-testing-records",
+      "title": "Construction quality hold points and inspection records",
+      "competency": "Link inspections and tests to the exact element, drawing revision, work package and release decision.",
+      "teaching_content": "WHY THIS MATTERS\nThe simulation must distinguish work that is merely complete from work that has passed the required quality gate.\n\nCOMPETENCY\nLink inspections and tests to the exact element, drawing revision, work package and release decision.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nITP, inspection request, approved drawings, test records, nonconformance reports and sign-off authority.\n\nEXPECTED ENGINEERING OUTPUT\nTraceable hold-point state and permitted next activity.\n\nFAILURE MODES TO RECOGNISE\n1. Marking a task complete before inspection acceptance 2. Using a test record for the wrong element or revision 3. Allowing dependent work to proceed while a hold point is open\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nUse an ITP scenario to determine which scheduled operations remain blocked. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "construction-hold-points-testing-records"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Marking a task complete before inspection acceptance",
+        "Using a test record for the wrong element or revision",
+        "Allowing dependent work to proceed while a hold point is open",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of construction quality hold points and inspection records.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 10,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-009-masonry-work-sequence-quality-control"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-011-structural-element-animation-binding",
+      "title": "Structural element identity to 4D scene binding",
+      "competency": "Map accepted BIM elements and sub-elements to construction events, visual states and source drawing evidence.",
+      "teaching_content": "WHY THIS MATTERS\nA cinematic must depict the designed element at the right location and stage, not a generic building-shaped substitute.\n\nCOMPETENCY\nMap accepted BIM elements and sub-elements to construction events, visual states and source drawing evidence.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nElement IDs, storeys, geometry assets, reinforcement submodels, source references, schedule event IDs and asset verification.\n\nEXPECTED ENGINEERING OUTPUT\nElement-to-event/asset crosswalk and playback validation report.\n\nFAILURE MODES TO RECOGNISE\n1. Binding a clip to the wrong storey or member 2. Showing unverified reinforcement geometry 3. Losing source drawing/revision traceability\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nTrace one column from drawing to BIM, calculation, rebar asset, schedule and active playback state. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "structural-element-animation-binding"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Binding a clip to the wrong storey or member",
+        "Showing unverified reinforcement geometry",
+        "Losing source drawing/revision traceability",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of structural element identity to 4d scene binding.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 11,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-010-construction-hold-points-testing-records"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-012-worker-tool-prop-interaction",
+      "title": "Worker, tool, prop and machinery interaction animation",
+      "competency": "Specify role-specific character rigs, PPE, hand/tool sockets, animation intent, machine safety zones and physical contact targets.",
+      "teaching_content": "WHY THIS MATTERS\nBelievable 4D depends on workers manipulating actual construction objects rather than playing detached loops.\n\nCOMPETENCY\nSpecify role-specific character rigs, PPE, hand/tool sockets, animation intent, machine safety zones and physical contact targets.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nTrade role, headcount from resource plan, rigged actor, clothing/PPE assets, tools, target geometry, animation beat and safe work zone.\n\nEXPECTED ENGINEERING OUTPUT\nActor/prop binding and beat-level animation state.\n\nFAILURE MODES TO RECOGNISE\n1. Wrong PPE or tool for the trade 2. Hands passing through tools or members 3. Actors active outside their assigned work beat\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nSpecify a steel-fixer tying bars and a carpenter bracing formwork with correct objects and animation states. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "worker-tool-prop-interaction"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Wrong PPE or tool for the trade",
+        "Hands passing through tools or members",
+        "Actors active outside their assigned work beat",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of worker, tool, prop and machinery interaction animation.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 12,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-011-structural-element-animation-binding"
+      ]
+    },
+    {
+      "course_id": "C13_construction_methodology_4d",
+      "lesson_id": "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture",
+      "title": "Cinematic camera, lighting and deterministic 4D capture",
+      "competency": "Create a consistent shot plan from simulation events and render reproducible frames from the authoritative playback clock.",
+      "teaching_content": "WHY THIS MATTERS\nCamera, rendering and frame timing must be coherent with model geometry and the exact construction operation.\n\nCOMPETENCY\nCreate a consistent shot plan from simulation events and render reproducible frames from the authoritative playback clock.\n\nINPUTS TO IDENTIFY BEFORE STARTING\nActive event/beat, target element bounds, camera shot plan, lens/framing, render profile, simulation clock and frame capture status.\n\nEXPECTED ENGINEERING OUTPUT\nShot list, active camera state, deterministic frame sequence and render audit.\n\nFAILURE MODES TO RECOGNISE\n1. Running Gantt and scene on different clocks 2. Capturing before the scene state is updated 3. Skipping frames or changing materials/lighting between shots unintentionally\n\nWORKED-STUDY METHOD\nFirst define scope, project role and governing assumptions. Record every input with units, source and revision. Draw or describe the physical load path and boundary conditions. Work the example step by step, expose intermediate results, then check equilibrium, units, limits and independent evidence. Change one assumption at a time in negative variants and explain when the information is insufficient.\n\nPRACTICE REQUIREMENT\nReproduce a frame sequence at selected timestamps and verify exact event, camera and frame count. Produce one complete worked solution, at least two failure/missing-input variants and an independent check.\n\nCODE CONTROL\nTeach the mechanics and evidence workflow separately from code compliance. If a project-specific check later depends on a standard, bind that check to the exact adopted edition and licensed clause source; do not infer a code rule from this mechanics lesson.",
+      "linked_master_topic_ids": [
+        "cinematic-quality-deterministic-capture"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Running Gantt and scene on different clocks",
+        "Capturing before the scene state is updated",
+        "Skipping frames or changing materials/lighting between shots unintentionally",
+        "Accepting a result without source traceability, unit checks and an independent review."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "mechanics_or_document_learning_only"
+      },
+      "learning_outcomes": [
+        "Explain the engineering purpose and physical behaviour of cinematic camera, lighting and deterministic 4d capture.",
+        "Identify required inputs, units, evidence and boundary conditions before solving.",
+        "Complete a fresh worked case with intermediate steps and an independent check.",
+        "Recognise missing evidence, wrong assumptions and conditions requiring abstention or engineer review."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "concept explanation and physical reasoning",
+          "fresh worked problem or drawing/task interpretation",
+          "at least two negative or missing-input variants",
+          "independent check, limitations and source statement"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "expanded_topic_lesson_example_generation_pending",
+      "lesson_number": 13,
+      "prerequisites": [
+        "EXT-C13_construction_methodology_4d-012-worker-tool-prop-interaction"
+      ]
     }
   ],
   "initial_worked_example_pack": "data/training/aster_structural_core_teaching_cases_v1.json",
   "target_training_status": "not_generated_not_training_ready",
-  "courses_count": 13,
-  "progression_note": "Expanded to cover every topic ID in the 154-topic master curriculum. Some newly added lessons are instructional scaffolds whose dedicated worked examples, licensed code source bindings and qualified review are still pending."
+  "courses_count": 15,
+  "progression_note": "Expanded to cover every topic ID in the 154-topic master curriculum. Some newly added lessons are instructional scaffolds whose dedicated worked examples, licensed code source bindings and qualified review are still pending. Expanded in v2 with 33 new topic-linked lessons covering concrete technology, masonry, domes/shells, special structures, temporary works and construction/4D operations. All content remains provisional pending qualified engineer and licensed-code review; examples are not yet generated."
 }
