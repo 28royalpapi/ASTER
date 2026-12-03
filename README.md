@@ -279,3 +279,8 @@ aster-report-frame2d --input build/frame2d-from-grid-results.json --output build
 ```
 
 The solver's current scope is small-displacement, linear-elastic Euler-Bernoulli 2D frame analysis. It does not perform BS/Eurocode member resistance checks, reinforcement design, P-Delta/buckling analysis, foundation design or full 3D building analysis. A successful solve is analysis-only, not construction approval. See `docs/ASTER_FRAME2D_ANALYSIS.md`.
+
+
+### Architectural facade orientation
+
+ASTER can resolve front/rear/left/right exterior wall orientation from a reviewed primary entrance and footprint, or a user-confirmed front vector. It applies the orientation across storeys and fails closed on missing entrance evidence, irregular-footprint ambiguity and conflicting facade labels. Run `aster-resolve-facades --project project.json --output facade-report.json`. This prepares reviewed geometry for the existing BIM builder and four-facade elevation generator; it does not claim raw-PDF door recognition.
