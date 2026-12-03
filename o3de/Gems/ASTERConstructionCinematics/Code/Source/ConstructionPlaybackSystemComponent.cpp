@@ -647,6 +647,97 @@ namespace ASTER::Cinematic
             snapshot.m_events.push_back(AZStd::move(state));
         }
 
+        for (const ElementSceneRequest& element : m_elementRequests)
+        {
+            ElementPlaybackState elementState;
+            elementState.m_elementId = element.m_elementId;
+            elementState.m_progress = 0.0f;
+            elementState.m_progressKnown = false;
+            elementState.m_visible = true;
+
+            AZ::u32 linkedEvents = 0;
+            AZ::u32 resolvedEvents = 0;
+            float progressSum = 0.0f;
+            bool anyActive = false;
+            bool anyCompleted = false;
+            bool anyUnknown = false;
+            bool allCompleted = true;
+
+            for (const EventClip& clip : m_eventClips)
+            {
+                if (clip.m_elementId != element.m_elementId)
+                {
+                    continue;
+                }
+                ++linkedEvents;
+                if (!clip.m_time.m_timed)
+                {
+                    anyUnknown = true;
+                    allCompleted = false;
+                    continue;
+                }
+                if (m_timeSeconds < clip.m_time.m_start)
+                {
+                    allCompleted = false;
+                    ++resolvedEvents;
+                    continue;
+                }
+                if (IsActiveAt(m_timeSeconds, clip.m_time.m_start, clip.m_time.m_end))
+                {
+                    anyActive = true;
+                    allCompleted = false;
+                    ++resolvedEvents;
+                    const float duration = clip.m_time.m_end - clip.m_time.m_start;
+                    progressSum += duration > 0.0f
+                        ? std::clamp((m_timeSeconds - clip.m_time.m_start) / duration, 0.0f, 1.0f)
+                        : 1.0f;
+                    elementState.m_activeEventIds.push_back(clip.m_id);
+                }
+                else
+                {
+                    anyCompleted = true;
+                    ++resolvedEvents;
+                    progressSum += 1.0f;
+                }
+            }
+
+            if (linkedEvents == 0)
+            {
+                elementState.m_state = "not_in_schedule";
+                elementState.m_visible = true;
+                elementState.m_progressKnown = false;
+            }
+            else if (anyUnknown)
+            {
+                elementState.m_state = "time_unresolved";
+                elementState.m_visible = anyActive || anyCompleted;
+                elementState.m_progressKnown = false;
+            }
+            else if (anyActive)
+            {
+                elementState.m_state = "active_construction";
+                elementState.m_visible = true;
+                elementState.m_progressKnown = resolvedEvents == linkedEvents;
+                elementState.m_progress = elementState.m_progressKnown
+                    ? progressSum / static_cast<float>(linkedEvents) : 0.0f;
+            }
+            else if (allCompleted)
+            {
+                elementState.m_state = "all_linked_activities_completed";
+                elementState.m_visible = true;
+                elementState.m_progressKnown = true;
+                elementState.m_progress = 1.0f;
+            }
+            else
+            {
+                elementState.m_state = "awaiting_linked_activity";
+                elementState.m_visible = false;
+                elementState.m_progressKnown = true;
+                elementState.m_progress = 0.0f;
+            }
+            snapshot.m_elementStates.push_back(AZStd::move(elementState));
+        }
+
         for (const CameraShot& shot : m_cameraShots)
         {
             if (Contains(activeEventIds, shot.m_eventId) && shot.m_time.m_timed
