@@ -19,6 +19,9 @@ DEFAULT_TEACHING_CURRICULUM_PATH = (
     / "curriculum"
     / "aster_structural_design_teaching_path_v1.json"
 )
+DEFAULT_MASTER_CURRICULUM_PATH = DEFAULT_TEACHING_CURRICULUM_PATH.with_name(
+    "aster_structural_engineering_master_v1.json"
+)
 REQUIRED_LESSONS = {
     "LD-06-bs8110",
     "LD-07-eurocode",
@@ -93,7 +96,32 @@ def _has_cycle(graph: Mapping[str, list[str]]) -> bool:
     return visited != len(graph)
 
 
-def audit_teaching_curriculum(raw: Mapping[str, Any]) -> TeachingCurriculumAudit:
+def _master_topic_ids(path: str | Path = DEFAULT_MASTER_CURRICULUM_PATH) -> tuple[str, set[str], int]:
+    try:
+        master = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot load parent structural master curriculum: {exc}") from exc
+    if not isinstance(master, Mapping):
+        raise ValueError("Parent structural master curriculum root must be an object")
+    domains = master.get("curriculum_domains", [])
+    if not isinstance(domains, list):
+        raise ValueError("Parent structural master curriculum domains must be an array")
+    ids = {
+        str(topic.get("id"))
+        for domain in domains if isinstance(domain, Mapping)
+        for topic in domain.get("topics", []) if isinstance(topic, Mapping)
+        if _text(topic.get("id"))
+    }
+    declared = master.get("topic_count", 0)
+    if declared != len(ids):
+        raise ValueError(f"Parent curriculum topic_count mismatch: declared {declared}, found {len(ids)}")
+    return str(master.get("curriculum_id", "")), ids, int(declared)
+
+
+def audit_teaching_curriculum(
+    raw: Mapping[str, Any],
+    master_topic_ids: set[str] | None = None,
+) -> TeachingCurriculumAudit:
     errors: list[str] = []
     warnings: list[str] = []
     curriculum_id = str(raw.get("curriculum_id", "")).strip()
