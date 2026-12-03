@@ -441,7 +441,8 @@ def build_cinematic_manifest(*, schedule: Mapping[str, Any], elements: list[Mapp
                       "quantity": allocation.get("quantity", event.get("quantity")),
                       "quantity_unit": allocation.get("unit", event.get("quantity_unit")),
                       "explicit_machine_bindings": explicit_machines,
-                      "shared_equipment": event.get("shared_equipment", []),
+                      "shared_equipment": list(dict.fromkeys(list(event.get("shared_equipment", [])) +
+                                                                  list(allocation.get("shared_equipment", [])))),
                       "safety_constraints": playbook.get("safety_constraints", [])})
         for si, shot in enumerate(source_shots):
             a, b = float(shot["start_fraction"]), float(shot["end_fraction"])
