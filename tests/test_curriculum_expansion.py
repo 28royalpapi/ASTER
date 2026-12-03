@@ -35,7 +35,7 @@ def test_expansion_covers_every_master_topic_and_allocates_500k():
 def test_student_lesson_compiler_links_dome_topic_and_case_families():
     master,teaching,expansion=sources()
     lesson=next(x["lesson_id"] for x in teaching["lessons"]
-                if "dome-shell-membrane-and-bending-analysis" in x["linked_master_topic_ids"])
+                if "dome-shell-membrane-bending-analysis" in x["linked_master_topic_ids"])
     package=build_student_lesson(lesson_id=lesson,master=master,teaching=teaching,expansion=expansion)
     assert package["topics"][0]["title"]=="Dome shell membrane forces, bending and stability"
     assert len(package["worked_example_contract"]["required_case_families"])>=8
