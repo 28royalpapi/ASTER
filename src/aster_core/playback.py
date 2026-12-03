@@ -107,11 +107,13 @@ def evaluate_playback_state(manifest: Mapping[str, Any], time_seconds: float) ->
     active_workers = [x for x in manifest.get("worker_actor_requests", []) if x.get("event_id") in active_ids]
     active_machines = [
         x for x in manifest.get("machine_asset_requests", [])
-        if x.get("event_id") == "SITE_SETUP" or any(event_id in active_ids for event_id in x.get("event_ids", []))
+        if x.get("site_setup") is True or x.get("event_id") == "SITE_SETUP"
+        or any(event_id in active_ids for event_id in x.get("event_ids", []))
     ]
     active_props = [
         x for x in manifest.get("shared_equipment_asset_requests", [])
-        if not x.get("event_ids") or any(event_id in active_ids for event_id in x.get("event_ids", []))
+        if x.get("site_setup") is True or not x.get("event_ids")
+        or any(event_id in active_ids for event_id in x.get("event_ids", []))
     ]
 
     element_ids = {str(x.get("element_id")) for x in manifest.get("elements", [])}
