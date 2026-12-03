@@ -155,7 +155,7 @@ def test_reviewed_plan_orientation_flows_into_bim_and_four_elevation_generation(
     assert resolved["status"] == "facades_resolved_from_reviewed_front"
 
     model = build_architectural_bim(resolved["project"])
-    assert model.status == "model_generated"
+    assert model.status == "model_generated_with_view_review_required"
     assert len(model.elements) >= 4
     assert {wall.properties["facade"] for wall in model.elements if wall.ifc_class == "IfcWall"} == {
         "front", "rear", "left", "right"
