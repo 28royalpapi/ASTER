@@ -50,13 +50,11 @@ namespace ASTER::Cinematic
 
     void ConstructionSpawnableSceneBindingComponent::Activate()
     {
-        m_active = true;
         PlaybackNotificationBus::Handler::BusConnect();
     }
 
     void ConstructionSpawnableSceneBindingComponent::Deactivate()
     {
-        m_active = false;
         PlaybackNotificationBus::Handler::BusDisconnect();
         ResetBindings();
     }
@@ -78,6 +76,7 @@ namespace ASTER::Cinematic
                 instance->m_entityIds.clear();
                 instance->m_spawned = false;
                 instance->m_spawnStarted = false;
+                instance->m_assetLoadQueued = false;
             }
         }
         m_elements.clear();
@@ -150,39 +149,52 @@ namespace ASTER::Cinematic
                 continue;
             }
 
-            AZ::Data::AssetId assetId;
-            AZ::Data::AssetCatalogRequestBus::BroadcastResult(
-                assetId,
-                &AZ::Data::AssetCatalogRequestBus::Events::GetAssetIdByPath,
-                request.m_spawnableAssetUri.c_str(),
-                azrtti_typeid<AzFramework::Spawnable>(),
-                false);
-            if (!assetId.IsValid())
-            {
-                AZ_Warning("ASTER.Cinematics", false,
-                    "O3DE asset catalog could not resolve Spawnable '%s' for element '%s'.",
-                    request.m_spawnableAssetUri.c_str(), request.m_elementId.c_str());
-                continue;
-            }
-
             auto instance = AZStd::make_shared<ElementInstance>();
             instance->m_request = request;
             instance->m_worldTransform = worldTransform;
-            instance->m_spawnableAsset.Create(assetId, false);
             m_elements.push_back(instance);
-
-            // Connect before QueueLoad so a fast asset completion cannot be missed.
-            AZ::Data::AssetBus::MultiHandler::BusConnect(assetId);
-            instance->m_spawnableAsset.QueueLoad();
-            if (instance->m_spawnableAsset.IsReady())
-            {
-                QueueElementSpawn(instance);
-            }
+            // Asset lookup/load is deferred until the first linked construction
+            // activity makes this element visible on the authoritative 4D clock.
         }
 
         AZ_TracePrintf("ASTER.Cinematics",
-            "Registered %zu of %zu building elements for verified O3DE Spawnable instantiation.\\n",
+            "Registered %zu of %zu building-element Spawnable bindings; asset loading is demand-driven by 4D visibility.\\n",
             m_elements.size(), elements.size());
+    }
+
+    void ConstructionSpawnableSceneBindingComponent::QueueElementAsset(
+        const AZStd::shared_ptr<ElementInstance>& instance)
+    {
+        if (!instance || instance->m_assetLoadQueued || instance->m_spawnStarted)
+        {
+            return;
+        }
+
+        AZ::Data::AssetId assetId;
+        AZ::Data::AssetCatalogRequestBus::BroadcastResult(
+            assetId,
+            &AZ::Data::AssetCatalogRequestBus::Events::GetAssetIdByPath,
+            instance->m_request.m_spawnableAssetUri.c_str(),
+            azrtti_typeid<AzFramework::Spawnable>(),
+            false);
+        if (!assetId.IsValid())
+        {
+            AZ_Error("ASTER.Cinematics", false,
+                "O3DE asset catalog could not resolve Spawnable '%s' for element '%s'.",
+                instance->m_request.m_spawnableAssetUri.c_str(),
+                instance->m_request.m_elementId.c_str());
+            return;
+        }
+
+        instance->m_spawnableAsset.Create(assetId, false);
+        instance->m_assetLoadQueued = true;
+        // Connect before QueueLoad so a fast asset completion cannot be missed.
+        AZ::Data::AssetBus::MultiHandler::BusConnect(assetId);
+        instance->m_spawnableAsset.QueueLoad();
+        if (instance->m_spawnableAsset.IsReady())
+        {
+            QueueElementSpawn(instance);
+        }
     }
 
     void ConstructionSpawnableSceneBindingComponent::OnAssetReady(
@@ -320,6 +332,10 @@ namespace ASTER::Cinematic
             if (found != m_elements.end())
             {
                 SetElementVisibility(**found, state.m_visible);
+                if (state.m_visible)
+                {
+                    QueueElementAsset(*found);
+                }
             }
         }
     }
