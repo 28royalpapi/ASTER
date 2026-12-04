@@ -97,3 +97,28 @@ def test_duplicate_or_corrupt_record_is_rejected(tmp_path):
     path.write_text(json.dumps(row)+"\\n",encoding="utf-8")
     with pytest.raises(ValueError):
         audit_jsonl(path,expected_per_topic=1)
+
+
+
+def test_project_family_split_is_exactly_eighty_ten_ten(tmp_path):
+    path = tmp_path / "wave2-split-audit.json"
+    rows = list(generate_records(per_topic=10, seed=101))
+    path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+    try:
+        audit = audit_jsonl(path, expected_per_topic=10)
+    finally:
+        path.unlink(missing_ok=True)
+    assert audit["split_counts"] == {"train": 104, "validation": 13, "test": 13}
+
+
+def test_audit_recomputes_mechanics_answers_and_rejects_corruption(tmp_path):
+    path = tmp_path / "corrupt-wave2.jsonl"
+    rows = list(generate_records(per_topic=8, seed=202))
+    target = next(row for row in rows if row["topic_id"] == "statics-equilibrium")
+    target["expected_answer"]["RA_kn"] += 1.0
+    path.write_text(
+        "\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Independent mechanics oracle mismatch"):
+        audit_jsonl(path, expected_per_topic=8)

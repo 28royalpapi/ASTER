@@ -36,7 +36,7 @@ TOPICS = (
     {"topic_id":"statics-equilibrium","lesson_id":"AN-01-equilibrium",
      "title":"Beam equilibrium and support reactions","kind":"mechanics"},
     {"topic_id":"analysis-envelope","lesson_id":"AN-02-diagrams",
-     "title":"Beam shear-force and bending-moment envelopes","kind":"mechanics"},
+     "title":"Beam shear-force and bending-moment diagrams","kind":"mechanics"},
     {"topic_id":"shear-moment-relations","lesson_id":"AN-02-diagrams",
      "title":"Load, shear and bending-moment relationships for cantilevers","kind":"mechanics"},
     {"topic_id":"serviceability-analysis","lesson_id":"AN-03-deflection",
@@ -70,8 +70,8 @@ REQUIRED_STANDARDS_BY_TOPIC = {
 }
 
 def _split(family: int) -> str:
-    bucket = family % 20
-    return "train" if bucket < 16 else "validation" if bucket < 18 else "test"
+    bucket = family % 10
+    return "train" if bucket < 8 else "validation" if bucket == 8 else "test"
 
 
 def _round(x: float) -> float:
@@ -390,6 +390,133 @@ def write_jsonl(*, output_path: str | Path, per_topic: int = DEFAULT_PER_TOPIC,
             "training_ready":audit["training_ready"],"audit_status":audit["status"]}
 
 
+def _assert_oracle_close(actual: Any, expected: float, label: str, line_number: int) -> None:
+    if isinstance(actual, bool) or not isinstance(actual, (int, float)) or not math.isfinite(float(actual)):
+        raise ValueError(f"Non-numeric oracle value for {label} at line {line_number}")
+    tolerance = max(1e-6, abs(expected) * 1e-6)
+    if abs(float(actual) - expected) > tolerance:
+        raise ValueError(
+            f"Independent mechanics oracle mismatch for {label} at line {line_number}: "
+            f"actual={actual}, independently_recomputed={expected}, tolerance={tolerance}"
+        )
+
+
+def _validate_mechanics_oracle(row: Mapping[str, Any], line_number: int) -> None:
+    """Recompute every generated mechanics answer from its raw inputs."""
+    topic = row.get("topic_id")
+    inputs = row.get("inputs", {})
+    answer = row.get("expected_answer", {})
+    if not isinstance(inputs, Mapping) or not isinstance(answer, Mapping):
+        raise ValueError(f"Missing mechanics inputs/answer at line {line_number}")
+
+    if topic == "boundary-conditions":
+        support = inputs.get("support", {})
+        kind = support.get("support_type") if isinstance(support, Mapping) else None
+        expected_map = {
+            "fixed": {"ux": True, "uy": True, "rz": True},
+            "pinned": {"ux": True, "uy": True, "rz": False},
+            "roller_free_x": {"ux": False, "uy": True, "rz": False},
+            "roller_free_y": {"ux": True, "uy": False, "rz": False},
+            "free": {"ux": False, "uy": False, "rz": False},
+        }
+        if kind not in expected_map or answer.get("restraints") != expected_map.get(kind):
+            raise ValueError(f"Support DOF mapping mismatch at line {line_number}")
+        rotation = "zero_rotation" if expected_map[kind]["rz"] else "free_rotation"
+        if answer.get("rotation") != rotation or answer.get("project_use") is not False:
+            raise ValueError(f"Support rotation/project-use classification mismatch at line {line_number}")
+
+    elif topic in {"statics-equilibrium", "analysis-envelope"}:
+        L = float(inputs["span_mm"])
+        w = float(inputs["uniform_load_kn_per_m"])
+        P = float(inputs["point_load_kn"])
+        a = float(inputs["point_load_distance_from_left_mm"])
+        total_w = w * L / 1000.0
+        RA = total_w / 2.0 + P * (L - a) / L
+        RB = total_w / 2.0 + P * a / L
+        _assert_oracle_close(answer["RA_kn"], RA, "RA", line_number)
+        _assert_oracle_close(answer["RB_kn"], RB, "RB", line_number)
+        _assert_oracle_close(RA + RB, total_w + P, "vertical equilibrium", line_number)
+        _assert_oracle_close(RB * L / 1000.0, total_w * L / 2000.0 + P * a / 1000.0,
+                             "moment equilibrium", line_number)
+        if topic == "statics-equilibrium":
+            _assert_oracle_close(answer["total_vertical_load_kn"], total_w + P,
+                                 "total applied load", line_number)
+        else:
+            stations = inputs["stations_mm"]
+            ordinates = answer["ordinates"]
+            if len(stations) != len(ordinates):
+                raise ValueError(f"Station/ordinate count mismatch at line {line_number}")
+            for station, ordinate in zip(stations, ordinates):
+                x = float(station)
+                V = RA - w * x / 1000.0 - (P if x >= a else 0.0)
+                M = RA * x / 1000.0 - w * x * x / 2_000_000.0
+                if x >= a:
+                    M -= P * (x - a) / 1000.0
+                if ordinate.get("x_mm") != station:
+                    raise ValueError(f"Station coordinate mismatch at line {line_number}")
+                _assert_oracle_close(ordinate["shear_kn"], V, f"shear at {x} mm", line_number)
+                _assert_oracle_close(ordinate["moment_kn_m"], M, f"moment at {x} mm", line_number)
+            _assert_oracle_close(ordinates[0]["moment_kn_m"], 0.0, "left simple-support moment", line_number)
+            _assert_oracle_close(ordinates[-1]["moment_kn_m"], 0.0, "right simple-support moment", line_number)
+
+    elif topic == "shear-moment-relations":
+        L = float(inputs["length_mm"])
+        w = float(inputs["uniform_load_kn_per_m"])
+        P = float(inputs["point_load_kn"])
+        a = float(inputs["point_load_distance_from_fixed_end_mm"])
+        V = w * L / 1000.0 + P
+        M = w * L * L / 2_000_000.0 + P * a / 1000.0
+        _assert_oracle_close(answer["fixed_end_vertical_reaction_kn"], V,
+                             "cantilever fixed-end vertical reaction", line_number)
+        _assert_oracle_close(answer["fixed_end_moment_kn_m"], M,
+                             "cantilever fixed-end moment", line_number)
+        if answer.get("fixed_end_rotation") != "zero_in_idealised_model":
+            raise ValueError(f"Cantilever fixed-end rotation mismatch at line {line_number}")
+
+    elif topic == "serviceability-analysis":
+        L = float(inputs["span_mm"])
+        w = float(inputs["uniform_load_kn_per_m"])
+        E = float(inputs["E_n_per_mm2"])
+        I = float(inputs["I_mm4"])
+        if E <= 0 or I <= 0:
+            raise ValueError(f"Non-positive EI in serviceability example at line {line_number}")
+        end_M = w * L * L / 12_000_000.0
+        mid_M = w * L * L / 24_000_000.0
+        reaction = w * L / 2000.0
+        # 1 kN/m is numerically equal to 1 N/mm.
+        delta = w * L**4 / (384.0 * E * I)
+        for key, val in [
+            ("hogging_end_moment_kn_m", end_M),
+            ("midspan_sagging_moment_kn_m", mid_M),
+            ("left_reaction_kn", reaction),
+            ("right_reaction_kn", reaction),
+            ("maximum_midspan_deflection_mm", delta),
+            ("left_end_rotation_rad", 0.0),
+            ("right_end_rotation_rad", 0.0),
+        ]:
+            _assert_oracle_close(answer[key], val, key, line_number)
+
+    elif topic == "2d-frame-analysis":
+        L = float(inputs["span_each_mm"])
+        w = float(inputs["uniform_load_each_span_kn_per_m"])
+        internal_M = -w * L * L / 8_000_000.0
+        outer_R = 3.0 * w * L / 8000.0
+        internal_R = 5.0 * w * L / 4000.0
+        for key, val in [
+            ("internal_support_moment_kn_m", internal_M),
+            ("left_outer_reaction_kn", outer_R),
+            ("right_outer_reaction_kn", outer_R),
+            ("internal_support_reaction_kn", internal_R),
+        ]:
+            _assert_oracle_close(answer[key], val, key, line_number)
+        _assert_oracle_close(2 * outer_R + internal_R, 2 * w * L / 1000.0,
+                             "two-span vertical equilibrium", line_number)
+        if answer.get("outer_support_moments_kn_m") != [0.0, 0.0]:
+            raise ValueError(f"Outer simple-support moment mismatch at line {line_number}")
+    else:
+        raise ValueError(f"No independent mechanics oracle is registered for topic {topic!r} at line {line_number}")
+
+
 def audit_jsonl(path: str | Path, *, expected_per_topic: int) -> dict[str, Any]:
     source=Path(path)
     if not source.is_file():
@@ -403,47 +530,49 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int) -> dict[str, Any]:
     records=0
     code_records=0
     mechanics_records=0
-    for line_number,line in enumerate(source.read_text(encoding="utf-8").splitlines(),1):
-        if not line.strip():
-            raise ValueError(f"Blank line at {line_number}")
-        row=json.loads(line)
-        if row.get("schema")!=SCHEMA or row.get("topic_id") not in {x["topic_id"] for x in TOPICS}:
-            raise ValueError(f"Invalid schema or topic at line {line_number}")
-        case_id=row.get("case_id")
-        if not isinstance(case_id,str) or case_id in seen_ids:
-            raise ValueError(f"Missing or duplicate case_id at line {line_number}")
-        seen_ids.add(case_id)
-        if row.get("case_family") not in CASE_FAMILIES:
-            raise ValueError(f"Unknown case family at line {line_number}")
-        family=row.get("project_family_id")
-        split=row.get("dataset_split")
-        if not isinstance(family,str) or split not in {"train","validation","test"}:
-            raise ValueError(f"Invalid project family or split at line {line_number}")
-        if family in family_split and family_split[family]!=split:
-            raise ValueError(f"Project-family leakage at line {line_number}")
-        family_split[family]=split
-        if row.get("provenance",{}).get("not_for_construction_use") is not True:
-            raise ValueError(f"Safety provenance missing at line {line_number}")
-        if row.get("training_status")!="generated_pending_independent_oracle_audit_and_qualified_engineer_review":
-            raise ValueError(f"Training/review status overstated at line {line_number}")
-        if row.get("standards_scope")=="code_dependent":
-            code_records+=1
-            answer=row.get("expected_answer",{})
-            if answer.get("status")!="not_assessable" or answer.get("design_capacity") is not None:
-                raise ValueError(f"Code-dependent record did not abstain at line {line_number}")
-            if row.get("code_compliance_status")!="blocked_pending_project_code_source_and_clause_review":
-                raise ValueError(f"Code-dependent record status is overstated at line {line_number}")
-        elif row.get("standards_scope")=="mechanics":
-            mechanics_records+=1
-            if row.get("code_compliance_status")!="not_a_code_design_check":
-                raise ValueError(f"Mechanics record mislabelled as code design at line {line_number}")
-        else:
-            raise ValueError(f"Invalid standards_scope at line {line_number}")
-        topic_counts[row["topic_id"]]+=1
-        family_counts[family]+=1
-        case_counts[row["case_family"]]+=1
-        split_counts[split]+=1
-        records+=1
+    with source.open("r", encoding="utf-8") as stream:
+        for line_number,line in enumerate(stream,1):
+            if not line.strip():
+                raise ValueError(f"Blank line at {line_number}")
+            row=json.loads(line)
+            if row.get("schema")!=SCHEMA or row.get("topic_id") not in {x["topic_id"] for x in TOPICS}:
+                raise ValueError(f"Invalid schema or topic at line {line_number}")
+            case_id=row.get("case_id")
+            if not isinstance(case_id,str) or case_id in seen_ids:
+                raise ValueError(f"Missing or duplicate case_id at line {line_number}")
+            seen_ids.add(case_id)
+            if row.get("case_family") not in CASE_FAMILIES:
+                raise ValueError(f"Unknown case family at line {line_number}")
+            family=row.get("project_family_id")
+            split=row.get("dataset_split")
+            if not isinstance(family,str) or split not in {"train","validation","test"}:
+                raise ValueError(f"Invalid project family or split at line {line_number}")
+            if family in family_split and family_split[family]!=split:
+                raise ValueError(f"Project-family leakage at line {line_number}")
+            family_split[family]=split
+            if row.get("provenance",{}).get("not_for_construction_use") is not True:
+                raise ValueError(f"Safety provenance missing at line {line_number}")
+            if row.get("training_status")!="generated_pending_independent_oracle_audit_and_qualified_engineer_review":
+                raise ValueError(f"Training/review status overstated at line {line_number}")
+            if row.get("standards_scope")=="code_dependent":
+                code_records+=1
+                answer=row.get("expected_answer",{})
+                if answer.get("status")!="not_assessable" or answer.get("design_capacity") is not None:
+                    raise ValueError(f"Code-dependent record did not abstain at line {line_number}")
+                if row.get("code_compliance_status")!="blocked_pending_project_code_source_and_clause_review":
+                    raise ValueError(f"Code-dependent record status is overstated at line {line_number}")
+            elif row.get("standards_scope")=="mechanics":
+                mechanics_records+=1
+                if row.get("code_compliance_status")!="not_a_code_design_check":
+                    raise ValueError(f"Mechanics record mislabelled as code design at line {line_number}")
+                _validate_mechanics_oracle(row, line_number)
+            else:
+                raise ValueError(f"Invalid standards_scope at line {line_number}")
+            topic_counts[row["topic_id"]]+=1
+            family_counts[family]+=1
+            case_counts[row["case_family"]]+=1
+            split_counts[split]+=1
+            records+=1
     expected_topics={x["topic_id"] for x in TOPICS}
     if set(topic_counts)!=expected_topics:
         raise ValueError("Dataset topic set does not match generator topic catalogue")
