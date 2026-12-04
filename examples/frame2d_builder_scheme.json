@@ -3,11 +3,6 @@
   "model_id": "ASTER-FRAME2D-GRID-DEMO-X-Y0",
   "frame_axis": "x",
   "grid_line_index": 0,
-  "base_restraints": {
-    "ux": true,
-    "uy": true,
-    "rz": true
-  },
   "column_section": {
     "section_id": "COLUMN-300x300-ILLUSTRATIVE",
     "elastic_modulus_n_per_mm2": 30000,
@@ -54,5 +49,38 @@
       "load_case_id": "G",
       "qy_n_per_mm": -5
     }
-  ]
+  ],
+  "base_support_definition": {
+    "support_id": "BASE-SUPPORT-EXAMPLE",
+    "support_type": "fixed",
+    "basis": {
+      "basis_type": "drawing_detail",
+      "verification_status": "pending",
+      "verified_by": "",
+      "verified_at": "",
+      "evidence": {
+        "document_id": "REPLACE_WITH_ACTUAL_STRUCTURAL_DRAWING_ID",
+        "revision": "REPLACE_WITH_REVISION",
+        "sheet_id": "REPLACE_WITH_SHEET_ID",
+        "page_number": 1,
+        "region_id": "REPLACE_WITH_SUPPORT_DETAIL_REGION"
+      }
+    }
+  },
+  "member_connection_definition": {
+    "start_end_condition": "rigid_continuity",
+    "end_end_condition": "rigid_continuity",
+    "basis": {
+      "basis_type": "approved_analysis_model",
+      "verification_status": "pending",
+      "verified_by": "",
+      "verified_at": "",
+      "evidence": {
+        "model_id": "REPLACE_WITH_APPROVED_ANALYSIS_MODEL_ID",
+        "revision": "REPLACE_WITH_MODEL_REVISION",
+        "approval_reference": "REPLACE_WITH_ENGINEER_APPROVAL_REFERENCE"
+      }
+    }
+  },
+  "notes": "The base support and rigid member-end idealisation are deliberately pending. Replace them with exact verified project drawing and approved analysis-model evidence before running the frame builder; the builder rejects pending evidence."
 }

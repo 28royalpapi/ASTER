@@ -24,7 +24,8 @@ def _inputs():
     ]
     scheme={
         "schema_version":"1.0.0",
-        "base_restraints":base["base_restraints"],
+        "base_support_definition":base["base_support_definition"],
+        "member_connection_definition":base["member_connection_definition"],
         "column_section":base["column_section"],
         "beam_section":base["beam_section"],
         "load_cases":base["load_cases"],
