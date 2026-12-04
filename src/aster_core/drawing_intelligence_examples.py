@@ -467,8 +467,10 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
                 if not set(answer.get("external_wall_ids",[])).issubset(wall_ids):
                     errors.append(f"line {line_no}: expected external wall IDs are absent from drawing geometry")
             if tid=="structural-ga-grid-member-and-slab-interpretation":
-                columns=[entity for entity in all_entities if entity.get("kind")=="structural_column"]
-                beams=[entity for entity in all_entities if entity.get("kind")=="structural_beam"]
+                ga_sheet=next((sheet for sheet in sheets if sheet.get("view_type")=="structural_general_arrangement"),None)
+                ga_entities=ga_sheet.get("entities",[]) if ga_sheet else []
+                columns=[entity for entity in ga_entities if entity.get("kind")=="structural_column"]
+                beams=[entity for entity in ga_entities if entity.get("kind")=="structural_beam"]
                 column_nodes={tuple(entity.get("position_mm",[])) for entity in columns}
                 if answer.get("column_count")!=len(columns) or answer.get("beam_count")!=len(beams):
                     errors.append(f"line {line_no}: independent structural GA count oracle mismatch")

@@ -32,10 +32,29 @@ def test_next_lesson_advances_only_when_prior_lesson_is_passed():
         "plan-geometry","elevation-link","view-scope","sections-details",
         "stairs-roofs","conflicts"
     ][i-1]: "passed" for i in range(1,13)}
+    lesson = select_next_lesson(raw, passed)
+    assert lesson["lesson_id"] == "DR-13-architectural-plan-geometry"
+    assert lesson["project_code_execution_status"].startswith("blocked_until_licensed")
+
+
+def test_design_basis_waits_until_all_added_drawing_lessons_are_passed():
+    raw = load_teaching_curriculum()
+    drawing_ids = [
+        f"DR-{i:02d}-" + [
+            "package","titleblock","view-type","levels","grids","dimensions",
+            "plan-geometry","elevation-link","view-scope","sections-details",
+            "stairs-roofs","conflicts","architectural-plan-geometry",
+            "dimensions-scale-coordinates","openings-circulation-roofs",
+            "plan-elevation-section-coordination","revisions-ambiguity-evidence",
+            "structural-ga-interpretation","structural-schedules-and-sections",
+            "reinforcement-drawings-and-schedules","architecture-to-structural-scheme",
+            "structural-to-architectural-reconstruction"
+        ][i-1] for i in range(1,23)
+    ]
+    passed = {lesson_id: "passed" for lesson_id in drawing_ids}
     passed["DB-01-jurisdiction"] = "passed"
     lesson = select_next_lesson(raw, passed)
     assert lesson["lesson_id"] == "DB-02-edition"
-    assert lesson["project_code_execution_status"].startswith("blocked_until_licensed")
 
 
 def test_next_course_requires_previous_course_mastery():
