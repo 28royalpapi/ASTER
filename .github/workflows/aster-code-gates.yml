@@ -1,0 +1,42 @@
+name: ASTER Code Governance and Boundary Conditions
+
+on:
+  push:
+    branches: [work/4d-cinematic-o3de-scene-pipeline]
+    paths:
+      - "src/aster_core/support_boundary_conditions.py"
+      - "src/aster_core/code_governance.py"
+      - "tests/test_support_boundary_conditions.py"
+      - "tests/test_code_governance.py"
+      - ".github/workflows/aster-code-gates.yml"
+  pull_request:
+    paths:
+      - "src/aster_core/support_boundary_conditions.py"
+      - "src/aster_core/code_governance.py"
+      - "tests/test_support_boundary_conditions.py"
+      - "tests/test_code_governance.py"
+      - ".github/workflows/aster-code-gates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  code-governance-and-boundary-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: \${{ matrix.python-version }}
+      - name: Install ASTER and development requirements
+        run: python -m pip install -e ".[dev]"
+      - name: Verify code governance and evidence-gated support idealisation
+        run: |
+          python -m pytest -q \
+            tests/test_code_governance.py \
+            tests/test_support_boundary_conditions.py \
+            tests/test_frame2d.py
