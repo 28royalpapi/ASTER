@@ -34,7 +34,7 @@ def test_next_lesson_advances_only_when_prior_lesson_is_passed():
     ][i-1]: "passed" for i in range(1,13)}
     lesson = select_next_lesson(raw, passed)
     assert lesson["lesson_id"] == "DR-13-architectural-plan-geometry"
-    assert lesson["project_code_execution_status"].startswith("blocked_until_licensed")
+    assert lesson["project_code_execution_status"] == "not_a_code_design_lesson"
 
 
 def test_design_basis_waits_until_all_added_drawing_lessons_are_passed():
