@@ -1,0 +1,48 @@
+name: ASTER Superstructure Wave 2 — 130,000 records
+
+on:
+  push:
+    branches: [work/4d-cinematic-o3de-scene-pipeline]
+    paths:
+      - "src/aster_core/superstructure_wave2.py"
+      - "src/aster_core/superstructure_wave2_cli.py"
+      - "tests/test_superstructure_wave2.py"
+      - ".github/workflows/aster-superstructure-wave2.yml"
+  pull_request:
+    paths:
+      - "src/aster_core/superstructure_wave2.py"
+      - "src/aster_core/superstructure_wave2_cli.py"
+      - "tests/test_superstructure_wave2.py"
+      - ".github/workflows/aster-superstructure-wave2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ASTER and development requirements
+        run: python -m pip install -e ".[dev]"
+      - name: Run wave-two tests
+        run: python -m pytest -q tests/test_superstructure_wave2.py tests/test_code_governance.py tests/test_support_boundary_conditions.py
+      - name: Generate 130,000 superstructure teaching records
+        run: |
+          mkdir -p artifacts
+          aster-generate-superstructure-wave2 \
+            --output artifacts/aster-superstructure-wave2-130000.jsonl \
+            --per-topic 10000 \
+            --seed 20261204 \
+            --audit-output artifacts/aster-superstructure-wave2-130000.audit.json
+      - name: Upload generated dataset and audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTER-superstructure-wave2-130000
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
