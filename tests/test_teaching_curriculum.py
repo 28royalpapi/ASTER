@@ -11,8 +11,8 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.course_count == 15
-    assert result.lesson_count == 193
+    assert result.course_count == 16
+    assert result.lesson_count == 198
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
