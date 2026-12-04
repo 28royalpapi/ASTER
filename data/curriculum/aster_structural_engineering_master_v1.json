@@ -3876,14 +3876,16 @@
     "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
     "audit_module": "src/aster_core/teaching_curriculum.py",
     "cli": "aster-teach",
-    "course_count": 15,
-    "lesson_count": 193,
+    "course_count": 16,
+    "lesson_count": 198,
     "status": "instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
     "teaching_order": "Prerequisite-gated: each lesson's prerequisites must be passed before it can be selected as the next lesson.",
     "core_rule": "Teach code basis, actions and combinations before structural analysis and member design; teach slab/beam/column behaviour and design conditions before allowing the corresponding tools.",
     "worked_examples_file": "data/training/aster_structural_core_teaching_cases_v1.json",
     "worked_example_count": 8,
     "training_ready": false,
-    "note": "The expanded teaching path is cross-checked against all 187 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence."
+    "note": "The expanded teaching path is cross-checked against all 187 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
+    "superstructure_priority_course_id": "C14_superstructure_start",
+    "superstructure_priority_lesson_count": 5
   }
 }
