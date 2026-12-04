@@ -52,7 +52,11 @@ A fixed beam end in the model has \`rz = restrained\`; the solver must return ze
 
 For a project model, each support mapping requires a qualified-verified source: drawing ID, revision, sheet, page and region; an approved analysis-model ID/revision/approval; or a referenced engineer instruction. A teaching assumption may be used only when explicitly stated in the exercise and marked not-for-project-use.
 
-Member-end releases are separate from support restraints. ASTER's current 2D frame solver assumes rigid continuity at connected member ends. It must not turn a beam-column hinge, pinned end or semi-rigid joint into a rigid connection without a validated release/spring implementation.
+Member-end releases are separate from support restraints. ASTER's current 2D frame solver assumes rigid continuity at connected member ends. The project frame builder requires an explicit, engineer-verified rigid-continuity idealisation tied to an approved analysis model. It rejects missing evidence and pinned/hinged/released/semi-rigid member ends rather than treating them as rigid. A verified analysis idealisation is not proof of the real connection's capacity, stiffness, reinforcement or steel detailing; those require separate code-based design checks.
+
+## Frame-builder scope gate
+
+The architectural-grid frame builder does not accept bare base-restraint booleans as project evidence. It requires a fixed/pinned/roller idealisation tied to a verified drawing detail, approved analysis model or engineer instruction. It separately requires explicit rigid-continuity member-end assumptions backed by an approved analysis-model reference. The present 2D solver rejects releases, springs, semi-rigid joints and inclined rollers. This builder still produces a preliminary elastic analysis model only; load combinations, member resistance, reinforcement, anchorage, durability and fire checks are not thereby code-verified.
 
 ## Code gate output meaning
 

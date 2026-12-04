@@ -164,6 +164,23 @@ def test_frame_solver_member_release_is_rejected_by_scope_guard():
         })
 
 
-def test_frame_solver_requires_explicit_rigid_connection_declaration():
-    result = validate_member_end_condition({"member_id": "B2"})
-    assert result["status"] == "rigid_continuity_explicitly_declared"
+def test_frame_solver_requires_explicit_evidenced_rigid_connection_declaration():
+    with pytest.raises(BoundaryConditionError, match="must be explicit"):
+        validate_member_end_condition({"member_id": "B2"})
+    result = validate_member_end_condition({
+        "member_id": "B2",
+        "start_end_condition": "rigid_continuity",
+        "end_end_condition": "rigid_continuity",
+        "basis": {
+            "basis_type": "approved_analysis_model",
+            "verification_status": "verified",
+            "verified_by": "qualified-reviewer-001",
+            "verified_at": "2026-12-04",
+            "evidence": {
+                "model_id": "MODEL-001",
+                "revision": "P03",
+                "approval_reference": "ENG-APPROVAL-001"
+            }
+        }
+    })
+    assert result["status"] == "verified_rigid_continuity_idealisation"

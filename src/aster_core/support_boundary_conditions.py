@@ -140,25 +140,45 @@ def resolve_support(raw: Mapping[str, Any], *, context: str = "project") -> dict
     }
 
 
-def validate_member_end_condition(raw: Mapping[str, Any]) -> dict[str, Any]:
-    """Reject member-end releases the current frame solver cannot represent."""
+def validate_member_end_condition(
+    raw: Mapping[str, Any],
+    *,
+    context: str = "project",
+) -> dict[str, Any]:
+    """Require explicit, evidenced member-end idealisation for every frame member."""
     if not isinstance(raw, Mapping):
         raise BoundaryConditionError("Member end condition must be an object")
     member_id = raw.get("member_id")
     if not _non_empty(member_id):
         raise BoundaryConditionError("member_id is required")
-    start = raw.get("start_end_condition", "rigid_continuity")
-    end = raw.get("end_end_condition", "rigid_continuity")
+    start = raw.get("start_end_condition")
+    end = raw.get("end_end_condition")
+    if not _non_empty(start) or not _non_empty(end):
+        raise BoundaryConditionError(
+            f"{member_id}: start_end_condition and end_end_condition must be explicit"
+        )
     allowed = {"rigid_continuity"}
     if start not in allowed or end not in allowed:
         raise BoundaryConditionError(
             f"{member_id}: pin/hinge/release or semi-rigid member ends are not supported "
             "by aster-frame2d-0.1.0; do not approximate them as rigid joints"
         )
+    basis = raw.get("basis")
+    if not isinstance(basis, Mapping):
+        raise BoundaryConditionError(f"{member_id}: evidence for the member-end idealisation is required")
+    if context == "project":
+        evidence = _verified_project_basis(basis, str(member_id))
+    elif context == "teaching":
+        evidence = _teaching_basis(basis, str(member_id))
+    else:
+        raise BoundaryConditionError("context must be 'project' or 'teaching'")
     return {
         "member_id": str(member_id),
         "start_end_condition": start,
         "end_end_condition": end,
-        "status": "rigid_continuity_explicitly_declared",
+        "basis_type": basis["basis_type"],
+        "evidence": evidence,
+        "status": "verified_rigid_continuity_idealisation" if context == "project" else "teaching_idealisation_only",
+        "eligible_for_project_analysis": context == "project",
         "solver_compatibility": "aster-frame2d-0.1.0",
     }

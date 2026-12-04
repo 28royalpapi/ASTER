@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .frame2d import FrameAnalysisError, load_frame_model
+from .support_boundary_conditions import BoundaryConditionError, resolve_support, validate_member_end_condition
 
 
 class FrameBuilderError(ValueError):
@@ -129,14 +130,29 @@ def build_frame2d_from_architectural_grid(
         raise FrameBuilderError("grid_line_index must select one existing orthogonal grid line")
     fixed_coordinate=fixed_coords[line_index]
 
-    base_restraints=scheme.get("base_restraints")
-    if not isinstance(base_restraints,Mapping):
-        raise FrameBuilderError("base_restraints must explicitly define ux, uy and rz")
-    restraints={key:base_restraints.get(key) for key in ("ux","uy","rz")}
-    if any(not isinstance(value,bool) for value in restraints.values()):
-        raise FrameBuilderError("base_restraints ux, uy and rz must be booleans")
+    base_support_definition=scheme.get("base_support_definition")
+    if not isinstance(base_support_definition,Mapping):
+        raise FrameBuilderError("base_support_definition must include an explicit support idealisation and verified evidence")
+    try:
+        boundary_condition_resolution=resolve_support(base_support_definition,context="project")
+    except BoundaryConditionError as exc:
+        raise FrameBuilderError(f"Base support evidence/idealisation is invalid: {exc}") from exc
+    restraints=boundary_condition_resolution["restraints"]
     if not restraints["ux"] and not restraints["uy"] and not restraints["rz"]:
-        raise FrameBuilderError("base_restraints must restrain at least one degree of freedom")
+        raise FrameBuilderError("A completely free base support cannot be used to generate this frame")
+
+    member_connection_definition=scheme.get("member_connection_definition")
+    if not isinstance(member_connection_definition,Mapping):
+        raise FrameBuilderError("member_connection_definition must explicitly evidence the frame's member-end idealisation")
+    try:
+        member_connection_resolution=validate_member_end_condition({
+            "member_id":"ALL_FRAME_MEMBERS",
+            "start_end_condition":member_connection_definition.get("start_end_condition"),
+            "end_end_condition":member_connection_definition.get("end_end_condition"),
+            "basis":member_connection_definition.get("basis"),
+        },context="project")
+    except BoundaryConditionError as exc:
+        raise FrameBuilderError(f"Member connection idealisation/evidence is invalid: {exc}") from exc
 
     column_section=_section(scheme.get("column_section"),"column")
     beam_section=_section(scheme.get("beam_section"),"beam")
@@ -257,8 +273,11 @@ def build_frame2d_from_architectural_grid(
             "column_section":column_section,
             "beam_section":beam_section,
             "base_restraints":restraints,
+            "boundary_condition_resolution":boundary_condition_resolution,
+            "member_connection_resolution":member_connection_resolution,
             "load_generation":"No loads are inferred. All nodal/member loads must be explicitly supplied.",
             "structural_status":"preliminary_analysis_model_not_a_design",
+            "code_compliance_status":"not_assessed_no_project_code_calculation_or_load-combination_check_in_this_builder",
         },
     }
     try:
@@ -277,7 +296,10 @@ def build_frame2d_from_architectural_grid(
         "warnings":[
             "Generated frame geometry follows the selected grid line and storey levels; it does not prove this is the correct structural system.",
             "Column and beam section properties were supplied by the caller; this builder does not size members.",
-            "Base restraints are explicit user inputs and are not a foundation stiffness or geotechnical verification.",
+            "The elastic analysis does not validate code load combinations, member resistance, reinforcement, anchorage, fire or durability.",
+            "Verified support and rigid-continuity model evidence does not prove real connection capacity, stiffness or construction adequacy.",
+            "Base support idealisation is evidence-gated and is not a foundation stiffness or geotechnical verification.",
+            "All member ends use a verified rigid-continuity analysis idealisation; hinges, releases and semi-rigid joints are outside this solver scope.",
             "No gravity, live, wind or other actions are inferred; provide verified loads before analysis.",
             "This 2D elevation frame is not a complete 3D stability model; other frame directions, diaphragms, torsion and global stability need separate checks.",
         ],
