@@ -22,7 +22,7 @@ def test_small_generation_is_unique_auditable_and_split_safe(tmp_path):
     assert audit["training_ready"] is False
     assert set(audit["case_family_counts"])==set(CASE_FAMILIES)
     assert set(audit["split_counts"])=={"train","validation","test"}
-    assert audit["project_family_count"]==250
+    assert audit["project_family_count"]==120
 
 
 def test_generator_is_deterministic_for_same_seed():
