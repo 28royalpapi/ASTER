@@ -64,3 +64,11 @@ No third-party images have been downloaded or used for training in this change. 
 - Qualified engineer review, independent drawing oracles, and whole-project held-out evaluation.
 
 Synthetic vector drawings remain useful for controlled tests, but they do not replace varied real project drawing packages and engineer-verified ground truth.
+
+
+## Additional high-value image datasets found on 4 December 2026
+
+- **ArchCAD-400k** has a gated first release advertised as 40,000 multimodal drawing slices (raster, SVG, JSON, Q&A and point clouds), with semantic labels for walls, concrete/steel columns, concrete/steel beams, foundations, piles and rebar. It is valuable for visual primitive recognition and linking raster to vector semantics, but it is not a collection of complete multi-page project packages. The Hugging Face dataset access gate says non-commercial use only; the paper's CC BY 4.0 does not supersede this dataset restriction.
+- **PN Engineering Datasets** advertises real RC foundation, beam, column, precast-column and wall packs. Each listing describes 25 high-resolution PNGs and 25 PDFs plus a README/licence. The seller explicitly claims AI training and commercial model use are allowed inside the buyer's own models/tools, while raw image/data redistribution and resale are prohibited. This is the first structural-drawing image pack found whose listing explicitly addresses commercial AI training. However, the underlying engineering-office drawing rights and the actual included licence file have not been independently verified. It is marked pending seller confirmation, not approved for ingestion or purchase.
+
+The next acquisition gate for this seller is a written confirmation that it owns or is authorised by the originating engineering office to license these anonymised drawings for commercial model training, including resulting model weights; that attribution requirement and all restrictions are clear; and that the supplied README/LICENCE matches the listing. The packs are member/detail datasets, not complete paired architecture-plus-structure building packages.

@@ -26,7 +26,7 @@ def audit_drawing_sources(raw: Mapping[str, Any]) -> dict[str, Any]:
         if role not in {
             "architectural_drawing_set", "architectural_vector_floor_plan_dataset",
             "architectural_cad_floor_plan_dataset", "supplemental_structural_layout_data",
-            "real_structural_drawing_pdf", "real_structural_drawing_pdf_lead",
+            "real_structural_drawing_pdf", "real_structural_drawing_pdf_lead", "architectural_and_structural_cad_drawing_slices", "structural_drawing_image_packs",
             "architectural_structural_floor_plan_lead",
         }:
             errors.append(f"{sid}: unknown dataset_role")

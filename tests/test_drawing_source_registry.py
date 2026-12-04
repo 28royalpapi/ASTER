@@ -33,3 +33,21 @@ def test_freefarmhouse_candidate_is_not_eligible_until_asset_rights_verified():
     raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
     report = audit_drawing_sources(raw)
     assert "freefarmhouse-american-farmhouse" not in report["commercial_training_eligible_source_ids"]
+
+
+
+def test_archcad_is_not_eligible_when_huggingface_access_is_noncommercial():
+    raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    report = audit_drawing_sources(raw)
+    blocked = {item["source_id"] for item in report["blocked_or_pending_sources"]}
+    assert "archcad-400k-40k-release" in blocked
+
+
+def test_seller_claimed_commercial_structural_drawing_pack_stays_pending_rights_proof():
+    raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    report = audit_drawing_sources(raw)
+    pending = {item["source_id"] for item in report["blocked_or_pending_sources"]}
+    assert "pn-engineering-datasets-commercial-structural" in pending
+    source = next(s for s in raw["sources"] if s["source_id"] == "pn-engineering-datasets-commercial-structural")
+    assert source["commercial_use_allowed"] is True
+    assert source["underlying_content_rights_verified"] is False

@@ -120,6 +120,57 @@
       "status": "metadata_only_permission_required",
       "asset_urls": [],
       "notes": "Request access and commercial rights from dataset owner before retrieval."
+    },
+    {
+      "source_id": "archcad-400k-40k-release",
+      "title": "ArchCAD-400k / 40k gated multimodal drawing-slice release",
+      "publisher": "ArchiAI-LAB / ArchCAD authors",
+      "source_url": "https://huggingface.co/datasets/jackluoluo/ArchCAD",
+      "paper_url": "https://arxiv.org/html/2503.22346v3",
+      "code_repository": "https://github.com/ArchiAI-LAB/ArchCAD",
+      "dataset_license": "Hugging Face access conditions: non-commercial use only",
+      "paper_license": "CC BY 4.0 (paper only; does not override dataset access terms)",
+      "dataset_role": "architectural_and_structural_cad_drawing_slices",
+      "content_description": "First public release advertises 40,000 samples, 5 aligned modalities (raster, SVG, JSON, Q&A, point-cloud), 14 m × 14 m floor-plan slices, 2.63 GB total. Semantic labels include axis/grid, walls, concrete/steel columns, concrete/steel beams, foundations, piles and rebar.",
+      "underlying_content_rights_verified": false,
+      "licence_terms_verified": true,
+      "commercial_use_allowed": false,
+      "status": "blocked_access_restricted_to_noncommercial_use",
+      "asset_urls": [
+        "https://huggingface.co/datasets/jackluoluo/ArchCAD"
+      ],
+      "notes": "Promising real CAD drawing-perception research corpus with architectural and structural primitives. It is a chunk/slice dataset rather than complete multi-page architectural/structural project packages. The Hugging Face gate explicitly restricts access to non-commercial use; excluded from commercial ASTER training unless a separate licence is granted."
+    },
+    {
+      "source_id": "pn-engineering-datasets-commercial-structural",
+      "title": "PN Engineering Datasets — real RC foundations, beams, columns, precast columns and wall drawing packs",
+      "publisher": "PN Engineering Datasets / EngineeringDatasets Etsy shop",
+      "source_url": "https://www.etsy.com/in-en/listing/4412550989/concrete-foundation-drawings-structural",
+      "shop_url": "https://www.etsy.com/shop/EngineeringDatasets",
+      "product_urls": [
+        "https://www.etsy.com/in-en/listing/4412550989/concrete-foundation-drawings-structural",
+        "https://www.etsy.com/ca/listing/4412535720/concrete-beam-drawings-structural",
+        "https://www.etsy.com/il-en/listing/4412548277/concrete-column-drawings-structural",
+        "https://www.etsy.com/listing/4412552836/precast-concrete-column-drawings",
+        "https://www.etsy.com/sg-en/listing/4412564763/concrete-wall-drawings-structural",
+        "https://www.etsy.com/au/listing/4412566553/rcwallsdatasetv2-cad-pdf-25-reinforced"
+      ],
+      "dataset_role": "structural_drawing_image_packs",
+      "content_description": "Listing claims real reinforced-concrete drawings from a structural engineering office, anonymised, including dimensions, reinforcement layouts, cross-sections and detailing symbols. Each product describes 25 PNG images at 1200 DPI and 25 flattened PDF files plus README/LICENSE.",
+      "seller_declared_usage": "AI training, OCR, BIM automation, R&D and commercial use inside the buyer's own tools/models are explicitly permitted; raw dataset/image resale, redistribution and public publishing are prohibited; attribution required.",
+      "underlying_content_rights_verified": false,
+      "licence_terms_verified": true,
+      "commercial_use_allowed": true,
+      "status": "commercial_ai_training_permission_claimed_pending_owner_and_license_file_verification",
+      "asset_urls": [
+        "https://www.etsy.com/in-en/listing/4412550989/concrete-foundation-drawings-structural",
+        "https://www.etsy.com/ca/listing/4412535720/concrete-beam-drawings-structural",
+        "https://www.etsy.com/il-en/listing/4412548277/concrete-column-drawings-structural",
+        "https://www.etsy.com/listing/4412552836/precast-concrete-column-drawings",
+        "https://www.etsy.com/sg-en/listing/4412564763/concrete-wall-drawings-structural",
+        "https://www.etsy.com/au/listing/4412566553/rcwallsdatasetv2-cad-pdf-25-reinforced"
+      ],
+      "notes": "Strongest structural drawing-image acquisition lead found. Listings claim AI training and commercial model use, but seller must confirm in writing the authority to license underlying office drawings for model training, whether derivative weights are covered, exact attribution, license-file terms and no-client-confidentiality issue before purchase/download."
     }
   ]
 }
