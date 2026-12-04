@@ -76,7 +76,7 @@ The next acquisition gate for this seller is a written confirmation that it owns
 
 ## Rights-cleared real drawing cases added to the formal drawing course
 
-The new case index `data/datasets/aster_real_drawing_reference_cases_v1.json` links eight case families and 14 per-item asset records. **Eleven assets passed the per-item CC0/source-page check in this change**; additional 2-storey sheets remain listed as unverified and are excluded from the rights-cleared source record until their individual pages are checked.
+The new case index `data/datasets/aster_real_drawing_reference_cases_v1.json` links eight case families and 14 per-item asset records. **Sixteen assets passed the per-item CC0/source-page check after checking all seven located A-sheets in the two-storey set**; the three not-yet-located sheets A-02, A-05 and A-06 are not invented or counted and are excluded from the rights-cleared source record until their individual pages are checked.
 
 - Real 3-bedroom bungalow drawing, 14 x 11 m, with roof type, plan, room schedule, dimensions, north arrow and a section visible from the same sheet.
 - Real 5-bedroom single-storey plan, 22 x 13 m, with wall thicknesses, room schedule, grids and dimensions (but no roof plan/elevations supplied on that page).

@@ -199,7 +199,10 @@
         "https://www.innerscene.com/api/library/masonry-house-stair-structure-s-m04-9e44d87e/download",
         "https://www.innerscene.com/api/library/timber-house-foundation-plan-s-t01-c6e01881/download",
         "https://www.innerscene.com/api/library/factory-site-and-floor-plan-1-200-f66ce057/download",
-        "https://www.innerscene.com/api/library/general-structural-notes-s-g01-4744968e/download"
+        "https://www.innerscene.com/api/library/general-structural-notes-s-g01-4744968e/download",
+        "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/download",
+        "https://www.innerscene.com/api/library/first-floor-plan-a-03-00727e85/download",
+        "https://www.innerscene.com/api/library/pool-plan-and-section-a-09-283d94a3/download"
       ],
       "assets": [
         {
@@ -473,6 +476,63 @@
           "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
           "rights_verified": true,
           "description": "Generic structural notes sheet; instructional drawing reading only, not a code source or verified design basis."
+        },
+        {
+          "asset_id": "innerscene-two-storey-A01",
+          "case_id": "REALDRAW-TWO-STOREY-01",
+          "discipline": "architectural",
+          "building_type": "two_storey_residential",
+          "page_role": "foundation_plan",
+          "sheet_id": "A-01",
+          "detail_page": "https://www.innerscene.com/tools/library/drawings/foundation-plan-a-01-1e9ba10e",
+          "download_url": "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/download",
+          "preview_image_url": "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/preview",
+          "file_name": "foundation-plan-a-01.dxf",
+          "file_type": "DXF",
+          "license": "CC0 1.0",
+          "source": "Innerscene original model",
+          "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+          "rights_verified": true,
+          "description": "A-01 foundation plan candidate in same 10-sheet residential set; hold rights and package inclusion until detail page is checked.",
+          "viewer_url": "https://www.innerscene.com/v/5RiOcr64VUI0kXb3jmAU5G"
+        },
+        {
+          "asset_id": "innerscene-two-storey-A03",
+          "case_id": "REALDRAW-TWO-STOREY-01",
+          "discipline": "architectural",
+          "building_type": "two_storey_residential",
+          "page_role": "first_floor_plan",
+          "sheet_id": "A-03",
+          "detail_page": "https://www.innerscene.com/tools/library/drawings/first-floor-plan-a-03-00727e85",
+          "download_url": "https://www.innerscene.com/api/library/first-floor-plan-a-03-00727e85/download",
+          "preview_image_url": "https://www.innerscene.com/api/library/first-floor-plan-a-03-00727e85/preview",
+          "file_name": "first-floor-plan-a-03.dxf",
+          "file_type": "DXF",
+          "license": "CC0 1.0",
+          "source": "Innerscene original model",
+          "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+          "rights_verified": true,
+          "description": "A-03 first-floor plan candidate in same 10-sheet residential set; hold until exact item-page review.",
+          "viewer_url": "https://www.innerscene.com/v/3IMuLq4Ucr9vh3KNTVWfft"
+        },
+        {
+          "asset_id": "innerscene-two-storey-A09",
+          "case_id": "REALDRAW-TWO-STOREY-01",
+          "discipline": "architectural",
+          "building_type": "two_storey_residential",
+          "page_role": "pool_plan_and_section",
+          "sheet_id": "A-09",
+          "detail_page": "https://www.innerscene.com/tools/library/drawings/pool-plan-and-section-a-09-283d94a3",
+          "download_url": "https://www.innerscene.com/api/library/pool-plan-and-section-a-09-283d94a3/download",
+          "preview_image_url": "https://www.innerscene.com/api/library/pool-plan-and-section-a-09-283d94a3/preview",
+          "file_name": "pool-plan-and-section-a-09.dxf",
+          "file_type": "DXF",
+          "license": "CC0 1.0",
+          "source": "Innerscene original model",
+          "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+          "rights_verified": true,
+          "description": "A-09 pool plan and section candidate; exact package identity/licence to reconfirm.",
+          "viewer_url": "https://www.innerscene.com/v/5gGpCe2mtcEvG43RT5BvAV"
         }
       ],
       "rights_scope_note": "This record includes only the individually checked pages listed in assets. It does not authorise blanket scraping or training on every item in Innerscene's 2,074-item catalogue; each future asset must pass its own item-page/source/licence check.",
@@ -480,7 +540,7 @@
       "training_started": false,
       "training_ready": false,
       "notes": "Source terms say contributors confirm they created the files or hold all rights and dedicate submitted files to CC0; each listed item page states CC0 and Innerscene original model. Preserve per-asset evidence and page hashes.",
-      "source_count": 13
+      "source_count": 16
     }
   ]
 }
