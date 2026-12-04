@@ -15,7 +15,7 @@ def sources():
     return load_curriculum_sources()
 
 
-def test_expansion_covers_every_master_topic_and_allocates_500k():
+def test_expansion_covers_every_master_topic_and_allocates_10k_each():
     master, teaching, expansion=sources()
     audit=audit_curriculum_expansion(
         master,teaching,expansion,
@@ -24,10 +24,11 @@ def test_expansion_covers_every_master_topic_and_allocates_500k():
         conventional_curriculum=json.loads((ROOT/"data/curriculum/aster_master_conventional_building_curriculum.json").read_text()))
     assert audit.specification_valid, audit.errors
     assert audit.topic_count==187
-    assert audit.lesson_count==193
-    assert audit.dataset_target==500_000
-    assert audit.per_topic_quota_total==500_000
+    assert audit.lesson_count==198
+    assert audit.dataset_target==1_870_000
+    assert audit.per_topic_quota_total==1_870_000
     assert audit.generated_example_count==59
+    assert audit.domain_count==16
     assert audit.example_blueprint_count==145
     assert audit.training_ready is False
 
