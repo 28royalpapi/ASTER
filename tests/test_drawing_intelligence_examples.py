@@ -41,8 +41,21 @@ def test_verified_feature_column_requires_cross_referenced_structural_detail():
     rows=list(generate_records(per_topic=8,seed=15))
     r=next(x for x in rows if x["topic_id"]=="architectural-to-structural-scheme-and-feature-column-role"
            and x["expected_answer"]["feature_column_primary_gravity_frame_role"]=="confirmed_not_part_of_primary_building_gravity_frame")
-    assert r["expected_answer"]["role_evidence"]["sheet"]=="S-401"
-    assert r["expected_answer"]["important_limit"].find("self-weight")>=0
+    evidence=r["expected_answer"]["role_evidence"]
+    assert evidence["sheet"]=="S-401"
+    detail=next(sheet for sheet in r["drawing_package"]["sheets"] if sheet["sheet_id"]=="S-401")
+    support=next(entity for entity in detail["entities"] if entity["id"]=="FS-F01")
+    feature_sheet=next(sheet for sheet in r["drawing_package"]["sheets"] if sheet["discipline"]=="architectural")
+    feature=next(entity for entity in feature_sheet["entities"] if entity["id"]=="AC-F01")
+    ga=next(sheet for sheet in r["drawing_package"]["sheets"] if sheet["view_type"]=="structural_general_arrangement")
+    primary_positions={tuple(entity["position_mm"]) for entity in ga["entities"] if entity["kind"]=="structural_column"}
+    assert support["refers_to_element_id"]=="AC-F01"
+    assert tuple(support["position_mm"])==tuple(feature["position_mm"])
+    assert tuple(support["position_mm"]) not in primary_positions
+    assert support["carries_self_weight"] is True
+    assert support["facade_actions_require_design"] is True
+    assert any("separate secondary facade support" in entity.get("text","") for entity in detail["entities"])
+    assert "self-weight" in r["expected_answer"]["important_limit"]
 
 
 def test_structural_drawing_cannot_fabricate_rooms_or_openings():
@@ -53,6 +66,26 @@ def test_structural_drawing_cannot_fabricate_rooms_or_openings():
     assert answer["recoverable"]["structural_grid"]
     assert "doors_and_windows" in answer["not_recoverable_without_architectural_sources"]
 
+
+def test_project_family_shares_geometry_across_topics_and_all_case_variants():
+    rows=list(generate_records(per_topic=8,seed=19))
+    family_rows=[row for row in rows if row["project_family_id"]=="ASTER-SYNTH-DRAW-0000"]
+    assert len(family_rows)==len(TOPICS)*len(CASE_FAMILIES)
+    assert len({row["drawing_package"]["project_geometry_sha256"] for row in family_rows})==1
+    for spec in TOPICS:
+        topic_rows=[row for row in family_rows if row["topic_id"]==spec["topic_id"]]
+        assert {row["case_family"] for row in topic_rows}==set(CASE_FAMILIES)
+        assert len({row["dataset_split"] for row in topic_rows})==1
+
+
+def test_audit_rejects_geometry_mismatch_inside_one_project_family(tmp_path):
+    path=tmp_path/"geometry-leak.jsonl"
+    rows=list(generate_records(per_topic=8,seed=20))
+    target=next(row for row in rows if row["project_family_id"]=="ASTER-SYNTH-DRAW-0000")
+    target["drawing_package"]["project_geometry_sha256"]="0"*64
+    path.write_text("\n".join(json.dumps(row) for row in rows)+"\n",encoding="utf-8")
+    report=audit_jsonl(path,expected_per_topic=8)
+    assert any("project-family geometry changed" in error for error in report["errors"])
 
 def test_audit_rejects_duplicate_fingerprint_and_corrupt_svg(tmp_path):
     path=tmp_path/"bad.jsonl"

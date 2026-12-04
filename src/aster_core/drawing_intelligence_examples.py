@@ -10,6 +10,7 @@ import hashlib
 import json
 import random
 import xml.etree.ElementTree as ET
+from html import escape as html_escape
 from collections import Counter
 from pathlib import Path
 from typing import Any, Iterator, Mapping
@@ -76,9 +77,10 @@ def _layout(rng: random.Random) -> dict[str, Any]:
         {"id":"W-02","kind":"window","host_wall_id":"AW-E","width_mm":1200,"location":"external_wall"},
     ]
     stairs = {"id":"ST-01","kind":"stair","flight_count":2,"tread_count_per_flight":rng.randint(7,10),"landing_count":1,"floor_to_floor_mm":3000}
+    feature_x = (xs[1] + xs[2]) / 2
     arch_feature_columns = [
-        {"id":"AC-F01","kind":"architectural_column_symbol","position_mm":[0,0],"elevation_scope":"GF","structural_role":"unknown_from_architecture_alone"},
-        {"id":"AC-F02","kind":"architectural_column_symbol","position_mm":[width,0],"elevation_scope":"GF","structural_role":"unknown_from_architecture_alone"},
+        {"id":"AC-F01","kind":"architectural_column_symbol","position_mm":[feature_x,0],"elevation_scope":"GF","structural_role":"unknown_from_architecture_alone"},
+        {"id":"AC-F02","kind":"architectural_column_symbol","position_mm":[feature_x,depth],"elevation_scope":"GF","structural_role":"unknown_from_architecture_alone"},
     ]
     grid = [{"axis":"X","label":label,"coordinate_mm":x} for label,x in zip(("A","B","C"),xs)]
     grid += [{"axis":"Y","label":label,"coordinate_mm":y} for label,y in zip(("1","2","3"),ys)]
@@ -129,11 +131,15 @@ def _svg(title: str, width: int, height: int, entities: list[dict[str, Any]]) ->
             dash = ' stroke-dasharray="7 5"' if kind == "grid_axis" else ""
             sw = 8 if kind == "wall" else 4 if kind == "structural_beam" else 1
             parts.append(f'<line x1="{sx(start[0]):.2f}" y1="{sy(start[1]):.2f}" x2="{sx(end[0]):.2f}" y2="{sy(end[1]):.2f}" stroke="#111" stroke-width="{sw}"{dash}/>')
-        elif kind in {"structural_column","architectural_column_symbol"}:
+        elif kind in {"structural_column","architectural_column_symbol","secondary_facade_support"}:
             x,y = entity["position_mm"]
             size = 90 if kind == "structural_column" else 120
             parts.append(f'<rect x="{sx(x)-size/2:.2f}" y="{sy(y)-size/2:.2f}" width="{size}" height="{size}" fill="white" stroke="#111" stroke-width="3"/>')
             parts.append(f'<text x="{sx(x)+size/2+3:.2f}" y="{sy(y):.2f}" font-size="10">{entity["id"]}</text>')
+        elif kind == "annotation":
+            x,y = entity.get("position_mm",[width/2,height/2])
+            label = html_escape(str(entity.get("text","")))
+            parts.append(f'<text x="{sx(x):.2f}" y="{sy(y):.2f}" font-size="11">{label}</text>')
         elif kind == "room":
             p = entity["polygon_mm"]
             points = " ".join(f"{sx(x):.2f},{sy(y):.2f}" for x,y in p)
@@ -159,8 +165,14 @@ def _sheet(sheet_id: str, discipline: str, view_type: str, revision: str,
 
 
 def _base(spec: Mapping[str, str], topic_index: int, i: int, seed: int, model: dict[str, Any]) -> dict[str, Any]:
-    family = i % 250
+    # Eight consecutive records are the eight controlled variants of one synthetic
+    # building. The same family index is reused across all ten topics so that a
+    # drawing set remains within one train/validation/test partition.
+    family = i // len(CASE_FAMILIES)
     family_type = CASE_FAMILIES[i % len(CASE_FAMILIES)]
+    geometry_sha256 = hashlib.sha256(
+        json.dumps(model, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
     return {
         "schema":SCHEMA,
         "case_id":f"DRW-{spec['topic_id']}-{i+1:05d}",
@@ -169,10 +181,11 @@ def _base(spec: Mapping[str, str], topic_index: int, i: int, seed: int, model: d
         "topic_title":spec["title"],
         "discipline":spec["discipline"],
         "case_family":family_type,
-        "project_family_id":f"ASTER-SYNTH-DRAW-{family:03d}",
+        "project_family_id":f"ASTER-SYNTH-DRAW-{family:04d}",
         "dataset_split":_split(family),
         "scenario_seed":seed,
-        "drawing_package":{"package_id":f"PKG-{family:03d}","source_class":"synthetic_parametric_vector_drawing",
+        "drawing_package":{"package_id":f"PKG-{family:04d}","project_geometry_sha256":geometry_sha256,
+                           "source_class":"synthetic_parametric_vector_drawing",
                            "revision_status":"controlled_synthetic","sheets":[]},
         "task":"",
         "expected_answer":{},
@@ -189,7 +202,9 @@ def _base(spec: Mapping[str, str], topic_index: int, i: int, seed: int, model: d
 
 
 def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -> dict[str, Any]:
-    rng = random.Random(seed + topic_index * 1000003 + i * 104729)
+    family_index = i // len(CASE_FAMILIES)
+    # Same family index -> same base building geometry across variants and topics.
+    rng = random.Random(seed + family_index * 104729)
     model = _layout(rng)
     r = _base(spec,topic_index,i,seed,model)
     family = r["case_family"]
@@ -229,13 +244,35 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
             ],"REINFORCEMENT DETAILS"),
         ]
     else:
+        feature_detail_entities = [
+            {"id":"DETAIL-07","kind":"dimension","position_mm":[width/2,1500]},
+        ]
+        feature_role_is_verified = (
+            spec["topic_id"] == "architectural-to-structural-scheme-and-feature-column-role"
+            and (i % 3 == 0)
+            and (i % 8 not in {4,6})
+        )
+        if feature_role_is_verified:
+            feature_detail_entities.extend([
+                {
+                    "id":"FS-F01","kind":"secondary_facade_support",
+                    "position_mm":model["architectural_feature_columns"][0]["position_mm"],
+                    "refers_to_element_id":"AC-F01",
+                    "support_type":"secondary_facade_support",
+                    "load_path_status":"explicit_separate_support_detail",
+                    "carries_self_weight":True,
+                    "facade_actions_require_design":True,
+                },
+                {
+                    "id":"NOTE-F01","kind":"annotation",
+                    "position_mm":[width*.42,450],
+                    "text":"AC-F01: separate secondary facade support; not a primary gravity-frame column.",
+                },
+            ])
         r["drawing_package"]["sheets"] = [
             _sheet("A-101","architectural","floor_plan","C01",width,depth,arch_entities,"ARCHITECTURAL FLOOR PLAN"),
             _sheet("S-101","structural","structural_general_arrangement","C01",width,depth,struct_entities,"STRUCTURAL GENERAL ARRANGEMENT"),
-            _sheet("S-401","structural","structural_detail","C01",width,3000,[
-                {"id":"DETAIL-07","kind":"dimension","position_mm":[width/2,1500]},
-                {"id":"FC-01","kind":"architectural_column_symbol","position_mm":[0,0]},
-            ],"FACADE FEATURE SUPPORT DETAIL"),
+            _sheet("S-401","structural","structural_detail","C01",width,3000,feature_detail_entities,"FACADE FEATURE SUPPORT DETAIL"),
         ]
 
     common_unknown = family == "missing_input_and_abstention"
@@ -336,9 +373,13 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
     elif tid == "architectural-to-structural-scheme-and-feature-column-role":
         verified = (i % 3 == 0) and not common_unknown and not conflict
         feature_status = "confirmed_not_part_of_primary_building_gravity_frame" if verified else "unknown_not_inferable_from_architecture_alone"
-        detail = {"sheet":"S-401","revision":"C01","detail":"DETAIL-07",
-                  "explicit_role":"architectural_facade_feature_with_separate_secondary_support",
-                  "cross_reference":"structural GA and support detail agree"} if verified else None
+        detail = {
+            "sheet":"S-401","revision":"C01","detail":"DETAIL-07",
+            "entity_id":"FS-F01","element_id":"AC-F01",
+            "explicit_role":"architectural_facade_feature_with_separate_secondary_support",
+            "support_type":"secondary_facade_support",
+            "cross_reference":"structural detail explicitly references architectural feature AC-F01",
+        } if verified else None
         r["task"]="Compare architectural feature-column symbols with structural GA, schedules and details. Decide whether they participate in the primary building gravity frame, or whether the role remains unknown."
         r["expected_answer"]={"status":"verified_drawing_role_interpretation" if verified else "not_assessable",
             "architectural_feature_columns":["AC-F01","AC-F02"],
@@ -406,6 +447,8 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
     splits=Counter()
     fingerprints=set()
     project_splits={}
+    project_geometry={}
+    project_topic_cases={}
     verified_feature_roles=0
     unresolved_feature_roles=0
     parsed_svgs=0
@@ -441,6 +484,14 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
             if project in project_splits and project_splits[project]!=split:
                 errors.append(f"line {line_no}: project-family leakage across dataset splits")
             project_splits[project]=split
+            geometry_sha=row.get("drawing_package",{}).get("project_geometry_sha256")
+            if not isinstance(geometry_sha,str) or len(geometry_sha)!=64:
+                errors.append(f"line {line_no}: project geometry fingerprint is missing or malformed")
+            elif project in project_geometry and project_geometry[project]!=geometry_sha:
+                errors.append(f"line {line_no}: project-family geometry changed across topics/variants")
+            else:
+                project_geometry[project]=geometry_sha
+            project_topic_cases.setdefault((project,tid),Counter())[row.get("case_family")]+=1
             if row.get("provenance",{}).get("real_project_drawing") is not False:
                 errors.append(f"line {line_no}: synthetic origin must not be misreported as a real project drawing")
             if row.get("provenance",{}).get("not_for_construction_use") is not True:
@@ -483,8 +534,35 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
                     evidence=answer.get("role_evidence") or {}
                     matching=[sheet for sheet in sheets if sheet.get("sheet_id")==evidence.get("sheet")
                               and sheet.get("discipline")=="structural" and sheet.get("revision")==evidence.get("revision")]
-                    if not evidence or evidence.get("explicit_role")!="architectural_facade_feature_with_separate_secondary_support" or not matching:
-                        errors.append(f"line {line_no}: confirmed feature-column role lacks cross-referenced structural detail")
+                    detail_entities=[entity for sheet in matching for entity in sheet.get("entities",[])]
+                    linked_support=next((entity for entity in detail_entities
+                        if entity.get("id")==evidence.get("entity_id")
+                        and entity.get("kind")=="secondary_facade_support"
+                        and entity.get("refers_to_element_id")==evidence.get("element_id")),None)
+                    feature_sheet=next((sheet for sheet in sheets if sheet.get("discipline")=="architectural"
+                        and sheet.get("view_type")=="floor_plan"),None)
+                    feature_entity=next((entity for entity in (feature_sheet or {}).get("entities",[])
+                        if entity.get("id")==evidence.get("element_id")
+                        and entity.get("kind")=="architectural_column_symbol"),None)
+                    ga_sheet=next((sheet for sheet in sheets if sheet.get("view_type")=="structural_general_arrangement"),None)
+                    primary_nodes={tuple(entity.get("position_mm",[])) for entity in (ga_sheet or {}).get("entities",[])
+                        if entity.get("kind")=="structural_column"}
+                    support_position=tuple((linked_support or {}).get("position_mm",[]))
+                    feature_position=tuple((feature_entity or {}).get("position_mm",[]))
+                    if (
+                        not evidence
+                        or evidence.get("explicit_role")!="architectural_facade_feature_with_separate_secondary_support"
+                        or not matching
+                        or linked_support is None
+                        or feature_entity is None
+                        or linked_support.get("support_type")!="secondary_facade_support"
+                        or linked_support.get("load_path_status")!="explicit_separate_support_detail"
+                        or linked_support.get("carries_self_weight") is not True
+                        or linked_support.get("facade_actions_require_design") is not True
+                        or support_position!=feature_position
+                        or support_position in primary_nodes
+                    ):
+                        errors.append(f"line {line_no}: confirmed feature-column role lacks an explicit, linked separate support detail")
                 else:
                     unresolved_feature_roles+=1
                     if answer.get("feature_column_primary_gravity_frame_role")!="unknown_not_inferable_from_architecture_alone":
@@ -495,19 +573,44 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
     missing=sorted(expected_topics-set(counts))
     if missing:
         errors.append("missing topics: "+", ".join(missing))
+    expected_project_families=expected_per_topic//len(CASE_FAMILIES)
+    if expected_per_topic % len(CASE_FAMILIES):
+        errors.append("expected_per_topic must be divisible by the number of case families")
+    if len(project_splits)!=expected_project_families:
+        errors.append(
+            f"project-family count mismatch: {len(project_splits)} expected {expected_project_families}"
+        )
+    for project in project_splits:
+        project_topics={topic for (family_id,topic) in project_topic_cases if family_id==project}
+        if project_topics!=expected_topics:
+            errors.append(f"project family {project} does not span every drawing topic")
+        for topic in expected_topics:
+            family_counts=project_topic_cases.get((project,topic),Counter())
+            if dict(family_counts)!={name:1 for name in CASE_FAMILIES}:
+                errors.append(f"project family {project} topic {topic} does not have each case family exactly once")
     if len(counts)!=len(TOPICS) or any(counts[x]!=expected_per_topic for x in expected_topics):
         errors.append("per-topic record quota mismatch")
     expected_total=len(TOPICS)*expected_per_topic
-    expected_split={"train":expected_total*8//10,"validation":expected_total//10,"test":expected_total//10}
-    if dict(splits)!=expected_split:
-        errors.append(f"split counts mismatch: {dict(splits)} expected {expected_split}")
+    family_split_counts=Counter(_split(index) for index in range(expected_project_families))
+    expected_split={
+        split_name:family_count*len(TOPICS)*len(CASE_FAMILIES)
+        for split_name,family_count in family_split_counts.items()
+    }
+    for split_name in ("train","validation","test"):
+        expected_split.setdefault(split_name,0)
+    actual_split={split_name:splits.get(split_name,0) for split_name in expected_split}
+    if actual_split!=expected_split:
+        errors.append(f"split counts mismatch: {actual_split} expected {expected_split}")
     expected_family_counts={name:expected_total//8 for name in CASE_FAMILIES}
     if dict(families)!=expected_family_counts:
         errors.append("case-family coverage is not balanced")
     report={"schema":SCHEMA,"total_records":line_count,"expected_records":expected_total,
             "topic_count":len(TOPICS),"per_topic_counts":dict(sorted(counts.items())),
             "case_family_counts":dict(sorted(families.items())),"split_counts":dict(sorted(splits.items())),
-            "project_family_count":len(project_splits),"unique_record_fingerprints":len(fingerprints),
+            "project_family_count":len(project_splits),
+            "project_family_geometry_fingerprints":len(project_geometry),
+            "project_family_case_coverage":"each family spans every topic and all eight variants" if not errors else "audit_failed",
+            "unique_record_fingerprints":len(fingerprints),
             "svg_sheets_xml_parsed":parsed_svgs,
             "feature_column_roles":{"verified_separate_from_primary_gravity_frame":verified_feature_roles,
                                     "unknown_or_not_assessable":unresolved_feature_roles},
