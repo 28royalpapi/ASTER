@@ -27,7 +27,7 @@ def audit_drawing_sources(raw: Mapping[str, Any]) -> dict[str, Any]:
             "architectural_drawing_set", "architectural_vector_floor_plan_dataset",
             "architectural_cad_floor_plan_dataset", "supplemental_structural_layout_data",
             "real_structural_drawing_pdf", "real_structural_drawing_pdf_lead", "architectural_and_structural_cad_drawing_slices", "structural_drawing_image_packs",
-            "architectural_structural_floor_plan_lead",
+            "architectural_structural_floor_plan_lead", "verified_cc0_drawing_assets",
         }:
             errors.append(f"{sid}: unknown dataset_role")
         if raw.get("commercial_training_default") is not False:

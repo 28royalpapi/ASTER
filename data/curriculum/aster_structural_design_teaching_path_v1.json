@@ -105,9 +105,13 @@
         "DR-19-structural-schedules-and-sections",
         "DR-20-reinforcement-drawings-and-schedules",
         "DR-21-architecture-to-structural-scheme",
-        "DR-22-structural-to-architectural-reconstruction"
+        "DR-22-structural-to-architectural-reconstruction",
+        "DR-23-real-bungalow-package",
+        "DR-24-real-multistorey-package",
+        "DR-25-real-structural-set",
+        "DR-26-real-industrial-layout"
       ],
-      "lesson_count": 22,
+      "lesson_count": 26,
       "prerequisites": [],
       "completion_rule": "Every drawing lesson must pass source-page and region evidence extraction, a fresh vector/raster interpretation exercise, cross-sheet conflict/missing-evidence tests and downstream BIM/structural impact checks. Structural roles and design actions cannot be promoted from architectural evidence alone."
     },
@@ -494,7 +498,7 @@
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     }
   ],
-  "lesson_count": 208,
+  "lesson_count": 212,
   "lessons": [
     {
       "course_id": "C00_drawing_intelligence",
@@ -9852,6 +9856,222 @@
       "lesson_number": 13,
       "prerequisites": [
         "EXT-C13_construction_methodology_4d-012-worker-tool-prop-interaction"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-23-real-bungalow-package",
+      "title": "Real bungalow drawing lab: storey scope, roof, rooms and sections",
+      "competency": "Interpret a rights-cleared real bungalow sheet, identify its single occupied floor, roof evidence, room schedule, grids, dimensions and limits of the supplied drawing scope.",
+      "teaching_content": "REAL DRAWING LAB\nUse the source entries in data/datasets/aster_real_drawing_reference_cases_v1.json and open the per-sheet DXF and preview image URLs. Preserve every original page, sheet number, dimensions, revision and source licence. Do not treat the source as a construction-approved design.\n\nCASE REFERENCE\nREALDRAW-BUNGALOW-01\n\nWORKED EXERCISE\nInspect the actual reference sheet image and vector entities. Record title block, scale, units, drawing type, floor/level, grid, dimensions, elements, schedules, sections, revisions and missing evidence. Compare only sheets explicitly tied to the same case ID. Produce an evidence register and an abstention list. Explain how a wrong interpretation would affect BIM and later design.\n\nPRACTICE REQUIREMENT\nComplete one sourced drawing interpretation with at least two negative/missing-information variants, independently check dimensions and units against vector geometry, and provide a region/page reference for each finding.\n\nSAFETY\nThese references are generic learning examples marked not for construction. They do not establish code compliance, member adequacy, a recommended structural design or actual building lifespan. Do not pair unrelated architectural and structural drawings. Any subsequent design requires the client's actual project information, adopted design basis and qualified engineer review.",
+      "linked_master_topic_ids": [
+        "drawing-package-manifest",
+        "drawing-view-classification",
+        "architectural-structural-coordination",
+        "structural-drawing-interpretation"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [
+        "REALDRAW-BUNGALOW-01"
+      ],
+      "common_failure_modes": [
+        "Calling a one-sheet plan a complete building package.",
+        "Inventing absent roof/elevation/floor or structural drawings.",
+        "Pairing unrelated architecture and structural models.",
+        "Reading decorative facade features as load-bearing columns without structural evidence.",
+        "Using generic reference drawings as construction design approval.",
+        "Dropping page, source, licence or sheet revision provenance."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "drawing_interpretation_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Interpret the actual per-sheet source rather than a generated imitation.",
+        "Keep building typology and floor count tied to explicit page evidence.",
+        "Coordinate only drawings whose shared model/project identity is explicit.",
+        "Identify missing or contradictory evidence and abstain where necessary.",
+        "Preserve source and rights provenance."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "inspect original source preview and vector file",
+          "create per-sheet evidence register",
+          "identify source-backed dimensions, grids, view and floor labels",
+          "detect at least two missing/conflicting evidence variants",
+          "state why structural design/lifespan cannot be approved from the drawing alone"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "lesson_number": 23,
+      "prerequisites": [
+        "DR-01-package"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-24-real-multistorey-package",
+      "title": "Real multi-storey architectural package: page matrix and completeness",
+      "competency": "Coordinate site, foundation, upper-floor, roof and section sheets of a real two-storey example; identify absent sheets and refuse to invent missing pages.",
+      "teaching_content": "REAL DRAWING LAB\nUse the source entries in data/datasets/aster_real_drawing_reference_cases_v1.json and open the per-sheet DXF and preview image URLs. Preserve every original page, sheet number, dimensions, revision and source licence. Do not treat the source as a construction-approved design.\n\nCASE REFERENCE\nREALDRAW-TWO-STOREY-01\n\nWORKED EXERCISE\nInspect the actual reference sheet image and vector entities. Record title block, scale, units, drawing type, floor/level, grid, dimensions, elements, schedules, sections, revisions and missing evidence. Compare only sheets explicitly tied to the same case ID. Produce an evidence register and an abstention list. Explain how a wrong interpretation would affect BIM and later design.\n\nPRACTICE REQUIREMENT\nComplete one sourced drawing interpretation with at least two negative/missing-information variants, independently check dimensions and units against vector geometry, and provide a region/page reference for each finding.\n\nSAFETY\nThese references are generic learning examples marked not for construction. They do not establish code compliance, member adequacy, a recommended structural design or actual building lifespan. Do not pair unrelated architectural and structural drawings. Any subsequent design requires the client's actual project information, adopted design basis and qualified engineer review.",
+      "linked_master_topic_ids": [
+        "drawing-package-manifest",
+        "drawing-view-classification",
+        "architectural-structural-coordination",
+        "structural-drawing-interpretation"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [
+        "REALDRAW-TWO-STOREY-01"
+      ],
+      "common_failure_modes": [
+        "Calling a one-sheet plan a complete building package.",
+        "Inventing absent roof/elevation/floor or structural drawings.",
+        "Pairing unrelated architecture and structural models.",
+        "Reading decorative facade features as load-bearing columns without structural evidence.",
+        "Using generic reference drawings as construction design approval.",
+        "Dropping page, source, licence or sheet revision provenance."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "drawing_interpretation_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Interpret the actual per-sheet source rather than a generated imitation.",
+        "Keep building typology and floor count tied to explicit page evidence.",
+        "Coordinate only drawings whose shared model/project identity is explicit.",
+        "Identify missing or contradictory evidence and abstain where necessary.",
+        "Preserve source and rights provenance."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "inspect original source preview and vector file",
+          "create per-sheet evidence register",
+          "identify source-backed dimensions, grids, view and floor labels",
+          "detect at least two missing/conflicting evidence variants",
+          "state why structural design/lifespan cannot be approved from the drawing alone"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "lesson_number": 24,
+      "prerequisites": [
+        "DR-16-plan-elevation-section-coordination"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-25-real-structural-set",
+      "title": "Real structural sheets: RC columns, masonry floors, slab and stair details",
+      "competency": "Read structural grid and column schedules, compare ground/first-floor plans, slab reinforcement and stair sheets while keeping distinct model packages separate.",
+      "teaching_content": "REAL DRAWING LAB\nUse the source entries in data/datasets/aster_real_drawing_reference_cases_v1.json and open the per-sheet DXF and preview image URLs. Preserve every original page, sheet number, dimensions, revision and source licence. Do not treat the source as a construction-approved design.\n\nCASE REFERENCE\nREALDRAW-RC-STRUCTURE-01;REALDRAW-MASONRY-STRUCTURE-01\n\nWORKED EXERCISE\nInspect the actual reference sheet image and vector entities. Record title block, scale, units, drawing type, floor/level, grid, dimensions, elements, schedules, sections, revisions and missing evidence. Compare only sheets explicitly tied to the same case ID. Produce an evidence register and an abstention list. Explain how a wrong interpretation would affect BIM and later design.\n\nPRACTICE REQUIREMENT\nComplete one sourced drawing interpretation with at least two negative/missing-information variants, independently check dimensions and units against vector geometry, and provide a region/page reference for each finding.\n\nSAFETY\nThese references are generic learning examples marked not for construction. They do not establish code compliance, member adequacy, a recommended structural design or actual building lifespan. Do not pair unrelated architectural and structural drawings. Any subsequent design requires the client's actual project information, adopted design basis and qualified engineer review.",
+      "linked_master_topic_ids": [
+        "drawing-package-manifest",
+        "drawing-view-classification",
+        "architectural-structural-coordination",
+        "structural-drawing-interpretation"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [
+        "REALDRAW-RC-STRUCTURE-01;REALDRAW-MASONRY-STRUCTURE-01"
+      ],
+      "common_failure_modes": [
+        "Calling a one-sheet plan a complete building package.",
+        "Inventing absent roof/elevation/floor or structural drawings.",
+        "Pairing unrelated architecture and structural models.",
+        "Reading decorative facade features as load-bearing columns without structural evidence.",
+        "Using generic reference drawings as construction design approval.",
+        "Dropping page, source, licence or sheet revision provenance."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "drawing_interpretation_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Interpret the actual per-sheet source rather than a generated imitation.",
+        "Keep building typology and floor count tied to explicit page evidence.",
+        "Coordinate only drawings whose shared model/project identity is explicit.",
+        "Identify missing or contradictory evidence and abstain where necessary.",
+        "Preserve source and rights provenance."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "inspect original source preview and vector file",
+          "create per-sheet evidence register",
+          "identify source-backed dimensions, grids, view and floor labels",
+          "detect at least two missing/conflicting evidence variants",
+          "state why structural design/lifespan cannot be approved from the drawing alone"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "lesson_number": 25,
+      "prerequisites": [
+        "DR-18-structural-ga-interpretation"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-26-real-industrial-layout",
+      "title": "Real industrial drawing lab: production hall, column grid and missing structural evidence",
+      "competency": "Interpret an industrial site and floor layout, identify a documented structural grid and list the separate framing, roof, machine-load and foundation evidence still needed.",
+      "teaching_content": "REAL DRAWING LAB\nUse the source entries in data/datasets/aster_real_drawing_reference_cases_v1.json and open the per-sheet DXF and preview image URLs. Preserve every original page, sheet number, dimensions, revision and source licence. Do not treat the source as a construction-approved design.\n\nCASE REFERENCE\nREALDRAW-INDUSTRIAL-01\n\nWORKED EXERCISE\nInspect the actual reference sheet image and vector entities. Record title block, scale, units, drawing type, floor/level, grid, dimensions, elements, schedules, sections, revisions and missing evidence. Compare only sheets explicitly tied to the same case ID. Produce an evidence register and an abstention list. Explain how a wrong interpretation would affect BIM and later design.\n\nPRACTICE REQUIREMENT\nComplete one sourced drawing interpretation with at least two negative/missing-information variants, independently check dimensions and units against vector geometry, and provide a region/page reference for each finding.\n\nSAFETY\nThese references are generic learning examples marked not for construction. They do not establish code compliance, member adequacy, a recommended structural design or actual building lifespan. Do not pair unrelated architectural and structural drawings. Any subsequent design requires the client's actual project information, adopted design basis and qualified engineer review.",
+      "linked_master_topic_ids": [
+        "drawing-package-manifest",
+        "drawing-view-classification",
+        "architectural-structural-coordination",
+        "structural-drawing-interpretation"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [
+        "REALDRAW-INDUSTRIAL-01"
+      ],
+      "common_failure_modes": [
+        "Calling a one-sheet plan a complete building package.",
+        "Inventing absent roof/elevation/floor or structural drawings.",
+        "Pairing unrelated architecture and structural models.",
+        "Reading decorative facade features as load-bearing columns without structural evidence.",
+        "Using generic reference drawings as construction design approval.",
+        "Dropping page, source, licence or sheet revision provenance."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "drawing_interpretation_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Interpret the actual per-sheet source rather than a generated imitation.",
+        "Keep building typology and floor count tied to explicit page evidence.",
+        "Coordinate only drawings whose shared model/project identity is explicit.",
+        "Identify missing or contradictory evidence and abstain where necessary.",
+        "Preserve source and rights provenance."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "inspect original source preview and vector file",
+          "create per-sheet evidence register",
+          "identify source-backed dimensions, grids, view and floor labels",
+          "detect at least two missing/conflicting evidence variants",
+          "state why structural design/lifespan cannot be approved from the drawing alone"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "lesson_number": 26,
+      "prerequisites": [
+        "DR-13-architectural-plan-geometry"
       ]
     }
   ],

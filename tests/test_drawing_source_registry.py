@@ -51,3 +51,20 @@ def test_seller_claimed_commercial_structural_drawing_pack_stays_pending_rights_
     source = next(s for s in raw["sources"] if s["source_id"] == "pn-engineering-datasets-commercial-structural")
     assert source["commercial_use_allowed"] is True
     assert source["underlying_content_rights_verified"] is False
+
+
+
+def test_verified_innerscene_cc0_per_item_drawings_are_selectable_without_blanket_catalogue_permission():
+    raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    report = audit_drawing_sources(raw)
+    assert "innerscene-selected-cc0-original-drawings" in report["commercial_training_eligible_source_ids"]
+    source = next(s for s in raw["sources"] if s["source_id"] == "innerscene-selected-cc0-original-drawings")
+    assert all(asset["rights_verified"] for asset in source["assets"])
+    assert len(source["assets"]) >= 10
+    assert "does not authorise blanket scraping" in source["rights_scope_note"]
+
+
+def test_unverified_partial_architectural_pages_are_not_in_selected_cc0_assets():
+    raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    source = next(s for s in raw["sources"] if s["source_id"] == "innerscene-selected-cc0-original-drawings")
+    assert "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/download" not in source["asset_urls"]

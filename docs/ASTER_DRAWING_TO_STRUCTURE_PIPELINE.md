@@ -72,3 +72,21 @@ Synthetic vector drawings remain useful for controlled tests, but they do not re
 - **PN Engineering Datasets** advertises real RC foundation, beam, column, precast-column and wall packs. Each listing describes 25 high-resolution PNGs and 25 PDFs plus a README/licence. The seller explicitly claims AI training and commercial model use are allowed inside the buyer's own models/tools, while raw image/data redistribution and resale are prohibited. This is the first structural-drawing image pack found whose listing explicitly addresses commercial AI training. However, the underlying engineering-office drawing rights and the actual included licence file have not been independently verified. It is marked pending seller confirmation, not approved for ingestion or purchase.
 
 The next acquisition gate for this seller is a written confirmation that it owns or is authorised by the originating engineering office to license these anonymised drawings for commercial model training, including resulting model weights; that attribution requirement and all restrictions are clear; and that the supplied README/LICENCE matches the listing. The packs are member/detail datasets, not complete paired architecture-plus-structure building packages.
+
+
+## Rights-cleared real drawing cases added to the formal drawing course
+
+The new case index `data/datasets/aster_real_drawing_reference_cases_v1.json` links eight case families and 14 per-item asset records. **Eleven assets passed the per-item CC0/source-page check in this change**; additional 2-storey sheets remain listed as unverified and are excluded from the rights-cleared source record until their individual pages are checked.
+
+- Real 3-bedroom bungalow drawing, 14 x 11 m, with roof type, plan, room schedule, dimensions, north arrow and a section visible from the same sheet.
+- Real 5-bedroom single-storey plan, 22 x 13 m, with wall thicknesses, room schedule, grids and dimensions (but no roof plan/elevations supplied on that page).
+- Partial multi-sheet 4-bedroom two-storey architectural package: 7 identified A-sheets of advertised 10; do not fill the missing A-02/A-05/A-06 sheets by guessing.
+- RC residential structural column layout and schedule.
+- Three related masonry structural sheets: ground/first-floor plans, first-floor slab reinforcement, stair structure.
+- Timber-house foundation structural plan.
+- Industrial factory ground/site plan, production hall, stores, two-storey office and 6 m column grid (architectural/site layout; not a structural frame package).
+- General structural notes sheet, instructional only.
+
+The per-item pages display CC0 and "Source: Innerscene - original model"; library terms say contributors warrant creation/rights and dedicate submitted files to CC0. The rights gate applies to the selected individually verified files only, not every item in the catalogue. Asset file downloads and local SHA256 verification have not yet been performed.
+
+Four additional lessons DR-23 through DR-26 formally add these real drawing labs to C00. They are source-linked practice, not completed model training or engineer-reviewed ground truth.
