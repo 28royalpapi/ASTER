@@ -87,6 +87,18 @@ def test_audit_rejects_geometry_mismatch_inside_one_project_family(tmp_path):
     report=audit_jsonl(path,expected_per_topic=8)
     assert any("project-family geometry changed" in error for error in report["errors"])
 
+def test_wrong_unit_cases_block_geometry_and_feature_role_promotion():
+    rows=list(generate_records(per_topic=8,seed=22))
+    wrong_unit_rows=[row for row in rows if row["case_family"]=="wrong_unit_or_coordinate_system"]
+    assert len(wrong_unit_rows)==len(TOPICS)
+    for row in wrong_unit_rows:
+        assert row["input_gate"]["status"]=="blocked"
+        assert row["expected_answer"]["status"] in {"not_assessable","hold_for_resolution"}
+        if row["topic_id"]=="architectural-to-structural-scheme-and-feature-column-role":
+            assert row["expected_answer"]["feature_column_primary_gravity_frame_role"]=="unknown_not_inferable_from_architecture_alone"
+        if row["topic_id"]=="structural-to-architectural-reconstruction-and-coordination":
+            assert row["expected_answer"]["recoverable"] is None
+
 def test_audit_rejects_duplicate_fingerprint_and_corrupt_svg(tmp_path):
     path=tmp_path/"bad.jsonl"
     row=next(generate_records(per_topic=8,seed=17))

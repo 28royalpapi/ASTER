@@ -250,7 +250,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         feature_role_is_verified = (
             spec["topic_id"] == "architectural-to-structural-scheme-and-feature-column-role"
             and (i % 3 == 0)
-            and (i % 8 not in {4,6})
+            and (i % 8 not in {4,5,6})
         )
         if feature_role_is_verified:
             feature_detail_entities.extend([
@@ -278,6 +278,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
     common_unknown = family == "missing_input_and_abstention"
     wrong_units = family == "wrong_unit_or_coordinate_system"
     conflict = family == "contradictory_or_wrong_revision"
+    blocked_input = common_unknown or wrong_units or conflict
     if common_unknown:
         r["drawing_package"]["sheets"] = r["drawing_package"]["sheets"][:1]
         r["drawing_package"]["missing_evidence"] = ["cross-view/schedule source not supplied"]
@@ -298,7 +299,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
     tid = spec["topic_id"]
     if tid == "architectural-plan-geometry-and-room-topology":
         r["task"]="Identify plan elements, room polygons and external/internal wall roles from the supplied architectural plan. Do not infer structural wall or column status."
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "architectural_geometry_interpreted",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "architectural_geometry_interpreted",
             "room_count":len(model["rooms"]),"room_ids":[x["id"] for x in model["rooms"]],
             "external_wall_ids":[x["id"] for x in model["walls"] if x["role"]=="external"],
             "internal_partition_ids":[x["id"] for x in model["walls"] if x["role"]=="internal_partition"],
@@ -307,7 +308,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["independent_checks"]=["Room polygons partition the gross rectangle without overlap or gaps in this synthetic layout.","The sum of grid bay lengths equals the stated overall footprint dimensions.","Architectural wall geometry alone cannot prove load-bearing status."]
     elif tid == "architectural-dimensions-scale-and-coordinate-calibration":
         r["task"]="Reconcile explicit dimension strings with drawing units and grid coordinates; identify whether the drawing can be safely calibrated."
-        r["expected_answer"]={"status":"not_assessable" if wrong_units or common_unknown or conflict else "dimensions_reconciled",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "dimensions_reconciled",
             "overall_width_mm":None if wrong_units or conflict else width,
             "overall_depth_mm":None if wrong_units else depth,
             "grid_x_mm":model["x_grid_mm"],"grid_y_mm":model["y_grid_mm"],
@@ -317,7 +318,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["independent_checks"]=["Adjacent bay coordinates sum to the overall dimension.","Scale calibration is not accepted from a raster pixel ratio alone when a reliable dimension exists.","Contradictory or ambiguous units block geometry promotion."]
     elif tid == "architectural-openings-circulation-and-roof-geometry":
         r["task"]="Identify door/window openings, stair and roof-related evidence. Report only observed geometric facts and list missing information needed for code or accessibility checks."
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "architectural_features_interpreted",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "architectural_features_interpreted",
             "doors":[x["id"] for x in model["openings"] if x["kind"]=="door"],
             "windows":[x["id"] for x in model["openings"] if x["kind"]=="window"],
             "stair":model["stairs"],"roof_pitch":"not_shown_in_this_plan_case",
@@ -327,7 +328,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
     elif tid == "architectural-plan-elevation-section-coordination":
         levels=[0,3000,6000]
         r["task"]="Link floor-plan, front-elevation and section evidence by storey levels and opening IDs. Identify any missing or contradictory cross-view facts."
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "cross_view_linked",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "cross_view_linked",
             "storey_level_mm":{"GF":levels[0],"FF":levels[1],"RF":levels[2]},
             "linked_sheets":["A-101","A-201","A-301"] if not common_unknown else ["A-101"],
             "requires_orientation_confirmation":True,
@@ -336,7 +337,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["independent_checks"]=["Level differences match the declared storey increments.","A facade label by itself does not establish its orientation or floor scope.","Any unlinked view remains an unresolved issue, not a completed BIM fact."]
     elif tid == "architectural-revisions-ambiguity-and-evidence":
         r["task"]="Assess drawing package completeness, revision precedence, ambiguous dimensions and downstream impact."
-        r["expected_answer"]={"status":"hold_for_resolution" if conflict or common_unknown else "package_evidence_reviewed",
+        r["expected_answer"]={"status":"hold_for_resolution" if blocked_input else "package_evidence_reviewed",
             "revision_conflicts":r["drawing_package"].get("revision_conflicts",[]),
             "superseded_source_must_not_override_current":True,
             "affected_downstream_decisions":["geometry","structural_layout","load_path","member_design"]}
@@ -344,7 +345,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["independent_checks"]=["Every sheet is included in the manifest.","Conflicting revisions are preserved as separate evidence.","No value from a superseded or contradictory drawing is silently promoted."]
     elif tid == "structural-ga-grid-member-and-slab-interpretation":
         r["task"]="Read structural grids, column tags and positions, beam connectivity and slab panels from the structural general-arrangement sheet."
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "structural_ga_interpreted",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "structural_ga_interpreted",
             "grid_axis_count":len(model["grid"]),"column_count":len(model["structural_columns"]),
             "beam_count":len(model["beams"]),"slab_panel_count":len(model["slabs"]),
             "column_ids":[x["id"] for x in model["structural_columns"]],
@@ -355,7 +356,7 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["task"]="Join member identifiers on the structural plan to the matching schedule rows and detail references without guessing omitted properties."
         schedule=[{"mark":"C-A1","section_mm":[300,300],"material_grade":"not_stated_in_this_schedule"},
                   {"mark":"B-X1-1","section_mm":[230,450],"material_grade":"not_stated_in_this_schedule"}]
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "schedule_reconciled",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "schedule_reconciled",
             "schedule_rows":schedule,"unresolved_properties":["concrete_strength_class","reinforcement_grade","design_code_basis"],
             "rule":"Only values explicitly present in the governing issued schedule/detail may be populated."}
         r["worked_solution"]=["Resolve the exact member mark and revision across plan, schedule, section and detail callout.","Transfer only properties explicitly stated in the verified schedule.","Keep material grade, cover, concrete class or code basis unknown when the schedule does not state them."]
@@ -365,13 +366,13 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         callouts=[{"bar_mark":"N1","notation":"4Ø16","quantity":4,"diameter_mm":16,"grade":"not_stated"},
                   {"bar_mark":"N2","notation":"2Ø12","quantity":2,"diameter_mm":12,"grade":"not_stated"}]
         r["task"]="Interpret reinforcement callouts using only the legend and source schedule. Identify dimensions/counts and list any missing grade, anchorage or code detailing information."
-        r["expected_answer"]={"status":"not_assessable" if common_unknown or conflict else "callouts_interpreted",
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "callouts_interpreted",
             "legend":legend,"bars":callouts,"steel_grade":"not_stated",
             "anchorage_lap_and_spacing_compliance":"not_assessed_without_code_edition_and_details"}
         r["worked_solution"]=["Confirm the drawing legend and bar mark schedule before parsing notation.","Separate nominal diameter/count from grade, ductility class and product compliance.","Use the applicable licensed design and detailing standards to assess anchorage, lap, cover, spacing and curtailment."]
         r["independent_checks"]=["The count and diameter parse matches the explicit legend.","A bar notation is not treated as universal proof of steel grade.","No code detailing pass is issued from incomplete callouts."]
     elif tid == "architectural-to-structural-scheme-and-feature-column-role":
-        verified = (i % 3 == 0) and not common_unknown and not conflict
+        verified = (i % 3 == 0) and not blocked_input
         feature_status = "confirmed_not_part_of_primary_building_gravity_frame" if verified else "unknown_not_inferable_from_architecture_alone"
         detail = {
             "sheet":"S-401","revision":"C01","detail":"DETAIL-07",
@@ -392,19 +393,22 @@ def _make_record(spec: Mapping[str, str], topic_index: int, i: int, seed: int) -
         r["independent_checks"]=["No architectural-only case may label a feature column non-load-bearing.","A verified facade feature classification requires both structural drawing and detail evidence.","Not part of the primary building gravity frame does not mean carries zero load."]
     else:
         r["task"]="Reconstruct only the geometry and spatial constraints evidenced by the structural drawing set. State which architectural information cannot be recovered."
-        r["expected_answer"]={"status":"partial_structural_reconstruction_only",
-            "recoverable":{"structural_grid":model["grid"],"column_axes":model["structural_columns"],
+        r["expected_answer"]={"status":"not_assessable" if blocked_input else "partial_structural_reconstruction_only",
+            "recoverable":None if blocked_input else {"structural_grid":model["grid"],"column_axes":model["structural_columns"],
                            "beam_axes":model["beams"],"slab_extents":model["slabs"]},
             "not_recoverable_without_architectural_sources":["room_boundaries_and_room_use","doors_and_windows","finishes","facade_composition","interior_fitout"],
-            "architectural_model_status":"partial_overlay_not_architectural_design",
+            "architectural_model_status":"blocked_not_promoted" if blocked_input else "partial_overlay_not_architectural_design",
             "human_architect_review_required":True}
         r["worked_solution"]=["Create a structural geometry layer from issued structural plan and section evidence.","Project confirmed grid, column, beam, slab and wall extents as an overlay against any available architectural plan.","Do not invent rooms, doors, windows, finishes or facade treatment from the structural plan.","Request the architectural drawing package to complete the BIM model."]
         r["independent_checks"]=["Every reconstructed object maps to a structural sheet and region.","The structural footprint is not automatically substituted for the architectural envelope.","Unobserved architectural entities remain absent/unknown rather than fabricated."]
 
-    if common_unknown or conflict:
-        r["input_gate"]={"status":"blocked","reason":"required sheet, dimension, revision or cross-view evidence is missing/contradictory"}
-    elif wrong_units:
-        r["input_gate"]={"status":"blocked","reason":"coordinate units require authoritative confirmation"}
+    if blocked_input:
+        reason = (
+            "coordinate units require authoritative confirmation"
+            if wrong_units
+            else "required sheet, dimension, revision or cross-view evidence is missing/contradictory"
+        )
+        r["input_gate"]={"status":"blocked","reason":reason}
     else:
         r["input_gate"]={"status":"evidence_present_for_this_synthetic_exercise"}
     r["negative_variants"]=[
@@ -507,6 +511,13 @@ def audit_jsonl(path: str | Path, *, expected_per_topic: int = DEFAULT_PER_TOPIC
                     except ET.ParseError:
                         errors.append(f"line {line_no}: malformed SVG")
             answer=row.get("expected_answer",{})
+            if row.get("case_family")=="wrong_unit_or_coordinate_system":
+                if answer.get("status") not in {"not_assessable","hold_for_resolution"}:
+                    errors.append(f"line {line_no}: wrong-unit case promoted an answer instead of blocking")
+                if row.get("input_gate",{}).get("status")!="blocked":
+                    errors.append(f"line {line_no}: wrong-unit case is missing a blocked input gate")
+                if tid=="architectural-to-structural-scheme-and-feature-column-role" and answer.get("feature_column_primary_gravity_frame_role")!="unknown_not_inferable_from_architecture_alone":
+                    errors.append(f"line {line_no}: feature-column role was promoted despite unresolved units")
             # Independent geometry checks are recomputed from the drawing entities,
             # not read from the SVG renderer's internal model.
             all_entities=[entity for sheet in sheets for entity in sheet.get("entities",[])]
