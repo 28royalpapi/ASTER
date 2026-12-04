@@ -79,10 +79,10 @@ def _is_structural_plan(page: Mapping[str, Any]) -> bool:
         or (isinstance(views, list) and "structural_drawing" in views)
     )
     has_plan_word = bool(re.search(
-        r"\\b(?:plan|layout|framing|general arrangement|GA)\\b", _text(page), re.I
+        r"\b(?:plan|layout|framing|general arrangement|GA)\b", _text(page), re.I
     ))
     has_level_or_foundation = bool(_levels(page)) or bool(
-        re.search(r"\\bfoundation\\b", _text(page), re.I)
+        re.search(r"\bfoundation\b", _text(page), re.I)
     )
     return is_structural and has_plan_word and has_level_or_foundation and not _is_roof(page)
 
