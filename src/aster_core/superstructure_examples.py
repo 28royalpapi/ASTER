@@ -131,6 +131,13 @@ def _sequence_case(record: dict[str, Any], rng: random.Random, i: int) -> dict[s
     revision_conflict = i % 17 == 0
     handover = "accepted" if i % 11 else "missing_as_built_or_hold_point_evidence"
     grid = "reconciled" if i % 13 else "column_grid_conflicts_with_wall_opening"
+    floor_area_m2 = rng.randint(70, 1800) + rng.choice([0.0, 0.25, 0.5, 0.75])
+    grid_bays_x = rng.randint(2, 14)
+    grid_bays_y = rng.randint(2, 12)
+    storey_count = rng.randint(1, 12)
+    column_count = rng.randint(4, 240)
+    wall_opening_count = rng.randint(0, 36)
+    starter_bar_record_id = f"STARTER-{rng.randint(1, 999999):06d}"
     if method == "approved_method_not_supplied":
         stages = []
         answer = {"status": "not_assessable", "next_activity": None,
@@ -163,6 +170,13 @@ def _sequence_case(record: dict[str, Any], rng: random.Random, i: int) -> dict[s
             "wall_openings_and_lintels_on_current_revision": not revision_conflict,
             "structural_wall_or_infill_role_evidenced": system != "system_not_established_by_supplied_drawings",
             "method_stage_dependency_graph": stages,
+            "gross_floor_area_m2": floor_area_m2,
+            "grid_bays_x": grid_bays_x,
+            "grid_bays_y": grid_bays_y,
+            "storey_count": storey_count,
+            "column_count_from_supplied_schedule": column_count,
+            "wall_opening_count": wall_opening_count,
+            "starter_bar_record_id": starter_bar_record_id,
         },
         "worked_solution": [
             {"step": 1, "reasoning": "Identify the structural system and confirm whether each wall is a designed structural wall, load-bearing masonry or non-structural infill."},
