@@ -56,7 +56,7 @@ Member-end releases are separate from support restraints. ASTER's current 2D fra
 
 ## Frame-builder scope gate
 
-The architectural-grid frame builder does not accept bare base-restraint booleans as project evidence. It requires a fixed/pinned/roller idealisation tied to a verified drawing detail, approved analysis model or engineer instruction. It separately requires explicit rigid-continuity member-end assumptions backed by an approved analysis-model reference. The present 2D solver rejects releases, springs, semi-rigid joints and inclined rollers. This builder still produces a preliminary elastic analysis model only; load combinations, member resistance, reinforcement, anchorage, durability and fire checks are not thereby code-verified.
+The architectural-grid frame builder does not accept bare base-restraint booleans as project evidence. The multi-frame building coordinator passes the same verified support and member-end evidence into every selected elevation frame; it does not invent separate support conditions for each grid line. Project-specific differences between foundations or joints must be modelled explicitly in a future, more detailed 3D or per-support connection implementation. It requires a fixed/pinned/roller idealisation tied to a verified drawing detail, approved analysis model or engineer instruction. It separately requires explicit rigid-continuity member-end assumptions backed by an approved analysis-model reference. The present 2D solver rejects releases, springs, semi-rigid joints and inclined rollers. This builder still produces a preliminary elastic analysis model only; load combinations, member resistance, reinforcement, anchorage, durability and fire checks are not thereby code-verified.
 
 ## Code gate output meaning
 

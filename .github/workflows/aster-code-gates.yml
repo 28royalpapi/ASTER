@@ -7,9 +7,11 @@ on:
       - "src/aster_core/support_boundary_conditions.py"
       - "src/aster_core/code_governance.py"
       - "src/aster_core/frame2d_builder.py"
+      - "src/aster_core/building_frame_set.py"
       - "tests/test_support_boundary_conditions.py"
       - "tests/test_code_governance.py"
       - "tests/test_frame2d_builder.py"
+      - "tests/test_building_frame_set.py"
       - "tests/test_frame2d.py"
       - "data/schemas/aster_frame2d_builder_scheme_v1.schema.json"
       - "examples/frame2d_builder_scheme.json"
@@ -50,4 +52,5 @@ jobs:
             tests/test_code_governance.py \
             tests/test_support_boundary_conditions.py \
             tests/test_frame2d.py \
-            tests/test_frame2d_builder.py
+            tests/test_frame2d_builder.py \
+            tests/test_building_frame_set.py
