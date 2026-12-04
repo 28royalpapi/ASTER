@@ -16,7 +16,7 @@ DEFAULT_CURRICULUM_PATH = (
     / "data" / "curriculum" / "aster_structural_engineering_master_v1.json"
 )
 EXPECTED_PLATFORMS = ("Windows", "Linux", "macOS")
-EXPECTED_DATASET_TOTAL = 500_000
+MINIMUM_DATASET_TOTAL = 500_000
 
 
 @dataclass(frozen=True)
@@ -245,10 +245,15 @@ def audit_structural_intelligence(raw: Mapping[str, Any]) -> StructuralIntellige
         item.get("target_records", 0) for item in allocations if isinstance(item, dict)
     )
     target = dataset.get("target_total_examples")
-    if target != EXPECTED_DATASET_TOTAL or allocated != EXPECTED_DATASET_TOTAL:
-        errors.append("Dataset target and domain allocations must both total exactly 350,000")
+    minimum_target = dataset.get("minimum_total_examples", MINIMUM_DATASET_TOTAL)
+    per_topic_target = dataset.get("per_topic_target")
+    expected_from_topics = topic_count * per_topic_target if isinstance(per_topic_target, int) else None
+    if (not isinstance(target, int) or target < MINIMUM_DATASET_TOTAL
+            or minimum_target < MINIMUM_DATASET_TOTAL or allocated != target
+            or expected_from_topics != target):
+        errors.append("Dataset target must be at least 500,000 and equal per-topic quota and domain allocations")
     if dataset.get("status") != "target_only_not_generated":
-        errors.append("350,000 must be reported as a target, not generated data")
+        errors.append("Dataset target must be reported as a target, not generated data")
     if len(dataset.get("quality_requirements", [])) < 8:
         errors.append("Dataset provenance, checks and project-level split gates are incomplete")
 
