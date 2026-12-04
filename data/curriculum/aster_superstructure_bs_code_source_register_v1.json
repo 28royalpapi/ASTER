@@ -1,0 +1,160 @@
+{
+  "schema": "aster.superstructure-code-source-register.v1",
+  "purpose": "Source and edition map for the first five superstructure lessons. This is a source-resolution register, not a copy of any standard and not a declaration that a given code has been adopted in Nigeria.",
+  "jurisdiction_policy": {
+    "required_project_fields": [
+      "jurisdiction",
+      "authority_or_client_design_basis",
+      "standard_family",
+      "exact_edition_and_amendments",
+      "national_annex_or_nationally_determined_parameters_where_applicable",
+      "licensed_source_record_id",
+      "reviewer"
+    ],
+    "nigeria_status": "Nigeria-specific adoption and authority requirements must be verified per project. Do not assume a UK National Annex applies to a Nigerian project merely because the reference begins BS EN.",
+    "no_mixed_code_rule": "Do not combine actions, partial factors, material models, resistance equations, detailing limits or National Annex parameters from different code generations or legacy standards."
+  },
+  "tracks": [
+    {
+      "id": "legacy-bs-learning",
+      "label": "Legacy British Standards training track",
+      "status": "historical_or_existing-structure-context_only",
+      "standard": "BS 8110-1:1997",
+      "topic_scope": [
+        "SUP-02",
+        "SUP-03",
+        "SUP-04",
+        "SUP-05"
+      ],
+      "use": "Teach historic BS terminology and assumption-bound methods, and assess old designs against their stated design basis where appropriate.",
+      "restriction": "Do not present BS 8110-1:1997 as the current default for new UK design or imply that it is automatically the applicable code in Nigeria.",
+      "public_context_source": "https://www.ice.org.uk/areas-of-interest/buildings-and-structures/ice-update-structural-engineering-codes"
+    },
+    {
+      "id": "first-generation-eurocode-track",
+      "label": "First-generation BS EN Eurocode track",
+      "status": "project-specific_edition_and_NA_required",
+      "standards": [
+        "BS EN 1990",
+        "BS EN 1991 relevant action parts",
+        "BS EN 1992-1-1:2004+A1:2014",
+        "applicable National Annexes"
+      ],
+      "topic_scope": [
+        "SUP-02",
+        "SUP-03",
+        "SUP-04",
+        "SUP-05"
+      ],
+      "uk_transition_note": "For UK projects, BSI information reports the first-generation Eurocodes remain applicable until 30 March 2028 unless the authority or project specification states otherwise.",
+      "public_context_sources": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=311108&Pub=BSI",
+        "https://accord-checkout.bsigroup.com/products/uk-national-annex-to-eurocode-2-design-of-concrete-structures-general-rules-and-rules-for-buildings"
+      ]
+    },
+    {
+      "id": "second-generation-eurocode-track",
+      "label": "Second-generation BS EN Eurocode track",
+      "status": "project-specific_edition_and_NA_required",
+      "standards": [
+        "BS EN 1990-1:2023 and amendments as adopted",
+        "BS EN 1991 relevant second-generation action parts",
+        "BS EN 1992-1-1:2023",
+        "applicable second-generation National Annexes"
+      ],
+      "topic_scope": [
+        "SUP-02",
+        "SUP-03",
+        "SUP-04",
+        "SUP-05"
+      ],
+      "uk_transition_note": "BS EN 1992-1-1:2023 is published. Its UK National Annex was published 31 March 2026. The UK first-generation suite is reported to remain applicable until 30 March 2028; do not mix generations without a documented compatibility review.",
+      "public_context_sources": [
+        "https://knowledge.bsigroup.com/products/uk-national-annex-to-eurocode-2-design-of-concrete-structures-part-1-1-general-rules-and-rules-for-buildings-bridges-and-civil-engineering-structures",
+        "https://webstore.ansi.org/preview-pages/BSI/preview_30430557.pdf",
+        "https://www.istructe.org/resources/eurocodes/eurocodes-faqs/"
+      ]
+    }
+  ],
+  "supporting_material_and_execution_standards": [
+    {
+      "standard_family": "BS EN 1996",
+      "scope": "Masonry design, unit/mortar properties, restraint, openings and execution interface",
+      "lesson_ids": [
+        "SUP-01"
+      ],
+      "resolution": "Project-adopted part, edition, amendment and National Annex must be licensed and verified."
+    },
+    {
+      "standard_family": "BS EN 1008:2002",
+      "scope": "Mixing water suitability and assessment for concrete",
+      "lesson_ids": [
+        "SUP-02",
+        "SUP-05"
+      ],
+      "status_note": "BSI lists BS EN 1008:2002 as current, under review.",
+      "source": "https://knowledge.bsigroup.com/products/mixing-water-for-concrete-specification-for-sampling-testing-and-assessing-the-suitability-of-water-including-water-recovered-from-processes-in-the-concrete-industry-as-mixing-water-for-concrete"
+    },
+    {
+      "standard_family": "BS EN 206",
+      "scope": "Concrete specification, performance, production and conformity",
+      "lesson_ids": [
+        "SUP-02",
+        "SUP-05"
+      ],
+      "status_note": "Do not use an old edition by habit. BSI lists BS EN 206:2013+A2:2021 as withdrawn 11 March 2026 and BS EN 206-1:2026 as published 31 March 2026; verify the complete project-applicable suite and related national provisions.",
+      "sources": [
+        "https://knowledge.bsigroup.com/products/concrete-specification-performance-production-and-conformity-2",
+        "https://knowledge.bsigroup.com/products/concrete-specification-performance-production-and-conformity-performance-requirements-factory-production-control-and-assessment-criteria-for-individual-values"
+      ]
+    },
+    {
+      "standard_family": "BS 4449",
+      "scope": "Weldable reinforcing steel product properties, grade, ductility and traceability",
+      "lesson_ids": [
+        "SUP-05"
+      ],
+      "status_note": "Record the exact adopted product-standard edition and material certificate. A November 2026 draft for comment is not automatically a published adopted edition.",
+      "source": "https://standardsdevelopment.bsigroup.com/projects/2024-03006"
+    },
+    {
+      "standard_family": "BS 8666",
+      "scope": "Scheduling, dimensioning, bending and cutting of reinforcement",
+      "lesson_ids": [
+        "SUP-05"
+      ],
+      "status_note": "Exact project-adopted edition and licensed source pending."
+    },
+    {
+      "standard_family": "BS EN 10080",
+      "scope": "Weldable reinforcing steel general requirements",
+      "lesson_ids": [
+        "SUP-05"
+      ],
+      "status_note": "Exact project-adopted edition and relationship with the specified national/product standard pending."
+    }
+  ],
+  "source_gate": {
+    "code_dependent_lessons_may_teach_concepts_without_clause_claims": true,
+    "blocked_until_licensed_source": [
+      "clause quotations",
+      "partial factors",
+      "effective-length classification limits",
+      "resistance equations and stress blocks",
+      "minimum/maximum reinforcement ratios",
+      "link spacing, cover, lap and anchorage limits",
+      "concrete or reinforcement conformity claims"
+    ],
+    "review_evidence_required": [
+      "source_file_hash",
+      "licensed_access_or_user_provided_source_record",
+      "edition",
+      "amendments_and_corrigenda",
+      "jurisdiction_adoption",
+      "National Annex/NDP if applicable",
+      "clause locator",
+      "independent reviewer"
+    ],
+    "training_record_rule": "Generated synthetic examples may test mechanics and source-selection/abstention. They must not invent code limits or be marked accepted training records until independent and qualified reviews are complete."
+  }
+}
