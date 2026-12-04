@@ -411,7 +411,11 @@ def inspect_architectural_pdf(
                     text_hashes[text_hash] = page_number
             if classification.page_type == "floor_plan":
                 floor_plan_page_count += 1
-            floor_candidates.extend(classification.floor_candidates)
+                # Count storeys from floor-plan sheets, not from elevation or
+                # section annotations. Roof is tracked separately.
+                floor_candidates.extend(
+                    floor for floor in classification.floor_candidates if floor != "roof"
+                )
 
             preview_rel = None
             object_counts = (0, 0, 0, 0, "not_inspected", 0.0)
