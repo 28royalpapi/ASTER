@@ -71,6 +71,22 @@ def _is_plan(page: Mapping[str, Any]) -> bool:
             or (isinstance(views, list) and "floor_plan" in views)) and not _is_roof(page)
 
 
+def _is_structural_plan(page: Mapping[str, Any]) -> bool:
+    """Recognise structural framing/GA sheets even when not titled 'floor plan'."""
+    views = page.get("view_candidates", [])
+    is_structural = (
+        page.get("page_type") == "structural_drawing"
+        or (isinstance(views, list) and "structural_drawing" in views)
+    )
+    has_plan_word = bool(re.search(
+        r"\\b(?:plan|layout|framing|general arrangement|GA)\\b", _text(page), re.I
+    ))
+    has_level_or_foundation = bool(_levels(page)) or bool(
+        re.search(r"\\bfoundation\\b", _text(page), re.I)
+    )
+    return is_structural and has_plan_word and has_level_or_foundation and not _is_roof(page)
+
+
 def _sort(levels: set[str]) -> list[str]:
     return sorted(levels, key=lambda x: (_ORDER.get(x, 50), x))
 
@@ -113,7 +129,7 @@ def assess_drawing_packages(
     struct = _pages(structural_manifest, "structural") if structural_manifest is not None else []
     arch_plans = [p for p in arch if _is_plan(p)]
     arch_roofs = [p for p in arch if _is_roof(p)]
-    struct_plans = [p for p in struct if _is_plan(p)]
+    struct_plans = [p for p in struct if _is_plan(p) or _is_structural_plan(p)]
     struct_roofs = [p for p in struct if _is_roof(p)]
     arch_levels = set().union(*(_levels(p) for p in arch_plans)) if arch_plans else set()
     struct_levels = set().union(*(_levels(p) for p in struct_plans)) if struct_plans else set()
@@ -145,7 +161,11 @@ def assess_drawing_packages(
         scope_status = "drawing_scope_conflict_with_written_storey_description"
     if any(p.get("render_status") != "rendered" for p in arch):
         flags.append("architectural_pages_not_all_rendered")
-    if any("ocr_required" in " ".join(p.get("review_flags", [])) for p in arch):
+    if any(
+        re.search(r"ocr|required_visual_review|little_or_no_extractable_text|raster_dominant",
+                  " ".join(p.get("review_flags", [])), re.I)
+        for p in arch
+    ):
         flags.append("image_only_pages_need_ocr_or_visual_interpretation")
     if len(arch_plans) == 1:
         flags.append("only_one_architectural_floor_plan_page_found")

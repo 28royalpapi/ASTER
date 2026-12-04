@@ -88,3 +88,30 @@ def test_image_only_pages_remain_in_page_inventory_and_are_flagged():
     report = assess_drawing_packages(arch)
     assert len(report["page_inventory"]["architectural"]) == 2
     assert "image_only_pages_need_ocr_or_visual_interpretation" in report["coordination_flags"]
+
+
+
+def test_structural_framing_plan_is_detected_without_floor_plan_title():
+    arch = m([
+        p(1, "floor_plan", ("ground",), ("floor_plan",), "GROUND FLOOR PLAN"),
+        p(2, "floor_plan", ("first",), ("floor_plan",), "FIRST FLOOR PLAN"),
+    ])
+    struct = m([
+        p(1, "structural_drawing", ("ground",), ("structural_drawing",),
+          "STRUCTURAL GROUND FLOOR FRAMING PLAN"),
+        p(2, "structural_drawing", ("first",), ("structural_drawing",),
+          "FIRST FLOOR BEAM AND COLUMN LAYOUT"),
+    ], "b" * 64)
+    report = assess_drawing_packages(arch, struct)
+    assert report["structural_plan_page_numbers"] == [1, 2]
+    assert report["structural_storey_candidates"] == ["ground", "first"]
+    assert report["structural_coordination"]["architectural_levels_without_structural_plan"] == []
+
+
+def test_raster_flags_are_promoted_to_package_review_flags():
+    arch = m([
+        p(1, "unknown", text="", flags=("raster_dominant_page_ocr_or_visual_review_required",)),
+        p(2, "floor_plan", ("ground",), ("floor_plan",), "GROUND FLOOR PLAN"),
+    ])
+    report = assess_drawing_packages(arch)
+    assert "image_only_pages_need_ocr_or_visual_interpretation" in report["coordination_flags"]
