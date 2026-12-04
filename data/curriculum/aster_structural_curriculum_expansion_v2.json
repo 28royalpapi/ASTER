@@ -8,73 +8,89 @@
   "as_of": "2026-12-03",
   "topic_count": 187,
   "lesson_count": 193,
-  "dataset_target": 500000,
+  "dataset_target": 1870000,
   "generated_example_count": 59,
-  "topic_example_quotas_sum": 500000,
+  "topic_example_quotas_sum": 1870000,
   "domain_allocation": [
     {
       "domain": "drawing_intelligence",
-      "target_records": 32000
+      "title": "Drawing and building intelligence",
+      "target_records": 120000
     },
     {
       "domain": "engineering_fundamentals",
-      "target_records": 20000
+      "title": "Engineering mathematics, mechanics and materials",
+      "target_records": 100000
     },
     {
       "domain": "standards_intelligence",
-      "target_records": 38000
+      "title": "Standards, jurisdiction and code application",
+      "target_records": 140000
     },
     {
       "domain": "actions_load_paths",
-      "target_records": 30000
+      "title": "Actions, load paths and structural systems",
+      "target_records": 110000
     },
     {
       "domain": "structural_analysis",
-      "target_records": 45000
+      "title": "Structural analysis and numerical model verification",
+      "target_records": 130000
     },
     {
       "domain": "reinforced_concrete",
-      "target_records": 68000
+      "title": "Reinforced-concrete design and reinforcement detailing",
+      "target_records": 210000
     },
     {
       "domain": "other_structural_materials",
-      "target_records": 35000
+      "title": "Steel, composite, masonry and timber design",
+      "target_records": 130000
     },
     {
       "domain": "geotechnical_engineering",
-      "target_records": 40000
+      "title": "Geotechnical investigation and soil behaviour",
+      "target_records": 160000
     },
     {
       "domain": "foundation_engineering",
-      "target_records": 27000
+      "title": "Foundation selection and design",
+      "target_records": 100000
     },
     {
       "domain": "materials_execution",
-      "target_records": 32000
+      "title": "Materials, detailing, testing and execution",
+      "target_records": 90000
     },
     {
       "domain": "structural_bim_drawings",
-      "target_records": 27000
+      "title": "Structural model, detailing and drawing generation",
+      "target_records": 100000
     },
     {
       "domain": "service_life_existing",
-      "target_records": 18000
+      "title": "Durability, existing structures and service-life assessment",
+      "target_records": 100000
     },
     {
       "domain": "independent_assurance",
-      "target_records": 25000
+      "title": "Independent checking, safety decisions and model evaluation",
+      "target_records": 80000
     },
     {
       "domain": "concrete_technology",
-      "target_records": 26000
+      "title": "Concrete technology, constituent materials and production",
+      "target_records": 70000
     },
     {
       "domain": "special_structures_and_shells",
-      "target_records": 15000
+      "title": "Special structures, domes, shells and long-span systems",
+      "target_records": 100000
     },
     {
       "domain": "construction_methodology_and_4d",
-      "target_records": 22000
+      "title": "Construction methodology, temporary works and 4D scene intelligence",
+      "target_records": 130000
     }
   ],
   "topics": [
@@ -85,7 +101,7 @@
       "linked_lesson_ids": [
         "DR-01-package"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -106,7 +122,7 @@
       "linked_lesson_ids": [
         "DR-02-titleblock"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -127,7 +143,7 @@
       "linked_lesson_ids": [
         "DR-03-view-type"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -148,7 +164,7 @@
       "linked_lesson_ids": [
         "DR-04-levels"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -169,7 +185,7 @@
       "linked_lesson_ids": [
         "DR-05-grids"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -191,7 +207,7 @@
         "DR-07-plan-geometry",
         "SYS-01-identify-elements"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -212,7 +228,7 @@
       "linked_lesson_ids": [
         "DR-06-dimensions"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -233,7 +249,7 @@
       "linked_lesson_ids": [
         "DR-08-elevation-link"
       ],
-      "example_record_target": 2667,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -254,7 +270,7 @@
       "linked_lesson_ids": [
         "DR-09-view-scope"
       ],
-      "example_record_target": 2666,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -275,7 +291,7 @@
       "linked_lesson_ids": [
         "DR-10-sections-details"
       ],
-      "example_record_target": 2666,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -296,7 +312,7 @@
       "linked_lesson_ids": [
         "DR-11-stairs-roofs"
       ],
-      "example_record_target": 2666,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -317,7 +333,7 @@
       "linked_lesson_ids": [
         "DR-12-conflicts"
       ],
-      "example_record_target": 2666,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -338,7 +354,7 @@
       "linked_lesson_ids": [
         "TOPIC-units-dimensional-analysis"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -359,7 +375,7 @@
       "linked_lesson_ids": [
         "AN-01-equilibrium"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -380,7 +396,7 @@
       "linked_lesson_ids": [
         "TOPIC-vector-loads"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -401,7 +417,7 @@
       "linked_lesson_ids": [
         "TOPIC-section-properties"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -422,7 +438,7 @@
       "linked_lesson_ids": [
         "TOPIC-stress-strain"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -443,7 +459,7 @@
       "linked_lesson_ids": [
         "TOPIC-material-nonlinearity"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -465,7 +481,7 @@
         "AN-02-diagrams",
         "AN-03-deflection"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -486,7 +502,7 @@
       "linked_lesson_ids": [
         "AN-09-second-order"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -509,7 +525,7 @@
         "AN-05-moment-distribution",
         "AN-07-stiffness"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -530,7 +546,7 @@
       "linked_lesson_ids": [
         "DB-06-reliability-life"
       ],
-      "example_record_target": 2000,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -551,7 +567,7 @@
       "linked_lesson_ids": [
         "DB-01-jurisdiction"
       ],
-      "example_record_target": 2715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -572,7 +588,7 @@
       "linked_lesson_ids": [
         "DB-02-edition"
       ],
-      "example_record_target": 2715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -593,7 +609,7 @@
       "linked_lesson_ids": [
         "DB-03-national-annex"
       ],
-      "example_record_target": 2715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -615,7 +631,7 @@
         "DB-04-values",
         "DB-05-limit-states"
       ],
-      "example_record_target": 2715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -636,7 +652,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1991-actions"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -657,7 +673,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1992-concrete"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -678,7 +694,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1993-steel"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -699,7 +715,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1994-composite"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -720,7 +736,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1995-timber"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -741,7 +757,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1996-masonry"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -762,7 +778,7 @@
       "linked_lesson_ids": [
         "GT-02-parameters"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -783,7 +799,7 @@
       "linked_lesson_ids": [
         "HR-03-seismic"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -804,7 +820,7 @@
       "linked_lesson_ids": [
         "TOPIC-en1999-aluminium"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -825,7 +841,7 @@
       "linked_lesson_ids": [
         "CL-05-bs-formulas"
       ],
-      "example_record_target": 2714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -848,7 +864,7 @@
         "SL-08-load-schedule",
         "BM-02-actions"
       ],
-      "example_record_target": 2728,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -870,7 +886,7 @@
         "LD-02-imposed",
         "SL-08-load-schedule"
       ],
-      "example_record_target": 2728,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -892,7 +908,7 @@
         "LD-03-environmental",
         "HR-02-wind"
       ],
-      "example_record_target": 2728,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -913,7 +929,7 @@
       "linked_lesson_ids": [
         "LD-03-environmental"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -937,7 +953,7 @@
         "SL-08-load-schedule",
         "BM-03-patterns"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -959,7 +975,7 @@
         "LD-04-tributary",
         "BM-02-actions"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -981,7 +997,7 @@
         "LD-05-takedown",
         "SYS-02-gravity-path"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -993,7 +1009,7 @@
         "independent_oracle_and_explanation"
       ],
       "oracle_requirements": "independent analytical/numerical oracle, source evidence, dimensional/invariant checks and qualified review where safety-critical",
-      "record_status": "specification_only_not_generated"
+      "record_status": "first_wave_generator_implemented_pending_generation_and_review"
     },
     {
       "topic_id": "lateral-load-path",
@@ -1005,7 +1021,7 @@
         "HR-01-tall-behaviour",
         "HR-04-diaphragm"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1027,7 +1043,7 @@
         "SYS-04-irregularity",
         "HR-07-staged"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1048,7 +1064,7 @@
       "linked_lesson_ids": [
         "TOPIC-robustness-integrity"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1071,7 +1087,7 @@
         "SYS-05-system-choice",
         "HR-05-outrigger"
       ],
-      "example_record_target": 2727,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1092,7 +1108,7 @@
       "linked_lesson_ids": [
         "HR-07-staged"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1113,7 +1129,7 @@
       "linked_lesson_ids": [
         "TOPIC-boundary-conditions"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1134,7 +1150,7 @@
       "linked_lesson_ids": [
         "AN-06-three-moment"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1155,7 +1171,7 @@
       "linked_lesson_ids": [
         "HR-01-tall-behaviour"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1178,7 +1194,7 @@
         "SL-01-families",
         "SL-02-classify"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1201,7 +1217,7 @@
         "CL-07-second-order",
         "HR-06-drift"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1222,7 +1238,7 @@
       "linked_lesson_ids": [
         "HR-06-drift"
       ],
-      "example_record_target": 3462,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1243,7 +1259,7 @@
       "linked_lesson_ids": [
         "AN-08-plates-shells"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1264,7 +1280,7 @@
       "linked_lesson_ids": [
         "AN-10-verification"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1289,7 +1305,7 @@
         "BM-03-patterns",
         "BM-04-three-moment"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1310,7 +1326,7 @@
       "linked_lesson_ids": [
         "AN-03-deflection"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1332,7 +1348,7 @@
         "AN-07-stiffness",
         "BM-04-three-moment"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1353,7 +1369,7 @@
       "linked_lesson_ids": [
         "TOPIC-building-grid-frame-set-analysis"
       ],
-      "example_record_target": 3461,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1374,7 +1390,7 @@
       "linked_lesson_ids": [
         "DB-04-values"
       ],
-      "example_record_target": 3239,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1399,7 +1415,7 @@
         "SL-06-ribbed-waffle",
         "SL-09-flexure"
       ],
-      "example_record_target": 3239,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1421,7 +1437,7 @@
         "SL-05-flat",
         "SL-10-shear-punching"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1443,7 +1459,7 @@
         "BM-01-types-spans",
         "BM-05-flexure"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1464,7 +1480,7 @@
       "linked_lesson_ids": [
         "BM-06-shear-torsion"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1485,7 +1501,7 @@
       "linked_lesson_ids": [
         "BM-06-shear-torsion"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1509,7 +1525,7 @@
         "CL-05-bs-formulas",
         "CL-06-interaction"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1521,7 +1537,7 @@
         "independent_oracle_and_explanation"
       ],
       "oracle_requirements": "licensed exact-edition/project-adoption source map plus independent solver or specialist review",
-      "record_status": "specification_only_not_generated"
+      "record_status": "first_wave_generator_implemented_pending_generation_and_review"
     },
     {
       "topic_id": "rc-column-slenderness",
@@ -1532,7 +1548,7 @@
         "CL-03-slenderness",
         "CL-07-second-order"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1544,7 +1560,7 @@
         "independent_oracle_and_explanation"
       ],
       "oracle_requirements": "licensed exact-edition/project-adoption source map plus independent solver or specialist review",
-      "record_status": "specification_only_not_generated"
+      "record_status": "first_wave_generator_implemented_pending_generation_and_review"
     },
     {
       "topic_id": "rc-column-longitudinal-bars",
@@ -1553,7 +1569,7 @@
       "linked_lesson_ids": [
         "CL-08-main-bars"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1565,7 +1581,7 @@
         "independent_oracle_and_explanation"
       ],
       "oracle_requirements": "licensed exact-edition/project-adoption source map plus independent solver or specialist review",
-      "record_status": "specification_only_not_generated"
+      "record_status": "first_wave_generator_implemented_pending_generation_and_review"
     },
     {
       "topic_id": "rc-column-links",
@@ -1574,7 +1590,7 @@
       "linked_lesson_ids": [
         "CL-09-links"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1595,7 +1611,7 @@
       "linked_lesson_ids": [
         "CL-06-interaction"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1618,7 +1634,7 @@
         "CL-10-walls-joints",
         "DT-01-detail-rules"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1639,7 +1655,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-cover-durability-fire"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1661,7 +1677,7 @@
         "SL-11-serviceability",
         "BM-07-deflection-redistribution"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1682,7 +1698,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-staircase"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1703,7 +1719,7 @@
       "linked_lesson_ids": [
         "CL-10-walls-joints"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1724,7 +1740,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-retaining-wall"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1745,7 +1761,7 @@
       "linked_lesson_ids": [
         "DT-01-detail-rules"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1766,7 +1782,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-section-fibre-response"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1787,7 +1803,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-section-inverse-action-equilibrium"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1808,7 +1824,7 @@
       "linked_lesson_ids": [
         "TOPIC-rc-section-mesh-convergence"
       ],
-      "example_record_target": 3238,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1829,7 +1845,7 @@
       "linked_lesson_ids": [
         "MAT-01-steel"
       ],
-      "example_record_target": 2693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1850,7 +1866,7 @@
       "linked_lesson_ids": [
         "MAT-02-steel-stability"
       ],
-      "example_record_target": 2693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1871,7 +1887,7 @@
       "linked_lesson_ids": [
         "MAT-02-steel-stability"
       ],
-      "example_record_target": 2693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1893,7 +1909,7 @@
         "SL-07-precast-composite-pt",
         "MAT-03-composite"
       ],
-      "example_record_target": 2693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1914,7 +1930,7 @@
       "linked_lesson_ids": [
         "MAT-04-masonry"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1935,7 +1951,7 @@
       "linked_lesson_ids": [
         "MAT-04-masonry"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1956,7 +1972,7 @@
       "linked_lesson_ids": [
         "MAT-05-timber"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1977,7 +1993,7 @@
       "linked_lesson_ids": [
         "MAT-05-timber"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -1998,7 +2014,7 @@
       "linked_lesson_ids": [
         "TOPIC-material-compatibility"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2019,7 +2035,7 @@
       "linked_lesson_ids": [
         "TOPIC-roof-structural-system"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2040,7 +2056,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-001-masonry-unit-mortar-selection"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2061,7 +2077,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-002-masonry-bond-workmanship-tolerances"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2082,7 +2098,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-003-masonry-wall-restraint-stability"
       ],
-      "example_record_target": 2692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2103,7 +2119,7 @@
       "linked_lesson_ids": [
         "TOPIC-ground-investigation-planning"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2124,7 +2140,7 @@
       "linked_lesson_ids": [
         "TOPIC-borehole-logs"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2145,7 +2161,7 @@
       "linked_lesson_ids": [
         "TOPIC-spt-cpt"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2166,7 +2182,7 @@
       "linked_lesson_ids": [
         "TOPIC-soil-classification"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2187,7 +2203,7 @@
       "linked_lesson_ids": [
         "TOPIC-effective-stress"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2208,7 +2224,7 @@
       "linked_lesson_ids": [
         "TOPIC-soil-shear-strength"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2229,7 +2245,7 @@
       "linked_lesson_ids": [
         "TOPIC-soil-compressibility"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2250,7 +2266,7 @@
       "linked_lesson_ids": [
         "TOPIC-permeability-seepage"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2271,7 +2287,7 @@
       "linked_lesson_ids": [
         "TOPIC-bearing-capacity-mechanisms"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2292,7 +2308,7 @@
       "linked_lesson_ids": [
         "TOPIC-slope-stability"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2313,7 +2329,7 @@
       "linked_lesson_ids": [
         "TOPIC-excavation-stability"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2334,7 +2350,7 @@
       "linked_lesson_ids": [
         "TOPIC-problematic-soils"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2355,7 +2371,7 @@
       "linked_lesson_ids": [
         "TOPIC-ground-improvement"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2376,7 +2392,7 @@
       "linked_lesson_ids": [
         "TOPIC-liquefaction-seismic-ground"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2397,7 +2413,7 @@
       "linked_lesson_ids": [
         "TOPIC-aggressive-ground"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2418,7 +2434,7 @@
       "linked_lesson_ids": [
         "TOPIC-ground-model-uncertainty"
       ],
-      "example_record_target": 2500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2439,7 +2455,7 @@
       "linked_lesson_ids": [
         "GT-01-investigation"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2460,7 +2476,7 @@
       "linked_lesson_ids": [
         "GT-04-shallow"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2481,7 +2497,7 @@
       "linked_lesson_ids": [
         "GT-04-shallow"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2502,7 +2518,7 @@
       "linked_lesson_ids": [
         "GT-04-shallow"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2523,7 +2539,7 @@
       "linked_lesson_ids": [
         "GT-05-raft-piles"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2544,7 +2560,7 @@
       "linked_lesson_ids": [
         "GT-05-raft-piles"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2565,7 +2581,7 @@
       "linked_lesson_ids": [
         "GT-05-raft-piles"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2586,7 +2602,7 @@
       "linked_lesson_ids": [
         "GT-03-bearing-settlement"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2607,7 +2623,7 @@
       "linked_lesson_ids": [
         "GT-06-groundwater-neighbours"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2628,7 +2644,7 @@
       "linked_lesson_ids": [
         "GT-06-groundwater-neighbours"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2649,7 +2665,7 @@
       "linked_lesson_ids": [
         "TOPIC-concrete-specification"
       ],
-      "example_record_target": 3556,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2670,7 +2686,7 @@
       "linked_lesson_ids": [
         "TOPIC-reinforcement-products"
       ],
-      "example_record_target": 3556,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2692,7 +2708,7 @@
         "BM-08-detail",
         "DT-02-bar-schedule"
       ],
-      "example_record_target": 3556,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2713,7 +2729,7 @@
       "linked_lesson_ids": [
         "DT-03-concrete-execution"
       ],
-      "example_record_target": 3556,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2734,7 +2750,7 @@
       "linked_lesson_ids": [
         "TOPIC-workmanship-tolerances"
       ],
-      "example_record_target": 3556,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2755,7 +2771,7 @@
       "linked_lesson_ids": [
         "TOPIC-material-testing"
       ],
-      "example_record_target": 3555,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2776,7 +2792,7 @@
       "linked_lesson_ids": [
         "DT-03-concrete-execution"
       ],
-      "example_record_target": 3555,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2797,7 +2813,7 @@
       "linked_lesson_ids": [
         "TOPIC-durability-protection"
       ],
-      "example_record_target": 3555,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2818,7 +2834,7 @@
       "linked_lesson_ids": [
         "DT-02-bar-schedule"
       ],
-      "example_record_target": 3555,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2839,7 +2855,7 @@
       "linked_lesson_ids": [
         "TOPIC-structural-grid-design"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2862,7 +2878,7 @@
         "CL-11-floor-schedule",
         "DT-06-structural-4d"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2883,7 +2899,7 @@
       "linked_lesson_ids": [
         "TOPIC-analysis-bim-reconciliation"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2905,7 +2921,7 @@
         "SL-12-openings-bim",
         "CL-11-floor-schedule"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2926,7 +2942,7 @@
       "linked_lesson_ids": [
         "DT-04-drawing-generation"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2947,7 +2963,7 @@
       "linked_lesson_ids": [
         "DT-04-drawing-generation"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2968,7 +2984,7 @@
       "linked_lesson_ids": [
         "TOPIC-foundation-drawings"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -2989,7 +3005,7 @@
       "linked_lesson_ids": [
         "DT-04-drawing-generation"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3010,7 +3026,7 @@
       "linked_lesson_ids": [
         "DT-05-calculation-book"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3031,7 +3047,7 @@
       "linked_lesson_ids": [
         "DT-06-structural-4d"
       ],
-      "example_record_target": 2700,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3054,7 +3070,7 @@
         "GT-07-foundation-life",
         "DT-07-life"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3075,7 +3091,7 @@
       "linked_lesson_ids": [
         "TOPIC-exposure-assessment"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3096,7 +3112,7 @@
       "linked_lesson_ids": [
         "TOPIC-concrete-deterioration"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3117,7 +3133,7 @@
       "linked_lesson_ids": [
         "TOPIC-steel-corrosion"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3138,7 +3154,7 @@
       "linked_lesson_ids": [
         "TOPIC-timber-deterioration"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3159,7 +3175,7 @@
       "linked_lesson_ids": [
         "TOPIC-as-built-verification"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3180,7 +3196,7 @@
       "linked_lesson_ids": [
         "TOPIC-structural-condition-survey"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3201,7 +3217,7 @@
       "linked_lesson_ids": [
         "TOPIC-existing-structure-reanalysis"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3223,7 +3239,7 @@
         "GT-07-foundation-life",
         "DT-07-life"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3244,7 +3260,7 @@
       "linked_lesson_ids": [
         "TOPIC-maintenance-scenarios"
       ],
-      "example_record_target": 1800,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3266,7 +3282,7 @@
         "AN-10-verification",
         "QA-01-oracles"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3287,7 +3303,7 @@
       "linked_lesson_ids": [
         "QA-03-abstention"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3308,7 +3324,7 @@
       "linked_lesson_ids": [
         "QA-04-human-review"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3331,7 +3347,7 @@
         "QA-05-mastery",
         "QA-06-scope"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3353,7 +3369,7 @@
         "QA-03-abstention",
         "QA-06-scope"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3374,7 +3390,7 @@
       "linked_lesson_ids": [
         "QA-05-mastery"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3395,7 +3411,7 @@
       "linked_lesson_ids": [
         "TOPIC-design-change-impact"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3416,7 +3432,7 @@
       "linked_lesson_ids": [
         "QA-04-human-review"
       ],
-      "example_record_target": 3125,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3437,7 +3453,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-004-concrete-constituent-materials"
       ],
-      "example_record_target": 3715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3458,7 +3474,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-005-mixing-water-suitability"
       ],
-      "example_record_target": 3715,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3479,7 +3495,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-006-effective-water-cementitious-ratio"
       ],
-      "example_record_target": 3714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3500,7 +3516,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-007-concrete-mix-proportioning"
       ],
-      "example_record_target": 3714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3521,7 +3537,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-008-fresh-concrete-workability"
       ],
-      "example_record_target": 3714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3542,7 +3558,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-009-concrete-strength-sampling-acceptance"
       ],
-      "example_record_target": 3714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3563,7 +3579,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-010-concrete-curing-temperature-maturity"
       ],
-      "example_record_target": 3714,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3584,7 +3600,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-011-arches-vaults-domes"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3605,7 +3621,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-012-dome-geometry-structural-scheme"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3626,7 +3642,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-013-dome-shell-membrane-bending-analysis"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3647,7 +3663,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-014-dome-thrust-ring-beam-support"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3668,7 +3684,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-015-shell-folded-plate-space-frame"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3689,7 +3705,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-016-long-span-roof-truss-systems"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3710,7 +3726,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-017-precast-concrete-systems-connections"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3731,7 +3747,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-018-prestressed-concrete-design-principles"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3752,7 +3768,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-019-water-retaining-structures"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3773,7 +3789,7 @@
       "linked_lesson_ids": [
         "EXT-C12_materials_special_structures-020-structural-fire-resistance"
       ],
-      "example_record_target": 1500,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3794,7 +3810,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-001-temporary-works-design-checking"
       ],
-      "example_record_target": 1693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3815,7 +3831,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-002-formwork-falsework-load-path-striking"
       ],
-      "example_record_target": 1693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3836,7 +3852,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-003-scaffold-access-stability-inspection"
       ],
-      "example_record_target": 1693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3857,7 +3873,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-004-construction-stage-stability"
       ],
-      "example_record_target": 1693,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3878,7 +3894,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-005-lifting-plans-crane-support-load-path"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3899,7 +3915,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-006-excavation-methods-manual-mechanised"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3920,7 +3936,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-007-concrete-placement-pump-headpan-access"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3941,7 +3957,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-008-concrete-compaction-defect-prevention"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3962,7 +3978,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-009-masonry-work-sequence-quality-control"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -3974,7 +3990,7 @@
         "independent_oracle_and_explanation"
       ],
       "oracle_requirements": "independent analytical/numerical oracle, source evidence, dimensional/invariant checks and qualified review where safety-critical",
-      "record_status": "specification_only_not_generated"
+      "record_status": "first_wave_generator_implemented_pending_generation_and_review"
     },
     {
       "topic_id": "construction-hold-points-testing-records",
@@ -3983,7 +3999,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-010-construction-hold-points-testing-records"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -4004,7 +4020,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-011-structural-element-animation-binding"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -4025,7 +4041,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-012-worker-tool-prop-interaction"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -4046,7 +4062,7 @@
       "linked_lesson_ids": [
         "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture"
       ],
-      "example_record_target": 1692,
+      "example_record_target": 10000,
       "required_case_families": [
         "concept_and_scope",
         "complete_normal_case",
@@ -4164,5 +4180,27 @@
     "Drawing examples are held out by whole project/revision lineage.",
     "Safety-critical reference examples are qualified-review approved.",
     "All target records pass deduplication and audit before fine-tuning."
-  ]
+  ],
+  "dataset_target_minimum": 500000,
+  "per_topic_target": 10000,
+  "initial_priority_wave": {
+    "course_id": "C14_superstructure_start",
+    "lesson_ids": [
+      "SUP-01-superstructure-handover-and-masonry-column-interface",
+      "SUP-02-rc-column-types-geometry-and-load-path",
+      "SUP-03-column-actions-and-floor-by-floor-load-take-down",
+      "SUP-04-column-short-slender-stability-and-resistance",
+      "SUP-05-column-longitudinal-bars-links-and-cage-detailing"
+    ],
+    "topic_ids": [
+      "masonry-work-sequence-quality-control",
+      "rc-column-axial-biaxial",
+      "gravity-load-path",
+      "rc-column-slenderness",
+      "rc-column-longitudinal-bars"
+    ],
+    "target_records": 50000,
+    "status": "generation_pipeline_to_be_added",
+    "case_record_status": "synthetic_generated_pending_oracle_audit_and_qualified_engineer_review"
+  }
 }
