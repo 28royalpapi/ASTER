@@ -12,7 +12,7 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
     assert result.course_count == 16
-    assert result.lesson_count == 208
+    assert result.lesson_count == 212
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
@@ -48,8 +48,10 @@ def test_design_basis_waits_until_all_added_drawing_lessons_are_passed():
             "plan-elevation-section-coordination","revisions-ambiguity-evidence",
             "structural-ga-interpretation","structural-schedules-and-sections",
             "reinforcement-drawings-and-schedules","architecture-to-structural-scheme",
-            "structural-to-architectural-reconstruction"
-        ][i-1] for i in range(1,23)
+            "structural-to-architectural-reconstruction",
+            "real-bungalow-package","real-multistorey-package",
+            "real-structural-set","real-industrial-layout"
+        ][i-1] for i in range(1,27)
     ]
     passed = {lesson_id: "passed" for lesson_id in drawing_ids}
     passed["DB-01-jurisdiction"] = "passed"

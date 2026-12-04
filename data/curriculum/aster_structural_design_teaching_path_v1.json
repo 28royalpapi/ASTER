@@ -1470,7 +1470,7 @@
       },
       "lesson_number": 1,
       "prerequisites": [
-        "DR-22-structural-to-architectural-reconstruction"
+        "DR-26-real-industrial-layout"
       ],
       "learning_outcomes": [
         "Explain the physical behaviour and identify the assumptions and boundary conditions.",
@@ -9905,8 +9905,8 @@
         "minimum_outcome": "pass_for_instructional_competency_only",
         "no_code_claim_without_source": true
       },
-      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
-      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_pending_asset_download_and_review",
       "lesson_number": 23,
       "prerequisites": [
         "DR-01-package"
@@ -9959,8 +9959,8 @@
         "minimum_outcome": "pass_for_instructional_competency_only",
         "no_code_claim_without_source": true
       },
-      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
-      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_pending_asset_download_and_review",
       "lesson_number": 24,
       "prerequisites": [
         "DR-16-plan-elevation-section-coordination"
@@ -10013,8 +10013,8 @@
         "minimum_outcome": "pass_for_instructional_competency_only",
         "no_code_claim_without_source": true
       },
-      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
-      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_pending_asset_download_and_review",
       "lesson_number": 25,
       "prerequisites": [
         "DR-18-structural-ga-interpretation"
@@ -10067,8 +10067,8 @@
         "minimum_outcome": "pass_for_instructional_competency_only",
         "no_code_claim_without_source": true
       },
-      "status": "authored_real_source_practice_pending_asset_download_and_qualified_engineer_review",
-      "teaching_material_status": "real_drawing_source_linked_not_yet_downloaded_or_reviewed",
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "teaching_material_status": "real_drawing_source_linked_pending_asset_download_and_review",
       "lesson_number": 26,
       "prerequisites": [
         "DR-13-architectural-plan-geometry"

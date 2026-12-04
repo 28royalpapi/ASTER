@@ -24,7 +24,7 @@ def test_expansion_covers_every_master_topic_and_allocates_10k_each():
         conventional_curriculum=json.loads((ROOT/"data/curriculum/aster_master_conventional_building_curriculum.json").read_text()))
     assert audit.specification_valid, audit.errors
     assert audit.topic_count==197
-    assert audit.lesson_count==208
+    assert audit.lesson_count==212
     assert audit.dataset_target==1_970_000
     assert audit.per_topic_quota_total==1_970_000
     assert audit.generated_example_count==59

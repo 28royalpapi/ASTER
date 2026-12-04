@@ -64,7 +64,10 @@ def test_verified_innerscene_cc0_per_item_drawings_are_selectable_without_blanke
     assert "does not authorise blanket scraping" in source["rights_scope_note"]
 
 
-def test_unverified_partial_architectural_pages_are_not_in_selected_cc0_assets():
+def test_all_seven_located_two_storey_architectural_sheets_have_per_item_cc0_evidence():
     raw = json.loads(REGISTRY.read_text(encoding="utf-8"))
     source = next(s for s in raw["sources"] if s["source_id"] == "innerscene-selected-cc0-original-drawings")
-    assert "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/download" not in source["asset_urls"]
+    for sheet in ("A-00", "A-01", "A-03", "A-04", "A-07", "A-08", "A-09"):
+        match = next(asset for asset in source["assets"] if asset.get("sheet_id") == sheet)
+        assert match["rights_verified"] is True
+        assert "CC0" in match["license_evidence"]
