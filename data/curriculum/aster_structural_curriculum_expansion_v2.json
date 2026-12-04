@@ -4200,7 +4200,10 @@
       "rc-column-longitudinal-bars"
     ],
     "target_records": 50000,
-    "status": "generation_pipeline_to_be_added",
-    "case_record_status": "synthetic_generated_pending_oracle_audit_and_qualified_engineer_review"
+    "status": "generation_pipeline_implemented_pending_artifact_audit",
+    "case_record_status": "synthetic_generated_pending_oracle_audit_and_qualified_engineer_review",
+    "generated_record_count": 0,
+    "qualified_reviewed_record_count": 0,
+    "finetuning_accepted_record_count": 0
   }
 }
