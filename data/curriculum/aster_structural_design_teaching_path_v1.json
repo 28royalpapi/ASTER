@@ -478,7 +478,8 @@
       ],
       "lesson_count": 7,
       "prerequisites": [
-        "C14_superstructure_start"
+        "C14_superstructure_start",
+        "C13_construction_methodology_4d"
       ],
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     }
@@ -7631,7 +7632,8 @@
       "lesson_number": 1,
       "prerequisites": [
         "TOPIC-maintenance-scenarios",
-        "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture"
+        "EXT-C13_construction_methodology_4d-013-cinematic-quality-deterministic-capture",
+        "SUP-05-column-longitudinal-bars-links-and-cage-detailing"
       ],
       "learning_outcomes": [
         "Explain the physical behaviour and identify the assumptions and boundary conditions.",
