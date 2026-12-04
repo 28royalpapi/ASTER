@@ -1,0 +1,38 @@
+name: ASTER Advanced Drawing Intelligence — 80,000 examples
+on:
+  push:
+    branches: [work/4d-cinematic-o3de-scene-pipeline]
+    paths:
+      - "src/aster_core/drawing_intelligence_advanced.py"
+      - "tests/test_drawing_intelligence_advanced.py"
+      - ".github/workflows/aster-drawing-intelligence-advanced.yml"
+  pull_request:
+    paths:
+      - "src/aster_core/drawing_intelligence_advanced.py"
+      - "tests/test_drawing_intelligence_advanced.py"
+      - ".github/workflows/aster-drawing-intelligence-advanced.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ASTER
+        run: python -m pip install -e ".[dev]"
+      - name: Test advanced drawing intelligence
+        run: python -m pytest -q tests/test_drawing_intelligence_advanced.py
+      - name: Generate and independently audit 80,000 records
+        run: |
+          mkdir -p artifacts
+          python -m aster_core.drawing_intelligence_advanced --output artifacts/aster-drawing-intelligence-advanced-80000.jsonl --per-topic 10000 --seed 20261205 --audit-output artifacts/aster-drawing-intelligence-advanced-80000.audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ASTER-drawing-intelligence-advanced-80000
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
