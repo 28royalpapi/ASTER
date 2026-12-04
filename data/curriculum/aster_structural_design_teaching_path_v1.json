@@ -272,8 +272,26 @@
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     },
     {
-      "course_id": "C07_highrise",
+      "course_id": "C14_superstructure_start",
       "sequence": 9,
+      "title": "Superstructure start: ground-floor masonry interfaces and reinforced-concrete columns",
+      "purpose": "Teach the first superstructure decisions after accepted substructure handover: wall/column interfaces, RC column geometry and load paths, column actions, stability/resistance and reinforcement cage detailing.",
+      "lesson_ids": [
+        "SUP-01-superstructure-handover-and-masonry-column-interface",
+        "SUP-02-rc-column-types-geometry-and-load-path",
+        "SUP-03-column-actions-and-floor-by-floor-load-take-down",
+        "SUP-04-column-short-slender-stability-and-resistance",
+        "SUP-05-column-longitudinal-bars-links-and-cage-detailing"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C06_columns"
+      ],
+      "completion_rule": "Pass all five lessons with fresh project variants, independent geometric/load oracles, code-source gates and an approved construction-sequence evidence exercise. No column design or masonry sequence is construction-approved by student completion."
+    },
+    {
+      "course_id": "C07_highrise",
+      "sequence": 10,
       "title": "High-rise and complex structures",
       "purpose": "Understand tall-building lateral systems, wind/seismic, drift, P-Delta and construction stages.",
       "lesson_ids": [
@@ -293,7 +311,7 @@
     },
     {
       "course_id": "C08_other_materials",
-      "sequence": 10,
+      "sequence": 11,
       "title": "Steel, composite, masonry and timber",
       "purpose": "Learn material-specific structural behaviour and design dependencies.",
       "lesson_ids": [
@@ -313,7 +331,7 @@
     },
     {
       "course_id": "C09_geotechnics",
-      "sequence": 11,
+      "sequence": 12,
       "title": "Geotechnical and foundation dependencies",
       "purpose": "Connect the structural system to site investigation, ground parameters and foundation verification.",
       "lesson_ids": [
@@ -349,7 +367,7 @@
     },
     {
       "course_id": "C10_detailing_bim_4d",
-      "sequence": 12,
+      "sequence": 13,
       "title": "Detailing, execution, structural BIM and 4D",
       "purpose": "Generate coherent reinforcement, drawings, calculation books and structural-only 4D sequences.",
       "lesson_ids": [
@@ -387,7 +405,7 @@
     },
     {
       "course_id": "C12_materials_special_structures",
-      "sequence": 13,
+      "sequence": 14,
       "title": "Concrete technology, masonry, domes and special structural systems",
       "purpose": "Teach concrete constituent control, water and mix design concepts, masonry materials/workmanship, shell and dome systems, long-span roofs, precast, prestress and water-retaining structures.",
       "lesson_ids": [
@@ -420,7 +438,7 @@
     },
     {
       "course_id": "C13_construction_methodology_4d",
-      "sequence": 14,
+      "sequence": 15,
       "title": "Temporary works, construction methods and intelligent 4D projection",
       "purpose": "Teach temporary works, construction-stage stability, access, lifting, manual/mechanised excavation, concrete placement, inspection and element-linked 4D animation.",
       "lesson_ids": [
@@ -446,7 +464,7 @@
     },
     {
       "course_id": "C11_assurance",
-      "sequence": 15,
+      "sequence": 16,
       "title": "Independent assurance and student mastery",
       "purpose": "Require independent verification, abstention, qualified review and whole-project evaluation.",
       "lesson_ids": [
@@ -460,12 +478,12 @@
       ],
       "lesson_count": 7,
       "prerequisites": [
-        "C13_construction_methodology_4d"
+        "C14_superstructure_start"
       ],
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     }
   ],
-  "lesson_count": 193,
+  "lesson_count": 198,
   "lessons": [
     {
       "course_id": "C00_drawing_intelligence",
@@ -4538,6 +4556,289 @@
       },
       "status": "authored_instructional_content_pending_qualified_engineer_review",
       "teaching_material_status": "topic_lesson_scaffold_authored_dedicated_worked_example_not_yet_generated"
+    },
+    {
+      "course_id": "C14_superstructure_start",
+      "lesson_id": "SUP-01-superstructure-handover-and-masonry-column-interface",
+      "title": "Superstructure commencement: ground-floor release, column positions and masonry interface",
+      "competency": "Determine what has to be accepted before the ground-floor superstructure proceeds, distinguish RC frame members from masonry infill or load-bearing walls, and preserve the approved construction sequence around column locations, starter bars, openings and wall restraints.",
+      "teaching_content": "WHY THIS MATTERS\nThe ground-floor superstructure begins only after the substructure handover is accepted. A foundation may have reserved column positions or starter bars, but the architectural wall layout, structural column schedule and construction method must agree before blockwork or column work is advanced.\n\nTEACH THE STUDENT TO CHECK\n1. The approved structural grid, column schedule, foundation/plinth or ground-beam handover, column starter bars, levels and as-built deviations.\n2. Whether the building is an RC frame with masonry infill, confined masonry, load-bearing masonry or another structural system. These systems do not have interchangeable construction sequences.\n3. Whether the approved method is frame-first, progressive masonry with staged RC columns, or another engineer-approved sequence. Do not assume that all Nigerian sites follow one sequence.\n4. Wall centre-lines, thickness, corners, returns, openings, lintels, movement/control joints and the connection/restraint detail at columns and beams.\n5. Hold points for starter-bar position, cover, reinforcement inspection, formwork, concrete release and masonry interface inspection.\n\nENGINEERING OUTPUT\nA floor-specific superstructure start package: verified grid/levels; column and wall interface map; method sequence from approved drawings/method statement; unresolved clashes; and hold-point list.\n\nIMPORTANT DISTINCTION\nOrdinary infill blockwork is not automatically a load-bearing element and must not be used to increase column capacity. A structural wall must be explicitly designed and identified. If a column is missing, displaced or conflicts with a wall opening, stop and request structural resolution rather than moving it to suit the blockwork.\n\nPRACTICE\nCompare two supplied, approved sequence options and identify their prerequisite tasks. Then inspect a deliberately conflicting wall/column plan and issue a hold point. The correct answer may be that the available drawings are insufficient.",
+      "learning_outcomes": [
+        "Identify the accepted substructure-to-superstructure handover evidence.",
+        "Distinguish RC frame columns, structural walls, load-bearing masonry and non-structural infill.",
+        "Explain how openings, wall returns, lintels and column interfaces affect the sequence.",
+        "Refuse to invent a construction sequence when the approved method is absent."
+      ],
+      "common_failure_modes": [
+        "Starting blockwork from an unreconciled grid or level.",
+        "Treating every block wall as structural or assuming infill contributes to column resistance.",
+        "Covering or cutting starter bars to make blockwork fit.",
+        "Closing openings or omitting lintels, ties or movement joints.",
+        "Showing a generic blockwork-first or frame-first sequence without project method evidence."
+      ],
+      "linked_master_topic_ids": [
+        "masonry-work-sequence-quality-control",
+        "gravity-load-path",
+        "structural-grid-design",
+        "masonry-wall-design",
+        "masonry-lintels"
+      ],
+      "prerequisites": [
+        "TOPIC-rc-section-mesh-convergence"
+      ],
+      "standards_scope": "code_dependent",
+      "code_source": {
+        "standard_family": "BS_EN_1996_AND_PROJECT_EXECUTION_SPECIFICATION",
+        "edition": "Project-adopted BS EN 1996 parts, applicable National Annex and relevant execution/workmanship standards; exact edition pending",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "key_relations": [],
+      "mastery_gate": {
+        "required_assessment": [
+          "reconcile a foundation/column schedule with a wall plan and identify set-out discrepancies",
+          "classify frame/infill versus load-bearing masonry from supplied evidence",
+          "sequence two supplied methods using their prerequisite graph",
+          "detect a column/opening conflict and produce a safe hold-point decision"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "code_lesson_note": "Teach the physical system and workflow first. Quote masonry design/execution clauses only after the project-adopted licensed standards and applicable National Annex are verified.",
+      "lesson_number": 1
+    },
+    {
+      "course_id": "C14_superstructure_start",
+      "lesson_id": "SUP-02-rc-column-types-geometry-and-load-path",
+      "title": "Reinforced-concrete columns: structural role, types, section geometry and load path",
+      "competency": "Identify column role, orientation, cross-section, storey segment, support/restraint and the actions transferred from supported beams, slabs, walls and upper columns.",
+      "teaching_content": "WHY THIS MATTERS\nA column is a vertical structural member that transfers axial force and usually bending and sometimes shear from supported floors and other members to the foundations. The column size and reinforcement cannot be selected from appearance or storey count alone.\n\nTEACH THE STUDENT\n1. Column shapes: rectangular, square, circular, polygonal, L/T-shaped and irregular sections; distinguish architectural boxing from the actual structural section.\n2. Column position: internal, edge, corner, perimeter, transfer, short pedestal, basement, ground-floor and upper-storey segments.\n3. Structural system: braced/non-sway versus sway/unbraced frame behaviour; columns in moment frames; columns interacting with shear walls/cores; transfer columns and discontinuities.\n4. Section properties: dimensions, orientation, area, centroid, second moments of area and radii of gyration about both principal axes.\n5. The load path from slab panels to beams/walls, beam-column joints, column segments and foundation. Track changes between floors, offsets and transfer levels.\n6. A column can be slender about one axis and not the other. Short/slender is not decided from visual height alone; restraint and the selected code's effective-length/classification rules matter.\n\nENGINEERING OUTPUT\nA column register by grid and storey, with section dimensions/orientation, connected members, restraint evidence, load-path edges and unresolved geometry.\n\nPRACTICE\nReconstruct column sections from a schedule, calculate their geometric properties independently, and identify a discontinuous column or transfer level. Do not classify a member as short or slender until the required code and restraint inputs are available.",
+      "learning_outcomes": [
+        "Identify column families, locations and structural functions.",
+        "Calculate area, centroid, second moments of area and radii of gyration.",
+        "Trace the floor-by-floor gravity load path into each column segment.",
+        "Recognise axis-specific slenderness and discontinuous/transfer columns."
+      ],
+      "common_failure_modes": [
+        "Assuming column orientation is identical on every floor.",
+        "Confusing an architectural pier or boxed finish with the structural section.",
+        "Ignoring offset/discontinuous columns and transfer actions.",
+        "Using total building height as the effective length of every column.",
+        "Assuming a frame is braced merely because a wall is visible."
+      ],
+      "linked_master_topic_ids": [
+        "rc-column-axial-biaxial",
+        "rc-material-basis",
+        "gravity-load-path",
+        "structural-grid-design",
+        "rc-column-slenderness"
+      ],
+      "prerequisites": [
+        "SUP-01-superstructure-handover-and-masonry-column-interface"
+      ],
+      "standards_scope": "code_dependent",
+      "code_source": {
+        "standard_family": "BS_EN_1992_AND_LEGACY_BS_8110_TRAINING_TRACK",
+        "edition": "Project-adopted BS EN 1992-1-1 generation and National Annex required; BS 8110-1:1997 historical training only",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "key_relations": [
+        "A = b h for a rectangular gross section",
+        "I_x = b h^3 / 12 and I_y = h b^3 / 12 for a rectangle about centroidal principal axes",
+        "i_x = sqrt(I_x/A) and i_y = sqrt(I_y/A)"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "calculate section properties for rectangular and circular columns",
+          "trace load paths for internal, edge and corner columns",
+          "identify a transfer/discontinuous column from a multi-storey frame",
+          "state missing restraint data before classifying slenderness"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "code_lesson_note": "The geometric equations are mechanics. Column classification, effective length, resistance and detailing are code-dependent and require the licensed project-adopted edition.",
+      "lesson_number": 2
+    },
+    {
+      "course_id": "C14_superstructure_start",
+      "lesson_id": "SUP-03-column-actions-and-floor-by-floor-load-take-down",
+      "title": "Column actions: tributary areas, beam reactions and floor-by-floor load take-down",
+      "competency": "Build a traceable action schedule for every column segment, separating permanent and variable actions and combining contributions from supported floors, beams, walls, upper columns and transfer elements.",
+      "teaching_content": "WHY THIS MATTERS\nThe reinforcement in a column is selected from the design actions acting on that column segment. A column at the ground floor often carries the accumulated effects from the floors above, while a roof or upper-storey column carries a different load.\n\nTEACH THE STUDENT\n1. Identify supported slab panels and tributary areas from the actual structural layout. A tributary-area shortcut is not valid for every irregular or continuous system.\n2. Transfer slab actions to beams, then beam reactions to columns; include direct wall loads, facade loads, stairs, balconies, plant and other supported items where evidenced.\n3. Keep permanent actions Gk and variable/imposed actions Qk separate. Identify self-weight exactly once and preserve units.\n4. Sum loads down each column segment floor-by-floor, respecting column offsets, transfer slabs/beams, openings, discontinuities and frame analysis reactions.\n5. Carry end moments about both axes and any relevant shear from the structural analysis. A column is not assumed to be purely axially loaded.\n6. Only apply load combinations and factors from the exact selected, adopted and licensed standard edition and National Annex/NDP. Do not mix BS 8110 factors with Eurocode resistance checks.\n\nENGINEERING OUTPUT\nA column action schedule per storey/segment: Gk, Qk and other action components separately; N, Mx, My and V envelopes from the approved analysis; governing combinations and complete source trace.\n\nPRACTICE\nPerform an independent floor-by-floor load take-down for an internal, edge and corner column. Include one case with an offset column and one with a missing tributary boundary; the student must flag the unsupported assumption.",
+      "learning_outcomes": [
+        "Calculate tributary areas only where the load-transfer assumptions permit.",
+        "Transfer area loads to beam reactions and column actions without double-counting.",
+        "Accumulate permanent and variable actions down successive column segments.",
+        "Preserve axial force, biaxial moments and shear from structural analysis.",
+        "Select and apply only the project-adopted load combinations."
+      ],
+      "common_failure_modes": [
+        "Assigning the full floor load to every column.",
+        "Double-counting slab or beam self-weight.",
+        "Combining Gk and Qk before preserving their source components.",
+        "Ignoring beam reactions, wall loads or column offsets.",
+        "Using a load combination from one code with resistance factors from another."
+      ],
+      "linked_master_topic_ids": [
+        "gravity-load-path",
+        "permanent-actions",
+        "imposed-actions",
+        "load-combinations",
+        "tributary-areas",
+        "rc-column-axial-biaxial"
+      ],
+      "prerequisites": [
+        "SUP-02-rc-column-types-geometry-and-load-path"
+      ],
+      "standards_scope": "code_dependent",
+      "code_source": {
+        "standard_family": "BS_EN_1990_AND_BS_EN_1991",
+        "edition": "Exact project-adopted generation, action parts and National Annex/NDP required; legacy BS combinations are separate historical track",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "key_relations": [
+        "N_Gk,segment = sum of supported permanent actions above + local permanent action",
+        "N_Qk,segment = sum of supported variable actions above",
+        "N_Ed, Mx_Ed and My_Ed must come from the same explicitly selected design combination and analysis model"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete floor-by-floor Gk/Qk load take-down",
+          "audit an internal, edge and corner tributary allocation",
+          "identify and correct double-counted self-weight",
+          "trace N/Mx/My to the governing analysis combination"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "code_lesson_note": "Only supplied characteristic actions can be summed without code combination rules. Do not insert guessed partial factors or call an unverified combination compliant.",
+      "lesson_number": 3
+    },
+    {
+      "course_id": "C14_superstructure_start",
+      "lesson_id": "SUP-04-column-short-slender-stability-and-resistance",
+      "title": "Column stability and resistance: short/slender behaviour, eccentricity, biaxial actions and second-order effects",
+      "competency": "Determine the analysis and design checks required for a reinforced-concrete column, including effective length, bracing, slenderness about both axes, axial-flexural interaction and second-order effects.",
+      "teaching_content": "WHY THIS MATTERS\nColumn resistance is not a single compressive-strength number. End restraint, frame sway, effective length, imperfections, eccentricity and biaxial bending can govern the design.\n\nTEACH THE STUDENT\n1. Separate braced/non-sway and sway/unbraced structural systems from the actual lateral-load path.\n2. Determine effective length using the selected standard, support stiffness, member end conditions and stability system; never assume clear storey height is automatically effective length.\n3. Assess slenderness about both principal axes. A member may be short about one axis and slender about the other.\n4. Recognise axial force with uniaxial or biaxial moments. Trace the governing N-Mx-My combinations from the global model.\n5. Explain initial imperfections, minimum eccentricity and member second-order effects; distinguish member P-delta from global sway/P-Delta.\n6. Determine when a short-column simplified method is permitted and when a slender-column or second-order analysis is required.\n7. Explain legacy BS 8110 column equations only as historical, assumption-bound training. The old 0.4/0.8 and 0.35/0.7 expressions are different cases; never create a hybrid coefficient expression.\n8. Do not claim resistance or utilisation without the licensed design equations, material models, national parameters and independently verified solver.\n\nENGINEERING OUTPUT\nA column design-check schedule with bracing status, effective lengths, slenderness about each axis, first/second-order moments, N-Mx-My demand, resistance method, utilisation, source clauses and unresolved checks.\n\nPRACTICE\nGive the student a braced short column, an unbraced slender column and a column slender about only one axis. Require the student to explain the analysis path, compute mechanics quantities and identify which code-dependent checks are blocked by missing source data.",
+      "learning_outcomes": [
+        "Distinguish braced and sway frames from structural-system evidence.",
+        "Calculate effective slenderness ratios from supplied geometric/restraint inputs.",
+        "Recognise axial, uniaxial and biaxial column demand.",
+        "Explain when second-order analysis is necessary.",
+        "Distinguish historical BS 8110 short-column equations from current project design rules."
+      ],
+      "common_failure_modes": [
+        "Calling a column short because it looks stocky.",
+        "Using one-axis slenderness to clear both axes.",
+        "Ignoring moments, imperfections or sway.",
+        "Combining coefficients from different legacy BS equations.",
+        "Claiming a code resistance result from a mechanics-only section calculation."
+      ],
+      "linked_master_topic_ids": [
+        "rc-column-slenderness",
+        "rc-column-interaction",
+        "rc-column-axial-biaxial",
+        "second-order-analysis",
+        "legacy-bs-and-supporting"
+      ],
+      "prerequisites": [
+        "SUP-03-column-actions-and-floor-by-floor-load-take-down"
+      ],
+      "standards_scope": "code_dependent",
+      "code_source": {
+        "standard_family": "BS_EN_1992_AND_LEGACY_BS_8110_TRAINING_TRACK",
+        "edition": "Project-adopted BS EN 1992-1-1 generation and National Annex required; BS 8110-1:1997 historical training only",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "key_relations": [
+        "lambda_x = l_eff,x / i_x",
+        "lambda_y = l_eff,y / i_y",
+        "Second-order design demand cannot be inferred from first-order N alone"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "classify a column's bracing/restraint assumptions from a frame model",
+          "calculate both axis slenderness ratios",
+          "identify required second-order and interaction checks",
+          "spot an invalid mixed legacy BS coefficient formula"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "code_lesson_note": "The 1997 BS 8110 equations must be labelled legacy and source-checked against a licensed copy. The adopted Eurocode generation and National Annex/NDP must be fixed per project.",
+      "lesson_number": 4
+    },
+    {
+      "course_id": "C14_superstructure_start",
+      "lesson_id": "SUP-05-column-longitudinal-bars-links-and-cage-detailing",
+      "title": "Column reinforcement: longitudinal bars, links, cover, anchorage and cage constructability",
+      "competency": "Translate verified column design actions into a code-checked reinforcement arrangement, bar schedule and buildable cage while preserving every detail from the structural design.",
+      "teaching_content": "WHY THIS MATTERS\nThe column's reinforcement is part of its resistance and ductility system. It must be designed from the governing actions and then detailed so the cage can be fabricated, positioned, restrained, inspected and concreted.\n\nTEACH THE STUDENT\n1. Identify the reinforcement product grade, ductility class, weldability, diameter, rib identity and certificate. Never infer the grade from a drawing letter alone.\n2. Determine required longitudinal steel area from the verified design method; choose bar count, diameter, symmetry and locations only after checking the exact code limits.\n3. Detail links/ties to restrain longitudinal bars and provide the required shear/confinement functions. Link arrangement changes at joints, lap zones and special confinement regions.\n4. Coordinate nominal cover, construction tolerance, link diameter, bar diameter, clear spacing, aggregate size and vibrator access.\n5. Detail starter bars, anchorage, laps/couplers, staggered splice zones, joint congestion and the column-foundation/beam-column interfaces.\n6. Produce a bar bending schedule and reinforcement drawing with shape code, cutting length, bend dimensions, mark, quantity, level and revision. Apply the project-adopted reinforcement scheduling standard.\n7. Check cage stability, lifting/handling points, spacers, chairs, formwork clearance and concrete-placement access. Do not let a 3D scene conceal a physically impossible cage.\n8. Code minima/maxima, cover, link spacing, lap and anchorage lengths remain blocked until licensed source, exposure/fire requirements, product data and project National Annex are resolved.\n\nENGINEERING OUTPUT\nA verified column cage model and bar schedule linked to the calculated column, with explicit code checks, dimensions, source clauses, inspection gates and constructability review.\n\nPRACTICE\nCalculate bar steel area and geometric clear spacing from a supplied proposed cage; detect a congestion conflict; then refuse to approve detailing where cover, link-spacing or lap requirements have no verified source.",
+      "learning_outcomes": [
+        "Calculate longitudinal bar area and gross reinforcement ratio from supplied bar geometry.",
+        "Understand the purpose and configuration of links/ties.",
+        "Coordinate cover, bar spacing, laps, anchorage and joint congestion.",
+        "Interpret bar schedules and reinforcement product evidence.",
+        "Identify temporary cage and concrete-placement constraints."
+      ],
+      "common_failure_modes": [
+        "Treating a bar callout as proof of steel grade.",
+        "Selecting reinforcement from axial load alone when biaxial moments govern.",
+        "Using arbitrary link spacing, cover or lap length.",
+        "Ignoring bar congestion, vibrator access or joint anchorage.",
+        "Producing a cage that clashes with beam bars, starter bars or formwork."
+      ],
+      "linked_master_topic_ids": [
+        "rc-column-longitudinal-bars",
+        "rc-column-links",
+        "rc-anchorage-laps",
+        "rc-detailing-congestion",
+        "reinforcement-products",
+        "reinforcement-notation-legend",
+        "rebar-shapes-schedules",
+        "reinforcement-model"
+      ],
+      "prerequisites": [
+        "SUP-04-column-short-slender-stability-and-resistance"
+      ],
+      "standards_scope": "code_dependent",
+      "code_source": {
+        "standard_family": "BS_EN_1992_AND_PROJECT_ADOPTED_REINFORCEMENT_PRODUCT_AND_SCHEDULING_STANDARDS",
+        "edition": "Exact project-adopted BS EN 1992 edition/NA plus applicable BS 4449, BS EN 10080 and BS 8666 editions required",
+        "status": "project_specific_source_pending",
+        "licensed_source_required": true,
+        "national_annex_required": true
+      },
+      "key_relations": [
+        "A_s = sum(n_i * pi * phi_i^2 / 4)",
+        "rho_g = 100 A_s / A_g percent",
+        "Geometric clear spacing is centre-to-centre spacing minus bar diameter; code acceptance is a separate check."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "calculate total longitudinal steel area for a proposed cage",
+          "calculate geometric clear spacing and identify congestion",
+          "interpret a reinforcement schedule with product-grade evidence",
+          "identify code and constructability checks that remain blocked"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "code_lesson_note": "BS EN 1992 design/detailing, reinforcement product conformity and bar scheduling are related but separate standards. Verify exact adopted editions and licensed source files.",
+      "lesson_number": 5
     },
     {
       "course_id": "C07_highrise",
@@ -9122,6 +9423,6 @@
   ],
   "initial_worked_example_pack": "data/training/aster_structural_core_teaching_cases_v1.json",
   "target_training_status": "not_generated_not_training_ready",
-  "courses_count": 15,
+  "courses_count": 16,
   "progression_note": "Expanded to cover every topic ID in the 154-topic master curriculum. Some newly added lessons are instructional scaffolds whose dedicated worked examples, licensed code source bindings and qualified review are still pending. Expanded in v2 with 33 new topic-linked lessons covering concrete technology, masonry, domes/shells, special structures, temporary works and construction/4D operations. All content remains provisional pending qualified engineer and licensed-code review; examples are not yet generated."
 }
