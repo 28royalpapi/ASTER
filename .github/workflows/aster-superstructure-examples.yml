@@ -11,6 +11,10 @@ on:
       - "data/curriculum/aster_structural_curriculum_expansion_v2.json"
       - ".github/workflows/aster-superstructure-examples.yml"
       - "pyproject.toml"
+      - "src/aster_core/structural_intelligence.py"
+      - "tests/test_structural_intelligence.py"
+      - "data/curriculum/aster_structural_engineering_master_v1.json"
+      - "docs/ASTER_SUPERSTRUCTURE_FIRST_WAVE.md"
   pull_request:
     paths:
       - "src/aster_core/superstructure_examples.py"
