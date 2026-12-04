@@ -6,16 +6,16 @@
   "parent_teaching_path_id": "aster-structural-design-teaching-path-v1",
   "title": "ASTER 500,000-record engineering curriculum and training specification",
   "as_of": "2026-12-03",
-  "topic_count": 187,
-  "lesson_count": 193,
-  "dataset_target": 1870000,
+  "topic_count": 197,
+  "lesson_count": 208,
+  "dataset_target": 1970000,
   "generated_example_count": 59,
-  "topic_example_quotas_sum": 1870000,
+  "topic_example_quotas_sum": 1970000,
   "domain_allocation": [
     {
       "domain": "drawing_intelligence",
       "title": "Drawing and building intelligence",
-      "target_records": 120000
+      "target_records": 220000
     },
     {
       "domain": "engineering_fundamentals",
@@ -4075,6 +4075,216 @@
       ],
       "oracle_requirements": "independent analytical/numerical oracle, source evidence, dimensional/invariant checks and qualified review where safety-critical",
       "record_status": "specification_only_not_generated"
+    },
+    {
+      "topic_id": "architectural-plan-geometry-and-room-topology",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural floor-plan geometry, room topology and element recognition",
+      "linked_lesson_ids": [
+        "DR-13-architectural-plan-geometry"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "architectural-dimensions-scale-and-coordinate-calibration",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural dimensions, drawing scale, units and coordinate calibration",
+      "linked_lesson_ids": [
+        "DR-14-dimensions-scale-coordinates"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "architectural-openings-circulation-and-roof-geometry",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural doors, windows, stairs, shafts and roof geometry",
+      "linked_lesson_ids": [
+        "DR-15-openings-circulation-roofs"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "architectural-plan-elevation-section-coordination",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural plan, elevation and section correspondence",
+      "linked_lesson_ids": [
+        "DR-16-plan-elevation-section-coordination"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "architectural-revisions-ambiguity-and-evidence",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural drawing revisions, contradictions and evidence resolution",
+      "linked_lesson_ids": [
+        "DR-17-revisions-ambiguity-evidence"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "structural-ga-grid-member-and-slab-interpretation",
+      "domain_id": "drawing_intelligence",
+      "title": "Structural general-arrangement drawings: grids, columns, beams, walls and slabs",
+      "linked_lesson_ids": [
+        "DR-18-structural-ga-interpretation"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "structural-member-schedules-sections-and-callouts",
+      "domain_id": "drawing_intelligence",
+      "title": "Structural member schedules, sections, levels and drawing callouts",
+      "linked_lesson_ids": [
+        "DR-19-structural-schedules-and-sections"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "reinforcement-drawings-and-bar-schedules",
+      "domain_id": "drawing_intelligence",
+      "title": "Reinforcement drawings, bar marks, sections and bending schedules",
+      "linked_lesson_ids": [
+        "DR-20-reinforcement-drawings-and-schedules"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "architectural-to-structural-scheme-and-feature-column-role",
+      "domain_id": "drawing_intelligence",
+      "title": "Architectural-to-structural interpretation, load paths and facade feature columns",
+      "linked_lesson_ids": [
+        "DR-21-architecture-to-structural-scheme"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "structural-to-architectural-reconstruction-and-coordination",
+      "domain_id": "drawing_intelligence",
+      "title": "Structural-drawing interpretation and evidence-limited architectural reconstruction",
+      "linked_lesson_ids": [
+        "DR-22-structural-to-architectural-reconstruction"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
+      "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
     }
   ],
   "generation_policy": {
@@ -4205,5 +4415,25 @@
     "generated_record_count": 0,
     "qualified_reviewed_record_count": 0,
     "finetuning_accepted_record_count": 0
+  },
+  "drawing_intelligence_priority_wave": {
+    "target_records": 100000,
+    "per_topic": 10000,
+    "topic_ids": [
+      "architectural-plan-geometry-and-room-topology",
+      "architectural-dimensions-scale-and-coordinate-calibration",
+      "architectural-openings-circulation-and-roof-geometry",
+      "architectural-plan-elevation-section-coordination",
+      "architectural-revisions-ambiguity-and-evidence",
+      "structural-ga-grid-member-and-slab-interpretation",
+      "structural-member-schedules-sections-and-callouts",
+      "reinforcement-drawings-and-bar-schedules",
+      "architectural-to-structural-scheme-and-feature-column-role",
+      "structural-to-architectural-reconstruction-and-coordination"
+    ],
+    "source_type": "ASTER-original synthetic parametric vector drawings with SVG sheets and structured semantic interpretation targets",
+    "generated_status": "generator_and_audit_implemented_pending_GitHub_Actions_run",
+    "acceptance_status": "not_accepted_for_training_pending_independent_drawing_oracle_and_domain_review",
+    "real_project_drawing_benchmarks": "separate_required_benchmark_not_replaced_by_synthetic_generation"
   }
 }

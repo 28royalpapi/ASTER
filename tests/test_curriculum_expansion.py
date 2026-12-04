@@ -23,10 +23,10 @@ def test_expansion_covers_every_master_topic_and_allocates_10k_each():
         structural_cases=json.loads((ROOT/"data/training/aster_structural_core_teaching_cases_v1.json").read_text()),
         conventional_curriculum=json.loads((ROOT/"data/curriculum/aster_master_conventional_building_curriculum.json").read_text()))
     assert audit.specification_valid, audit.errors
-    assert audit.topic_count==187
-    assert audit.lesson_count==198
-    assert audit.dataset_target==1_870_000
-    assert audit.per_topic_quota_total==1_870_000
+    assert audit.topic_count==197
+    assert audit.lesson_count==208
+    assert audit.dataset_target==1_970_000
+    assert audit.per_topic_quota_total==1_970_000
     assert audit.generated_example_count==59
     assert audit.domain_count==16
     assert audit.example_blueprint_count==145

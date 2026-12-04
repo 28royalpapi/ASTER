@@ -516,6 +516,185 @@
           "deterministic_engine_status": "not_claimed_implemented",
           "worked_examples_status": "not_generated",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-plan-geometry-and-room-topology",
+          "title": "Architectural floor-plan geometry, room topology and element recognition",
+          "competency": "Reconstruct wall lines, spaces, room polygons, openings and architectural object relationships from dimensioned floor-plan evidence.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Vector/raster plan, units, scale, dimension chains, layer legend and source page/region.",
+          "explainable_outputs": "Semantic plan graph with geometry, room boundaries, topology, confidence and unresolved entities.",
+          "critical_failure_modes": [
+            "Treating every wall as load-bearing",
+            "closing incorrect room polygons",
+            "promoting symbols without a legend."
+          ],
+          "assessment_and_oracle": "Geometry annotations and room topology compared against an independent polygon/area oracle and human-confirmed source regions.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-dimensions-scale-and-coordinate-calibration",
+          "title": "Architectural dimensions, drawing scale, units and coordinate calibration",
+          "competency": "Resolve dimension strings, scales, units, grid coordinates, offsets and raster/vector transforms without inventing dimensions.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Dimension strings, unit declaration, known scale, calibration anchors, grid labels, page geometry and revision.",
+          "explainable_outputs": "Coordinate model with dimensions, transformations, uncertainty and source-linked measurements.",
+          "critical_failure_modes": [
+            "mm/m/inch confusion",
+            "measuring pixels before checking dimensions",
+            "mixing dimensions across revisions."
+          ],
+          "assessment_and_oracle": "Independent dimension-chain and coordinate reconstruction, unit mutation and scale calibration against verified anchors.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-openings-circulation-and-roof-geometry",
+          "title": "Architectural doors, windows, stairs, shafts and roof geometry",
+          "competency": "Interpret openings, door swings, windows, stairs, landings, shafts and roof geometry across plan, elevation and section.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Plans, sections, elevations, door/window schedule, stair dimensions, roof details and annotations.",
+          "explainable_outputs": "Opening/host relationships, stair geometry, roof candidates and missing-evidence report.",
+          "critical_failure_modes": [
+            "Door/window hosted to wrong wall",
+            "stairs with inconsistent rise/going",
+            "roof pitch inferred from perspective."
+          ],
+          "assessment_and_oracle": "Hosted-opening consistency, stair dimensional closure and cross-view roof geometry checks.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-plan-elevation-section-coordination",
+          "title": "Architectural plan, elevation and section correspondence",
+          "competency": "Link each plan, elevation, section and detail to the correct storeys, grids, orientations and extents.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "View labels, section arrows, grids, level datums, opening identifiers, north arrow and dimension chains.",
+          "explainable_outputs": "Cross-view correspondence graph and unresolved alternative interpretations.",
+          "critical_failure_modes": [
+            "Assuming rear elevation means ground floor",
+            "mirrored facade assignment",
+            "false level alignment."
+          ],
+          "assessment_and_oracle": "Known multi-view correspondence graph with conflicting orientations, floors, extents and revision cases.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-revisions-ambiguity-and-evidence",
+          "title": "Architectural drawing revisions, contradictions and evidence resolution",
+          "competency": "Detect superseded sheets, inconsistent dimensions, conflicting annotations, incomplete views and missing details; propagate their effects.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Issue register, sheet numbers, revision table, drawing status, conflicting source regions and precedence rules.",
+          "explainable_outputs": "Revision-aware evidence graph, conflict register and affected downstream geometry/design decisions.",
+          "critical_failure_modes": [
+            "Blending revisions",
+            "selecting convenient dimensions",
+            "silently completing missing information."
+          ],
+          "assessment_and_oracle": "Revision-lineage oracle with known superseded/current sources and downstream impact assertions.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-ga-grid-member-and-slab-interpretation",
+          "title": "Structural general-arrangement drawings: grids, columns, beams, walls and slabs",
+          "competency": "Interpret structural grids, member marks, column continuity, beams, slabs, walls, openings and storey-specific layouts.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Issued structural GA plans, grid dimensions, column/beam/slab symbols, levels, legends and member details.",
+          "explainable_outputs": "Source-linked structural geometry graph with member connectivity and sheet references.",
+          "critical_failure_modes": [
+            "Treating architectural walls as structural walls",
+            "missing transfer members",
+            "assuming continuity without section evidence."
+          ],
+          "assessment_and_oracle": "Grid/member connectivity invariants, source-link checks and independent node/beam count and coordinate reconstruction.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-member-schedules-sections-and-callouts",
+          "title": "Structural member schedules, sections, levels and drawing callouts",
+          "competency": "Reconcile member marks, sizes, levels, sections, details and schedules across the correct structural drawing revision.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Member GA, beam/column schedules, sections, detail bubbles, revision register and material notes.",
+          "explainable_outputs": "Member property register with exact source references and unknown fields preserved.",
+          "critical_failure_modes": [
+            "Joining a member to a similarly named schedule row",
+            "guessing missing material grades",
+            "using an obsolete detail."
+          ],
+          "assessment_and_oracle": "Independent mark-to-schedule joins, duplicate-mark detection and revision/source traceability.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "reinforcement-drawings-and-bar-schedules",
+          "title": "Reinforcement drawings, bar marks, sections and bending schedules",
+          "competency": "Read reinforcement callouts from the drawing legend, connect bar marks to schedules, and preserve dimensions, shapes, spacing and laps as explicit evidence.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Reinforcement plans, sections, bar marks, bending schedule, notation legend, product certificates and exact design basis for compliance checks.",
+          "explainable_outputs": "Bar mark/shape/quantity interpretation and unresolved grade, anchorage, lap, cover or compliance fields.",
+          "critical_failure_modes": [
+            "Reading bar notation as universal steel grade",
+            "confusing top/bottom or face/axis",
+            "inferring compliance from a callout."
+          ],
+          "assessment_and_oracle": "Legend-driven callout parser, bar-mark schedule reconciliation and explicit unknown-grade/anchorage tests.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-to-structural-scheme-and-feature-column-role",
+          "title": "Architectural-to-structural interpretation, load paths and facade feature columns",
+          "competency": "Develop structural-system candidates from architecture while distinguishing primary gravity supports, load-bearing walls, facade features and unknown elements.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Architectural plans/elevations/sections, structural GA, member schedules, connection/support details, occupancy/actions, geotechnical basis and design criteria.",
+          "explainable_outputs": "Alternative structural scheme candidates, evidence-backed role classification, load-path graph and design-gate list.",
+          "critical_failure_modes": [
+            "Assuming a facade column is load-bearing",
+            "assuming it carries zero load when outside the primary frame",
+            "selecting interior columns without analysis."
+          ],
+          "assessment_and_oracle": "Adjudicated cross-sheet role evidence, load-path topology checks, alternative-system review and required not-assessable cases.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-to-architectural-reconstruction-and-coordination",
+          "title": "Structural-drawing interpretation and evidence-limited architectural reconstruction",
+          "competency": "Reconstruct only the geometry and spatial constraints evidenced by structural plans/sections, then coordinate as an overlay with architectural information.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Structural GA, sections, grids, slabs, beams, columns, walls, openings, levels and any available architectural package.",
+          "explainable_outputs": "Partial structure-derived overlay plus explicit list of architectural facts that cannot be recovered.",
+          "critical_failure_modes": [
+            "Inventing room use, doors, windows, finishes or facade design from structural drawings",
+            "treating structural outline as architectural envelope."
+          ],
+          "assessment_and_oracle": "Reconstruction is compared only against source-backed structural entities; absent architectural spaces/openings must remain unknown.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -3665,12 +3844,12 @@
   ],
   "dataset_scale_plan": {
     "status": "target_only_not_generated",
-    "target_total_examples": 1870000,
-    "target_definition": "At least 10,000 distinct, quality-controlled, answer-bearing records per each of the 187 master topics (1,870,000 total planned records). The former 500,000 target is retained as a minimum floor. Count one record once by primary topic; integrated records may reference secondary topics but may not be double-counted. Paraphrase-only or template-copy variants do not count.",
+    "target_total_examples": 1970000,
+    "target_definition": "At least 10,000 distinct, quality-controlled, answer-bearing records per each of the 197 master topics (1,970,000 total planned records). The former 500,000 target remains a minimum floor. Count one record once by primary topic; integrated records may reference secondary topics but may not be double-counted. Paraphrase-only or template-copy variants do not count.",
     "allocation": [
       {
         "domain": "drawing_intelligence",
-        "target_records": 120000
+        "target_records": 220000
       },
       {
         "domain": "engineering_fundamentals",
@@ -3745,7 +3924,10 @@
       "Qualified engineering review for safety-critical references and code-dependent gold answers",
       "Deduplication by semantic, geometry, numeric and source fingerprints",
       "Lifecycle states: authored, generated, solver_checked, independently_checked, engineer_reviewed, accepted_for_training",
-      "A case may be excluded from training if its answer oracle, source or reviewer record is absent"
+      "A case may be excluded from training if its answer oracle, source or reviewer record is absent",
+      "Drawing examples retain full sheet/revision manifests, source coordinates, vector/raster representation, notation legends and independently recomputed geometry/topology checks.",
+      "Synthetic vector drawings remain labelled synthetic and distinct from real project drawing benchmarks; synthetic geometry is never represented as an issued construction drawing.",
+      "Architectural evidence alone cannot classify load-bearing walls or structural columns; structural-role decisions require cross-referenced structural GA, schedules/details and a verified load path."
     ],
     "record_mix": [
       {
@@ -3885,20 +4067,20 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 187,
+  "topic_count": 197,
   "student_teaching_path": {
     "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
     "audit_module": "src/aster_core/teaching_curriculum.py",
     "cli": "aster-teach",
     "course_count": 16,
-    "lesson_count": 198,
+    "lesson_count": 208,
     "status": "instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
     "teaching_order": "Prerequisite-gated: each lesson's prerequisites must be passed before it can be selected as the next lesson.",
     "core_rule": "Teach code basis, actions and combinations before structural analysis and member design; teach slab/beam/column behaviour and design conditions before allowing the corresponding tools.",
     "worked_examples_file": "data/training/aster_structural_core_teaching_cases_v1.json",
     "worked_example_count": 8,
     "training_ready": false,
-    "note": "The expanded teaching path is cross-checked against all 187 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
+    "note": "The expanded teaching path is cross-checked against all 197 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
     "superstructure_priority_course_id": "C14_superstructure_start",
     "superstructure_priority_lesson_count": 5
   }

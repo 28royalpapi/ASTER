@@ -95,11 +95,21 @@
         "DR-09-view-scope",
         "DR-10-sections-details",
         "DR-11-stairs-roofs",
-        "DR-12-conflicts"
+        "DR-12-conflicts",
+        "DR-13-architectural-plan-geometry",
+        "DR-14-dimensions-scale-coordinates",
+        "DR-15-openings-circulation-roofs",
+        "DR-16-plan-elevation-section-coordination",
+        "DR-17-revisions-ambiguity-evidence",
+        "DR-18-structural-ga-interpretation",
+        "DR-19-structural-schedules-and-sections",
+        "DR-20-reinforcement-drawings-and-schedules",
+        "DR-21-architecture-to-structural-scheme",
+        "DR-22-structural-to-architectural-reconstruction"
       ],
-      "lesson_count": 12,
+      "lesson_count": 22,
       "prerequisites": [],
-      "completion_rule": "Every drawing lesson must pass a new sheet/view interpretation exercise, conflict/missing-evidence case and downstream impact test; no structural element may be promoted from unverified architectural evidence."
+      "completion_rule": "Every drawing lesson must pass source-page and region evidence extraction, a fresh vector/raster interpretation exercise, cross-sheet conflict/missing-evidence tests and downstream BIM/structural impact checks. Structural roles and design actions cannot be promoted from architectural evidence alone."
     },
     {
       "course_id": "C00_design_basis",
@@ -484,7 +494,7 @@
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
     }
   ],
-  "lesson_count": 198,
+  "lesson_count": 208,
   "lessons": [
     {
       "course_id": "C00_drawing_intelligence",
@@ -1013,6 +1023,428 @@
       ]
     },
     {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-13-architectural-plan-geometry",
+      "title": "Architectural plan geometry, rooms and element relationships",
+      "competency": "Interpret architectural floor plans as dimensioned, evidence-linked geometry while keeping architectural objects separate from structural roles.",
+      "teaching_content": "Read the full plan and legend; resolve walls, spaces, openings and room adjacency from explicit linework, dimensions and symbols. Reconstruct closed room boundaries and retain unresolved edges. Validate room polygons against chained and overall dimensions. An architectural wall, external column symbol or partition is not automatically a structural support or load-bearing element.",
+      "linked_master_topic_ids": [
+        "architectural-plan-geometry-and-room-topology"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating every wall as load-bearing",
+        "Closing an open boundary by guessing",
+        "Treating facade feature symbols as structural supports"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Build an evidence-linked room/wall graph",
+        "Validate room geometry and dimension closure",
+        "Keep structural role unknown without structural evidence"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Interpret a fresh floor plan",
+          "reconstruct room polygons and wall topology",
+          "identify ambiguous or incomplete geometry",
+          "explain why architecture does not prove structural role"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 13,
+      "prerequisites": [
+        "DR-12-conflicts"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-14-dimensions-scale-coordinates",
+      "title": "Dimensions, units, drawing scale and coordinate calibration",
+      "competency": "Resolve dimensions, scales, coordinate systems and measurement uncertainty without converting unverified pixels into design dimensions.",
+      "teaching_content": "Explicit verified dimensions take priority over visual measurement. Preserve dimension text, unit, source region, scale, page coordinate and transformation. Distinguish PDF points, raster pixels, paper scale and model millimetres. Reconcile chained and overall dimensions; keep mm/inch or revision conflicts blocked. Never calibrate from screen pixels without an authoritative anchor.",
+      "linked_master_topic_ids": [
+        "architectural-dimensions-scale-and-coordinate-calibration"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming page points or pixels are millimetres",
+        "Mixing mm, m and inches",
+        "Forcing contradictory dimension chains to agree"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Calibrate vector/raster drawings with verified anchors",
+        "reconstruct coordinate chains with units",
+        "report uncertainty and abstain when unit evidence conflicts"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Calibrate a new drawing",
+          "resolve a dimension chain independently",
+          "detect unit and scale errors",
+          "explain a not-assessable result"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 14,
+      "prerequisites": [
+        "DR-13-architectural-plan-geometry"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-15-openings-circulation-roofs",
+      "title": "Doors, windows, stairs, shafts and roof geometry",
+      "competency": "Interpret architectural openings, host walls, circulation geometry and roof forms across coordinated plans, elevations and sections.",
+      "teaching_content": "Map each door/window to its host wall and retain width, height, sill/head, swing and source detail where shown. Resolve stair rise/going, flight count, landing extents, floor-to-floor height and headroom from plan and section together. Record roof ridges, eaves, pitch, drainage and support details only when visible. Geometry interpretation is not a fire-safety, accessibility or code-compliance check.",
+      "linked_master_topic_ids": [
+        "architectural-openings-circulation-and-roof-geometry"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assigning an opening to the wrong host wall",
+        "Inferring stair rise/going from plan alone",
+        "Inventing roof pitch from an unscaled image"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Link openings to their host walls",
+        "reconcile stairs using plan and section",
+        "record roof features and missing evidence"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Interpret a new opening/stair package",
+          "reconcile dimensions between views",
+          "identify unsupported roof or circulation claims",
+          "separate geometry from code compliance"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 15,
+      "prerequisites": [
+        "DR-14-dimensions-scale-coordinates"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-16-plan-elevation-section-coordination",
+      "title": "Plan, elevation and section correspondence",
+      "competency": "Link floor plans, facades, sections and details to the correct storeys, grids, orientations and vertical extents.",
+      "teaching_content": "Use section arrows, callout bubbles, grids, dimension chains, level datums, north/entrance orientation and repeated openings to establish correspondence. Determine if a facade shows the full building or a partial level/bay. A 'rear elevation' label does not tell ASTER which floor it represents or its exact compass orientation. Keep alternate matches until evidence resolves them.",
+      "linked_master_topic_ids": [
+        "architectural-plan-elevation-section-coordination"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming rear elevation is ground floor",
+        "Mirroring facade orientation",
+        "Linking a callout to the wrong sheet revision"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Build a cross-view correspondence graph",
+        "resolve level/orientation links from evidence",
+        "preserve ambiguous alternatives"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Link several views to a common model",
+          "detect a mismatched opening or level",
+          "resolve a detail callout",
+          "report unresolved view scope"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 16,
+      "prerequisites": [
+        "DR-15-openings-circulation-roofs"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-17-revisions-ambiguity-evidence",
+      "title": "Drawing revisions, contradictions and evidence resolution",
+      "competency": "Maintain revision lineage and block dependent modelling when critical drawing evidence conflicts or is missing.",
+      "teaching_content": "Read issue purpose, revision register and revision clouds. Compare dimensions, notes, schedules and detail references. Do not average conflicting dimensions or blend sheets across issues. Each issue records source regions, affected elements, downstream calculations and the authorised resolution required. An unreadable page remains failed evidence in the package manifest.",
+      "linked_master_topic_ids": [
+        "architectural-revisions-ambiguity-and-evidence"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Blending revisions",
+        "Choosing a convenient dimension",
+        "Silently dropping unreadable or missing sheets"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Detect and preserve source conflicts",
+        "trace affected geometry and design decisions",
+        "request authorised clarification"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Audit a multi-revision set",
+          "identify contradictory dimensions",
+          "trace the downstream impact",
+          "produce a focused hold/clarification record"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 17,
+      "prerequisites": [
+        "DR-16-plan-elevation-section-coordination"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-18-structural-ga-interpretation",
+      "title": "Structural general-arrangement plans and member connectivity",
+      "competency": "Read structural grids, beams, columns, slabs, cores, walls and storey changes from issued structural drawings.",
+      "teaching_content": "Resolve structural grid axes and dimensions, column marks and positions, beam connectivity, slab extents, core/shear-wall location, openings and transfer conditions. Reconcile column continuity floor by floor using structural sections and schedules. An architectural wall alignment is not proof of structural wall action; a column in plan does not prove unseen continuity or resistance.",
+      "linked_master_topic_ids": [
+        "structural-ga-grid-member-and-slab-interpretation"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating architectural walls as structural walls",
+        "Assuming columns continue through all floors",
+        "Missing offsets and transfer members"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Interpret structural GA drawings",
+        "build member connectivity and storey links",
+        "identify missing sections and transfer details"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Interpret a new structural GA",
+          "reconstruct its grid/member graph",
+          "trace one column between floors",
+          "identify missing structural evidence"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 18,
+      "prerequisites": [
+        "DR-17-revisions-ambiguity-evidence"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-19-structural-schedules-and-sections",
+      "title": "Structural schedules, sections and detail callouts",
+      "competency": "Reconcile member identifiers and properties to the correct structural schedule, section, detail and revision.",
+      "teaching_content": "Join exact member marks and storey/location to their schedule rows. Read dimensions, offsets, levels, materials and details only from the governing issued source. Preserve unknown concrete class, reinforcement grade, cover and design code fields where not supplied. Similar identifiers from another storey or revision must not be merged.",
+      "linked_master_topic_ids": [
+        "structural-member-schedules-sections-and-callouts"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Joining a member to a similar schedule mark",
+        "Using a superseded schedule",
+        "Guessing absent material or reinforcement properties"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Transfer schedule facts with source traceability",
+        "resolve section/callout references",
+        "preserve missing properties as unknown"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Reconcile a GA with its schedules",
+          "resolve a detail reference",
+          "detect duplicate/stale marks",
+          "produce an evidence-linked member register"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 19,
+      "prerequisites": [
+        "DR-18-structural-ga-interpretation"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-20-reinforcement-drawings-and-schedules",
+      "title": "Reinforcement drawings and bar-bending schedules",
+      "competency": "Interpret bar marks and reinforcement callouts only under the drawing legend, with all code-dependent detailing checks separately gated.",
+      "teaching_content": "Confirm the drawing legend and bar schedule before interpreting notation. Separate diameter/count/shape from steel grade and ductility class. Preserve bar location, face, top/bottom, direction, spacing, lap, anchorage, curtailment and detail reference. A parsed callout is not a design check of anchorage, cover, spacing, confinement, shear capacity or seismic detailing; those require the exact licensed project code and qualified review.",
+      "linked_master_topic_ids": [
+        "reinforcement-drawings-and-bar-schedules"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating bar notation as universal grade evidence",
+        "Swapping bar face or direction",
+        "Claiming detailing compliance from a callout alone"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Parse callouts with explicit legend evidence",
+        "reconcile bar marks across plan/section/schedule",
+        "identify source-gated design details"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Interpret a new bar schedule",
+          "resolve bar marks and shapes",
+          "identify unknown grade/anchorage fields",
+          "state which exact code checks remain mandatory"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 20,
+      "prerequisites": [
+        "DR-19-structural-schedules-and-sections"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-21-architecture-to-structural-scheme",
+      "title": "Architecture-to-structure reasoning and facade feature columns",
+      "competency": "Develop structural scheme candidates from architecture and classify facade/column-like elements only when structural evidence proves their role.",
+      "teaching_content": "Architecture supplies geometry and constraints; it does not by itself prove structural load paths. A column-like object on an external facade may be a primary frame column, a facade support, an architectural feature or a secondary member. Compare the same location across structural GA plans, schedules, sections and connection details. If that evidence is missing or contradictory, keep its role unknown. A feature outside the primary building gravity frame still carries its own self-weight and may carry cladding/facade actions. Interior columns can form part of a proposed gravity system, but their spans, actions, stability, drift, foundations, connections and code checks must be analysed before selection.",
+      "linked_master_topic_ids": [
+        "architectural-to-structural-scheme-and-feature-column-role"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming facade column symbols are structural supports",
+        "Declaring a feature carries no load because it is outside the primary frame",
+        "Selecting an interior frame without analysis"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Distinguish architecture from structural evidence",
+        "trace a candidate gravity load path",
+        "compare feasible structural system options",
+        "identify deterministic analysis and code-source gates"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Classify facade features from architecture-only and cross-referenced packages",
+          "trace load paths through slabs/beams/columns/walls",
+          "compare alternative frame schemes",
+          "state all analyses needed before a design decision"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 21,
+      "prerequisites": [
+        "DR-20-reinforcement-drawings-and-schedules"
+      ]
+    },
+    {
+      "course_id": "C00_drawing_intelligence",
+      "lesson_id": "DR-22-structural-to-architectural-reconstruction",
+      "title": "Structural-to-architectural reconstruction and coordination",
+      "competency": "Create only a partial architectural coordination overlay from structural drawings and explicitly identify information that cannot be recovered.",
+      "teaching_content": "Use structural grids, columns, beams, slabs, structural walls, openings and levels to create an evidence-linked structural overlay. Without architectural drawings, do not invent room boundaries, room use, doors, windows, finishes, facade composition, furniture or fit-out. Several architectural layouts can share one structural grid; the output remains partial until the architectural package is available.",
+      "linked_master_topic_ids": [
+        "structural-to-architectural-reconstruction-and-coordination"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Inventing rooms or windows from structural grid",
+        "Treating structural footprint as finished envelope",
+        "Calling a partial overlay a complete architectural BIM"
+      ],
+      "code_source": {
+        "required": false,
+        "status": "document_learning_only_no_code_design_authority"
+      },
+      "learning_outcomes": [
+        "Reconstruct a structural overlay from issued drawings",
+        "compare it with architecture where supplied",
+        "list non-recoverable architectural facts",
+        "request missing architectural evidence"
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "Build a structure-derived overlay",
+          "identify absent room and facade data",
+          "reconcile the overlay to a supplied plan",
+          "report partial-model status and evidence gaps"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 22,
+      "prerequisites": [
+        "DR-21-architecture-to-structural-scheme"
+      ]
+    },
+    {
       "course_id": "C00_design_basis",
       "lesson_id": "DB-01-jurisdiction",
       "title": "Jurisdiction, approving authority and document hierarchy",
@@ -1034,7 +1466,7 @@
       },
       "lesson_number": 1,
       "prerequisites": [
-        "DR-12-conflicts"
+        "DR-22-structural-to-architectural-reconstruction"
       ],
       "learning_outcomes": [
         "Explain the physical behaviour and identify the assumptions and boundary conditions.",

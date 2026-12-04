@@ -53,6 +53,7 @@ aster-audit-curriculum-expansion = "aster_core.curriculum_expansion_cli:audit_ma
 aster-student-lesson = "aster_core.curriculum_expansion_cli:lesson_main"
 aster-generate-superstructure-examples = "aster_core.superstructure_examples_cli:main"
 aster-generate-superstructure-wave2 = "aster_core.superstructure_wave2_cli:main"
+aster-generate-drawing-intelligence = "aster_core.drawing_intelligence_examples_cli:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]

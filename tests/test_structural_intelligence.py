@@ -12,7 +12,7 @@ def test_structural_curriculum_is_granular_and_auditable():
     assert result.specification_valid, result.errors
     assert result.domain_count >= 10
     assert result.topic_count >= 100
-    assert result.target_example_count == 1_870_000
+    assert result.target_example_count == 1_970_000
     assert result.llm_model_selected is False
 
 

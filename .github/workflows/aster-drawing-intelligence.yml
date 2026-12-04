@@ -1,0 +1,59 @@
+name: ASTER Drawing Intelligence — 100,000 controlled vector examples
+
+on:
+  push:
+    branches: [work/4d-cinematic-o3de-scene-pipeline]
+    paths:
+      - "src/aster_core/drawing_intelligence_examples.py"
+      - "src/aster_core/drawing_intelligence_examples_cli.py"
+      - "tests/test_drawing_intelligence_examples.py"
+      - "data/curriculum/aster_structural_engineering_master_v1.json"
+      - "data/curriculum/aster_structural_design_teaching_path_v1.json"
+      - "data/curriculum/aster_structural_curriculum_expansion_v2.json"
+      - ".github/workflows/aster-drawing-intelligence.yml"
+      - "pyproject.toml"
+  pull_request:
+    paths:
+      - "src/aster_core/drawing_intelligence_examples.py"
+      - "src/aster_core/drawing_intelligence_examples_cli.py"
+      - "tests/test_drawing_intelligence_examples.py"
+      - "data/curriculum/aster_structural_engineering_master_v1.json"
+      - "data/curriculum/aster_structural_design_teaching_path_v1.json"
+      - "data/curriculum/aster_structural_curriculum_expansion_v2.json"
+      - ".github/workflows/aster-drawing-intelligence.yml"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ASTER and development requirements
+        run: python -m pip install -e ".[dev]"
+      - name: Verify drawing curriculum and generation
+        run: |
+          python -m pytest -q tests/test_drawing_intelligence_examples.py tests/test_teaching_curriculum.py tests/test_structural_intelligence.py
+          aster-audit-structural-intelligence
+          aster-teach --audit
+      - name: Generate 100,000 architecture and structural drawing examples
+        run: |
+          mkdir -p artifacts
+          aster-generate-drawing-intelligence \
+            --output artifacts/aster-drawing-intelligence-100000.jsonl \
+            --per-topic 10000 \
+            --seed 20261204 \
+            --audit-output artifacts/aster-drawing-intelligence-100000.audit.json
+      - name: Upload generated drawings and audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTER-drawing-intelligence-100000
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
