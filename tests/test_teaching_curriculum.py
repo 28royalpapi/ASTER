@@ -73,7 +73,7 @@ def test_every_master_topic_has_a_teaching_lesson():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.lesson_count == 208
+    assert result.lesson_count == 212
 
 
 def test_curriculum_rejects_unknown_prerequisite():

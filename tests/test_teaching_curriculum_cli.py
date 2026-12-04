@@ -25,7 +25,7 @@ def test_teaching_cli_audit_reports_course_and_lesson_counts(capsys):
     assert result == 0
     assert output["specification_valid"] is True
     assert output["course_count"] == 16
-    assert output["lesson_count"] == 208
+    assert output["lesson_count"] == 212
 
 
 def test_teaching_cli_uses_passed_prerequisites(tmp_path, capsys):
