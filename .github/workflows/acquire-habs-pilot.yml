@@ -50,6 +50,7 @@ jobs:
             exit 0
           fi
           git commit -m "Ingest real HABS measured architectural drawing sheets"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
           git push origin HEAD:work/architectural-structural-drawing-intake-20261205
 
       - name: Verify ingested file count and size
