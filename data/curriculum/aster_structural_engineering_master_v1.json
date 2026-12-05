@@ -3945,8 +3945,8 @@
   ],
   "dataset_scale_plan": {
     "status": "target_only_not_generated",
-    "target_total_examples": 1970000,
-    "target_definition": "At least 10,000 distinct, quality-controlled, answer-bearing records per each of the 197 master topics (1,970,000 total planned records). The former 500,000 target remains a minimum floor. Count one record once by primary topic; integrated records may reference secondary topics but may not be double-counted. Paraphrase-only or template-copy variants do not count.",
+    "target_total_examples": 2020000,
+    "target_definition": "At least 10,000 distinct, quality-controlled, answer-bearing records per each of the 202 master topics (2,020,000 total planned records). The former 500,000 target remains a minimum floor. Count one record once by primary topic; integrated records may reference secondary topics but may not be double-counted. Paraphrase-only or template-copy variants do not count.",
     "allocation": [
       {
         "domain": "drawing_intelligence",
@@ -4011,6 +4011,10 @@
       {
         "domain": "construction_methodology_and_4d",
         "target_records": 130000
+      },
+      {
+        "domain": "quantities_boq_and_project_controls",
+        "target_records": 50000
       }
     ],
     "quality_requirements": [
@@ -4173,15 +4177,15 @@
     "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
     "audit_module": "src/aster_core/teaching_curriculum.py",
     "cli": "aster-teach",
-    "course_count": 16,
-    "lesson_count": 208,
+    "course_count": 21,
+    "lesson_count": 237,
     "status": "instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
     "teaching_order": "Prerequisite-gated: each lesson's prerequisites must be passed before it can be selected as the next lesson.",
     "core_rule": "Teach code basis, actions and combinations before structural analysis and member design; teach slab/beam/column behaviour and design conditions before allowing the corresponding tools.",
     "worked_examples_file": "data/training/aster_structural_core_teaching_cases_v1.json",
     "worked_example_count": 8,
     "training_ready": false,
-    "note": "The expanded teaching path is cross-checked against all 197 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
+    "note": "The expanded teaching path is cross-checked against all 202 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
     "superstructure_priority_course_id": "C14_superstructure_start",
     "superstructure_priority_lesson_count": 5
   }
