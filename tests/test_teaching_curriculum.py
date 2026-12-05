@@ -12,7 +12,7 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
     assert result.course_count == 16
-    assert result.lesson_count == 212
+    assert result.lesson_count == 237
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
@@ -73,7 +73,7 @@ def test_every_master_topic_has_a_teaching_lesson():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.lesson_count == 212
+    assert result.lesson_count == 237
 
 
 def test_curriculum_rejects_unknown_prerequisite():
