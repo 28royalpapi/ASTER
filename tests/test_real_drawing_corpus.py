@@ -51,3 +51,17 @@ def test_corpus_audit_never_marks_unannotated_images_training_ready():
     assert report["annotation_ready"] is False
     assert report["training_ready"] is False
     assert report["engineering_design_ready"] is False
+
+def test_curated_seed_registry_includes_real_paired_and_quarantined_sources():
+    from aster_core.real_drawing_corpus import _curated_seeds_from_manifest
+
+    seeds = _curated_seeds_from_manifest(
+        "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json"
+    )
+    eligible = [x for x in seeds if x.get("rights_status") == "verified_public_domain_us_nps"]
+    ids = {x.get("id") for x in eligible}
+    assert "FC-HABS-FORT-BENNING-BUNGALOW-2007" in ids
+    assert "FC-HABS-BUGBEE-RANCH-HOUSE-1914" in ids
+    assert any("paired-structural" in str(x.get("id")) for x in eligible)
+    assert any("National Orange Company Packing House" in str(x.get("downloaded_asset_title", "")) for x in eligible)
+    assert not any(x.get("id") == "FC-NIGERIA-LAGOS-STATE-PRIMARY-SCHOOL-1976" for x in eligible)
