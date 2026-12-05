@@ -6,9 +6,9 @@
   "totals": {
     "private_structural_drawing_pngs": 23,
     "private_structural_bytes": 64708069,
-    "public_aster_architectural_habs_tiffs": 31,
-    "public_aster_architectural_bytes": 35773252,
-    "total_raw_drawing_files_acquired_across_locations": 54,
+    "public_aster_architectural_habs_tiffs": 66,
+    "public_aster_architectural_bytes": 87927222,
+    "total_raw_drawing_files_acquired_across_locations": 89,
     "verified_matched_architectural_structural_project_sets": 0,
     "accepted_training_sheets_after_visual_rights_review": 0
   },
@@ -97,5 +97,31 @@
     "individual_visual_inspection_pending": true,
     "accepted_training_count": 0,
     "explanation": "The files are acquired and stored, but ASTER's formal accepted count remains zero until visual review, source provenance checks and hash/duplicate audit are completed."
-  }
+  },
+  "architectural_habs_projects": [
+    {
+      "id": "HABS-CT0332",
+      "name": "Mark Twain House",
+      "type": "historic residential house",
+      "verified_measured_sheets": 13
+    },
+    {
+      "id": "HABS-FL0095",
+      "name": "Castillo de San Marcos",
+      "type": "castle / bastioned fortification",
+      "verified_measured_sheets": 20
+    },
+    {
+      "id": "HABS-NJ1029",
+      "name": "Roosevelt Stadium",
+      "type": "stadium / baseball grandstand",
+      "verified_measured_sheets": 1
+    },
+    {
+      "id": "HABS-VA0315",
+      "name": "Westover",
+      "type": "Georgian historic residential manor",
+      "verified_measured_sheets": 32
+    }
+  ]
 }
