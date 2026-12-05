@@ -6,11 +6,11 @@
   "parent_teaching_path_id": "aster-structural-design-teaching-path-v1",
   "title": "ASTER 500,000-record engineering curriculum and training specification",
   "as_of": "2026-12-03",
-  "topic_count": 197,
-  "lesson_count": 208,
-  "dataset_target": 1970000,
+  "topic_count": 202,
+  "lesson_count": 237,
+  "dataset_target": 2020000,
   "generated_example_count": 59,
-  "topic_example_quotas_sum": 1970000,
+  "topic_example_quotas_sum": 2020000,
   "domain_allocation": [
     {
       "domain": "drawing_intelligence",
@@ -91,6 +91,11 @@
       "domain": "construction_methodology_and_4d",
       "title": "Construction methodology, temporary works and 4D scene intelligence",
       "target_records": 130000
+    },
+    {
+      "domain": "quantities_boq_and_project_controls",
+      "title": "Quantity surveying, BOQ and project controls",
+      "target_records": 50000
     }
   ],
   "topics": [
@@ -4285,6 +4290,111 @@
       ],
       "oracle_requirements": "Deterministic vector drawing with source-linked entity annotations; independently recomputed geometry/topology and coordinate checks; revision, unit and missing-evidence negatives; qualified drawing-domain review. Structural-role classifications require cross-referenced structural sheets and may not be inferred from architecture alone.",
       "record_status": "generator_implemented_workflow_pending_ci_and_domain_review"
+    },
+    {
+      "topic_id": "geometry-to-quantity-takeoff",
+      "domain_id": "quantities_boq_and_project_controls",
+      "title": "Quantity measurement from accepted drawing/BIM geometry",
+      "linked_lesson_ids": [
+        "QTY-01-geometry-to-takeoff"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Real project geometry and source-page evidence; independent measurement oracle with unit/dimension invariants, cross-view reconciliation, revision-conflict and missing-input negatives; qualified quantity-surveying review. No invented rates or unsupported assumptions.",
+      "record_status": "specification_only_not_generated"
+    },
+    {
+      "topic_id": "structural-element-quantity-measurement",
+      "domain_id": "quantities_boq_and_project_controls",
+      "title": "Structural member quantities and reconciliation",
+      "linked_lesson_ids": [
+        "QTY-02-structural-quantity-ledger"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Real project geometry and source-page evidence; independent measurement oracle with unit/dimension invariants, cross-view reconciliation, revision-conflict and missing-input negatives; qualified quantity-surveying review. No invented rates or unsupported assumptions.",
+      "record_status": "specification_only_not_generated"
+    },
+    {
+      "topic_id": "unpriced-boq-work-package-mapping",
+      "domain_id": "quantities_boq_and_project_controls",
+      "title": "Unpriced BOQ and work-package mapping",
+      "linked_lesson_ids": [
+        "QTY-03-unpriced-boq"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Real project geometry and source-page evidence; independent measurement oracle with unit/dimension invariants, cross-view reconciliation, revision-conflict and missing-input negatives; qualified quantity-surveying review. No invented rates or unsupported assumptions.",
+      "record_status": "specification_only_not_generated"
+    },
+    {
+      "topic_id": "procurement-material-balance-and-logistics",
+      "domain_id": "quantities_boq_and_project_controls",
+      "title": "Procurement, material balance and logistics",
+      "linked_lesson_ids": [
+        "QTY-04-procurement-and-material-logistics"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Real project geometry and source-page evidence; independent measurement oracle with unit/dimension invariants, cross-view reconciliation, revision-conflict and missing-input negatives; qualified quantity-surveying review. No invented rates or unsupported assumptions.",
+      "record_status": "specification_only_not_generated"
+    },
+    {
+      "topic_id": "construction-productivity-schedule-and-cost-control",
+      "domain_id": "quantities_boq_and_project_controls",
+      "title": "Productivity, programme and cost control",
+      "linked_lesson_ids": [
+        "QTY-05-productivity-and-cost-control"
+      ],
+      "example_record_target": 10000,
+      "required_case_families": [
+        "concept_and_scope",
+        "complete_normal_case",
+        "parameter_variation",
+        "sensitivity_and_boundary_change",
+        "missing_input_and_abstention",
+        "wrong_unit_or_coordinate_system",
+        "contradictory_or_wrong_revision",
+        "independent_oracle_and_explanation"
+      ],
+      "oracle_requirements": "Real project geometry and source-page evidence; independent measurement oracle with unit/dimension invariants, cross-view reconciliation, revision-conflict and missing-input negatives; qualified quantity-surveying review. No invented rates or unsupported assumptions.",
+      "record_status": "specification_only_not_generated"
     }
   ],
   "generation_policy": {
