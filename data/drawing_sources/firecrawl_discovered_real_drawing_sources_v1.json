@@ -60,7 +60,27 @@
       "rights_status": "verified_public_domain_us_nps",
       "rights_evidence": "Firecrawl-scraped Commons file page displays Public domain and the National Park Service official-duty basis.",
       "legal_scope": "United States; review territorial rights for global product distribution",
-      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation"
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation",
+      "paired_structural_sheet": {
+        "title": "Framing System and Truss Details — sheet 8 of 8",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Framing_System_and_Truss_Details_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_8_of_8).png",
+        "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Framing_System_and_Truss_Details_-_National_Orange_Company_Packing_House%2C_3604_Commerce_Street%2C_Riverside%2C_Riverside_County%2C_CA_HAER_CAL%2C33-RIVSI%2C4-_%28sheet_8_of_8%29.png",
+        "date": "1991",
+        "source_record": "Library of Congress item ca1677.sheet.00008a; HAER CA-121; sheet 8 of 8",
+        "dimensions_px": [
+          14442,
+          9632
+        ],
+        "file_size_bytes": 4865392,
+        "detected_sheet_types": [
+          "structural_framing",
+          "roof_truss_details"
+        ],
+        "rights_status": "verified_public_domain_us_nps",
+        "rights_evidence": "Firecrawl-scraped Commons page displays Public domain and states that the drawing is based on work by an NPS employee within official duties; the file is explicitly identified as HAER sheet 8 of 8.",
+        "legal_scope": "United States; review territorial rights before worldwide commercial deployment"
+      },
+      "paired_project_learning_status": "same-project architectural ground-floor plan (sheet 3 of 8), industrial machinery plan (sheet 4 of 8), elevations/sections (sheets 5-7) and structural framing/truss details (sheet 8 of 8) have been identified and rights-screened at their Commons file pages; they are not yet downloaded, visually annotated or engineer-reviewed."
     },
     {
       "id": "FC-NYPL-SIX-STORY-APARTMENT-1908",
