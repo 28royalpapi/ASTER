@@ -36,7 +36,8 @@
       "rights_status": "verified_public_domain_us_nps",
       "rights_evidence": "Commons file page states Public domain and explains the drawing is based on work by a National Park Service employee in official duties; hidden category PD US NPS.",
       "legal_scope": "United States; review territorial rights for global product distribution",
-      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation"
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation",
+      "downloaded_asset_title": "Basement Floor and Structural Plan — Amoureaux House"
     },
     {
       "id": "FC-HAER-ORANGE-PACKING-HOUSE-1991",
@@ -78,9 +79,13 @@
         ],
         "rights_status": "verified_public_domain_us_nps",
         "rights_evidence": "Firecrawl-scraped Commons page displays Public domain and states that the drawing is based on work by an NPS employee within official duties; the file is explicitly identified as HAER sheet 8 of 8.",
-        "legal_scope": "United States; review territorial rights before worldwide commercial deployment"
+        "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+        "downloaded_asset_title": "Framing System and Truss Details — National Orange Company Packing House (sheet 8 of 8)"
       },
-      "paired_project_learning_status": "same-project architectural ground-floor plan (sheet 3 of 8), industrial machinery plan (sheet 4 of 8), elevations/sections (sheets 5-7) and structural framing/truss details (sheet 8 of 8) have been identified and rights-screened at their Commons file pages; they are not yet downloaded, visually annotated or engineer-reviewed."
+      "paired_project_learning_status": "same-project architectural ground-floor plan (sheet 3 of 8), industrial machinery plan (sheet 4 of 8), elevations/sections (sheets 5-7) and structural framing/truss details (sheet 8 of 8) have been identified and rights-screened at their Commons file pages; they are not yet downloaded, visually annotated or engineer-reviewed.",
+      "downloaded_asset_title": "Ground Floor Plan — National Orange Company Packing House (sheet 3 of 8)",
+      "source_image_width_px": 0,
+      "source_image_height_px": 0
     },
     {
       "id": "FC-NYPL-SIX-STORY-APARTMENT-1908",
@@ -141,7 +146,11 @@
       "rights_status": "verified_public_domain_us_nps",
       "rights_evidence": "Firecrawl-scraped Commons page states Public domain; identifies the image as work by a National Park Service employee created in official duties. Related sheets from the same HABS GA-2392-A six-sheet project are linked on the page.",
       "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
-      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review"
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Southeast_and_Southwest_Elevations_-_Fort_Benning%2C_Building_No._296%2C_Hunt_Club%2C_Marne_Road%2C_Fort_Benning_Military_Reservation%2C_Chattahoochee_County%2C_GA_HABS_GA-2392-A_%28sheet_4_of_6%29.png",
+      "downloaded_asset_title": "Southeast and Southwest Elevations — Fort Benning Building No. 296 (sheet 4 of 6)",
+      "source_image_width_px": 9622,
+      "source_image_height_px": 7628
     },
     {
       "id": "FC-HABS-BUGBEE-RANCH-HOUSE-1914",
@@ -158,7 +167,11 @@
       "rights_status": "verified_public_domain_us_nps",
       "rights_evidence": "Firecrawl-scraped Commons page states Public domain and identifies the drawing as based on National Park Service work performed in official duties.",
       "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
-      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review"
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Basement_and_First_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House%2C_Clarendon%2C_Donley_County%2C_TX_HABS_TX-3528_%28sheet_2_of_6%29.png",
+      "downloaded_asset_title": "Basement and First Floor Plan — Bugbee Ranch House (sheet 2 of 6)",
+      "source_image_width_px": 9656,
+      "source_image_height_px": 14434
     },
     {
       "id": "FC-NIGERIA-LAGOS-STATE-PRIMARY-SCHOOL-1976",
