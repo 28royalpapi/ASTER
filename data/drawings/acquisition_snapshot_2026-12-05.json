@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-05",
+  "targets": {
+    "architectural_real_sheets": 10000,
+    "structural_real_sheets": 10000,
+    "matched_project_level_pairs": 2000
+  },
+  "acquired_raw_files": {
+    "architectural_habs": {
+      "count": 31,
+      "bytes": 35773252,
+      "repository": "https://github.com/28royalpapi/ASTER/tree/work/architectural-structural-drawing-intake-20261205/data/drawings/acquired/architectural/habs",
+      "commit": "https://github.com/28royalpapi/ASTER/commit/4bac822",
+      "projects": [
+        {
+          "id": "HABS-CT0332",
+          "name": "Mark Twain House",
+          "type": "historic residential house",
+          "measured_sheets": 13
+        },
+        {
+          "id": "HABS-FL0095",
+          "name": "Castillo de San Marcos",
+          "type": "castle / bastioned fortification",
+          "measured_sheets": 18
+        }
+      ],
+      "sheet_type_counts": {
+        "basement_plan": 1,
+        "ground_floor_plan": 1,
+        "second_floor_plan": 1,
+        "third_floor_plan": 1,
+        "attic_plan": 1,
+        "roof_plan": 1,
+        "elevation": 8,
+        "section": 3,
+        "floor_plan": 1,
+        "fortification_terreplein_plan": 4,
+        "fortification_plan_unlabelled_visual_review": 9
+      },
+      "training_status": "not_formally_accepted_pending_visual_creator_and_source_rights_review",
+      "classification": "historic measured/as-built architectural documentation; not original design issue"
+    },
+    "structural_private_pngs": {
+      "count": 23,
+      "bytes": 64708069,
+      "private_registry": "data/drawings/private_asset_registry.json",
+      "repositories": [
+        "https://huggingface.co/datasets/Justin75685/aster-structural-foundations-v1",
+        "https://huggingface.co/datasets/Justin75685/aster-structural-beams-v1",
+        "https://huggingface.co/datasets/Justin75685/aster-structural-columns-v1",
+        "https://huggingface.co/datasets/Justin75685/aster-structural-walls-v2"
+      ],
+      "family_counts": {
+        "foundations": 6,
+        "beams": 6,
+        "columns": 6,
+        "walls": 5
+      },
+      "training_status": "acquired_under_CEDL_internal_training_permission_pending_visual_hash_and_duplicate_review",
+      "storage": "private Hugging Face only; raw public rehosting forbidden"
+    }
+  },
+  "candidate_sources_not_counted_as_acquired": {
+    "fha_lugbe_nigeria": {
+      "url": "https://fha.gov.ng/storage/app/media/bids/FHA%20Lugbe%20Information%20Memorandum%20Submitted%2009.08.2022.pdf",
+      "type": "official Federal Housing Authority Lugbe housing project information memorandum",
+      "country": "Nigeria",
+      "location": "Lugbe Extension, Abuja, FCT",
+      "drawing_evidence": [
+        "4-bedroom detached duplex ground/first floor plans",
+        "3-bedroom semi-detached duplex",
+        "3-bedroom terrace duplex",
+        "2-bedroom terrace duplex"
+      ],
+      "drawing_scale": "1:100",
+      "drawing_date": "August 2021",
+      "rights_status": "permission_or_reuse_terms_not_yet_confirmed",
+      "structural_package_found": false,
+      "acquired_count": 0,
+      "paired_set_count": 0
+    },
+    "westover_habs": {
+      "url": "https://www.loc.gov/pictures/item/va0315/",
+      "id": "va0315",
+      "type": "Georgian historic residential manor",
+      "catalogued_measured_drawing_sheets": 33,
+      "acquired_count": "pending current HABS run",
+      "rights_status": "US government HABS materials; copied-source caveat and item-level review remain"
+    },
+    "roosevelt_stadium_habs": {
+      "url": "https://www.loc.gov/pictures/item/nj1029/",
+      "id": "nj1029",
+      "type": "historic baseball stadium / grandstand",
+      "catalogued_measured_drawing_sheets": 1,
+      "acquired_count": "pending current HABS run",
+      "rights_status": "US government HABS materials; copied-source caveat and item-level review remain"
+    }
+  },
+  "matched_project_level_pairs": {
+    "target": 2000,
+    "verified_acquired": 0,
+    "rule": "Only count one matched pair when the architectural and structural sheets are from the same documented building project. Generic element details and unrelated drawings are not pairs."
+  },
+  "totals_and_gates": {
+    "acquired_raw_file_count_across_public_and_private_storage": 54,
+    "formal_accepted_sheet_count": 0,
+    "verified_matched_project_level_pairs": 0,
+    "synthetic_files_counted": 0,
+    "note": "Acquired raw file count is a storage-presence count, not an accepted training count. Rights, visual review, source provenance and duplicate checks determine acceptance."
+  }
+}
