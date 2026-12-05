@@ -151,7 +151,13 @@ def category_members(category: str, kind: str) -> list[dict]:
             })
         params.update(cont)
         payload = api_json(params)
-        items.extend((payload.get("query") or {}).get("pages", []))
+        pages = (payload.get("query") or {}).get("pages", [])
+        # MediaWiki format=json returns a pageid-keyed object by default;
+        # formatversion=2 returns a list. Accept both response shapes.
+        if isinstance(pages, dict):
+            items.extend(pages.values())
+        elif isinstance(pages, list):
+            items.extend(pages)
         cont = payload.get("continue") or {}
         if not cont:
             break
