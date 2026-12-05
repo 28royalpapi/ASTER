@@ -391,7 +391,10 @@ def collect(
             images_dir, max_bytes
         )
         if record:
-            records.append(record)
+            if any(existing.get("image_sha256") == record.get("image_sha256") for existing in records):
+                skipped["duplicate_image_content"] = skipped.get("duplicate_image_content", 0) + 1
+            else:
+                records.append(record)
         else:
             skipped[status] = skipped.get(status, 0) + 1
             seed_download_errors.append(f"{seed.get('id', 'unknown')}: {status}")
@@ -422,11 +425,14 @@ def collect(
                     break
                 record, status = _page_record(page, category, images_dir, max_bytes, width)
                 if record:
-                    records.append(record)
+                    if any(existing.get("image_sha256") == record.get("image_sha256") for existing in records):
+                        skipped["duplicate_image_content"] = skipped.get("duplicate_image_content", 0) + 1
+                    else:
+                        records.append(record)
+                        if sleep_seconds:
+                            time.sleep(sleep_seconds)
                 else:
                     skipped[status] = skipped.get(status, 0) + 1
-                if sleep_seconds:
-                    time.sleep(sleep_seconds)
             cont = payload.get("continue") or {}
             if not cont or candidate_count >= max_candidates or len(records) >= max_assets:
                 break
@@ -464,6 +470,9 @@ def audit_records(records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         errors.append("asset_id_missing")
     if len(ids) != len(set(ids)):
         errors.append("duplicate_asset_ids")
+    hashes = [str(r.get("image_sha256", "")) for r in rows if r.get("image_sha256")]
+    if len(hashes) != len(set(hashes)):
+        errors.append("duplicate_image_content_hashes")
     for row in rows:
         if not row.get("image_sha256") or not row.get("source_page_url", "").startswith("https://commons.wikimedia.org/wiki/"):
             errors.append(f"{row.get('asset_id', 'unknown')}: missing file checksum or source page")
