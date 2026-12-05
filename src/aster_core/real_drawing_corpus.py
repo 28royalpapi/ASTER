@@ -21,6 +21,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API = "https://commons.wikimedia.org/w/api.php"
+DEFAULT_SEED_MANIFEST_PATH = (Path(__file__).resolve().parents[2] / "data" / "drawing_sources" / "firecrawl_discovered_real_drawing_sources_v1.json")
 DEFAULT_CATEGORIES = (
     "Files from the Historic American Buildings Survey",
     "Files from the Historic American Engineering Record",
@@ -226,6 +227,86 @@ def _page_record(page: Mapping[str, Any], collection: str, images_dir: Path,
     return record, "downloaded"
 
 
+def _seed_page_record(seed: Mapping[str, Any], collection: str,
+                      images_dir: Path, max_bytes: int) -> tuple[dict[str, Any] | None, str]:
+    """Download an individually reviewed Commons page from the curated source registry."""
+    if seed.get("rights_status") != "verified_public_domain_us_nps":
+        return None, "curated_seed_rights_status_not_eligible"
+    source_page = str(seed.get("source_page_url", ""))
+    original_url = str(seed.get("original_asset_url", ""))
+    if not source_page.startswith("https://commons.wikimedia.org/wiki/"):
+        return None, "curated_seed_source_page_invalid"
+    if not original_url.startswith("https://upload.wikimedia.org/"):
+        return None, "curated_seed_original_url_invalid"
+    title = str(seed.get("downloaded_asset_title") or seed.get("title") or seed.get("id") or "unnamed drawing")
+    asset_id = hashlib.sha256((source_page + original_url).encode("utf-8")).hexdigest()[:20]
+    extension = Path(urlparse(original_url).path).suffix.lower() or ".img"
+    destination = images_dir / f"{asset_id}{extension}"
+    try:
+        payload = _download(original_url, destination, max_bytes)
+    except Exception as exc:
+        return None, f"curated_seed_download_failed: {type(exc).__name__}: {exc}"
+    labels = classify_sheet(title, str(seed.get("title", "")))
+    date = str(seed.get("date", ""))
+    author = str(seed.get("author") or seed.get("architect") or "")
+    source_record = str(seed.get("source_record", ""))
+    rights_evidence = str(seed.get("rights_evidence", "Individually scraped Commons file page; see source_page_url"))
+    return {
+        "schema": "aster.real_drawing_asset.v1",
+        "asset_id": asset_id,
+        "collection": collection,
+        "project_family_id": str(seed.get("id", asset_id)),
+        "source_title": title,
+        "source_page_url": source_page,
+        "original_image_url": original_url,
+        "downloaded_image_url": original_url,
+        "local_image_path": destination.as_posix(),
+        "image_sha256": hashlib.sha256(payload).hexdigest(),
+        "image_bytes": len(payload),
+        "source_image_width_px": seed.get("source_image_width_px"),
+        "source_image_height_px": seed.get("source_image_height_px"),
+        "downloaded_image_width_px": seed.get("source_image_width_px"),
+        "downloaded_image_height_px": seed.get("source_image_height_px"),
+        "source_date": date,
+        "author": author,
+        "credit": "Historic American Buildings Survey / Historic American Engineering Record; see source record",
+        "source_description": source_record,
+        "license_short_name": "Public domain (U.S. federal government work)",
+        "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
+        "usage_terms": "Public domain in the United States as stated by the individual Commons file page",
+        "rights_basis": "Individually scraped Commons file page: PD-US-NPS public-domain usage statement",
+        "rights_evidence": rights_evidence,
+        "rights_jurisdiction": "United States",
+        "rights_review": "U.S. public-domain status checked on the individual file page; worldwide territorial clearance still required",
+        "training_use_gate": "rights_gate_passed_annotation_and_domain_review_pending",
+        **labels,
+        "visual_annotation_status": "not_annotated",
+        "human_review_required": True,
+        "not_for_structural_design_or_code_compliance": True,
+        "is_real_historical_drawing": True,
+    }, "downloaded_curated_seed"
+
+
+def _curated_seeds_from_manifest(path: str | Path) -> list[dict[str, Any]]:
+    source = Path(path)
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    seeds: list[dict[str, Any]] = []
+    for item in raw.get("firecrawl_discoveries", []):
+        if not isinstance(item, Mapping):
+            continue
+        seeds.append(dict(item))
+        paired = item.get("paired_structural_sheet")
+        if isinstance(paired, Mapping):
+            nested = dict(paired)
+            nested.setdefault("id", str(item.get("id", "project")) + "-paired-structural")
+            nested.setdefault("rights_status", item.get("rights_status"))
+            nested.setdefault("rights_evidence", paired.get("rights_evidence") or item.get("rights_evidence"))
+            nested.setdefault("source_record", paired.get("source_record") or item.get("source_record"))
+            nested.setdefault("date", paired.get("date") or item.get("date"))
+            seeds.append(nested)
+    return seeds
+
+
 def collect(
     output_dir: str | Path,
     *,
@@ -236,6 +317,7 @@ def collect(
     categories: Iterable[str] = DEFAULT_CATEGORIES,
     fetch_json: Callable[[str], dict[str, Any]] = _fetch_json,
     sleep_seconds: float = 0.25,
+    seed_manifest_path: str | Path = DEFAULT_SEED_MANIFEST_PATH,
 ) -> dict[str, Any]:
     if max_assets < 1 or max_candidates < 1 or max_bytes < 1024 or width < 512:
         raise ValueError("invalid collection limits")
@@ -246,6 +328,33 @@ def collect(
     records: list[dict[str, Any]] = []
     skipped: dict[str, int] = {}
     candidate_count = 0
+    seed_candidates = 0
+    seed_download_errors: list[str] = []
+    catalogue_api_available = True
+
+    try:
+        curated_seeds = _curated_seeds_from_manifest(seed_manifest_path)
+    except (OSError, json.JSONDecodeError, TypeError) as exc:
+        curated_seeds = []
+        seed_download_errors.append(f"seed_manifest_unavailable: {type(exc).__name__}: {exc}")
+    for seed in curated_seeds:
+        if len(records) >= max_assets:
+            break
+        if seed.get("rights_status") != "verified_public_domain_us_nps":
+            skipped["curated_seed_quarantined_by_rights_status"] = skipped.get("curated_seed_quarantined_by_rights_status", 0) + 1
+            continue
+        seed_candidates += 1
+        record, status = _seed_page_record(
+            seed, "Firecrawl individually rights-reviewed HABS/HAER seed",
+            images_dir, max_bytes
+        )
+        if record:
+            records.append(record)
+        else:
+            skipped[status] = skipped.get(status, 0) + 1
+            seed_download_errors.append(f"{seed.get('id', 'unknown')}: {status}")
+        if sleep_seconds:
+            time.sleep(sleep_seconds)
 
     for category in categories:
         continuation: dict[str, str] = {}
@@ -257,7 +366,13 @@ def collect(
                 "iiurlwidth": str(width), "cllimit": "max", "clshow": "hidden",
             }
             params.update(continuation)
-            payload = fetch_json(API + "?" + urlencode(params))
+            try:
+                payload = fetch_json(API + "?" + urlencode(params))
+            except Exception as exc:
+                catalogue_api_available = False
+                reason = f"catalogue_api_unavailable: {type(exc).__name__}: {exc}"
+                skipped[reason] = skipped.get(reason, 0) + 1
+                break
             pages = (payload.get("query") or {}).get("pages") or {}
             for page in sorted(pages.values(), key=lambda p: str(p.get("title", ""))):
                 candidate_count += 1
@@ -283,6 +398,10 @@ def collect(
     report = audit_records(records)
     report.update({
         "candidates_examined": candidate_count,
+        "curated_seed_candidates_examined": seed_candidates,
+        "curated_seed_download_errors": seed_download_errors,
+        "catalogue_api_available": catalogue_api_available,
+        "bulk_catalogue_scan_complete": catalogue_api_available and candidate_count >= min(max_candidates, candidate_count),
         "skipped_by_reason": skipped,
         "downloaded_assets": len(records),
         "manifest_path": str(manifest_path),
