@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Acquire HABS measured-drawing sheet files from the Library of Congress.
+"""Download real HABS measured drawing sheets from the Library of Congress.
 
-This is an acquisition utility, not a synthetic-data generator. It downloads only
-HABS drawing resources that the LOC record exposes as online images, records the
-item-level rights advisory, hashes every file, and writes an append-only manifest.
-It deliberately does not classify these as original design/construction drawings:
-HABS sheets are measured/as-built documentation.
+This runs on a GitHub Actions runner (which can reach LOC/CDN). It downloads the
+full-resolution TIFF exposed by each sheet's LOC resource JSON, checkpoints every
+sheet, hashes files, deduplicates by source ID and SHA-256, and writes JSONL
+provenance. It never counts a title sheet as a drawing, and never mislabels HABS
+measured/as-built documentation as an original structural design package.
 
-Usage:
-  python scripts/drawings/ingest_habs.py --output data/private_drawings/habs
-  python scripts/drawings/ingest_habs.py --output /data/aster/habs --project fl0095
+The pilot contains real architectural documentation for a historic house and
+a Baroque star fort. Rights metadata is preserved per sheet. Any sheet whose
+creator/employment status is not conclusively established remains provisional
+for commercial model training rather than receiving an invented licence.
 """
 from __future__ import annotations
 
@@ -17,159 +18,240 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
-import requests
+BASE = "https://www.loc.gov/pictures"
+SEARCH_URL = BASE + "/search/?"
+USER_AGENT = "ASTER-DrawingCorpus/1.0 (automated research download; Library of Congress HABS)"
+MAX_BATCH_BYTES = 500 * 1024 * 1024
 
-API = "https://www.loc.gov/item/{item_id}/?fo=json"
 PROJECTS = {
     "ct0332": {
         "project_id": "HABS-CT0332",
         "title": "Mark Twain House",
         "building_class": "historic_detached_residential_house",
+        "architectural_style": "Continental Picturesque; HABS also records Mississippi Steamboat style",
         "storeys_above_ground": 3,
-        "storey_evidence": "HABS sheet index names first, second and third floor plans",
-        "structure_class": ["historic_masonry_and_timber_residential"],
+        "basements": 1,
+        "attic": True,
+        "structural_system_observed": ["load-bearing brick masonry walls", "timber rafters", "timber floor joists", "timber ceiling joists"],
         "source_url": "https://www.loc.gov/item/ct0332/",
     },
     "fl0095": {
         "project_id": "HABS-FL0095",
-        "title": "Castillo de San Marcos",
-        "building_class": "star_fort_castle_fortification",
+        "title": "Castillo de San Marcos (Spanish Castle San Marcos / Fort Marion)",
+        "building_class": "baroque_star_fort_castle_fortification",
+        "architectural_style": "Baroque Star Fort",
         "storeys_above_ground": None,
-        "storey_evidence": "Not applicable: fortification complex; do not force a conventional storey count",
-        "structure_class": ["coquina_masonry_fortification", "bastioned_star_fort"],
+        "basements": None,
+        "attic": None,
+        "structural_system_observed": ["coquina stone masonry", "bastioned star-fort geometry", "casemates", "moat and outworks"],
         "source_url": "https://www.loc.gov/item/fl0095/",
     },
 }
 
-SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "ASTER-DrawingCorpus/1.0 (research and preservation contact via LOC)"})
+def request_bytes(url: str, timeout: int = 90) -> bytes:
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    with urlopen(req, timeout=timeout) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status} for {url}")
+        return response.read()
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
+def get_json(url: str) -> dict:
+    return json.loads(request_bytes(url).decode("utf-8"))
 
-def safe_name(url: str, fallback: str) -> str:
-    name = Path(urlparse(url).path).name
-    return name if name and "." in name else fallback
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
-def get_json(item_id: str) -> dict:
-    response = SESSION.get(API.format(item_id=item_id), timeout=60)
-    response.raise_for_status()
-    return response.json()
+def classify_sheet(title: str) -> str:
+    t = title.lower()
+    rules = [
+        (("basement",), "basement_plan"),
+        (("first floor", "ground floor"), "ground_floor_plan"),
+        (("second floor",), "second_floor_plan"),
+        (("third floor",), "third_floor_plan"),
+        (("attic",), "attic_plan"),
+        (("roof",), "roof_plan"),
+        (("floor plan",), "floor_plan"),
+        (("elevation", "elevations"), "elevation"),
+        (("section", "sections"), "section"),
+        (("terreplein",), "fortification_terreplein_plan"),
+        (("casement",), "fortification_casement_section"),
+        (("detail", "details"), "architectural_or_masonry_detail"),
+    ]
+    for words, label in rules:
+        if any(word in t for word in words):
+            return label
+    # Several HABS fortification sheets are numbered without descriptive titles.
+    return "fortification_measured_plan_unlabelled_requires_visual_review" if "castillo" in t else "measured_plan_unlabelled_requires_visual_review"
 
-def extract_drawing_files(record: dict) -> list[dict]:
-    """Extract LOC resource file URLs; keep only image files in measured-drawing group."""
-    results = []
-    resources = record.get("resources") or []
-    for resource in resources:
-        label = " ".join(str(resource.get(k, "")) for k in ("title", "label", "caption")).lower()
-        # LOC records often distinguish sheets/drawings from photographs and data pages.
-        if "sheet" not in label and "drawing" not in label:
-            continue
-        for file_info in resource.get("files") or []:
-            url = file_info.get("url") or file_info.get("image_url")
-            if not url:
-                continue
-            if not re.search(r"\.(tif|tiff|jpg|jpeg|png)(?:$|\?)", url, re.I):
-                continue
-            results.append({"url": url, "resource_label": label, "rights": file_info.get("rights")})
-    # Some LOC item JSON records expose image URLs in image field instead.
-    if not results:
-        for image in record.get("image") or []:
-            url = image if isinstance(image, str) else image.get("url")
-            if url and re.search(r"\.(tif|tiff|jpg|jpeg|png)(?:$|\?)", url, re.I):
-                results.append({"url": url, "resource_label": "LOC image; verify drawing sheet against item record"})
-    unique = {}
-    for item in results:
-        unique[item["url"]] = item
-    return list(unique.values())
+def is_title_or_cover(title: str) -> bool:
+    t = title.lower()
+    return "title sheet" in t or "index sheet" in t or "cover sheet" in t
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--project", choices=sorted(PROJECTS), action="append")
-    parser.add_argument("--delay", type=float, default=0.35)
-    args = parser.parse_args()
-    chosen = args.project or list(PROJECTS)
-    args.output.mkdir(parents=True, exist_ok=True)
-    manifest_path = args.output / "manifest.jsonl"
-    known = set()
-    if manifest_path.exists():
-        for line in manifest_path.read_text().splitlines():
+def load_existing(manifest: Path) -> tuple[set[str], set[str]]:
+    source_ids, digests = set(), set()
+    if manifest.exists():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
             try:
-                known.add(json.loads(line)["source_url"])
-            except (ValueError, KeyError):
+                row = json.loads(line)
+                if row.get("source_item_id"):
+                    source_ids.add(row["source_item_id"])
+                if row.get("sha256"):
+                    digests.add(row["sha256"])
+            except json.JSONDecodeError:
                 continue
+    return source_ids, digests
 
-    totals = {"downloaded": 0, "skipped_existing": 0, "failed": 0, "projects": 0}
-    with manifest_path.open("a", encoding="utf-8") as manifest:
-        for item_id in chosen:
-            project = PROJECTS[item_id]
-            record = get_json(item_id)
-            rights = record.get("rights") or record.get("rights_advisory") or ""
-            if not rights:
-                rights = "LOC item rights field not parsed; manual rights review required"
-            files = extract_drawing_files(record)
-            totals["projects"] += 1
-            project_dir = args.output / project["project_id"]
-            project_dir.mkdir(parents=True, exist_ok=True)
-            if not files:
-                manifest.write(json.dumps({
-                    **project, "loc_item_id": item_id, "source_url": project["source_url"],
-                    "status": "no_drawing_file_urls_exposed_by_api",
-                    "rights_advisory": rights, "accepted_for_training": False,
-                }, ensure_ascii=False) + "\\n")
-                manifest.flush()
-                continue
-            for index, asset in enumerate(files, 1):
-                source_url = asset["url"]
-                if source_url in known:
-                    totals["skipped_existing"] += 1
+def search_project(project_id: str) -> list[dict]:
+    params = {
+        "fo": "json",
+        "q": f"Drawing: {project_id}",
+        "fi": "number",
+        "op": "PHRASE",
+        "va": "exact",
+        "co": "hh",
+        "st": "gallery",
+        "sg": "true",
+        "c": "100",
+    }
+    payload = get_json(SEARCH_URL + urlencode(params))
+    return payload.get("results", [])
+
+def download_sheet(project_key: str, project: dict, result: dict, out_root: Path) -> dict:
+    item_id = result["pk"]
+    resource_url = result["links"]["resource"]
+    resource_json = get_json(resource_url + "?fo=json")
+    item = resource_json.get("item", {})
+    resource = resource_json.get("resource", {})
+    rights = item.get("rights_information") or ""
+    if "No known restrictions on images made by the U.S. Government" not in rights:
+        raise RuntimeError(f"Item-level rights advisory is not sufficient for unattended acquisition: {rights!r}")
+    image_url = resource.get("larger") or resource.get("large") or resource.get("medium")
+    if not image_url:
+        raise RuntimeError("LOC resource exposes no downloadable image rendition")
+    image_data = request_bytes(image_url, timeout=180)
+    if len(image_data) < 10_000:
+        raise RuntimeError(f"Downloaded file is implausibly small ({len(image_data)} bytes)")
+    # TIFFs start with II*\\0 or MM\\0*; JPEGs start with FF D8 FF.
+    if not (image_data[:4] in (b"II*\\x00", b"MM\\x00*") or image_data[:3] == b"\\xff\\xd8\\xff"):
+        raise RuntimeError(f"Unexpected image header {image_data[:12]!r}")
+    digest = sha256_bytes(image_data)
+    ext = ".tif" if image_data[:4] in (b"II*\\x00", b"MM\\x00*") else ".jpg"
+    safe_id = re.sub(r"[^a-zA-Z0-9._-]+", "_", item_id)
+    destination = out_root / "architectural" / "habs" / project["project_id"] / f"{safe_id}{ext}"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temp = destination.with_suffix(destination.suffix + ".part")
+    temp.write_bytes(image_data)
+    temp.replace(destination)
+    return {
+        "source_item_id": item_id,
+        "project_id": project["project_id"],
+        "project_title": project["title"],
+        "domain": "architectural",
+        "building_class": project["building_class"],
+        "architectural_style": project["architectural_style"],
+        "storeys_above_ground": project["storeys_above_ground"],
+        "basements": project["basements"],
+        "attic": project["attic"],
+        "observed_structural_system": project["structural_system_observed"],
+        "sheet_title": result.get("title"),
+        "sheet_type": classify_sheet(result.get("title", "")),
+        "sheet_call_number": result.get("call_number"),
+        "sheet_creator_as_catalogued": result.get("creator"),
+        "creator_source_context": "Historic American Buildings Survey (HABS), National Park Service; per-sheet catalogued creator retained where supplied",
+        "source_project_url": project["source_url"],
+        "source_item_url": result.get("links", {}).get("item"),
+        "source_resource_url": resource_url,
+        "image_url": image_url,
+        "rights_advisory": rights,
+        "rights_status": "LOC_HABS_no_known_restrictions_for_US_government_made_images; copied-source caveat applies",
+        "commercial_training_status": "provisional_pending_creator_and_source_material_check",
+        "is_structural_design_sheet": False,
+        "measured_as_built_documentation": True,
+        "local_path": destination.as_posix(),
+        "file_format": ext.lstrip("."),
+        "bytes": len(image_data),
+        "sha256": digest,
+        "downloaded_at": datetime.now(timezone.utc).isoformat(),
+        "validation": {"http_ok": True, "image_signature_ok": True, "sha256_recorded": True, "visual_review_required": True},
+    }
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=Path("data/drawings/acquired"))
+    parser.add_argument("--project", action="append", choices=sorted(PROJECTS))
+    parser.add_argument("--max-files", type=int, default=20)
+    parser.add_argument("--max-bytes", type=int, default=MAX_BATCH_BYTES)
+    args = parser.parse_args()
+    projects = args.project or list(PROJECTS)
+    manifest = args.output / "habs_manifest.jsonl"
+    args.output.mkdir(parents=True, exist_ok=True)
+    existing_ids, existing_hashes = load_existing(manifest)
+    batch_count = 0
+    batch_bytes = 0
+    failures = []
+    skipped_title = 0
+    skipped_existing = 0
+
+    with manifest.open("a", encoding="utf-8") as fp:
+        for key in projects:
+            project = PROJECTS[key]
+            results = search_project(key)
+            print(f"{key}: LOC returned {len(results)} drawing records", flush=True)
+            for result in results:
+                item_id = result.get("pk")
+                title = result.get("title") or ""
+                if not item_id or is_title_or_cover(title):
+                    skipped_title += 1
                     continue
+                if item_id in existing_ids:
+                    skipped_existing += 1
+                    continue
+                if batch_count >= args.max_files or batch_bytes >= args.max_bytes:
+                    print("Batch cap reached; manifest is checkpointed. Resume with another invocation.", flush=True)
+                    print(json.dumps({"downloaded_this_batch": batch_count, "bytes_this_batch": batch_bytes, "skipped_title": skipped_title, "skipped_existing": skipped_existing, "failures": failures}, indent=2))
+                    return 0
                 try:
-                    response = SESSION.get(source_url, timeout=120, stream=True)
-                    response.raise_for_status()
-                    filename = safe_name(source_url, f"sheet_{index:04d}.jpg")
-                    destination = project_dir / filename
-                    temp = destination.with_suffix(destination.suffix + ".part")
-                    with temp.open("wb") as output:
-                        for chunk in response.iter_content(1024 * 1024):
-                            if chunk:
-                                output.write(chunk)
-                    if temp.stat().st_size < 10_000:
-                        raise ValueError(f"asset unexpectedly small: {temp.stat().st_size} bytes")
-                    temp.replace(destination)
-                    entry = {
-                        **project, "loc_item_id": item_id, "source_url": source_url,
-                        "local_path": str(destination), "bytes": destination.stat().st_size,
-                        "sha256": sha256(destination), "rights_advisory": rights,
-                        "resource_rights": asset.get("rights"),
-                        "source_label": asset.get("resource_label"),
-                        "drawing_kind": "measured_as_built_documentation",
-                        "accepted_for_training": False,
-                        "acceptance_note": "Downloaded and checksummed; requires visual sheet verification and item-level commercial AI-training rights review before acceptance.",
-                    }
-                    manifest.write(json.dumps(entry, ensure_ascii=False) + "\\n")
-                    manifest.flush()
-                    known.add(source_url)
-                    totals["downloaded"] += 1
+                    row = download_sheet(key, project, result, args.output)
+                    if row["sha256"] in existing_hashes:
+                        Path(row["local_path"]).unlink(missing_ok=True)
+                        skipped_existing += 1
+                        continue
+                    if batch_bytes + row["bytes"] > args.max_bytes:
+                        Path(row["local_path"]).unlink(missing_ok=True)
+                        print("Byte cap reached before this file; will resume on next invocation.", flush=True)
+                        print(json.dumps({"downloaded_this_batch": batch_count, "bytes_this_batch": batch_bytes, "skipped_title": skipped_title, "skipped_existing": skipped_existing, "failures": failures}, indent=2))
+                        return 0
+                    fp.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    fp.flush()
+                    existing_ids.add(item_id)
+                    existing_hashes.add(row["sha256"])
+                    batch_count += 1
+                    batch_bytes += row["bytes"]
+                    print(f"INGESTED {item_id}: {row['bytes']} bytes {row['sha256']}", flush=True)
                 except Exception as exc:
-                    totals["failed"] += 1
-                    manifest.write(json.dumps({
-                        **project, "loc_item_id": item_id, "source_url": source_url,
-                        "status": "download_failed", "error": str(exc),
-                        "accepted_for_training": False,
-                    }, ensure_ascii=False) + "\\n")
-                    manifest.flush()
-                time.sleep(args.delay)
-    print(json.dumps(totals, indent=2))
+                    failure = {"source_item_id": item_id, "title": title, "error": str(exc)}
+                    failures.append(failure)
+                    fp.write(json.dumps({"source_item_id": item_id, "project_id": project["project_id"], "status": "download_failed", **failure}, ensure_ascii=False) + "\n")
+                    fp.flush()
+                    print(f"FAILED {item_id}: {exc}", file=sys.stderr, flush=True)
+                time.sleep(0.2)
+
+    print(json.dumps({
+        "downloaded_this_batch": batch_count,
+        "bytes_this_batch": batch_bytes,
+        "skipped_title_or_cover": skipped_title,
+        "skipped_existing": skipped_existing,
+        "failures": failures,
+        "manifest": manifest.as_posix(),
+    }, indent=2))
+    return 0 if not failures else 1
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
