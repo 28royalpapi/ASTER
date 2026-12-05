@@ -56,11 +56,27 @@ PROJECTS = {
 }
 
 def request_bytes(url: str, timeout: int = 90) -> bytes:
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    with urlopen(req, timeout=timeout) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} for {url}")
-        return response.read()
+    """GET with bounded backoff for LOC's occasional 429/5xx responses."""
+    for attempt in range(6):
+        req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+        try:
+            with urlopen(req, timeout=timeout) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status} for {url}")
+                return response.read()
+        except Exception as exc:
+            status = getattr(exc, "code", None)
+            retryable = status in (429, 500, 502, 503, 504)
+            if not retryable or attempt == 5:
+                raise
+            retry_after = getattr(exc, "headers", {}).get("Retry-After")
+            try:
+                delay = float(retry_after)
+            except (TypeError, ValueError):
+                delay = min(60.0, 3.0 * (2 ** attempt))
+            print(f"LOC returned HTTP {status}; retry {attempt + 1}/5 after {delay:.1f}s", file=sys.stderr, flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Download retries exhausted for {url}")
 
 def get_json(url: str) -> dict:
     return json.loads(request_bytes(url).decode("utf-8"))
@@ -139,10 +155,10 @@ def download_sheet(project_key: str, project: dict, result: dict, out_root: Path
     if len(image_data) < 10_000:
         raise RuntimeError(f"Downloaded file is implausibly small ({len(image_data)} bytes)")
     # TIFFs start with II*\\0 or MM\\0*; JPEGs start with FF D8 FF.
-    if not (image_data[:4] in (b"II*\\x00", b"MM\\x00*") or image_data[:3] == b"\\xff\\xd8\\xff"):
+    if not (image_data[:4] in (b"II*\x00", b"MM\x00*") or image_data[:3] == b"\xff\xd8\xff"):
         raise RuntimeError(f"Unexpected image header {image_data[:12]!r}")
     digest = sha256_bytes(image_data)
-    ext = ".tif" if image_data[:4] in (b"II*\\x00", b"MM\\x00*") else ".jpg"
+    ext = ".tif" if image_data[:4] in (b"II*\x00", b"MM\x00*") else ".jpg"
     safe_id = re.sub(r"[^a-zA-Z0-9._-]+", "_", item_id)
     destination = out_root / "architectural" / "habs" / project["project_id"] / f"{safe_id}{ext}"
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -241,7 +257,7 @@ def main() -> int:
                     fp.write(json.dumps({"source_item_id": item_id, "project_id": project["project_id"], "status": "download_failed", **failure}, ensure_ascii=False) + "\n")
                     fp.flush()
                     print(f"FAILED {item_id}: {exc}", file=sys.stderr, flush=True)
-                time.sleep(0.2)
+                time.sleep(1.25)
 
     print(json.dumps({
         "downloaded_this_batch": batch_count,
@@ -251,7 +267,8 @@ def main() -> int:
         "failures": failures,
         "manifest": manifest.as_posix(),
     }, indent=2))
-    return 0 if not failures else 1
+    # Failures are checkpointed, left retryable, and retried by the next batch invocation.
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
