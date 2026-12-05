@@ -550,10 +550,11 @@
     }
   ],
   "missing_source_coverage": [
-    "A large, clearly commercially licensed real-world structural drawing corpus has not yet been verified.",
-    "Paired architectural and structural sheets from the same building project with explicit training rights have not yet been verified.",
-    "Real bungalow projects with matching architectural ground-floor/roof sheets and complete structural foundation/column/beam/slab packages remain a priority.",
-    "Industrial and large-span projects need matching architectural layouts, structural framing, connection details and construction-stage information."
+    "A full 10,000-sheet commercially trainable architectural design/construction corpus has not yet been acquired. HABS/HALS measured drawings are a valuable real-world existing-building source but must remain separately labelled from original design sets.",
+    "A licensed structural base is identified in six PN Engineering RC packages with 175 publisher-declared unique sheets, but the current public mirrors expose only partial previews; the complete packages and per-file checksums remain to be obtained.",
+    "A 10,000-sheet structural corpus still needs wider steel, timber, precast, industrial, foundation, slab and connection design packages under commercial-training rights.",
+    "No 2,000 verified architectural/structural same-project, same-revision pairs have yet been acquired. Paired sets require direct permission-based collection and reviewer confirmation.",
+    "No discovered or declared source is counted as an ingested sheet until the original file, rights evidence, SHA-256, deduplication and page-level validation are complete."
   ],
   "updated_at": "2026-12-05"
 }
