@@ -64,11 +64,11 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
         sheet_type = "roof_or_roof_framing"
     elif re.search(r"\b(?:foundation|framing plan|structural plan|structural detail|beam|column|truss|steel frame)\b", text):
         sheet_type = "structural_or_foundation"
-    elif re.search(r"\b(?:floor plan|ground floor plan|upper floor plan|mezzanine plan|basement plan)\b", text):
+    elif re.search(r"\b(?:floor plans?|ground floor plans?|upper floor plans?|mezzanine plans?|basement plans?)\b", text):
         sheet_type = "architectural_floor_plan_candidate"
-    elif re.search(r"\b(?:section|cross section|longitudinal section)\b", text):
+    elif re.search(r"\b(?:sections?|cross sections?|longitudinal sections?)\b", text):
         sheet_type = "section"
-    elif re.search(r"\b(?:elevation)\b", text):
+    elif re.search(r"\b(?:elevations?)\b", text):
         sheet_type = "elevation"
     elif re.search(r"\b(?:detail|connection|reinforcement)\b", text):
         sheet_type = "detail"
@@ -265,7 +265,29 @@ def _seed_page_record(seed: Mapping[str, Any], collection: str,
         payload = _download(original_url, destination, max_bytes)
     except Exception as exc:
         return None, f"curated_seed_download_failed: {type(exc).__name__}: {exc}"
-    labels = classify_sheet(title, str(seed.get("title", "")))
+    description_parts = [
+        str(seed.get("title", "")),
+        str(seed.get("source_record", "")),
+        str(seed.get("building_type_candidate", "")),
+        str(seed.get("drawing_sheet_reviewed", "")),
+    ]
+    labels = classify_sheet(title, " ".join(x for x in description_parts if x))
+    source_form = str(seed.get("building_type_candidate", "")).lower()
+    if "bungalow" in source_form:
+        labels["building_type_candidate"] = "residential"
+        labels["building_form_candidate"] = "bungalow"
+    elif "prairie" in source_form:
+        labels["building_type_candidate"] = "residential"
+        labels["building_form_candidate"] = "prairie_style_residential"
+    else:
+        labels["building_form_candidate"] = (
+            "bungalow" if re.search(r"\\bbungalow\\b", " ".join(description_parts), re.I)
+            else "unknown"
+        )
+    labels["classification_evidence"] = (
+        "candidate labels from Firecrawl-reviewed catalogue/source metadata only; "
+        "visual page/region confirmation required"
+    )
     date = str(seed.get("date", ""))
     author = str(seed.get("author") or seed.get("architect") or "")
     source_record = str(seed.get("source_record", ""))
