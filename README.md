@@ -16,6 +16,7 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **Mesh slicing:** native pure-Python horizontal triangle-mesh sectioning; returns closed contours and open section paths.
 - **Local mesh import:** OBJ and ASCII/binary STL with explicit unit conversion to millimetres.
 - **Mesh-to-4D preview:** compiles mesh sections into timestamped perimeter-deposition events and checks known printer constraints.
+- **PDF drawing-set intake:** optional PyMuPDF-based multi-page PDF indexing, searchable text extraction, cautious architectural/structural sheet classification, explicit floor-level labels and optional page-by-page PNG previews. Image-only pages are flagged for visual review.
 - **DXF floor-plan intake:** local ASCII DXF LINE and LWPOLYLINE import, layer preservation and unit conversion; explicit layer mapping can turn selected centreline layers into wall paths.
 - **End-to-end local building workflow:** `aster-build` loads a local JSON job, imports DXF floor plans, builds the multi-storey project, selects one slab alternative per floor, generates printer-layer events and emits a dependency/resource-aware 4D schedule.
 - **Slab-specific sequencing:** conventional cast-in-place, precast, steel/concrete hybrid and printed permanent-formwork slabs use distinct process templates. Direct-print research concepts remain behind a validation gate.
@@ -34,7 +35,8 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - Mesh slicing is an early planar triangle-mesh kernel. Robust mesh repair, booleans, true offsetting, support generation, advanced path optimisation, collision checks and non-planar slicing remain unfinished. The optional scanline infill is geometric only, not a structural lattice design.
 - Mesh-to-4D and building-to-4D plans are simulation-only. They do not produce executable G-code or robot commands. Print time uses idealised constant deposition speed and excludes travel, acceleration, pump response, setup and cleaning.
 - DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
-- IFC/Revit/BIM ingestion is not implemented.
+- PDF sheet classification is an initial text-cue indexer, not a trained vision model; scanned pages are not OCR'd, and geometry alignment between architectural and structural PDFs is not yet implemented.
+- DWG, IFC and Revit/BIM ingestion is not implemented.
 - Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
 - Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable. Foundation process templates are sequence aids, not geotechnical calculations, pile design, load-test approval or ground-improvement acceptance.
@@ -63,6 +65,15 @@ Local OBJ/STL mesh-to-4D preview (the mesh example is authored in millimetres):
 aster-mesh-plan --mesh examples/massing_block.obj --profile cobod-bod2-standard --unit-scale-to-mm 1 --layer-height-mm 25 --bead-width-mm 100 --deposition-speed-mm-s 200
 ```
 
+
+PDF drawing-set intake (install the optional PDF extra first):
+
+```bash
+python -m pip install -e ".[drawings]"
+aster-inspect-drawings --pdf path/to/drawing-set.pdf --render-dir /tmp/aster-pages --output /tmp/aster-drawing-index.json
+```
+
+The index preserves page numbers, source-file SHA-256, text cues, candidate discipline/sheet type, explicit floor labels, coverage gaps and visual-review flags. Page previews are derived from the original PDF. A single ground-floor label is not enough to confirm a bungalow: ASTER also requires roof-plan evidence for that candidate label. Scanned sheets remain unclassified until visually reviewed.
 
 End-to-end local building workflow (two-storey Lagos demonstration):
 
@@ -93,6 +104,9 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
 - data/printers/ — source-backed machine profile catalogue.
 - data/research/ — metadata registry for candidate research datasets and licences.
+- data/drawings/ — source registry for real-world architectural and structural drawing candidates, including reuse-rights gates.
+- data/curriculum/aster_drawing_intelligence_curriculum_v1.json — additional drawing, diagnosis and engineering course paths.
+- docs/DRAWING_INTELLIGENCE_AND_CORPUS_PLAN.md — acquisition targets, Firecrawl workflow and drawing quality gates.
 - data/sites/ — offline road/weather/geotechnical data-pack guidance.
 - data/mixes/ — concrete-mix evidence and qualification guidance.
 - examples/ — sample wall, local site, mesh and two-storey DXF-to-4D jobs.
