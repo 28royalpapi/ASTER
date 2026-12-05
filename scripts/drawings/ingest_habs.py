@@ -100,7 +100,7 @@ def load_existing(manifest: Path) -> tuple[set[str], set[str]]:
         for line in manifest.read_text(encoding="utf-8").splitlines():
             try:
                 row = json.loads(line)
-                if row.get("source_item_id"):
+                if row.get("source_item_id") and row.get("sha256") and row.get("local_path"):
                     source_ids.add(row["source_item_id"])
                 if row.get("sha256"):
                     digests.add(row["sha256"])
