@@ -84,3 +84,7 @@ The master topic catalogue now has 202 topics across 17 domains. At 10,000 recor
 - A separate, licensed modern construction dataset for design computations; HABS/HAER historic records must not be used as contemporary code-compliance or member-capacity truth.
 
 ASTER must never use an unreviewed architectural drawing to declare an architectural column structural, or use drawings alone to state a building's actual or remaining service life.
+
+### Acquisition modes
+
+The default CI job uses `--seed-only` to download the small set of individually Firecrawl-reviewed file pages first. This validates the actual image transfer and creates an auditable artifact without depending on a broad Commons category crawl. For a bulk HABS/HAER collection, run the workflow manually and enable `include_bulk_scan`; it crawls up to 10,000 page candidates and remains capped by the 20-minute workflow timeout. API rate-limit or image-host failures are written to the audit as source-acquisition blockers. The seed mode proves only that the named sample files can be acquired; it is not a substitute for the bulk target.
