@@ -496,9 +496,99 @@
         "C13_construction_methodology_4d"
       ],
       "completion_rule": "Pass every lesson assessment, including a fresh variant and negative cases; code-specific lessons remain provisional until the licensed source and project national parameters are verified."
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "sequence": 17,
+      "title": "Existing structures: inspection, defects and service-life evidence",
+      "purpose": "Teach ASTER to assess an existing building from drawing records, inspection evidence, testing, exposure and maintenance history without promising remaining years from drawings alone.",
+      "lesson_ids": [
+        "EX-01-condition-survey",
+        "EX-02-as-built-verification",
+        "EX-03-exposure-and-deterioration",
+        "EX-04-nondestructive-and-destructive-testing",
+        "EX-05-design-life-vs-remaining-life"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C11_assurance"
+      ],
+      "completion_rule": "Complete every lesson using a new source-backed project variant, independent geometry/quantity or test oracle where applicable, missing/conflicting-evidence abstention tests and a documented human review. Completion is instructional only and never grants engineering or construction approval."
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "sequence": 18,
+      "title": "Structural repair, strengthening and rehabilitation",
+      "purpose": "Teach investigation-led intervention planning, comparison of repair/strengthening options, staged stability and verification evidence; no prescriptive intervention without the governing design basis.",
+      "lesson_ids": [
+        "RT-01-root-cause-before-repair",
+        "RT-02-concrete-repair-and-corrosion",
+        "RT-03-masonry-and-wall-strengthening",
+        "RT-04-member-strengthening-options",
+        "RT-05-intervention-sequence-and-monitoring"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C15_existing_structure_diagnostics"
+      ],
+      "completion_rule": "Complete every lesson using a new source-backed project variant, independent geometry/quantity or test oracle where applicable, missing/conflicting-evidence abstention tests and a documented human review. Completion is instructional only and never grants engineering or construction approval."
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "sequence": 19,
+      "title": "Construction quality, field testing and acceptance records",
+      "purpose": "Teach traceable inspection and test planning from submittal through installation, testing, nonconformance and element-specific release.",
+      "lesson_ids": [
+        "QA-07-material-submittal-traceability",
+        "QA-08-concrete-production-and-testing",
+        "QA-09-reinforcement-installation-inspection",
+        "QA-10-workmanship-tolerances-and-as-built",
+        "QA-11-inspection-test-plan-and-hold-points"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C16_structural_rehabilitation"
+      ],
+      "completion_rule": "Complete every lesson using a new source-backed project variant, independent geometry/quantity or test oracle where applicable, missing/conflicting-evidence abstention tests and a documented human review. Completion is instructional only and never grants engineering or construction approval."
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "sequence": 20,
+      "title": "Quantity measurement, BOQ, procurement and project controls",
+      "purpose": "Turn accepted drawing/BIM evidence into auditable quantities, unpriced BOQs, procurement demand, resource plans and source-backed progress control.",
+      "lesson_ids": [
+        "QTY-01-geometry-to-takeoff",
+        "QTY-02-structural-quantity-ledger",
+        "QTY-03-unpriced-boq",
+        "QTY-04-procurement-and-material-logistics",
+        "QTY-05-productivity-and-cost-control"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C17_site_quality_and_testing"
+      ],
+      "completion_rule": "Complete every lesson using a new source-backed project variant, independent geometry/quantity or test oracle where applicable, missing/conflicting-evidence abstention tests and a documented human review. Completion is instructional only and never grants engineering or construction approval."
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "sequence": 21,
+      "title": "Integrated building case studio: drawings to engineering and delivery",
+      "purpose": "Apply ASTER's existing courses to complete evidence-based project cases that coordinate architectural and structural drawings, analysis, geotechnics, design reviews, quantities, QA and 4D delivery.",
+      "lesson_ids": [
+        "CAP-01-bungalow-project",
+        "CAP-02-multistorey-project",
+        "CAP-03-industrial-project",
+        "CAP-04-existing-structural-review",
+        "CAP-05-end-to-end-design-delivery"
+      ],
+      "lesson_count": 5,
+      "prerequisites": [
+        "C18_quantities_boq_and_project_controls"
+      ],
+      "completion_rule": "Complete every lesson using a new source-backed project variant, independent geometry/quantity or test oracle where applicable, missing/conflicting-evidence abstention tests and a documented human review. Completion is instructional only and never grants engineering or construction approval."
     }
   ],
-  "lesson_count": 212,
+  "lesson_count": 237,
   "lessons": [
     {
       "course_id": "C00_drawing_intelligence",
@@ -10073,10 +10163,1187 @@
       "prerequisites": [
         "DR-13-architectural-plan-geometry"
       ]
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "lesson_id": "EX-01-condition-survey",
+      "title": "Structural condition survey and defect mapping",
+      "competency": "Map cracks, deflection, settlement, corrosion, dampness, distortion and alterations to specific elements and locations.",
+      "teaching_content": "An existing structure may differ materially from the original drawings; condition observations must be located, dated and graded. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "structural-condition-survey"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Diagnosing cause from one photograph",
+        "treating a crack width without context as proof of capacity",
+        "ignoring alterations."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 1,
+      "prerequisites": [
+        "TOPIC-design-change-impact"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "lesson_id": "EX-02-as-built-verification",
+      "title": "As-built geometry and material verification",
+      "competency": "Compare measured geometry and material evidence with design drawings and recorded assumptions.",
+      "teaching_content": "Analysis based on unverified as-built geometry can misrepresent load paths, section properties and restraint. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "as-built-verification"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming original drawings equal the constructed building",
+        "silently overwriting discrepancies",
+        "treating rebound values as direct strength."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 2,
+      "prerequisites": [
+        "EX-01-condition-survey"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "lesson_id": "EX-03-exposure-and-deterioration",
+      "title": "Exposure conditions and deterioration mechanisms",
+      "competency": "Relate moisture, chlorides, carbonation, chemicals, temperature and use conditions to plausible deterioration mechanisms.",
+      "teaching_content": "Durability condition depends on environment and material history, not merely member dimensions or age. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "exposure-assessment",
+        "concrete-deterioration"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using generic environmental labels as measured exposure",
+        "assuming a single deterioration rate",
+        "overlooking mixed exposure."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 3,
+      "prerequisites": [
+        "EX-02-as-built-verification"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "lesson_id": "EX-04-nondestructive-and-destructive-testing",
+      "title": "NDT, sampling and intrusive investigation planning",
+      "competency": "Select investigation questions and understand limitations of rebound, UPV, cover meter, cores and laboratory tests.",
+      "teaching_content": "No single field test gives a complete member capacity or material condition answer. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "material-testing",
+        "structural-condition-survey"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Treating NDT correlation as universal",
+        "missing sample traceability",
+        "extrapolating a few tests to the whole building."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 4,
+      "prerequisites": [
+        "EX-03-exposure-and-deterioration"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C15_existing_structure_diagnostics",
+      "lesson_id": "EX-05-design-life-vs-remaining-life",
+      "title": "Design working life versus actual and remaining service life",
+      "competency": "Separate specified design working life from observed condition and any evidence-based remaining-life assessment.",
+      "teaching_content": "Design working life is a planning basis; actual service life depends on execution, exposure, maintenance, damage and interventions. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "design-working-life",
+        "maintenance-scenarios"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Giving a single remaining-years number from drawings or building age alone",
+        "mixing design life with warranty or prediction."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 5,
+      "prerequisites": [
+        "EX-04-nondestructive-and-destructive-testing"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "lesson_id": "RT-01-root-cause-before-repair",
+      "title": "Failure diagnosis and root-cause assessment",
+      "competency": "Connect observed distress to plausible structural, geotechnical, material, detailing, exposure or construction causes.",
+      "teaching_content": "Repairing symptoms without understanding cause can leave the mechanism active. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "structural-condition-survey",
+        "maintenance-scenarios"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Selecting a repair product from a photo",
+        "ignoring foundation movement or water ingress",
+        "claiming root cause without evidence."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 1,
+      "prerequisites": [
+        "EX-05-design-life-vs-remaining-life"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "lesson_id": "RT-02-concrete-repair-and-corrosion",
+      "title": "Concrete repair, reinforcement corrosion and protection",
+      "competency": "Identify repair boundaries, reinforcement condition, substrate preparation, repair material compatibility and protection strategy.",
+      "teaching_content": "Durable repair depends on the corrosion mechanism, extent, substrate and exposure conditions. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "concrete-deterioration",
+        "steel-corrosion",
+        "durability-protection"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming surface patching arrests corrosion",
+        "ignoring hidden delamination",
+        "using an unspecified repair mortar."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 2,
+      "prerequisites": [
+        "RT-01-root-cause-before-repair"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "lesson_id": "RT-03-masonry-and-wall-strengthening",
+      "title": "Masonry repair, wall restraint and strengthening concepts",
+      "competency": "Assess masonry cracking, moisture, restraint, ties, lintels, connections and potential strengthening concepts.",
+      "teaching_content": "Masonry performance depends on unit/mortar, geometry, restraint and connections to floors/roof. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "maintenance-scenarios",
+        "material-compatibility"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Calling an architectural wall load-bearing by thickness",
+        "adding anchors without substrate checks",
+        "ignoring lateral restraint."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 3,
+      "prerequisites": [
+        "RT-02-concrete-repair-and-corrosion"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "lesson_id": "RT-04-member-strengthening-options",
+      "title": "Member strengthening option comparison and design gates",
+      "competency": "Compare concept-level strengthening families for beams, columns, slabs and frames and identify the checks each requires.",
+      "teaching_content": "Strengthening changes stiffness, force distribution, load path, construction stages and connection demand. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "maintenance-scenarios",
+        "rc-column-axial-biaxial"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Declaring a retrofit adequate from a generic detail",
+        "ignoring load transfer and temporary support",
+        "mixing design codes."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 4,
+      "prerequisites": [
+        "RT-03-masonry-and-wall-strengthening"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C16_structural_rehabilitation",
+      "lesson_id": "RT-05-intervention-sequence-and-monitoring",
+      "title": "Rehabilitation sequence, temporary works and monitoring",
+      "competency": "Plan staged access, unloading, propping, demolition, strengthening, curing, monitoring and release evidence.",
+      "teaching_content": "The structure must remain stable throughout intervention, not only after completion. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "construction-stage-stability",
+        "temporary-works-design-checking"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Assuming final-state capacity during demolition",
+        "removing supports without release",
+        "missing trigger thresholds."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 5,
+      "prerequisites": [
+        "RT-04-member-strengthening-options"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "lesson_id": "QA-07-material-submittal-traceability",
+      "title": "Material submittals, certificates and batch traceability",
+      "competency": "Trace product identity, manufacturer, grade, batch, certificate, delivery and installed element.",
+      "teaching_content": "A material name or nominal grade is not proof that the delivered and installed product matches the project specification. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "reinforcement-products",
+        "concrete-constituent-materials"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Accepting a certificate for the wrong batch",
+        "confusing supplier brochure with conformity evidence",
+        "losing element linkage."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 1,
+      "prerequisites": [
+        "RT-05-intervention-sequence-and-monitoring"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "lesson_id": "QA-08-concrete-production-and-testing",
+      "title": "Concrete production, sampling and test acceptance",
+      "competency": "Trace mix approval, batch records, sampling, specimen identity, curing, test age and project-specific acceptance rules.",
+      "teaching_content": "A strength result only represents the linked batch/sample when test provenance and acceptance rules are correct. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "concrete-strength-sampling-acceptance",
+        "material-testing"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using wrong test age",
+        "misidentifying samples",
+        "applying a criterion from another code edition or project."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 2,
+      "prerequisites": [
+        "QA-07-material-submittal-traceability"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "lesson_id": "QA-09-reinforcement-installation-inspection",
+      "title": "Reinforcement placement, cover, laps and pre-pour inspection",
+      "competency": "Compare installed reinforcement evidence with approved drawings and bar schedules before concrete placement.",
+      "teaching_content": "Rebar position, cover, anchorage, laps, spacing and congestion affect structural behaviour and concrete placement. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "reinforcement-notation-legend",
+        "rebar-shapes-schedules"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Approving from an outdated drawing",
+        "inferring bar grade from appearance",
+        "ignoring laps, anchorage or congestion."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 3,
+      "prerequisites": [
+        "QA-08-concrete-production-and-testing"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "lesson_id": "QA-10-workmanship-tolerances-and-as-built",
+      "title": "Workmanship tolerances and as-built deviation control",
+      "competency": "Record dimensions, level, plumbness, alignment and deviations against the project specification and approved tolerance basis.",
+      "teaching_content": "As-built geometry informs later coordination and existing-structure assessment; acceptance criteria must be project-specific. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "workmanship-tolerances",
+        "as-built-verification"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Inventing generic tolerances",
+        "altering BIM without recording deviation",
+        "treating a measured deviation as automatically acceptable."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 4,
+      "prerequisites": [
+        "QA-09-reinforcement-installation-inspection"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C17_site_quality_and_testing",
+      "lesson_id": "QA-11-inspection-test-plan-and-hold-points",
+      "title": "Inspection and test plans, nonconformance and hold-point release",
+      "competency": "Bind each inspection/test to a work package, element, revision, acceptance criterion and authorised sign-off.",
+      "teaching_content": "A completed construction activity is not accepted until its required evidence and release are recorded. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "construction_quality",
+        "construction-hold-points-testing-records"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Marking work complete before inspection",
+        "using evidence for another element",
+        "allowing dependent work through an open hold point."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 5,
+      "prerequisites": [
+        "QA-10-workmanship-tolerances-and-as-built"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "lesson_id": "QTY-01-geometry-to-takeoff",
+      "title": "Drawing/BIM geometry to measured quantities",
+      "competency": "Calibrate units and scale, extract element geometry, apply declared measurement rules and retain source regions/revisions.",
+      "teaching_content": "A quantity must be traceable to what was measured, from which view and under which rule. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "geometry-to-quantity-takeoff"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Measuring raster geometry without scale calibration",
+        "using superseded sheets",
+        "hiding assumptions."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 1,
+      "prerequisites": [
+        "QA-11-inspection-test-plan-and-hold-points"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "lesson_id": "QTY-02-structural-quantity-ledger",
+      "title": "Structural concrete, formwork and reinforcement quantities",
+      "competency": "Calculate and reconcile member quantities across structural plans, sections, schedules and BIM identity.",
+      "teaching_content": "Structural quantities depend on coordinated dimensions and member identity; overlapping junctions and reinforcement take-off need explicit rules. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "structural-element-quantity-measurement"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Double-counting beam-column intersections",
+        "inferring reinforcement from member size",
+        "assuming unshown bars."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 2,
+      "prerequisites": [
+        "QTY-01-geometry-to-takeoff"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "lesson_id": "QTY-03-unpriced-boq",
+      "title": "Unpriced BOQ and work-package breakdown",
+      "competency": "Organise measured scope into item descriptions, units, quantities, specifications and work packages without inventing rates.",
+      "teaching_content": "A BOQ provides measurable scope; rates and prices require separate source evidence and commercial context. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "unpriced-boq-work-package-mapping"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Inventing prices",
+        "mixing incompatible units",
+        "treating provisional quantity as final",
+        "omitting temporary work."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 3,
+      "prerequisites": [
+        "QTY-02-structural-quantity-ledger"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "lesson_id": "QTY-04-procurement-and-material-logistics",
+      "title": "Material balance, procurement lots and delivery planning",
+      "competency": "Convert approved quantities into transparent material demand and delivery milestones using supplier-specific evidence.",
+      "teaching_content": "Procurement and storage constraints affect the programme and 4D scene, but generic lead times are not project facts. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "procurement-material-balance-and-logistics"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Inventing lead times",
+        "unsupported waste allowances",
+        "ignoring batch or storage constraints."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 4,
+      "prerequisites": [
+        "QTY-03-unpriced-boq"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C18_quantities_boq_and_project_controls",
+      "lesson_id": "QTY-05-productivity-and-cost-control",
+      "title": "Productivity, programme and cost-control reconciliation",
+      "competency": "Connect quantities, source-backed productivity, crew definitions, calendar, dependencies and actual progress records.",
+      "teaching_content": "Duration and cost are context dependent; crew size does not scale output linearly in every operation. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "construction-productivity-schedule-and-cost-control"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using generic labour rates as fact",
+        "multiplying duration by crew size",
+        "mixing working days with calendar days",
+        "blending estimate with actual."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 5,
+      "prerequisites": [
+        "QTY-04-procurement-and-material-logistics"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "lesson_id": "CAP-01-bungalow-project",
+      "title": "Case studio: single-storey bungalow drawing package",
+      "competency": "Read a complete, licensed/authorised bungalow package, confirm ground-floor scope and roof evidence, then form only reviewable structural hypotheses.",
+      "teaching_content": "A bungalow case should include the ground-floor plan plus roof/elevation/section and supporting structural evidence; floor count is not guessed from one sheet. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "drawing-package-manifest",
+        "roof-plan-recognition",
+        "architectural-floor-plan-recognition"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Calling any one-page ground floor plan a bungalow",
+        "inventing roof framing or support conditions",
+        "using architecture alone for column roles."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 1,
+      "prerequisites": [
+        "QTY-05-productivity-and-cost-control"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "lesson_id": "CAP-02-multistorey-project",
+      "title": "Case studio: multi-storey residential building",
+      "competency": "Reconcile every level, stairs/lift, vertical members, framing plans, lateral system and floor-by-floor loads.",
+      "teaching_content": "A multi-storey case tests vertical continuity, load take-down, lateral stability and architectural/structural coordination. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "building-levels-and-storey-coordination",
+        "structural-grid-design"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Counting duplicated or mezzanine sheets as floors",
+        "ignoring discontinuities",
+        "assuming columns continue unchanged."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 2,
+      "prerequisites": [
+        "CAP-01-bungalow-project"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "lesson_id": "CAP-03-industrial-project",
+      "title": "Case studio: industrial and long-span building",
+      "competency": "Interpret industrial plans, elevations, sections, equipment/operational constraints, long-span framing and foundation interface.",
+      "teaching_content": "Industrial buildings add heavy equipment, openings, crane/maintenance loads, long spans and process constraints. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "long-span-roof-truss-systems",
+        "building-load-path"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Using residential assumptions",
+        "ignoring dynamic or equipment actions",
+        "interpreting process machinery as structural members."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 3,
+      "prerequisites": [
+        "CAP-02-multistorey-project"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "lesson_id": "CAP-04-existing-structural-review",
+      "title": "Case studio: existing structural design review",
+      "competency": "Compare a supplied structural drawing package with architecture and as-built/inspection evidence, then classify discrepancies and review priorities.",
+      "teaching_content": "Existing design review needs drawing history, real condition evidence, model verification and explicit scope boundaries. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "structural-condition-survey",
+        "as-built-verification",
+        "existing-structure-reanalysis"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Declaring an existing structure safe from drawings alone",
+        "assuming old calculations match as-built",
+        "claiming remaining life without condition evidence."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 4,
+      "prerequisites": [
+        "CAP-03-industrial-project"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
+    },
+    {
+      "course_id": "C19_integrated_project_case_studio",
+      "lesson_id": "CAP-05-end-to-end-design-delivery",
+      "title": "Integrated capstone: coordinated scheme, drawings, quantities and 4D delivery",
+      "competency": "Carry a single project from source intake through engineering checks, reviewable drawings, BOQ, ITP and quantity-linked 4D schedule.",
+      "teaching_content": "The project is only coherent when architectural geometry, structural elements, calculations, quantities, QA and construction sequence share consistent identities and revisions. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
+      "linked_master_topic_ids": [
+        "structural-to-architectural-reconstruction-and-coordination",
+        "construction_quality",
+        "construction-stage-stability"
+      ],
+      "standards_scope": "mechanics_independent",
+      "key_relations": [],
+      "worked_example_refs": [],
+      "common_failure_modes": [
+        "Combining stale revisions",
+        "losing element IDs",
+        "simulating unapproved design",
+        "treating a complete report as professional approval."
+      ],
+      "code_source": {
+        "required": false,
+        "status": "not_code_design_authority; project-specific code-dependent design remains separately source-gated"
+      },
+      "learning_outcomes": [
+        "Identify the required inputs, evidence provenance, units, revision and element identity for this task.",
+        "Build a structured output that links every important finding to its source page, region, record or test.",
+        "Use an independent reference check or oracle and explain disagreements and uncertainty.",
+        "Recognise missing, contradictory, superseded or out-of-scope evidence and abstain safely."
+      ],
+      "mastery_gate": {
+        "required_assessment": [
+          "complete a fresh real-project or lawfully supplied case exercise",
+          "produce a page/region or element-level evidence register",
+          "pass missing-input, contradictory-revision and wrong-unit variants",
+          "compare the result with an independent oracle or documented qualified review"
+        ],
+        "minimum_outcome": "pass_for_instructional_competency_only",
+        "no_code_claim_without_source": true
+      },
+      "status": "authored_instructional_content_pending_qualified_engineer_review",
+      "lesson_number": 5,
+      "prerequisites": [
+        "CAP-04-existing-structural-review"
+      ],
+      "example_generation_target_per_linked_topic": 10000,
+      "example_generation_status": "planned_not_generated"
     }
   ],
   "initial_worked_example_pack": "data/training/aster_structural_core_teaching_cases_v1.json",
   "target_training_status": "not_generated_not_training_ready",
-  "courses_count": 16,
-  "progression_note": "Expanded to cover every topic ID in the 154-topic master curriculum. Some newly added lessons are instructional scaffolds whose dedicated worked examples, licensed code source bindings and qualified review are still pending. Expanded in v2 with 33 new topic-linked lessons covering concrete technology, masonry, domes/shells, special structures, temporary works and construction/4D operations. All content remains provisional pending qualified engineer and licensed-code review; examples are not yet generated."
+  "courses_count": 21,
+  "progression_note": "Expanded to cover every topic ID in the 154-topic master curriculum. Some newly added lessons are instructional scaffolds whose dedicated worked examples, licensed code source bindings and qualified review are still pending. Expanded in v2 with 33 new topic-linked lessons covering concrete technology, masonry, domes/shells, special structures, temporary works and construction/4D operations. All content remains provisional pending qualified engineer and licensed-code review; examples are not yet generated.",
+  "example_generation_plan": {
+    "target_examples_per_master_topic": 10000,
+    "master_topic_count": 202,
+    "total_planned_examples": 2020000,
+    "minimum_total_target_floor": 500000,
+    "generated_by_this_curriculum_update": 0,
+    "generated_training_ready_examples_by_this_curriculum_update": 0,
+    "policy": "Targets are allocations, not completed records. Each topic requires source-backed examples, independent deterministic or documented qualified oracles, project-family separation, duplicate/leakage audits, missing-input/conflict variants and domain review.",
+    "real_drawing_policy": "Real drawing packages must retain source files/pages, license/rights, project-family links, sheet metadata, annotations and human review. Controlled synthetic drawings are software fixtures only and do not count toward real-world drawing examples."
+  },
+  "real_drawing_corpus": {
+    "discovery_manifest": "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json",
+    "collector_module": "src/aster_core/real_drawing_corpus.py",
+    "rights_policy": "Only sources with verifiable rights to the underlying image/technical content may be acquired for the intended training use. Public visibility and search indexing are not permission.",
+    "confirmed_candidates": [
+      "FC-HABS-AMOUREAUX-STRUCT-1956",
+      "FC-HAER-ORANGE-PACKING-HOUSE-1991"
+    ],
+    "quarantined_candidates": [
+      "FC-NYPL-SIX-STORY-APARTMENT-1908",
+      "FC-HAER-STEEL-BLOOMING-MILL",
+      "FC-WA-CRAFTSMAN-BUNGALOWS-1920"
+    ],
+    "actual_images_downloaded_in_this_update": 0,
+    "actual_pages_visually_annotated_in_this_update": 0,
+    "paired_architectural_structural_projects_verified_in_this_update": 0,
+    "training_ready": false
+  }
 }
