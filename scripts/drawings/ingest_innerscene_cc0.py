@@ -158,3 +158,5 @@ def main():
 
 if __name__=="__main__":
     raise SystemExit(main())
+
+# Acquisition run trigger: source category crawl and resumable verified file ingestion.
