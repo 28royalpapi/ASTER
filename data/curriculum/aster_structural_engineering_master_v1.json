@@ -3840,6 +3840,107 @@
           "human_review_required_for_safety_critical": true
         }
       ]
+    },
+    {
+      "id": "quantities_boq_and_project_controls",
+      "title": "Quantity surveying, BOQ and project controls",
+      "domain_learning_goal": "Translate accepted drawing and BIM evidence into traceable quantities, unpriced BOQs, procurement demand and source-backed construction programme/resource controls.",
+      "topics": [
+        {
+          "id": "geometry-to-quantity-takeoff",
+          "title": "Geometry-to-quantity take-off and measurement rules",
+          "competency": "Convert accepted drawing/BIM geometry into traceable measured quantities with explicit measurement rules, units, deductions and revision references.",
+          "engineering_reason": "Quantities are only meaningful when their measured geometry, units, rules, source revision and exclusions remain traceable.",
+          "required_inputs": "Accepted architectural/structural geometry, scale/unit calibration, measurement standard or project rules, opening schedules, element IDs and drawing revision.",
+          "explainable_outputs": "Auditable measurement sheets for excavation, concrete, formwork, reinforcement, masonry and finishes, with unresolved quantities clearly marked.",
+          "critical_failure_modes": [
+            "Scaling from an uncalibrated raster",
+            "double counting openings",
+            "mixing net and gross quantities",
+            "measuring superseded geometry."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-element-quantity-measurement",
+          "title": "Structural member quantity measurement and reconciliation",
+          "competency": "Measure foundations, columns, beams, slabs, walls and reinforcement from accepted structural geometry and schedules.",
+          "engineering_reason": "Member quantities must reconcile across plans, sections, schedules and calculation/BIM element identity.",
+          "required_inputs": "Structural GA, sections, member marks, reinforcement schedules, element geometry, material definitions and revision status.",
+          "explainable_outputs": "Member-by-member quantity ledger with cross-view checks and discrepancy flags.",
+          "critical_failure_modes": [
+            "Inferring missing sizes",
+            "double-counting junction volumes",
+            "assuming reinforcement from architectural drawings",
+            "failing to reconcile member marks."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "unpriced-boq-work-package-mapping",
+          "title": "Unpriced BOQ preparation and work-package mapping",
+          "competency": "Organise measured quantities into transparent, unpriced BOQ items linked to specifications, work packages and evidence.",
+          "engineering_reason": "A BOQ is an auditable scope/quantity statement, not a price estimate or substitute for a specification.",
+          "required_inputs": "Measured quantities, specification, work breakdown structure, units, inclusions/exclusions and measurement rules.",
+          "explainable_outputs": "Unpriced BOQ with item descriptions, units, quantities, source references and unresolved scope.",
+          "critical_failure_modes": [
+            "Inventing unit rates",
+            "combining unlike materials",
+            "treating assumptions as measured quantities",
+            "omitting temporary or ancillary work."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "procurement-material-balance-and-logistics",
+          "title": "Procurement, material balance and logistics planning",
+          "competency": "Relate approved quantity take-offs to procurement lots, delivery sequence, storage, waste assumptions and site capacity.",
+          "engineering_reason": "Material availability and delivery constraints affect build sequence, but procurement allowances need explicit evidence.",
+          "required_inputs": "Approved BOQ, supplier submittals, delivery batch sizes, lead times, storage constraints, wastage evidence and programme.",
+          "explainable_outputs": "Material demand profile, delivery milestones and stock/shortage flags with source provenance.",
+          "critical_failure_modes": [
+            "Inventing supplier lead times",
+            "applying generic wastage rates without source",
+            "ignoring storage, access or batch constraints."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "construction-productivity-schedule-and-cost-control",
+          "title": "Construction productivity, programme and cost control",
+          "competency": "Connect measured work quantities to source-backed crew productivity, dependencies, calendars and project cost records.",
+          "engineering_reason": "Construction duration and cost depend on work method, crew, access, location, conditions, calendars and procurement.",
+          "required_inputs": "Work-package quantities, selected method statement, crew composition, productivity source, calendar, resource constraints and approved rates where pricing is requested.",
+          "explainable_outputs": "Quantity-driven programme/resource model and cost-control ledger with estimates separated from actuals.",
+          "critical_failure_modes": [
+            "Linear scaling of crew size",
+            "mixing calendar and working days",
+            "treating benchmark productivity as guaranteed",
+            "inventing prices."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        }
+      ]
     }
   ],
   "dataset_scale_plan": {
@@ -4067,7 +4168,7 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 197,
+  "topic_count": 202,
   "student_teaching_path": {
     "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
     "audit_module": "src/aster_core/teaching_curriculum.py",
