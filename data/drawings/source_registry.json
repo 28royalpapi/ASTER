@@ -1,0 +1,167 @@
+{
+  "registry_version": "1.0.0",
+  "created_at": "2026-12-05",
+  "purpose": "Source register for ASTER's real-world architectural and structural drawing corpus. This file records candidate sources and rights gates; it does not claim that any external dataset has been downloaded, licensed for commercial model training, or ingested.",
+  "corpus_milestone": {
+    "real_architectural_sheets_target": 10000,
+    "real_structural_sheets_target": 10000,
+    "paired_architectural_structural_project_sets_target": 2000,
+    "paired_sets_are_subset_of_sheet_targets": true,
+    "existing_500k_curriculum_target_is_unchanged": true,
+    "generated_examples_currently_recorded_in_parent_spec": 59,
+    "rule": "Targets are not completions. Count only checksum-verified source files with provenance, per-file rights, deduplication and a completed validation report."
+  },
+  "source_policy": {
+    "publicly_accessible_does_not_mean_reusable": true,
+    "paper_open_access_does_not_license_underlying_drawings": true,
+    "annotations_licence_does_not_transfer_underlying_drawing_copyright": true,
+    "commercial_training_requires_explicit_commercial_training_permission_or_compatible_reuse_licence": true,
+    "per_file_rights_must_be_checked": true,
+    "no_source_image_may_be_relabelled_as_synthetic": true,
+    "no_synthetic_drawing_may_be_counted_towards_real_sheet_targets": true,
+    "retain_attribution_and_source_file_sha256": true,
+    "do_not_train_on_standards_text_or_drawings_without_rights": true
+  },
+  "sources": [
+    {
+      "source_id": "resplan-17000",
+      "name": "ResPlan: 17,000 Residential Floor Plans",
+      "url": "https://www.kaggle.com/datasets/resplan/resplan",
+      "paper_url": "https://arxiv.org/abs/2508.14006",
+      "domain": "architectural",
+      "building_types": ["residential"],
+      "real_world_provenance": "Dataset README says plans were derived from publicly accessible online real-estate listings.",
+      "reported_count": 17000,
+      "formats": ["Python pickle", "Shapely geometry", "NetworkX room graphs"],
+      "annotations": ["walls", "doors", "windows", "rooms", "room connectivity", "metric-scale coordinates"],
+      "licence_status": "conflicting_metadata_blocked_pending_rights_resolution",
+      "licence_evidence": [
+        "Kaggle dataset page reports CC BY-NC-SA 4.0.",
+        "The embedded README states data CC BY 4.0 and code MIT.",
+        "The source records originate from public real-estate listings, so rights to underlying floor-plan images and commercial ML training must be confirmed independently."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "not_ingested",
+      "next_action": "Obtain written clarification from the dataset maintainers and verify rights for underlying source plans before downloading or training."
+    },
+    {
+      "source_id": "floorplancad-15663",
+      "name": "FloorPlanCAD",
+      "url": "https://floorplancad.github.io/",
+      "paper_url": "https://arxiv.org/abs/2105.07147",
+      "domain": "architectural",
+      "building_types": ["residential", "commercial"],
+      "real_world_provenance": "Project states it contains real-world CAD drawings contributed by partner organisations.",
+      "reported_count": 15663,
+      "formats": ["SVG", "PNG", "COCO visualisations"],
+      "annotations": ["line-grained symbols", "walls", "windows", "railings", "panoptic symbol classes"],
+      "licence_status": "underlying_drawing_rights_not_owned_by_dataset_authors",
+      "licence_evidence": [
+        "Project website licenses its annotations and website under CC BY-NC 4.0.",
+        "The project explicitly says it does not own copyright in the underlying drawings."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "not_ingested",
+      "next_action": "Seek permission from the drawing rights holders and dataset partners; do not infer permission from the annotations licence."
+    },
+    {
+      "source_id": "cubicasa5k",
+      "name": "CubiCasa5K",
+      "url": "https://github.com/CubiCasa/CubiCasa5k",
+      "paper_url": "https://arxiv.org/abs/1904.01920",
+      "domain": "architectural",
+      "building_types": ["residential"],
+      "reported_count": 5000,
+      "formats": ["raster images", "SVG annotations"],
+      "annotations": ["rooms", "walls", "doors", "windows", "symbols"],
+      "licence_status": "non_commercial_restriction",
+      "licence_evidence": [
+        "Upstream repository licence is CC BY-NC 4.0.",
+        "Non-commercial terms are not sufficient for ASTER commercial-product model training without separate permission."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "not_ingested",
+      "next_action": "Use only for rights-compatible non-commercial research or negotiate a separate commercial licence."
+    },
+    {
+      "source_id": "archcad-400k",
+      "name": "ArchCAD-400K",
+      "url": "https://arxiv.org/html/2503.22346v1",
+      "domain": "architectural",
+      "building_types": ["residential", "large_public", "commercial", "institutional"],
+      "reported_complete_drawings": 5538,
+      "reported_annotated_chunks": 413062,
+      "reported_source_drawings_screened": 11917,
+      "formats": ["CAD drawing chunks", "vector primitives", "panoptic annotations"],
+      "real_world_provenance": "Paper describes highly standardised completed drawings from leading design institutions and an architectural design institute.",
+      "licence_status": "dataset_reuse_rights_not_yet_verified",
+      "licence_evidence": [
+        "The arXiv paper is openly accessible under CC BY 4.0; this does not automatically license the underlying drawing corpus.",
+        "The paper describes industry-institution source drawings; obtain the dataset's own terms and confirm commercial ML rights and whether downloads remain available."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "metadata_only",
+      "next_action": "Verify the dataset download terms, third-party drawing rights and commercial training permission."
+    },
+    {
+      "source_id": "multiunit-rc-954",
+      "name": "Large-scale Multi-unit Floor Plan Dataset for Architectural Plan Analysis and Recognition",
+      "url": "https://doi.org/10.1016/j.autcon.2023.105132",
+      "domain": "architectural",
+      "building_types": ["multi_unit_residential", "reinforced_concrete_residential"],
+      "reported_count": 954,
+      "formats": ["high_resolution_raster_images", "annotated_polygons"],
+      "annotations": ["walls", "slabs"],
+      "real_world_provenance": "Peer-reviewed paper describes 954 high-resolution multi-unit residential-building plans and explains that these are larger and more complex than single-apartment plans.",
+      "licence_status": "dataset_access_and_training_rights_unverified",
+      "licence_evidence": [
+        "Publisher page exposes an article preview and a rights-and-content route; no dataset redistribution or training licence was established during this audit."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "metadata_only",
+      "next_action": "Contact the authors for the dataset, annotation protocol and explicit commercial training rights."
+    },
+    {
+      "source_id": "iom-structural-drawing-package",
+      "name": "IOM Structural Drawings PDF",
+      "url": "https://www.iom.int/sites/g/files/tmzbdl486/files/procurement/Drawings-Structural.pdf",
+      "domain": "structural",
+      "building_types": ["institutional_or_service_building"],
+      "reported_count": null,
+      "formats": ["PDF"],
+      "observed_content": ["structural general notes", "design loads", "design-code references", "concrete specifications", "reinforcement specifications", "construction requirements"],
+      "real_world_provenance": "Public procurement-linked structural drawing package; Firecrawl text extraction confirms structural specifications and drawing coordination notes.",
+      "licence_status": "permission_required",
+      "licence_evidence": [
+        "Publicly reachable procurement file; no reuse or model-training licence was established."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "reference_only_no_copy",
+      "next_action": "Request written reuse permission from the rights holder before copying sheets or extracting training examples. Treat its cited standards as historical project context, not current Nigerian design requirements."
+    },
+    {
+      "source_id": "converter-service-building-structural",
+      "name": "Converter and Service Building Structural Drawing Package",
+      "url": "https://chpexpress.com/wp-content/uploads/2023/01/Appendix-C.10.-Structural-Drawings-Converter-and-Service-Building_Part-1-of-2.pdf",
+      "domain": "structural",
+      "building_types": ["industrial", "utility", "service_building"],
+      "reported_count": null,
+      "formats": ["PDF"],
+      "observed_content": ["column and base-plate plans", "roof framing plans", "steel drawing sheet index"],
+      "real_world_provenance": "Publicly indexed project construction drawing package with sheet references for multiple structural steel plans.",
+      "licence_status": "permission_required",
+      "licence_evidence": [
+        "Public URL and visible drawing-sheet descriptions; no training or redistribution licence was established."
+      ],
+      "aster_training_eligible": false,
+      "ingestion_status": "reference_only_no_copy",
+      "next_action": "Identify the project owner and obtain written permission before ingesting or redistributing any drawing page."
+    }
+  ],
+  "missing_source_coverage": [
+    "A large, clearly commercially licensed real-world structural drawing corpus has not yet been verified.",
+    "Paired architectural and structural sheets from the same building project with explicit training rights have not yet been verified.",
+    "Real bungalow projects with matching architectural ground-floor/roof sheets and complete structural foundation/column/beam/slab packages remain a priority.",
+    "Industrial and large-span projects need matching architectural layouts, structural framing, connection details and construction-stage information."
+  ]
+}
