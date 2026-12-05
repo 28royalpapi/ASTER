@@ -16,8 +16,9 @@ from bs4 import BeautifulSoup
 
 BASE = "https://www.innerscene.com"
 CATEGORIES = [
-    ("architecture", "/tools/library/drawings?tag=architecture"),
-    ("details", "/tools/library/drawings?tag=details"),
+    # Crawl the entire 2,097-item public-domain library and classify each item from its own title/description.
+    # This prevents overlooking building/structural sheets placed under a non-obvious category.
+    ("all", "/tools/library/drawings"),
 ]
 ROOT = Path("data/drawings/acquired/innerscene_cc0")
 MANIFEST = ROOT / "manifest.jsonl"
