@@ -53,6 +53,28 @@ PROJECTS = {
         "structural_system_observed": ["coquina stone masonry", "bastioned star-fort geometry", "casemates", "moat and outworks"],
         "source_url": "https://www.loc.gov/item/fl0095/",
     },
+    "va0315": {
+        "project_id": "HABS-VA0315",
+        "title": "Westover historic house and estate",
+        "building_class": "historic_residential_manor",
+        "architectural_style": "Georgian",
+        "storeys_above_ground": 3,
+        "basements": None,
+        "attic": None,
+        "structural_system_observed": ["Flemish-bond brick masonry", "segmental and gauged-brick arches", "framing details require sheet-level visual review"],
+        "source_url": "https://www.loc.gov/pictures/item/va0315/",
+    },
+    "nj1029": {
+        "project_id": "HABS-NJ1029",
+        "title": "Roosevelt Stadium",
+        "building_class": "stadium_baseball_grandstand_bleachers",
+        "architectural_style": "WPA-era civic stadium",
+        "storeys_above_ground": None,
+        "basements": None,
+        "attic": None,
+        "structural_system_observed": ["Grandstand and bleacher construction; primary structural material requires sheet-level visual review"],
+        "source_url": "https://www.loc.gov/pictures/item/nj1029/",
+    },
 }
 
 def request_bytes(url: str, timeout: int = 90) -> bytes:
