@@ -27,6 +27,7 @@ DEFAULT_CATEGORIES = (
 USER_AGENT = "ASTER-RealDrawingCorpus/0.1 (research and provenance; contact: repository maintainers)"
 RIGHTS_CATEGORY_ALLOWLIST = {"pd us nps", "pd us gov", "pd-usgov", "pd-us-nps"}
 STOREY_RE = re.compile(r"\b(?P<count>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[\s-]*(?:story|storey)\b", re.I)
+STOREY_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 SHEET_RE = re.compile(r"\bsheet\s*(\d+)\s*of\s*(\d+)\b", re.I)
 GROUP_RE = re.compile(r"\b(?:HAER|HABS|HALS)\s+([A-Z]{2,3}(?:[-,][A-Z0-9,-]+)?)", re.I)
 
@@ -90,13 +91,15 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
 
     sheet_match = SHEET_RE.search(text)
     group_match = GROUP_RE.search(text)
+    project_title_match = re.search(r"[-—]\\s*(.+?)\\s+(?:HABS|HAER|HALS)\\b", title, re.I)
+    project_group = group_match.group(0).strip() if group_match else (project_title_match.group(1).strip() if project_title_match else None)
     return {
         "sheet_type_candidate": sheet_type,
         "building_type_candidate": building_type,
         "storey_count_candidate": storeys,
         "sheet_number_candidate": int(sheet_match.group(1)) if sheet_match else None,
         "sheet_count_candidate": int(sheet_match.group(2)) if sheet_match else None,
-        "project_group_candidate": group_match.group(0).strip() if group_match else None,
+        "project_group_candidate": project_group,
         "classification_evidence": "catalogue title/description only; visual confirmation required",
     }
 
