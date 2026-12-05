@@ -29,7 +29,7 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **Concrete mix qualification records:** admixture supplier and trial dosage ranges, qualified printer identity, rheology/open-time/interlayer data and tested weather envelopes.
 - **Research-data registry:** metadata-only records of candidate 3DCP datasets and schema references. No third-party experimental data has been copied into this repository.
 
-- **Real drawing acquisition lane:** rights-screened HABS/HAER image collection, page-source metadata, SHA-256 checksums, and candidate-only sheet/project classification. It does not label images as training-ready or convert historic drawings into structural-design truth; see [real drawing corpus and course expansion](docs/ASTER_REAL_DRAWING_CORPUS.md).
+- **Real drawing acquisition lane:** five real, rights-screened HABS/HAER sheets (14.3 MB) have been downloaded to a provenance/audit artifact, including an architectural floor plan paired with the same project's structural framing/truss sheet. They remain unannotated and not training-ready; see [real drawing corpus and course expansion](docs/ASTER_REAL_DRAWING_CORPUS.md).
 - **Expanded teaching path:** 21 ordered courses and 237 lessons across 202 master topics; per-topic quotas allocate 10,000 planned records (2,020,000 total target). A quota is not a generated-record count, and the teaching path remains provisional pending qualified review.
 
 
