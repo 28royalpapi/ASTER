@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import quote, urlencode, urlparse
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API = "https://commons.wikimedia.org/w/api.php"
@@ -24,7 +25,7 @@ DEFAULT_CATEGORIES = (
     "Files from the Historic American Buildings Survey",
     "Files from the Historic American Engineering Record",
 )
-USER_AGENT = "ASTER-RealDrawingCorpus/0.1 (research and provenance; contact: repository maintainers)"
+USER_AGENT = "ASTER-RealDrawingCorpus/0.1 (https://github.com/28royalpapi/ASTER; archival drawing research; contact via repository issues)"
 RIGHTS_CATEGORY_ALLOWLIST = {"pd us nps", "pd us gov", "pd-usgov", "pd-us-nps"}
 STOREY_RE = re.compile(r"\b(?P<count>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[\s-]*(?:story|storey)\b", re.I)
 STOREY_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
@@ -104,10 +105,42 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
     }
 
 
-def _fetch_json(url: str, timeout: int = 45) -> dict[str, Any]:
-    request = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+def _fetch_json(url: str, timeout: int = 45, retries: int = 5) -> dict[str, Any]:
+    """Fetch Commons metadata with bounded backoff for rate limits and transient outages."""
+    last_error: Exception | None = None
+    for attempt in range(retries):
+        request = Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+                "Accept-Language": "en",
+            },
+        )
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            api_error = payload.get("error", {}) if isinstance(payload, dict) else {}
+            if api_error.get("code") == "maxlag":
+                raise RuntimeError("Wikimedia API maxlag: " + str(api_error.get("info", "")))
+            return payload
+        except HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504}:
+                raise
+            last_error = exc
+            retry_header = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                wait_seconds = float(retry_header) if retry_header else min(2 ** (attempt + 1), 30)
+            except ValueError:
+                wait_seconds = min(2 ** (attempt + 1), 30)
+        except (URLError, TimeoutError, RuntimeError) as exc:
+            last_error = exc
+            wait_seconds = min(2 ** (attempt + 1), 30)
+        if attempt + 1 < retries:
+            time.sleep(wait_seconds)
+    raise RuntimeError(
+        f"Wikimedia Commons API unavailable after {retries} attempts: {last_error}"
+    )
 
 
 def _download(url: str, destination: Path, max_bytes: int, timeout: int = 90) -> bytes:
@@ -202,7 +235,7 @@ def collect(
     width: int = 3840,
     categories: Iterable[str] = DEFAULT_CATEGORIES,
     fetch_json: Callable[[str], dict[str, Any]] = _fetch_json,
-    sleep_seconds: float = 0.05,
+    sleep_seconds: float = 0.25,
 ) -> dict[str, Any]:
     if max_assets < 1 or max_candidates < 1 or max_bytes < 1024 or width < 512:
         raise ValueError("invalid collection limits")
@@ -218,7 +251,7 @@ def collect(
         continuation: dict[str, str] = {}
         while candidate_count < max_candidates and len(records) < max_assets:
             params: dict[str, str] = {
-                "action": "query", "format": "json", "generator": "categorymembers",
+                "action": "query", "format": "json", "maxlag": "5", "generator": "categorymembers",
                 "gcmtitle": "Category:" + category, "gcmtype": "file", "gcmlimit": "500",
                 "prop": "imageinfo|categories", "iiprop": "url|size|mime|extmetadata",
                 "iiurlwidth": str(width), "cllimit": "max", "clshow": "hidden",
@@ -235,6 +268,8 @@ def collect(
                     records.append(record)
                 else:
                     skipped[status] = skipped.get(status, 0) + 1
+                if sleep_seconds:
+                    time.sleep(sleep_seconds)
             cont = payload.get("continue") or {}
             if not cont or candidate_count >= max_candidates or len(records) >= max_assets:
                 break
