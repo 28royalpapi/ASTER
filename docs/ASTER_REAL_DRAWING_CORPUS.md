@@ -88,3 +88,12 @@ ASTER must never use an unreviewed architectural drawing to declare an architect
 ### Acquisition modes
 
 The default CI job uses `--seed-only` to download the small set of individually Firecrawl-reviewed file pages first. This validates the actual image transfer and creates an auditable artifact without depending on a broad Commons category crawl. For a bulk HABS/HAER collection, run the workflow manually and enable `include_bulk_scan`; it crawls up to 10,000 page candidates and remains capped by the 20-minute workflow timeout. API rate-limit or image-host failures are written to the audit as source-acquisition blockers. The seed mode proves only that the named sample files can be acquired; it is not a substitute for the bulk target.
+
+
+## First real-image acquisition result
+
+The seed-only GitHub Actions run completed successfully on 5 December 2026. It downloaded **5 original image files** from individually checked HABS/HAER Commons pages into artifact `ASTER-real-HABS-HAER-drawing-assets` (artifact ID `15921157537`, run `47492660648`). The archive is 14,316,015 bytes and contains `manifest.jsonl`, `audit.json`, and five PNG sheets.
+
+The five pages comprise two structural/foundation sheets, two architectural floor-plan candidates, and one bungalow elevation sheet. They represent four project families. The National Orange Company Packing House contributes the strongest paired case: its ground-floor plan (sheet 3 of 8) and framing-system/truss-details sheet (sheet 8 of 8) are from the same HAER project. The image files were visually checked as genuine technical drawing sheets, but they remain unannotated and are not training-ready.
+
+The collector audit reported five unique asset IDs, no acquisition errors and a valid source-rights gate. It deliberately retained `annotation_ready: false`, `training_ready: false`, and `engineering_design_ready: false`. This is a first verified seed tranche, not the requested thousands; the optional bulk HABS/HAER category scan remains a separate 20-minute workflow operation. No model training was started.
