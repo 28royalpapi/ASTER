@@ -102,7 +102,62 @@
       "rights_status": "rights_pending_source_page_and_page_level_review",
       "rights_evidence": "Firecrawl search result describes a 1920 historical bungalow-plan publication; actual page types and source-specific reuse terms still need review.",
       "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-HABS-FORT-BENNING-BUNGALOW-2007",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Southeast_and_Southwest_Elevations_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_4_of_6).png",
+      "title": "Fort Benning Building No. 296 Hunt Club — HABS GA-2392-A",
+      "date": "2007",
+      "source_record": "Historic American Buildings Survey; Library of Congress item ga0982.sheet.00004a; HABS GA-2392-A, six-sheet drawing set",
+      "architect": "Not stated in the scraped file page",
+      "drawing_sheet_reviewed": "Sheet 4 of 6 — southeast and southwest elevations",
+      "related_sheets": [
+        "https://commons.wikimedia.org/wiki/File:Cover_sheet_and_site_plan_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_1_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Floor_Plan_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_2_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Northwest_and_Northeast_Elevations_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_3_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Door_and_Window_Details_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_6_of_6).png"
+      ],
+      "building_type_candidate": "residential bungalow",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons page states Public domain; identifies the image as work by a National Park Service employee created in official duties. Related sheets from the same HABS GA-2392-A six-sheet project are linked on the page.",
+      "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review"
+    },
+    {
+      "id": "FC-HABS-BUGBEE-RANCH-HOUSE-1914",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Basement_and_First_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House,_Clarendon,_Donley_County,_TX_HABS_TX-3528_(sheet_2_of_6).png",
+      "title": "Charles H. Bugbee and Harold Dow Bugbee Ranch House — HABS TX-3528",
+      "date": "Documentation compiled after 1933; building constructed 1914",
+      "author": "Lewis A. Dow, architect (as stated on Commons page)",
+      "source_record": "Historic American Buildings Survey; Library of Congress item tx1055.sheet.00002a; HABS TX-3528, six-sheet drawing set",
+      "drawing_sheet_reviewed": "Sheet 2 of 6 — basement and first-floor plan",
+      "related_sheets": [
+        "https://commons.wikimedia.org/wiki/File:East_Elevation_and_Second_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House,_Clarendon,_Donley_County,_TX_HABS_TX-3528_(sheet_3_of_6).png"
+      ],
+      "building_type_candidate": "residential Prairie-style house with basement and upper-floor drawing evidence",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons page states Public domain and identifies the drawing as based on National Park Service work performed in official duties.",
+      "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review"
+    },
+    {
+      "id": "FC-NIGERIA-LAGOS-STATE-PRIMARY-SCHOOL-1976",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Lagos_State_Primary_Sch_Building_Plan_Nigeria_Designed_by_Michael_Olutusen_Onafowokan_Ground_Floor_Elevation_Section_002.jpg",
+      "title": "Lagos State Primary School — ground-floor, elevation and section drawing",
+      "date": "1976",
+      "author": "Michael Olutusen Onafowokan",
+      "source_record": "Wikimedia Commons file page; VRT permission ticket 2024060410008591",
+      "drawing_sheet_reviewed": "Ground-floor, elevation and section 002",
+      "rights_status": "CC-BY-SA-4.0-permission-confirmed-but-training-use-quarantined",
+      "rights_evidence": "Commons page records CC BY-SA 4.0 and reviewed VRT permission from the copyright holder. Original source field is blank.",
+      "legal_scope": "Nigeria and other jurisdictions; attribution and share-alike obligations require legal review for dataset and model use",
+      "training_state": "quarantine_pending_sharealike_model_training_legal_review",
+      "annotations": [
+        "Nigerian historical drawing candidate",
+        "Do not redistribute/encode into training before share-alike and attribution review"
+      ]
     }
   ],
-  "training_status": "not_generated_no_assets_copied_into_repository_by_this_manifest"
+  "training_status": "not_generated_no_assets_copied_into_repository_by_this_manifest",
+  "discovery_status": "candidate discovery and source-page review only; bulk image acquisition is performed by the rights-screened collector and only accepted records pass its PD-US-NPS/PD-US-Gov filter"
 }
