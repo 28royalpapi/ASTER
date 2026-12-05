@@ -214,9 +214,12 @@ def inspect_pdf(
     if dpi < 36 or dpi > 600:
         raise DrawingIntakeError("dpi must be between 36 and 600.")
     try:
-        import fitz  # type: ignore[import-not-found]
-    except ImportError as exc:
-        raise DrawingIntakeError("PDF support is optional. Install ASTER with: pip install -e '.[drawings]'") from exc
+        import pymupdf as fitz  # PyMuPDF 2.x public import
+    except ImportError:
+        try:
+            import fitz  # Backward-compatible PyMuPDF 1.x import
+        except ImportError as exc:
+            raise DrawingIntakeError("PDF support is optional. Install ASTER with: pip install -e '.[drawings]'") from exc
 
     previews = Path(render_dir) if render_dir is not None else None
     if previews is not None:
