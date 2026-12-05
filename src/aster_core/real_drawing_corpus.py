@@ -267,6 +267,7 @@ def _seed_page_record(seed: Mapping[str, Any], collection: str,
         return None, f"curated_seed_download_failed: {type(exc).__name__}: {exc}"
     description_parts = [
         str(seed.get("title", "")),
+        str(seed.get("project_title", "")),
         str(seed.get("source_record", "")),
         str(seed.get("building_type_candidate", "")),
         str(seed.get("drawing_sheet_reviewed", "")),
@@ -343,6 +344,8 @@ def _curated_seeds_from_manifest(path: str | Path) -> list[dict[str, Any]]:
             nested.setdefault("rights_status", item.get("rights_status"))
             nested.setdefault("rights_evidence", paired.get("rights_evidence") or item.get("rights_evidence"))
             nested.setdefault("source_record", paired.get("source_record") or item.get("source_record"))
+            nested.setdefault("project_title", item.get("title"))
+            nested.setdefault("building_type_candidate", item.get("building_type_candidate"))
             nested.setdefault("date", paired.get("date") or item.get("date"))
             seeds.append(nested)
     return seeds
@@ -468,6 +471,8 @@ def audit_records(records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     errors: list[str] = []
     if any(not value for value in ids):
         errors.append("asset_id_missing")
+    if not rows:
+        errors.append("no_eligible_drawing_assets_acquired")
     if len(ids) != len(set(ids)):
         errors.append("duplicate_asset_ids")
     hashes = [str(r.get("image_sha256", "")) for r in rows if r.get("image_sha256")]
