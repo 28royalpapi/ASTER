@@ -114,6 +114,8 @@ def test_seed_only_collection_downloads_curated_real_files_without_catalogue_api
         "architectural_floor_plan_candidate", "structural_or_foundation"
     }
     assert {row["project_group_candidate"] for row in industrial} == {"HAER CA-121"}
+    structural_sheet = next(row for row in industrial if row["sheet_type_candidate"] == "structural_or_foundation")
+    assert structural_sheet["building_type_candidate"] == "industrial"
 
 
 def test_corpus_audit_rejects_duplicate_image_content_hashes():
