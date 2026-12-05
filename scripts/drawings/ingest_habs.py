@@ -139,28 +139,43 @@ def search_project(project_id: str) -> list[dict]:
     payload = get_json(SEARCH_URL + urlencode(params))
     return payload.get("results", [])
 
-def download_sheet(project_key: str, project: dict, result: dict, out_root: Path) -> dict:
-    item_id = result["pk"]
-    resource_url = result["links"]["resource"]
-    resource_json = get_json(resource_url + "?fo=json")
-    item = resource_json.get("item", {})
-    resource = resource_json.get("resource", {})
-    rights = item.get("rights_information") or ""
+def tiff_url_from_loc_full(full_url: str) -> str:
+    """Map LOC's indexed medium JPEG URL to its paired archival TIFF URL.
+
+    The pattern is verified against LOC's resource JSON: service/.../00001r.jpg
+    maps to master/.../00001a.tif.
+    """
+    parsed = urlparse(full_url)
+    path = parsed.path
+    marker = "/storage-services/service/"
+    if marker not in path or not path.endswith("r.jpg"):
+        raise RuntimeError(f"Unrecognised LOC drawing image URL: {full_url}")
+    path = path.replace(marker, "/master/", 1)
+    path = path[:-5] + "a.tif"
+    return "https://cdn.loc.gov" + path
+
+def get_project_rights(project_key: str) -> str:
+    record_url = f"https://www.loc.gov/pictures/collection/hh/item/{project_key.upper()}/?fo=json"
+    record = get_json(record_url)
+    rights = (record.get("item") or {}).get("rights_information") or ""
     if "No known restrictions on images made by the U.S. Government" not in rights:
-        raise RuntimeError(f"Item-level rights advisory is not sufficient for unattended acquisition: {rights!r}")
-    image_url = resource.get("larger") or resource.get("large") or resource.get("medium")
-    if not image_url:
-        raise RuntimeError("LOC resource exposes no downloadable image rendition")
+        raise RuntimeError(f"Project-level HABS rights advisory does not permit unattended acquisition: {rights!r}")
+    return rights
+
+def download_sheet(project_key: str, project: dict, result: dict, rights: str, out_root: Path) -> dict:
+    item_id = result["pk"]
+    full_url = (result.get("image") or {}).get("full")
+    if not full_url:
+        raise RuntimeError("LOC search record exposes no full drawing image")
+    image_url = tiff_url_from_loc_full(full_url)
     image_data = request_bytes(image_url, timeout=180)
     if len(image_data) < 10_000:
         raise RuntimeError(f"Downloaded file is implausibly small ({len(image_data)} bytes)")
-    # TIFFs start with II*\\0 or MM\\0*; JPEGs start with FF D8 FF.
-    if not (image_data[:4] in (b"II*\x00", b"MM\x00*") or image_data[:3] == b"\xff\xd8\xff"):
-        raise RuntimeError(f"Unexpected image header {image_data[:12]!r}")
+    if image_data[:4] not in (b"II*\x00", b"MM\x00*"):
+        raise RuntimeError(f"Expected LOC TIFF, received image header {image_data[:12]!r}")
     digest = sha256_bytes(image_data)
-    ext = ".tif" if image_data[:4] in (b"II*\x00", b"MM\x00*") else ".jpg"
     safe_id = re.sub(r"[^a-zA-Z0-9._-]+", "_", item_id)
-    destination = out_root / "architectural" / "habs" / project["project_id"] / f"{safe_id}{ext}"
+    destination = out_root / "architectural" / "habs" / project["project_id"] / f"{safe_id}.tif"
     destination.parent.mkdir(parents=True, exist_ok=True)
     temp = destination.with_suffix(destination.suffix + ".part")
     temp.write_bytes(image_data)
@@ -183,7 +198,7 @@ def download_sheet(project_key: str, project: dict, result: dict, out_root: Path
         "creator_source_context": "Historic American Buildings Survey (HABS), National Park Service; per-sheet catalogued creator retained where supplied",
         "source_project_url": project["source_url"],
         "source_item_url": result.get("links", {}).get("item"),
-        "source_resource_url": resource_url,
+        "source_resource_url": result.get("links", {}).get("resource"),
         "image_url": image_url,
         "rights_advisory": rights,
         "rights_status": "LOC_HABS_no_known_restrictions_for_US_government_made_images; copied-source caveat applies",
@@ -191,11 +206,11 @@ def download_sheet(project_key: str, project: dict, result: dict, out_root: Path
         "is_structural_design_sheet": False,
         "measured_as_built_documentation": True,
         "local_path": destination.as_posix(),
-        "file_format": ext.lstrip("."),
+        "file_format": "tif",
         "bytes": len(image_data),
         "sha256": digest,
         "downloaded_at": datetime.now(timezone.utc).isoformat(),
-        "validation": {"http_ok": True, "image_signature_ok": True, "sha256_recorded": True, "visual_review_required": True},
+        "validation": {"http_ok": True, "tiff_signature_ok": True, "sha256_recorded": True, "visual_review_required": True},
     }
 
 def main() -> int:
@@ -219,6 +234,7 @@ def main() -> int:
         for key in projects:
             project = PROJECTS[key]
             results = search_project(key)
+            rights = get_project_rights(key)
             print(f"{key}: LOC returned {len(results)} drawing records", flush=True)
             for result in results:
                 item_id = result.get("pk")
@@ -234,7 +250,7 @@ def main() -> int:
                     print(json.dumps({"downloaded_this_batch": batch_count, "bytes_this_batch": batch_bytes, "skipped_title": skipped_title, "skipped_existing": skipped_existing, "failures": failures}, indent=2))
                     return 0
                 try:
-                    row = download_sheet(key, project, result, args.output)
+                    row = download_sheet(key, project, result, rights, args.output)
                     if row["sha256"] in existing_hashes:
                         Path(row["local_path"]).unlink(missing_ok=True)
                         skipped_existing += 1
@@ -257,7 +273,7 @@ def main() -> int:
                     fp.write(json.dumps({"source_item_id": item_id, "project_id": project["project_id"], "status": "download_failed", **failure}, ensure_ascii=False) + "\n")
                     fp.flush()
                     print(f"FAILED {item_id}: {exc}", file=sys.stderr, flush=True)
-                time.sleep(1.25)
+                time.sleep(4.0)
 
     print(json.dumps({
         "downloaded_this_batch": batch_count,
