@@ -11346,9 +11346,27 @@
       "FC-HAER-STEEL-BLOOMING-MILL",
       "FC-WA-CRAFTSMAN-BUNGALOWS-1920"
     ],
-    "actual_images_downloaded_in_this_update": 0,
+    "actual_images_downloaded_in_this_update": 5,
     "actual_pages_visually_annotated_in_this_update": 0,
-    "paired_architectural_structural_projects_verified_in_this_update": 0,
-    "training_ready": false
+    "paired_architectural_structural_projects_verified_in_this_update": 1,
+    "training_ready": false,
+    "latest_acquisition_result": {
+      "workflow_run_id": 47492660648,
+      "artifact_id": 15921157537,
+      "artifact_name": "ASTER-real-HABS-HAER-drawing-assets",
+      "downloaded_assets": 5,
+      "distinct_project_families": 4,
+      "sheet_type_counts": {
+        "structural_or_foundation": 2,
+        "architectural_floor_plan_candidate": 2,
+        "elevation": 1
+      },
+      "download_errors": 0,
+      "rights_gate_valid": true,
+      "annotation_ready": false,
+      "training_ready": false,
+      "engineering_design_ready": false,
+      "inspection_note": "Images visually inspected as genuine historic drawing sheets; no region-level visual annotations or qualified engineering review have been completed."
+    }
   }
 }
