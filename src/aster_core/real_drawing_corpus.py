@@ -91,7 +91,7 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
 
     sheet_match = SHEET_RE.search(text)
     group_match = GROUP_RE.search(text)
-    project_title_match = re.search(r"[-—]\\s*(.+?)\\s+(?:HABS|HAER|HALS)\\b", title, re.I)
+    project_title_match = re.search(r"[-—]\s*(.+?)\s+(?:HABS|HAER|HALS)\b", title, re.I)
     project_group = group_match.group(0).strip() if group_match else (project_title_match.group(1).strip() if project_title_match else None)
     return {
         "sheet_type_candidate": sheet_type,
