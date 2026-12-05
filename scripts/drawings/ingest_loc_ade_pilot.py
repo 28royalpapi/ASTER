@@ -120,6 +120,7 @@ def build_row(sheet: dict, path: Path, size: int, digest: str, status: str) -> d
     }
 
 def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
     seen = set()
     if MANIFEST.exists():
         for line in MANIFEST.read_text(encoding="utf-8").splitlines():
