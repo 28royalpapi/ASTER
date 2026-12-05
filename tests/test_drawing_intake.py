@@ -5,6 +5,7 @@ from aster_core.drawing_intake import (
     compare_drawing_sets,
     detect_level,
     infer_building_form,
+    inspect_pdf,
 )
 
 
@@ -62,3 +63,37 @@ def test_architectural_and_structural_level_coverage_is_compared_explicitly():
     assert result["architectural_levels_without_structural_match"] == ["ground"]
     assert result["structural_levels_without_architectural_match"] == ["first"]
     assert result["status"] == "requires_engineer_review"
+
+
+
+def test_inspect_pdf_indexes_pages_and_renders_previews(tmp_path):
+    import fitz
+
+    pdf_path = tmp_path / "small-house-set.pdf"
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((72, 72), "ARCHITECTURAL GROUND FLOOR PLAN")
+    page.insert_text((72, 100), "ROOM LAYOUT DOORS WINDOWS")
+    page = document.new_page()
+    page.insert_text((72, 72), "ARCHITECTURAL ROOF PLAN")
+    page = document.new_page()
+    page.insert_text((72, 72), "STRUCTURAL GROUND FLOOR FOUNDATION AND FOOTING LAYOUT")
+    page = document.new_page()
+    # Simulate a scanned sheet: no embedded text layer.
+    document.new_page()
+    document.save(pdf_path)
+    document.close()
+
+    preview_dir = tmp_path / "previews"
+    report = inspect_pdf(pdf_path, render_dir=preview_dir, dpi=72)
+
+    assert report.page_count == 5
+    assert report.above_ground_storey_count == 1
+    assert report.building_form == "bungalow_candidate"
+    assert report.has_roof_plan is True
+    assert report.has_architectural_plans is True
+    assert report.has_structural_plans is True
+    assert len(report.source_sha256) == 64
+    assert len(list(preview_dir.glob("*.png"))) == 5
+    assert report.pages[4].needs_visual_review is True
+    assert any("OCR is not performed" in warning for warning in report.warnings)
