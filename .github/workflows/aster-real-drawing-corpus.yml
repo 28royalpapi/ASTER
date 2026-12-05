@@ -7,12 +7,20 @@ on:
       - "src/aster_core/real_drawing_corpus.py"
       - "tests/test_real_drawing_corpus.py"
       - ".github/workflows/aster-real-drawing-corpus.yml"
+      - "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json"
   pull_request:
     paths:
       - "src/aster_core/real_drawing_corpus.py"
       - "tests/test_real_drawing_corpus.py"
       - ".github/workflows/aster-real-drawing-corpus.yml"
+      - "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json"
   workflow_dispatch:
+    inputs:
+      include_bulk_scan:
+        description: "Also crawl the HABS/HAER categories (up to 10,000 page candidates)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,11 +42,21 @@ jobs:
             tests/test_real_drawing_corpus.py \
             tests/test_drawing_intelligence_advanced.py \
             tests/test_drawing_intelligence_examples.py
-      - name: Acquire real HABS and HAER drawing images with strict rights gates
+      - name: Download individually verified real drawing seed sheets
         run: |
           mkdir -p artifacts
           python -m aster_core.real_drawing_corpus \
             --output-dir artifacts/aster-real-habs-haer-drawings \
+            --max-assets 20 \
+            --max-candidates 100 \
+            --max-bytes 20000000 \
+            --width 3840 \
+            --seed-only
+      - name: Optional bulk HABS/HAER category scan
+        if: github.event_name == 'workflow_dispatch' && inputs.include_bulk_scan == true
+        run: |
+          python -m aster_core.real_drawing_corpus \
+            --output-dir artifacts/aster-real-habs-haer-drawings-bulk \
             --max-assets 1000 \
             --max-candidates 10000 \
             --max-bytes 20000000 \
@@ -47,6 +65,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ASTER-real-HABS-HAER-drawing-assets
-          path: artifacts/aster-real-habs-haer-drawings/
+          path: artifacts/
           if-no-files-found: error
           retention-days: 30
