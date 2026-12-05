@@ -65,3 +65,41 @@ def test_curated_seed_registry_includes_real_paired_and_quarantined_sources():
     assert any("paired-structural" in str(x.get("id")) for x in eligible)
     assert any("National Orange Company Packing House" in str(x.get("downloaded_asset_title", "")) for x in eligible)
     assert not any(x.get("id") == "FC-NIGERIA-LAGOS-STATE-PRIMARY-SCHOOL-1976" for x in eligible)
+
+
+def test_seed_only_collection_downloads_curated_real_files_without_catalogue_api(monkeypatch, tmp_path):
+    import json
+    from aster_core import real_drawing_corpus as corpus
+
+    def fake_download(url, destination, max_bytes, timeout=90, retries=4):
+        assert url.startswith("https://upload.wikimedia.org/")
+        payload = b"test-image-bytes"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(payload)
+        return payload
+
+    def forbidden_api_call(_url):
+        raise AssertionError("seed-only mode must not call the bulk Commons API")
+
+    monkeypatch.setattr(corpus, "_download", fake_download)
+    report = corpus.collect(
+        tmp_path / "seeded",
+        max_assets=20,
+        max_candidates=100,
+        max_bytes=1_000_000,
+        seed_only=True,
+        sleep_seconds=0,
+        fetch_json=forbidden_api_call,
+    )
+    manifest = [
+        json.loads(line)
+        for line in (tmp_path / "seeded" / "manifest.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert report["downloaded_assets"] == 5
+    assert report["bulk_scan_requested"] is False
+    assert report["bulk_catalogue_scan_complete"] is None
+    assert report["training_started"] is False
+    assert len(manifest) == 5
+    assert all(row["is_real_historical_drawing"] is True for row in manifest)
+    assert all(row["training_use_gate"].endswith("_pending") for row in manifest)
+    assert all((tmp_path / "seeded" / row["local_image_path"].split("seeded/")[-1]).exists() for row in manifest)
