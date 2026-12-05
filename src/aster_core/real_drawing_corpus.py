@@ -100,7 +100,7 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
         "sheet_number_candidate": int(sheet_match.group(1)) if sheet_match else None,
         "sheet_count_candidate": int(sheet_match.group(2)) if sheet_match else None,
         "project_group_candidate": project_group,
-        "classification_evidence": "catalogue title/description only; visual confirmation required",
+        "classification_evidence": "candidate labels from catalogue title/description only; visual confirmation required",
     }
 
 
