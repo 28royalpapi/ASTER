@@ -67,7 +67,7 @@ def test_architectural_and_structural_level_coverage_is_compared_explicitly():
 
 
 def test_inspect_pdf_indexes_pages_and_renders_previews(tmp_path):
-    import fitz
+    import pymupdf as fitz
 
     pdf_path = tmp_path / "small-house-set.pdf"
     document = fitz.open()
