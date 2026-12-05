@@ -281,7 +281,7 @@ def _seed_page_record(seed: Mapping[str, Any], collection: str,
         labels["building_form_candidate"] = "prairie_style_residential"
     else:
         labels["building_form_candidate"] = (
-            "bungalow" if re.search(r"\\bbungalow\\b", " ".join(description_parts), re.I)
+            "bungalow" if "bungalow" in " ".join(description_parts).lower()
             else "unknown"
         )
     labels["classification_evidence"] = (
