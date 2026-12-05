@@ -82,7 +82,7 @@ def classify_sheet(title: str, description: str = "") -> dict[str, Any]:
         building_type = "unknown"
 
     count_match = STOREY_RE.search(text)
-    storeys = int(count_match.group("count")) if count_match else None
+    storeys = (int(count_match.group("count")) if count_match and count_match.group("count").isdigit() else STOREY_WORDS.get(count_match.group("count").lower())) if count_match else None
     if re.search(r"\b(?:one|single)[\s-]*(?:story|storey)\b", text):
         storeys = 1
     if building_type == "residential" and storeys == 1:
