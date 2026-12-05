@@ -153,3 +153,25 @@ def test_raster_dominant_page_is_flagged_for_visual_review_or_ocr(tmp_path):
     assert page.pdfium_image_object_count >= 1
     assert page.dominant_page_content == "large_raster_image_candidate"
     assert "raster_dominant_page_ocr_or_visual_review_required" in page.review_flags
+
+
+
+def test_elevation_levels_do_not_inflate_floor_plan_storey_count(tmp_path):
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.pagesizes import A4
+
+    source = tmp_path / "ground-plan-and-elevation.pdf"
+    pdf = canvas.Canvas(str(source), pagesize=A4)
+    pdf.drawString(60, 780, "GROUND FLOOR PLAN")
+    pdf.drawString(60, 760, "A-101 REV A")
+    pdf.showPage()
+    pdf.drawString(60, 780, "REAR ELEVATION")
+    pdf.drawString(60, 760, "GROUND FLOOR LEVEL 0.000")
+    pdf.drawString(60, 740, "FIRST FLOOR LEVEL +3.000")
+    pdf.showPage()
+    pdf.save()
+
+    report = inspect_architectural_pdf(source, tmp_path / "intake", dpi=72)
+
+    assert report.storey_intake_status == "storey_confirmation_required"
+    assert report.storey_candidates == ("ground",)

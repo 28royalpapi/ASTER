@@ -1,0 +1,96 @@
+{
+  "schema": "aster.resource-plan.input.v1",
+  "project": {
+    "storey_count": 3,
+    "building_type": "residential reinforced-concrete frame",
+    "site_location": "Lagos, Nigeria"
+  },
+  "calendar": {
+    "shift_hours": 8,
+    "workdays_per_week": 6
+  },
+  "selected_methods": {
+    "access_system": "tube_scaffold",
+    "concrete_vertical_transport": "mixer_headpan"
+  },
+  "notes": [
+    "This is a synthetic demonstration input, not a measured programme or an industry average.",
+    "Every quantity and output_per_shift below is an editable illustrative assumption. Replace with quantities extracted from reviewed ASTER models and productivity calibrated to the project/site.",
+    "The initial low-rise method uses scaffold for access, a site mixer for batching, head pans for vertical movement and a vibrator for compaction. A crane/skip or pump can be selected per concrete activity and recalculated.",
+    "Add labour and equipment cost rates before asking ASTER to compare economy."
+  ],
+  "activities": [
+    {
+      "event_id": "GF-COL-REBAR",
+      "quantity": 180,
+      "unit": "kg",
+      "method_family": "reinforcement",
+      "output_per_shift": 300,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "GF-COL-FORM",
+      "quantity": 12,
+      "unit": "m2",
+      "method_family": "formwork",
+      "output_per_shift": 16,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "GF-COL-POUR",
+      "quantity": 1.5,
+      "unit": "m3",
+      "method_family": "concrete_vertical_transport",
+      "output_per_shift": 10,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "GF-SLAB-REBAR",
+      "quantity": 850,
+      "unit": "kg",
+      "method_family": "reinforcement",
+      "output_per_shift": 300,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "GF-SLAB-POUR",
+      "quantity": 12,
+      "unit": "m3",
+      "method_family": "concrete_vertical_transport",
+      "output_per_shift": 10,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "FF-SLAB-REBAR",
+      "quantity": 850,
+      "unit": "kg",
+      "method_family": "reinforcement",
+      "output_per_shift": 300,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "FF-SLAB-POUR",
+      "quantity": 12,
+      "unit": "m3",
+      "method_family": "concrete_vertical_transport",
+      "output_per_shift": 10,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "SF-SLAB-REBAR",
+      "quantity": 850,
+      "unit": "kg",
+      "method_family": "reinforcement",
+      "output_per_shift": 300,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    },
+    {
+      "event_id": "SF-SLAB-POUR",
+      "quantity": 12,
+      "unit": "m3",
+      "method_family": "concrete_vertical_transport",
+      "output_per_shift": 10,
+      "productivity_evidence_reference": "illustrative_project_input_not_measured"
+    }
+  ]
+}

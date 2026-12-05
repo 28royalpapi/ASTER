@@ -8,10 +8,11 @@
     "schema_version",
     "frame_axis",
     "grid_line_index",
-    "base_restraints",
     "column_section",
     "beam_section",
-    "load_cases"
+    "load_cases",
+    "base_support_definition",
+    "member_connection_definition"
   ],
   "properties": {
     "schema_version": {
@@ -29,9 +30,6 @@
     "grid_line_index": {
       "type": "integer",
       "minimum": 0
-    },
-    "base_restraints": {
-      "$ref": "#/$defs/restraints"
     },
     "column_section": {
       "$ref": "#/$defs/section"
@@ -63,6 +61,12 @@
       "items": {
         "$ref": "#/$defs/memberLoad"
       }
+    },
+    "base_support_definition": {
+      "$ref": "#/$defs/supportDefinition"
+    },
+    "member_connection_definition": {
+      "$ref": "#/$defs/memberConnectionDefinition"
     }
   },
   "$defs": {
@@ -220,6 +224,160 @@
         }
       },
       "additionalProperties": false
+    },
+    "supportDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support_id",
+        "support_type",
+        "basis"
+      ],
+      "properties": {
+        "support_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support_type": {
+          "enum": [
+            "fixed",
+            "pinned",
+            "roller_free_x",
+            "roller_free_y",
+            "free"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/projectEvidence"
+        }
+      }
+    },
+    "memberConnectionDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_end_condition",
+        "end_end_condition",
+        "basis"
+      ],
+      "properties": {
+        "start_end_condition": {
+          "enum": [
+            "rigid_continuity"
+          ]
+        },
+        "end_end_condition": {
+          "enum": [
+            "rigid_continuity"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/projectEvidence"
+        }
+      }
+    },
+    "projectEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis_type",
+        "verification_status",
+        "verified_by",
+        "verified_at",
+        "evidence"
+      ],
+      "properties": {
+        "basis_type": {
+          "enum": [
+            "drawing_detail",
+            "approved_analysis_model",
+            "engineer_instruction"
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "pending",
+            "verified"
+          ]
+        },
+        "verified_by": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis_type": {
+                "const": "drawing_detail"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "required": [
+                  "document_id",
+                  "revision",
+                  "sheet_id",
+                  "page_number",
+                  "region_id"
+                ],
+                "properties": {
+                  "page_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis_type": {
+                "const": "approved_analysis_model"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "required": [
+                  "model_id",
+                  "revision",
+                  "approval_reference"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis_type": {
+                "const": "engineer_instruction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "required": [
+                  "instruction_reference"
+                ]
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

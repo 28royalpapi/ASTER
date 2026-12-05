@@ -1,0 +1,530 @@
+{
+  "index_id": "aster-real-drawing-reference-cases-v1",
+  "created_date": "2026-12-04",
+  "source_registry_id": "aster-drawing-source-registry-v1",
+  "methodology": "Firecrawl discovery and item-page review; only item pages with explicit CC0 and Innerscene original-model attribution are rights_verified. URLs and previews are references; binaries are not yet acquired.",
+  "case_count": 8,
+  "asset_count": 16,
+  "verified_cc0_asset_count": 16,
+  "cases": [
+    {
+      "case_id": "REALDRAW-BUNGALOW-01",
+      "building_type": "single_storey_bungalow",
+      "scope": "one architectural drawing sheet",
+      "architectural_asset_ids": [
+        "innerscene-bungalow-3bed-14x11"
+      ],
+      "structural_asset_ids": [],
+      "status": "real_cc0_architectural_reference_only",
+      "learning_targets": [
+        "single occupied floor",
+        "roof description",
+        "section evidence",
+        "room schedule",
+        "grids and dimensions",
+        "do not invent separate roof or structural sheets"
+      ],
+      "missing_information": [
+        "multi-sheet coordinated set",
+        "structural drawings",
+        "foundation data and geotechnical report",
+        "code basis and actions"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-BUNGALOW-02",
+      "building_type": "single_storey_bungalow",
+      "scope": "one architectural floor plan sheet",
+      "architectural_asset_ids": [
+        "innerscene-bungalow-5bed-22x13"
+      ],
+      "structural_asset_ids": [],
+      "status": "real_cc0_architectural_reference_only",
+      "learning_targets": [
+        "wall thickness and room schedule",
+        "grid axes A-D/1-4",
+        "dimension strings",
+        "single-storey typology candidate"
+      ],
+      "missing_information": [
+        "roof plan",
+        "elevations and sections",
+        "structural package",
+        "foundation and soil evidence"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "building_type": "two_storey_residential",
+      "scope": "7 known sheets from an advertised 10-sheet set; three sheets not yet located",
+      "architectural_asset_ids": [
+        "innerscene-two-storey-A00",
+        "innerscene-two-storey-A01",
+        "innerscene-two-storey-A03",
+        "innerscene-two-storey-A04",
+        "innerscene-two-storey-A07",
+        "innerscene-two-storey-A08",
+        "innerscene-two-storey-A09"
+      ],
+      "structural_asset_ids": [],
+      "status": "partial_multi_sheet_architectural_reference_package",
+      "learning_targets": [
+        "drawing index and sheet register",
+        "site/foundation/first floor/roof plan",
+        "section and level coordination",
+        "package completeness and missing-sheet detection"
+      ],
+      "missing_information": [
+        "A-02",
+        "A-05",
+        "A-06",
+        "separate structural drawings"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-RC-STRUCTURE-01",
+      "building_type": "reinforced_concrete_residential_frame",
+      "scope": "one structural column layout and schedule sheet",
+      "architectural_asset_ids": [],
+      "structural_asset_ids": [
+        "innerscene-rc-column-layout-SR02"
+      ],
+      "status": "structural_drawing_reference_only_unpaired",
+      "learning_targets": [
+        "column location by grid",
+        "column schedule interpretation",
+        "grid bubbles and dimensions"
+      ],
+      "missing_information": [
+        "architecture for this building",
+        "beam/slab layouts",
+        "sections/details",
+        "supports and connections",
+        "loads and code source"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-MASONRY-STRUCTURE-01",
+      "building_type": "masonry_residential_structure",
+      "scope": "three structural sheets from one model",
+      "architectural_asset_ids": [],
+      "structural_asset_ids": [
+        "innerscene-masonry-SM02",
+        "innerscene-masonry-SM03",
+        "innerscene-masonry-SM04"
+      ],
+      "status": "multi_sheet_structural_reference_package_unpaired",
+      "learning_targets": [
+        "ground/first floor structural plan",
+        "slab reinforcement plan",
+        "stair structural details",
+        "cross-sheet member and level tracking"
+      ],
+      "missing_information": [
+        "architecture for same model",
+        "foundation plan and geotechnical report",
+        "design calculation book and source clauses"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-TIMBER-STRUCTURE-01",
+      "building_type": "timber_residential_structure",
+      "scope": "one structural foundation plan",
+      "architectural_asset_ids": [],
+      "structural_asset_ids": [
+        "innerscene-timber-foundation-ST01"
+      ],
+      "status": "structural_foundation_reference_unpaired",
+      "learning_targets": [
+        "foundation grid, dimensions and schedule",
+        "structural sheet metadata",
+        "structural timber system identification"
+      ],
+      "missing_information": [
+        "architecture for same building",
+        "superstructure frame and connection details",
+        "soil data, actions and design basis"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-INDUSTRIAL-01",
+      "building_type": "industrial_factory",
+      "scope": "one site and ground-floor architectural/industrial layout",
+      "architectural_asset_ids": [
+        "innerscene-industrial-factory-ground-plan"
+      ],
+      "structural_asset_ids": [],
+      "status": "industrial_layout_reference_not_structural_frame",
+      "learning_targets": [
+        "industrial room/site zoning",
+        "6 m column grid evidence",
+        "production hall/store/office/loading layout",
+        "large span design questions to ask"
+      ],
+      "missing_information": [
+        "structural framing/elevation/roof plan",
+        "crane and machine load schedules",
+        "connections, bracing, foundations and soil report"
+      ]
+    },
+    {
+      "case_id": "REALDRAW-STRUCTURAL-NOTES-01",
+      "building_type": "generic_structural_reference",
+      "scope": "one notes sheet",
+      "architectural_asset_ids": [],
+      "structural_asset_ids": [
+        "innerscene-general-structural-notes-SG01"
+      ],
+      "status": "notes_reference_only_not_design_code_source",
+      "learning_targets": [
+        "read notes and cross-reference specifications",
+        "distinguish general notes from code authority"
+      ],
+      "missing_information": [
+        "associated calculations",
+        "project structural drawings",
+        "adopted current codes"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "innerscene-bungalow-3bed-14x11",
+      "case_id": "REALDRAW-BUNGALOW-01",
+      "discipline": "architectural",
+      "building_type": "single_storey_bungalow",
+      "page_role": "floor_plan_with_roof_and_section_evidence",
+      "title": "Three-bedroom bungalow plan drawing",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/three-bedroom-bungalow-plan-drawing-0a096c88",
+      "viewer_url": "https://www.innerscene.com/v/56XXdBfhH2mecI3lraP0ke",
+      "download_url": "https://www.innerscene.com/api/library/three-bedroom-bungalow-plan-drawing-0a096c88/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/three-bedroom-bungalow-plan-drawing-0a096c88/preview",
+      "file_name": "three-bedroom-bungalow-plan-drawing.dxf",
+      "file_type": "DXF",
+      "sheet_size": "A3",
+      "scale": "1:1 model space; A3 drawing",
+      "dimensions_mm": [
+        15200,
+        12200,
+        5249
+      ],
+      "description": "14 x 11 m, about 150 m² gross; entry, living, kitchen, three bedrooms, bathrooms, room schedule, grids, dimensions, north arrow, scale bar, hipped concrete-tile roof and a section through the plan.",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), commercial reuse allowed, source Innerscene original model.",
+      "rights_verified": true,
+      "training_role": "real_reference_image_and_vector_geometry",
+      "limitations": [
+        "One architectural sheet, not a complete coordinated multi-sheet package.",
+        "No paired structural design sheet supplied on this page.",
+        "Generic model; not for construction."
+      ]
+    },
+    {
+      "asset_id": "innerscene-bungalow-5bed-22x13",
+      "case_id": "REALDRAW-BUNGALOW-02",
+      "discipline": "architectural",
+      "building_type": "single_storey_bungalow",
+      "page_role": "floor_plan",
+      "title": "Five-bedroom single-storey house floor plan",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/five-bedroom-house-floor-plan-22-x-13-m-1-100-casa-de-5-quar-5b07e548",
+      "viewer_url": "https://www.innerscene.com/v/6alQOiBbUR3LGO4N2lzuT0",
+      "download_url": "https://www.innerscene.com/api/library/five-bedroom-house-floor-plan-22-x-13-m-1-100-casa-de-5-quar-5b07e548/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/five-bedroom-house-floor-plan-22-x-13-m-1-100-casa-de-5-quar-5b07e548/preview",
+      "file_name": "five-bedroom-house-floor-plan-22-x-13-m-1-100.dxf",
+      "file_type": "DXF",
+      "sheet_size": "A3",
+      "scale": "1:100 sheet; 1:1 mm model space",
+      "dimensions_m": [
+        22,
+        13
+      ],
+      "description": "Single-storey plan with 5 bedrooms, 250 mm external and 150 mm internal walls, doors, windows, grids A-D / 1-4, chained dimensions, room areas and room schedule.",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), commercial reuse allowed, source Innerscene original model.",
+      "rights_verified": true,
+      "training_role": "real_reference_image_and_vector_geometry",
+      "limitations": [
+        "Plan only; roof and elevations not on this sheet.",
+        "No structural design included.",
+        "Generic model; not for construction."
+      ]
+    },
+    {
+      "asset_id": "innerscene-two-storey-A00",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "site_plan_and_drawing_index",
+      "sheet_id": "A-00",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/site-plan-drawing-list-and-areas-a-00-ab8adf92",
+      "viewer_url": "https://www.innerscene.com/v/6QcXzMe3K8uEgs2q2ObsPT",
+      "download_url": "https://www.innerscene.com/api/library/site-plan-drawing-list-and-areas-a-00-ab8adf92/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/site-plan-drawing-list-and-areas-a-00-ab8adf92/preview",
+      "file_name": "site-plan-drawing-list-and-areas-a-00.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), commercial reuse allowed, source Innerscene original model.",
+      "rights_verified": true,
+      "description": "10-sheet set, generic 4-bedroom two-storey house, attached double garage and swimming pool, 20 x 35 m plot, dimensions consistent with matching model."
+    },
+    {
+      "asset_id": "innerscene-two-storey-A01",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "foundation_plan",
+      "sheet_id": "A-01",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/foundation-plan-a-01-1e9ba10e",
+      "download_url": "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/foundation-plan-a-01-1e9ba10e/preview",
+      "file_name": "foundation-plan-a-01.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+      "rights_verified": true,
+      "description": "A-01 foundation plan candidate in same 10-sheet residential set; hold rights and package inclusion until detail page is checked.",
+      "viewer_url": "https://www.innerscene.com/v/5RiOcr64VUI0kXb3jmAU5G"
+    },
+    {
+      "asset_id": "innerscene-two-storey-A03",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "first_floor_plan",
+      "sheet_id": "A-03",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/first-floor-plan-a-03-00727e85",
+      "download_url": "https://www.innerscene.com/api/library/first-floor-plan-a-03-00727e85/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/first-floor-plan-a-03-00727e85/preview",
+      "file_name": "first-floor-plan-a-03.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+      "rights_verified": true,
+      "description": "A-03 first-floor plan candidate in same 10-sheet residential set; hold until exact item-page review.",
+      "viewer_url": "https://www.innerscene.com/v/3IMuLq4Ucr9vh3KNTVWfft"
+    },
+    {
+      "asset_id": "innerscene-two-storey-A04",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "roof_plan",
+      "sheet_id": "A-04",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/roof-plan-a-04-b6d70106",
+      "viewer_url": "https://www.innerscene.com/v/7gneacdwLaglfkmDK5ppRj",
+      "download_url": "https://www.innerscene.com/api/library/roof-plan-a-04-b6d70106/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/roof-plan-a-04-b6d70106/preview",
+      "file_name": "roof-plan-a-04.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "A-04 roof plan in the 10-sheet set; dimensions align with same underlying model."
+    },
+    {
+      "asset_id": "innerscene-two-storey-A07",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "building_section",
+      "sheet_id": "A-07",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/section-a-a-through-stair-and-pool-a-07-a52549be",
+      "download_url": "https://www.innerscene.com/api/library/section-a-a-through-stair-and-pool-a-07-a52549be/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/section-a-a-through-stair-and-pool-a-07-a52549be/preview",
+      "file_name": "section-a-a-through-stair-and-pool-a-07.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "A-07 section through stair and pool."
+    },
+    {
+      "asset_id": "innerscene-two-storey-A08",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "building_section",
+      "sheet_id": "A-08",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/section-b-b-through-front-rooms-and-garage-a-08-ec3046b6",
+      "download_url": "https://www.innerscene.com/api/library/section-b-b-through-front-rooms-and-garage-a-08-ec3046b6/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/section-b-b-through-front-rooms-and-garage-a-08-ec3046b6/preview",
+      "file_name": "section-b-b-through-front-rooms-and-garage-a-08.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "A-08 section through front rooms and garage."
+    },
+    {
+      "asset_id": "innerscene-two-storey-A09",
+      "case_id": "REALDRAW-TWO-STOREY-01",
+      "discipline": "architectural",
+      "building_type": "two_storey_residential",
+      "page_role": "pool_plan_and_section",
+      "sheet_id": "A-09",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/pool-plan-and-section-a-09-283d94a3",
+      "download_url": "https://www.innerscene.com/api/library/pool-plan-and-section-a-09-283d94a3/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/pool-plan-and-section-a-09-283d94a3/preview",
+      "file_name": "pool-plan-and-section-a-09.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Exact item page states Public domain (CC0), commercial use allowed, and Source: Innerscene - original model.",
+      "rights_verified": true,
+      "description": "A-09 pool plan and section candidate; exact package identity/licence to reconfirm.",
+      "viewer_url": "https://www.innerscene.com/v/5gGpCe2mtcEvG43RT5BvAV"
+    },
+    {
+      "asset_id": "innerscene-rc-column-layout-SR02",
+      "case_id": "REALDRAW-RC-STRUCTURE-01",
+      "discipline": "structural",
+      "building_type": "reinforced_concrete_residential_frame",
+      "page_role": "column_layout_and_schedule",
+      "sheet_id": "S-R02",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/rc-house-column-layout-and-schedule-s-r02-c467ee5a",
+      "viewer_url": "https://www.innerscene.com/v/2RlOmumr7fnEZhEnSVxm4s",
+      "download_url": "https://www.innerscene.com/api/library/rc-house-column-layout-and-schedule-s-r02-c467ee5a/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/rc-house-column-layout-and-schedule-s-r02-c467ee5a/preview",
+      "file_name": "rc-house-column-layout-and-schedule-s-r02.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), commercial reuse allowed, source Innerscene original model.",
+      "rights_verified": true,
+      "description": "10 x 12 m RC-frame residential model; grid lines and bubbles, dimensions, column schedule, north arrow and scale bar. Distinct structural case, not a match to another architecture file."
+    },
+    {
+      "asset_id": "innerscene-masonry-SM02",
+      "case_id": "REALDRAW-MASONRY-STRUCTURE-01",
+      "discipline": "structural",
+      "building_type": "masonry_residential_structure",
+      "page_role": "ground_and_first_floor_structural_plans",
+      "sheet_id": "S-M02",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654",
+      "viewer_url": "https://www.innerscene.com/v/4TL4Qbchp1hz0XRyeOzsLb",
+      "download_url": "https://www.innerscene.com/api/library/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654/preview",
+      "file_name": "masonry-house-ground-and-first-floor-structural-plans-s-m02.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "9 x 10 m masonry house structural plan sheet covering ground and first floors, grids, schedules, dimensions."
+    },
+    {
+      "asset_id": "innerscene-masonry-SM03",
+      "case_id": "REALDRAW-MASONRY-STRUCTURE-01",
+      "discipline": "structural",
+      "building_type": "masonry_residential_structure",
+      "page_role": "first_floor_slab_reinforcement",
+      "sheet_id": "S-M03",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba",
+      "viewer_url": "https://www.innerscene.com/v/QAzxHgJ1WzaexBQ9IwAil",
+      "download_url": "https://www.innerscene.com/api/library/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba/preview",
+      "file_name": "masonry-house-first-floor-slab-reinforcement-s-m03.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "Slab reinforcement plan for the same 9 x 10 m masonry structural model as S-M02."
+    },
+    {
+      "asset_id": "innerscene-masonry-SM04",
+      "case_id": "REALDRAW-MASONRY-STRUCTURE-01",
+      "discipline": "structural",
+      "building_type": "masonry_residential_structure",
+      "page_role": "stair_structural_detail",
+      "sheet_id": "S-M04",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/masonry-house-stair-structure-s-m04-9e44d87e",
+      "viewer_url": "https://www.innerscene.com/v/6KJroxkHNNx7nNqa7zJ7va",
+      "download_url": "https://www.innerscene.com/api/library/masonry-house-stair-structure-s-m04-9e44d87e/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/masonry-house-stair-structure-s-m04-9e44d87e/preview",
+      "file_name": "masonry-house-stair-structure-s-m04.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "Structural stair drawing tied to same 9 x 10 m masonry house model."
+    },
+    {
+      "asset_id": "innerscene-timber-foundation-ST01",
+      "case_id": "REALDRAW-TIMBER-STRUCTURE-01",
+      "discipline": "structural",
+      "building_type": "timber_residential_structure",
+      "page_role": "foundation_plan",
+      "sheet_id": "S-T01",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/timber-house-foundation-plan-s-t01-c6e01881",
+      "viewer_url": "https://www.innerscene.com/v/3cT7GvfcNmLPbDquslcJDP",
+      "download_url": "https://www.innerscene.com/api/library/timber-house-foundation-plan-s-t01-c6e01881/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/timber-house-foundation-plan-s-t01-c6e01881/preview",
+      "file_name": "timber-house-foundation-plan-s-t01.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "12 x 9 m timber-house foundation plan with grids, bubbles, dimensions and schedules."
+    },
+    {
+      "asset_id": "innerscene-industrial-factory-ground-plan",
+      "case_id": "REALDRAW-INDUSTRIAL-01",
+      "discipline": "architectural_site_and_floor_layout",
+      "building_type": "industrial_factory",
+      "page_role": "site_and_ground_floor_plan_with_structural_grid",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/factory-site-and-floor-plan-1-200-f66ce057",
+      "viewer_url": "https://www.innerscene.com/v/4OGEnzJXegeNzFcCKaTvhd",
+      "download_url": "https://www.innerscene.com/api/library/factory-site-and-floor-plan-1-200-f66ce057/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/factory-site-and-floor-plan-1-200-f66ce057/preview",
+      "file_name": "factory-site-and-floor-plan-1-200.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "56 x 40 m industrial site; 30 x 24 m production hall on a 6 m grid with columns, 12 x 24 m stores, two-storey office, loading yard, truck bays, parking, dimensions and north arrow.",
+      "limitations": [
+        "Architectural/site plan with structural column grid cues; not a structural frame drawing or full industrial structural package."
+      ]
+    },
+    {
+      "asset_id": "innerscene-general-structural-notes-SG01",
+      "case_id": "REALDRAW-STRUCTURAL-NOTES-01",
+      "discipline": "structural",
+      "building_type": "generic_structural_reference",
+      "page_role": "general_structural_notes",
+      "sheet_id": "S-G01",
+      "detail_page": "https://www.innerscene.com/tools/library/drawings/general-structural-notes-s-g01-4744968e",
+      "viewer_url": "https://www.innerscene.com/v/44ofGZUftSaORjKCyYAyNz",
+      "download_url": "https://www.innerscene.com/api/library/general-structural-notes-s-g01-4744968e/download",
+      "preview_image_url": "https://www.innerscene.com/api/library/general-structural-notes-s-g01-4744968e/preview",
+      "file_name": "general-structural-notes-s-g01.dxf",
+      "file_type": "DXF",
+      "license": "CC0 1.0",
+      "source": "Innerscene original model",
+      "license_evidence": "Item page explicitly states Public domain (CC0), source Innerscene original model.",
+      "rights_verified": true,
+      "description": "Generic structural notes sheet; instructional drawing reading only, not a code source or verified design basis."
+    }
+  ],
+  "acquisition_policy": {
+    "download_only_when_rights_verified": true,
+    "verify_sha256": true,
+    "retain_source_page_and_license_evidence": true,
+    "retain_original_dxf_and_rendered_preview": true,
+    "never_pair_architecture_and_structure_unless_same_project_model_is_explicitly_confirmed": true,
+    "label_real_reference_vs_synthetic_test_data": true,
+    "no_structural_design_approval_or_code_compliance_from_reference_drawings": true
+  }
+}

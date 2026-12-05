@@ -44,6 +44,19 @@ aster-report-frame2d = "aster_core.frame2d_report_cli:main"
 aster-review-package = "aster_core.agent_review_cli:main"
 aster-build-multistorey-structure = "aster_core.multi_storey_structural_model_cli:main"
 aster-teach = "aster_core.teaching_curriculum_cli:main"
+aster-cinematic = "aster_core.cinematic_cli:main"
+aster-replan-4d = "aster_core.resource_planning_cli:main"
+aster-playback-state = "aster_core.playback_cli:main"
+aster-mux-cinematic = "aster_core.cinematic_video:main"
+aster-rebuild-4d = "aster_core.four_d_pipeline_cli:main"
+aster-audit-curriculum-expansion = "aster_core.curriculum_expansion_cli:audit_main"
+aster-student-lesson = "aster_core.curriculum_expansion_cli:lesson_main"
+aster-generate-superstructure-examples = "aster_core.superstructure_examples_cli:main"
+aster-generate-superstructure-wave2 = "aster_core.superstructure_wave2_cli:main"
+aster-generate-drawing-intelligence = "aster_core.drawing_intelligence_examples_cli:main"
+aster-assess-drawing-packages = "aster_core.drawing_package_assessment_cli:main"
+aster-audit-drawing-sources = "aster_core.drawing_source_registry_cli:main"
+aster-collect-real-drawings = "aster_core.real_drawing_corpus:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
@@ -52,6 +65,9 @@ dev = ["pytest>=8.0", "pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0", "reportla
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+aster_core = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

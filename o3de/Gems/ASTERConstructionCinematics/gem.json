@@ -1,0 +1,25 @@
+{
+  "gem_name": "ASTERConstructionCinematics",
+  "version": "0.1.0",
+  "display_name": "ASTER Construction Cinematics",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "origin": "ASTER",
+  "type": "Code",
+  "summary": "Deterministic, manifest-driven construction playback, verified Spawnable element instantiation, Atom visibility control and frame capture bridge.",
+  "canonical_tags": [
+    "Gem"
+  ],
+  "user_tags": [
+    "ASTER",
+    "Construction",
+    "4D",
+    "Cinematics"
+  ],
+  "requirements": "O3DE with Atom Feature Common, AtomLyIntegration Common Features and Spawnable runtime enabled.",
+  "documentation_url": "",
+  "dependencies": [
+    "Atom_Feature_Common",
+    "AtomLyIntegration_CommonFeatures"
+  ]
+}

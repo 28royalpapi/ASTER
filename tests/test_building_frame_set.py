@@ -15,6 +15,17 @@ ROOT=Path(__file__).resolve().parents[1]
 def _inputs():
     project=json.loads((ROOT/"examples"/"frame2d_builder_architectural_project.json").read_text(encoding="utf-8"))
     base=json.loads((ROOT/"examples"/"frame2d_builder_scheme.json").read_text(encoding="utf-8"))
+    # Test-only reviewer metadata: this synthetic fixture is never a real project approval.
+    base["base_support_definition"]["basis"].update({
+        "verification_status":"verified",
+        "verified_by":"automated-test-fixture-only",
+        "verified_at":"2026-12-04"
+    })
+    base["member_connection_definition"]["basis"].update({
+        "verification_status":"verified",
+        "verified_by":"automated-test-fixture-only",
+        "verified_at":"2026-12-04"
+    })
     frames=[
         {"frame_axis":"x","grid_line_index":0},
         {"frame_axis":"x","grid_line_index":1},
@@ -24,7 +35,8 @@ def _inputs():
     ]
     scheme={
         "schema_version":"1.0.0",
-        "base_restraints":base["base_restraints"],
+        "base_support_definition":base["base_support_definition"],
+        "member_connection_definition":base["member_connection_definition"],
         "column_section":base["column_section"],
         "beam_section":base["beam_section"],
         "load_cases":base["load_cases"],

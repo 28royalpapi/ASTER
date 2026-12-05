@@ -1,0 +1,145 @@
+{
+  "project": {
+    "project_id": "SYNTHETIC-3STOREY-RC",
+    "project_name": "Three-storey reinforced-concrete residential construction — cinematic fixture"
+  },
+  "schedule": {
+    "schedule_id": "SYNTHETIC-3STOREY-RC:4D",
+    "status": "scheduled",
+    "makespan_hours": 84,
+    "events": [
+      {
+        "event_id": "FOUND-EXCAVATE",
+        "element_id": "FOUNDATION-01",
+        "phase": "excavation",
+        "action": "Excavate foundation formation",
+        "start_offset_hours": 0,
+        "end_offset_hours": 8,
+        "duration_hours": 8,
+        "prerequisites": [],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "GF-COL-REBAR",
+        "element_id": "GF-COL-01",
+        "phase": "assembly",
+        "action": "Install column reinforcement bars, links and ties",
+        "start_offset_hours": 8,
+        "end_offset_hours": 16,
+        "duration_hours": 8,
+        "prerequisites": [
+          "FOUND-EXCAVATE"
+        ],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "GF-COL-FORM",
+        "element_id": "GF-FORM-01",
+        "phase": "temporary_works",
+        "action": "Install column formwork, ties and props",
+        "start_offset_hours": 16,
+        "end_offset_hours": 22,
+        "duration_hours": 6,
+        "prerequisites": [
+          "GF-COL-REBAR"
+        ],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "GF-COL-POUR",
+        "element_id": "GF-COL-01",
+        "phase": "casting",
+        "action": "Pump concrete into ground-floor column and compact with vibrator",
+        "start_offset_hours": 22,
+        "end_offset_hours": 24,
+        "duration_hours": 2,
+        "prerequisites": [
+          "GF-COL-FORM"
+        ],
+        "resource_id": "pump-01",
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "GF-SLAB-REBAR",
+        "element_id": "GF-SLAB-01",
+        "phase": "assembly",
+        "action": "Install reviewed ground-floor slab reinforcement and inspect cover",
+        "start_offset_hours": 30,
+        "end_offset_hours": 42,
+        "duration_hours": 12,
+        "prerequisites": [
+          "GF-COL-POUR"
+        ],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "GF-SLAB-POUR",
+        "element_id": "GF-SLAB-01",
+        "phase": "casting",
+        "action": "Pump, vibrate and finish ground-floor slab concrete",
+        "start_offset_hours": 42,
+        "end_offset_hours": 46,
+        "duration_hours": 4,
+        "prerequisites": [
+          "GF-SLAB-REBAR"
+        ],
+        "resource_id": "pump-01",
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "FF-SLAB-REBAR",
+        "element_id": "FF-SLAB-01",
+        "phase": "assembly",
+        "action": "Install reviewed first-floor slab reinforcement",
+        "start_offset_hours": 50,
+        "end_offset_hours": 62,
+        "duration_hours": 12,
+        "prerequisites": [
+          "GF-SLAB-POUR"
+        ],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "FF-SLAB-POUR",
+        "element_id": "FF-SLAB-01",
+        "phase": "casting",
+        "action": "Pump and finish first-floor slab concrete",
+        "start_offset_hours": 62,
+        "end_offset_hours": 66,
+        "duration_hours": 4,
+        "prerequisites": [
+          "FF-SLAB-REBAR"
+        ],
+        "resource_id": "pump-01",
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "SF-SLAB-REBAR",
+        "element_id": "SF-SLAB-01",
+        "phase": "assembly",
+        "action": "Install reviewed second-floor slab reinforcement",
+        "start_offset_hours": 68,
+        "end_offset_hours": 80,
+        "duration_hours": 12,
+        "prerequisites": [
+          "FF-SLAB-POUR"
+        ],
+        "schedule_status": "scheduled"
+      },
+      {
+        "event_id": "SF-SLAB-POUR",
+        "element_id": "SF-SLAB-01",
+        "phase": "casting",
+        "action": "Pump, vibrate and finish second-floor slab concrete",
+        "start_offset_hours": 80,
+        "end_offset_hours": 84,
+        "duration_hours": 4,
+        "prerequisites": [
+          "SF-SLAB-REBAR"
+        ],
+        "resource_id": "pump-01",
+        "schedule_status": "scheduled"
+      }
+    ]
+  }
+}

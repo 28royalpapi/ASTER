@@ -12,7 +12,7 @@ def test_structural_curriculum_is_granular_and_auditable():
     assert result.specification_valid, result.errors
     assert result.domain_count >= 10
     assert result.topic_count >= 100
-    assert result.target_example_count == 350_000
+    assert result.target_example_count == 2_020_000
     assert result.llm_model_selected is False
 
 
@@ -47,7 +47,7 @@ def test_model_is_not_automatically_selected_from_small_size():
     assert any("must remain unselected" in error for error in result.errors)
 
 
-def test_350k_is_a_target_not_a_claim_of_generated_examples():
+def test_202m_total_planned_plan_is_a_target_not_a_claim_of_generated_examples():
     raw = deepcopy(load_structural_intelligence())
     raw["dataset_scale_plan"]["status"] = "generated"
     result = audit_structural_intelligence(raw)

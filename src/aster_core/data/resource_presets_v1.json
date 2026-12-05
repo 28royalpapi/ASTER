@@ -1,0 +1,614 @@
+{
+  "schema": "aster.resource-presets.v1",
+  "version": "1.0.0",
+  "purpose": "Editable starter staffing and equipment choices for conventional building construction. Defaults are planning presets, not a measured national average or approved method statement.",
+  "source_notes": [
+    {
+      "id": "lagos-concrete-placement-2015",
+      "title": "Plastic Concrete Transportation Techniques on Construction Sites: A Comparative Productivity Study",
+      "authors": "Olaoluwa and Adeyemi",
+      "year": 2015,
+      "url": "https://www.iiste.org/Journals/index.php/CER/article/view/26228",
+      "scope": "25 selected Lagos State sites and 167 observed daily pours; bungalow and single-storey residential, commercial and office projects managed by registered construction companies.",
+      "limitation": "The study does not directly establish productivity for a three-storey project or a specific crew composition. Treat the reported method averages as comparison context only; require a project rate for multi-storey work."
+    },
+    {
+      "id": "benin-masonry-2025",
+      "title": "Investigating the Factors Affecting Masonry Labour Productivity on Construction Sites in Benin City, Edo State, Nigeria",
+      "authors": "Omoregie et al.",
+      "year": 2025,
+      "url": "https://ijba.org.ng/index.php/ijba/article/view/49",
+      "scope": "Questionnaire survey of 150 masons in Benin City.",
+      "limitation": "Identifies influential factors; it does not provide a universal masonry crew size or production rate."
+    }
+  ],
+  "worker_vest_colours": {
+    "site_engineer": {
+      "name": "Red",
+      "hex": "#D32F2F"
+    },
+    "surveyor": {
+      "name": "Green",
+      "hex": "#2E7D32"
+    },
+    "mason": {
+      "name": "Blue",
+      "hex": "#1565C0"
+    },
+    "formworker_carpenter": {
+      "name": "Orange",
+      "hex": "#EF6C00"
+    },
+    "steel_fixer": {
+      "name": "Yellow",
+      "hex": "#F9A825"
+    },
+    "general_labourer": {
+      "name": "Slate grey",
+      "hex": "#607D8B"
+    },
+    "foreman": {
+      "name": "White",
+      "hex": "#F5F5F5"
+    },
+    "quality_inspector": {
+      "name": "Purple",
+      "hex": "#7B1FA2"
+    },
+    "concrete_mixer_operator": {
+      "name": "Teal",
+      "hex": "#00897B"
+    },
+    "concrete_finisher": {
+      "name": "Cyan",
+      "hex": "#00ACC1"
+    },
+    "concrete_vibrator_operator": {
+      "name": "Violet",
+      "hex": "#6A1B9A"
+    },
+    "pump_operator": {
+      "name": "Orange-red",
+      "hex": "#E64A19"
+    },
+    "crane_operator": {
+      "name": "Charcoal / lime trim",
+      "hex": "#455A64"
+    },
+    "rigger_banksman": {
+      "name": "Lime green",
+      "hex": "#7CB342"
+    },
+    "machine_operator": {
+      "name": "Amber",
+      "hex": "#FF8F00"
+    },
+    "excavator_operator": {
+      "name": "Olive",
+      "hex": "#827717"
+    }
+  },
+  "default_crew_capacity": {
+    "site_engineer": 1,
+    "foreman": 1,
+    "surveyor": 0,
+    "mason": 3,
+    "formworker_carpenter": 2,
+    "steel_fixer": 3,
+    "general_labourer": 4,
+    "quality_inspector": 1,
+    "concrete_mixer_operator": 1,
+    "concrete_finisher": 1,
+    "concrete_vibrator_operator": 1,
+    "pump_operator": 0,
+    "crane_operator": 0,
+    "rigger_banksman": 0,
+    "machine_operator": 0,
+    "excavator_operator": 0
+  },
+  "default_equipment_capacity": {
+    "tube_scaffold": 1,
+    "site_concrete_mixer": 1,
+    "concrete_vibrator": 1,
+    "head_pan_set": 1,
+    "wheelbarrow_set": 0,
+    "dumper": 0,
+    "tower_crane": 0,
+    "skip_bucket": 0,
+    "concrete_pump": 0,
+    "material_hoist": 0,
+    "excavator": 0,
+    "rebar_cut_bend_machine": 0,
+    "mobile_crane": 0,
+    "total_station": 0,
+    "construction_printer": 0
+  },
+  "starter_site_setup": {
+    "profile_id": "nigerian_low_rise_conventional_rc",
+    "label": "Low-rise conventional reinforced-concrete starter setup",
+    "default_selected_methods": {
+      "concrete_vertical_transport": "mixer_headpan",
+      "access_system": "tube_scaffold"
+    },
+    "equipment": [
+      "tube_scaffold",
+      "site_concrete_mixer",
+      "head_pan_set",
+      "concrete_vibrator"
+    ],
+    "optional_not_default": [
+      "tower_crane",
+      "skip_bucket",
+      "concrete_pump",
+      "material_hoist",
+      "dumper",
+      "construction_printer"
+    ],
+    "notes": [
+      "Scaffold is treated as access and working platform, not as a concrete lifting machine.",
+      "Head pans are carried by assigned labourers; scaffold access and safe routes must be separately reviewed.",
+      "A site concrete mixer is distinct from a transit-mixer truck.",
+      "Crane/skip, pump, dumper and material-hoist methods are alternatives. Selecting one adds its crew/equipment requirements and changes the schedule.",
+      "This profile is a starting point supplied for editing, not a measured national workforce average or a project-specific recommendation."
+    ]
+  },
+  "trade_crew_defaults": {
+    "masonry_blockwork": {
+      "base_crew": {
+        "mason": 3,
+        "general_labourer": 2,
+        "foreman": 1
+      },
+      "max_crew": {
+        "mason": 6,
+        "general_labourer": 4,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.35
+    },
+    "wall_plastering": {
+      "base_crew": {
+        "mason": 2,
+        "general_labourer": 2,
+        "foreman": 1
+      },
+      "max_crew": {
+        "mason": 4,
+        "general_labourer": 4,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.3
+    },
+    "formwork": {
+      "base_crew": {
+        "formworker_carpenter": 2,
+        "general_labourer": 2,
+        "foreman": 1
+      },
+      "max_crew": {
+        "formworker_carpenter": 4,
+        "general_labourer": 4,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.35
+    },
+    "reinforcement": {
+      "base_crew": {
+        "steel_fixer": 3,
+        "general_labourer": 2,
+        "foreman": 1,
+        "quality_inspector": 1
+      },
+      "max_crew": {
+        "steel_fixer": 6,
+        "general_labourer": 4,
+        "foreman": 1,
+        "quality_inspector": 1
+      },
+      "max_crew_speedup": 1.35
+    },
+    "concrete_headpan": {
+      "base_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 4,
+        "concrete_finisher": 1,
+        "concrete_vibrator_operator": 1,
+        "foreman": 1
+      },
+      "max_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 8,
+        "concrete_finisher": 2,
+        "concrete_vibrator_operator": 2,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.35
+    },
+    "concrete_wheelbarrow": {
+      "base_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 3,
+        "concrete_finisher": 1,
+        "concrete_vibrator_operator": 1,
+        "foreman": 1
+      },
+      "max_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 6,
+        "concrete_finisher": 2,
+        "concrete_vibrator_operator": 2,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.35
+    },
+    "concrete_dumper": {
+      "base_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 1,
+        "machine_operator": 1,
+        "concrete_finisher": 1,
+        "concrete_vibrator_operator": 1,
+        "foreman": 1
+      },
+      "max_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 2,
+        "machine_operator": 1,
+        "concrete_finisher": 2,
+        "concrete_vibrator_operator": 2,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.3
+    },
+    "concrete_crane_skip": {
+      "base_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 2,
+        "crane_operator": 1,
+        "rigger_banksman": 1,
+        "concrete_finisher": 1,
+        "concrete_vibrator_operator": 1,
+        "foreman": 1
+      },
+      "max_crew": {
+        "concrete_mixer_operator": 1,
+        "general_labourer": 3,
+        "crane_operator": 1,
+        "rigger_banksman": 2,
+        "concrete_finisher": 2,
+        "concrete_vibrator_operator": 2,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.3
+    },
+    "concrete_pump": {
+      "base_crew": {
+        "pump_operator": 1,
+        "general_labourer": 2,
+        "concrete_finisher": 1,
+        "concrete_vibrator_operator": 1,
+        "foreman": 1
+      },
+      "max_crew": {
+        "pump_operator": 1,
+        "general_labourer": 4,
+        "concrete_finisher": 2,
+        "concrete_vibrator_operator": 2,
+        "foreman": 1
+      },
+      "max_crew_speedup": 1.3
+    },
+    "setting_out": {
+      "base_crew": {
+        "surveyor": 1,
+        "site_engineer": 1,
+        "general_labourer": 1
+      },
+      "max_crew": {
+        "surveyor": 1,
+        "site_engineer": 1,
+        "general_labourer": 2
+      },
+      "max_crew_speedup": 1
+    }
+  },
+  "method_families": {
+    "access_system": [
+      {
+        "id": "tube_scaffold",
+        "name": "Tube-and-fitting scaffold",
+        "is_default": true,
+        "equipment_requirements": {},
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "scaffold_system"
+        ],
+        "notes": "Access/working platform. Does not lift materials by itself."
+      },
+      {
+        "id": "system_scaffold",
+        "name": "Modular system scaffold",
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "scaffold_system"
+        ],
+        "notes": "Specify system supplier, load class, tie pattern and inspection."
+      }
+    ],
+    "concrete_vertical_transport": [
+      {
+        "id": "mixer_headpan",
+        "name": "Site mixer + head-pan carrying",
+        "is_default": true,
+        "crew_profile": "concrete_headpan",
+        "equipment_requirements": {
+          "site_concrete_mixer": 1,
+          "concrete_vibrator": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold",
+          "head_pan_set"
+        ],
+        "machine_profiles": [
+          "site_concrete_mixer",
+          "concrete_vibrator"
+        ],
+        "benchmark_output_per_shift": 25.68,
+        "benchmark_unit": "m3",
+        "benchmark_scope": "Bungalow and single-storey projects in the Lagos study only",
+        "benchmark_max_storeys": 1,
+        "productivity_source": "lagos-concrete-placement-2015",
+        "max_crew_speedup": 1.35
+      },
+      {
+        "id": "mixer_wheelbarrow",
+        "name": "Site mixer + wheelbarrows",
+        "crew_profile": "concrete_wheelbarrow",
+        "equipment_requirements": {
+          "site_concrete_mixer": 1,
+          "concrete_vibrator": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold",
+          "wheelbarrow_set"
+        ],
+        "machine_profiles": [
+          "site_concrete_mixer",
+          "concrete_vibrator"
+        ],
+        "benchmark_output_per_shift": 53.52,
+        "benchmark_unit": "m3",
+        "benchmark_scope": "Bungalow and single-storey projects in the Lagos study only",
+        "benchmark_max_storeys": 1,
+        "productivity_source": "lagos-concrete-placement-2015",
+        "max_crew_speedup": 1.35
+      },
+      {
+        "id": "mixer_dumper",
+        "name": "Site mixer + dumper",
+        "crew_profile": "concrete_dumper",
+        "equipment_requirements": {
+          "site_concrete_mixer": 1,
+          "concrete_vibrator": 1,
+          "dumper": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "site_concrete_mixer",
+          "concrete_vibrator",
+          "dumper"
+        ],
+        "benchmark_output_per_shift": 68.24,
+        "benchmark_unit": "m3",
+        "benchmark_scope": "Bungalow and single-storey projects in the Lagos study only",
+        "benchmark_max_storeys": 1,
+        "productivity_source": "lagos-concrete-placement-2015",
+        "max_crew_speedup": 1.3
+      },
+      {
+        "id": "mixer_crane_skip",
+        "name": "Site mixer + crane and skip",
+        "crew_profile": "concrete_crane_skip",
+        "equipment_requirements": {
+          "site_concrete_mixer": 1,
+          "concrete_vibrator": 1,
+          "tower_crane": 1,
+          "skip_bucket": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "site_concrete_mixer",
+          "concrete_vibrator",
+          "tower_crane"
+        ],
+        "benchmark_output_per_shift": 89.92,
+        "benchmark_unit": "m3",
+        "benchmark_scope": "Bungalow and single-storey projects in the Lagos study only",
+        "benchmark_max_storeys": 1,
+        "productivity_source": "lagos-concrete-placement-2015",
+        "max_crew_speedup": 1.3
+      },
+      {
+        "id": "boom_pump",
+        "name": "Ready-mix / concrete pump",
+        "crew_profile": "concrete_pump",
+        "equipment_requirements": {
+          "concrete_pump": 1,
+          "concrete_vibrator": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "concrete_pump",
+          "concrete_vibrator"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.3
+      },
+      {
+        "id": "mixer_material_hoist",
+        "name": "Site mixer + material hoist / skip",
+        "crew_profile": "concrete_headpan",
+        "equipment_requirements": {
+          "site_concrete_mixer": 1,
+          "concrete_vibrator": 1,
+          "material_hoist": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "site_concrete_mixer",
+          "concrete_vibrator",
+          "material_hoist"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.3
+      }
+    ],
+    "masonry_blockwork": [
+      {
+        "id": "scaffold_manual",
+        "name": "Scaffold + manual block handling",
+        "is_default": true,
+        "crew_profile": "masonry_blockwork",
+        "equipment_requirements": {},
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "scaffold_system"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.35
+      },
+      {
+        "id": "scaffold_material_hoist",
+        "name": "Scaffold + material hoist",
+        "crew_profile": "masonry_blockwork",
+        "equipment_requirements": {
+          "material_hoist": 1
+        },
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "scaffold_system",
+          "material_hoist"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.35
+      }
+    ],
+    "wall_plastering": [
+      {
+        "id": "manual_scaffold_plastering",
+        "name": "Manual plastering from scaffold",
+        "is_default": true,
+        "crew_profile": "wall_plastering",
+        "equipment_requirements": {},
+        "shared_equipment": [
+          "tube_scaffold"
+        ],
+        "machine_profiles": [
+          "scaffold_system"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.3
+      }
+    ],
+    "formwork": [
+      {
+        "id": "conventional_timber_formwork",
+        "name": "Conventional timber/plywood formwork",
+        "is_default": true,
+        "crew_profile": "formwork",
+        "equipment_requirements": {},
+        "shared_equipment": [
+          "tube_scaffold",
+          "formwork_panel_set",
+          "props_and_braces"
+        ],
+        "machine_profiles": [
+          "scaffold_system"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.35
+      }
+    ],
+    "reinforcement": [
+      {
+        "id": "manual_rebar_cut_tie",
+        "name": "Manual bar placement and tying",
+        "is_default": true,
+        "crew_profile": "reinforcement",
+        "equipment_requirements": {},
+        "shared_equipment": [
+          "rebar_hand_tools",
+          "bar_dunnage"
+        ],
+        "machine_profiles": [],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.35
+      },
+      {
+        "id": "mechanical_rebar_cut_bend",
+        "name": "Rebar cutting/bending machine + manual fixing",
+        "crew_profile": "reinforcement",
+        "equipment_requirements": {
+          "rebar_cut_bend_machine": 1
+        },
+        "shared_equipment": [
+          "rebar_hand_tools",
+          "bar_dunnage"
+        ],
+        "machine_profiles": [
+          "rebar_fabrication_machine"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1.35
+      }
+    ],
+    "setting_out": [
+      {
+        "id": "total_station_setout",
+        "name": "Survey set-out using total station",
+        "is_default": true,
+        "crew_profile": "setting_out",
+        "equipment_requirements": {
+          "total_station": 1
+        },
+        "shared_equipment": [],
+        "machine_profiles": [
+          "total_station"
+        ],
+        "requires_project_rate": true,
+        "max_crew_speedup": 1
+      }
+    ]
+  },
+  "crew_model": {
+    "type": "capped_power_response",
+    "default_exponent": 0.65,
+    "meaning": "An editable scheduling heuristic. It is not an empirically validated universal law. Calibrate from measured crew output; congestion, supervision, skill and material logistics can limit gains."
+  },
+  "economic_model": {
+    "required_inputs": [
+      "labour_cost_per_worker_shift",
+      "equipment_cost_per_shift",
+      "fuel_or_energy_cost",
+      "mobilisation_or_hire_cost",
+      "material_and_access_costs"
+    ],
+    "notice": "When comparable costs are missing, ASTER reports cost_not_comparable_missing_project_rates and does not call a method cheapest."
+  }
+}

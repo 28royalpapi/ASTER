@@ -1,0 +1,130 @@
+{
+  "elements": [
+    {
+      "element_id": "FOUNDATION-01",
+      "kind": "foundation",
+      "storey_id": "FND",
+      "geometry_uri": "project://placeholder/foundation.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "bounds_mm": [
+        -500,
+        -500,
+        -900,
+        10500,
+        8500,
+        0
+      ],
+      "source_references": [
+        "SYNTHETIC-DRAWING-01"
+      ]
+    },
+    {
+      "element_id": "GF-COL-01",
+      "kind": "reinforced_concrete_column",
+      "storey_id": "GF",
+      "geometry_uri": "project://placeholder/ground-column.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "reinforcement_geometry_uri": "project://placeholder/ground-column-rebar.glb",
+      "reinforcement_status": "candidate",
+      "reinforcement_asset_verified": false,
+      "bounds_mm": [
+        4800,
+        3800,
+        0,
+        5200,
+        4200,
+        3000
+      ],
+      "source_references": [
+        "SYNTHETIC-DRAWING-01"
+      ]
+    },
+    {
+      "element_id": "GF-FORM-01",
+      "kind": "column_formwork",
+      "storey_id": "GF",
+      "geometry_uri": "project://placeholder/column-formwork.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "bounds_mm": [
+        4750,
+        3750,
+        0,
+        5250,
+        4250,
+        3000
+      ],
+      "source_references": [
+        "SYNTHETIC-METHOD-STATEMENT-01"
+      ]
+    },
+    {
+      "element_id": "GF-SLAB-01",
+      "kind": "reinforced_concrete_slab",
+      "storey_id": "GF",
+      "geometry_uri": "project://placeholder/ground-slab.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "reinforcement_geometry_uri": "project://placeholder/ground-slab-rebar.glb",
+      "reinforcement_status": "candidate",
+      "reinforcement_asset_verified": false,
+      "bounds_mm": [
+        0,
+        0,
+        3000,
+        10000,
+        8000,
+        3180
+      ],
+      "source_references": [
+        "SYNTHETIC-DRAWING-02"
+      ]
+    },
+    {
+      "element_id": "FF-SLAB-01",
+      "kind": "reinforced_concrete_slab",
+      "storey_id": "FF",
+      "geometry_uri": "project://placeholder/first-slab.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "reinforcement_geometry_uri": "project://placeholder/first-slab-rebar.glb",
+      "reinforcement_status": "candidate",
+      "reinforcement_asset_verified": false,
+      "bounds_mm": [
+        0,
+        0,
+        6000,
+        10000,
+        8000,
+        6180
+      ],
+      "source_references": [
+        "SYNTHETIC-DRAWING-03"
+      ]
+    },
+    {
+      "element_id": "SF-SLAB-01",
+      "kind": "reinforced_concrete_slab",
+      "storey_id": "SF",
+      "geometry_uri": "project://placeholder/second-slab.glb",
+      "geometry_status": "candidate",
+      "geometry_asset_verified": false,
+      "reinforcement_geometry_uri": "project://placeholder/second-slab-rebar.glb",
+      "reinforcement_status": "candidate",
+      "reinforcement_asset_verified": false,
+      "bounds_mm": [
+        0,
+        0,
+        9000,
+        10000,
+        8000,
+        9180
+      ],
+      "source_references": [
+        "SYNTHETIC-DRAWING-04"
+      ]
+    }
+  ]
+}

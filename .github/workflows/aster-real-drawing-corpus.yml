@@ -1,0 +1,70 @@
+name: ASTER Real Drawing Corpus — HABS/HAER rights-screened acquisition
+
+on:
+  push:
+    branches: [work/4d-cinematic-o3de-scene-pipeline]
+    paths:
+      - "src/aster_core/real_drawing_corpus.py"
+      - "tests/test_real_drawing_corpus.py"
+      - ".github/workflows/aster-real-drawing-corpus.yml"
+      - "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json"
+  pull_request:
+    paths:
+      - "src/aster_core/real_drawing_corpus.py"
+      - "tests/test_real_drawing_corpus.py"
+      - ".github/workflows/aster-real-drawing-corpus.yml"
+      - "data/drawing_sources/firecrawl_discovered_real_drawing_sources_v1.json"
+  workflow_dispatch:
+    inputs:
+      include_bulk_scan:
+        description: "Also crawl up to 10,000 HABS/HAER page candidates"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rights-screened-acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ASTER
+        run: python -m pip install -e ".[dev]"
+      - name: Test source rights, metadata and candidate classifications
+        run: |
+          python -m pytest -q \
+            tests/test_real_drawing_corpus.py \
+            tests/test_drawing_intelligence_advanced.py \
+            tests/test_drawing_intelligence_examples.py
+      - name: Download individually verified real drawing seed sheets
+        run: |
+          mkdir -p artifacts
+          python -m aster_core.real_drawing_corpus \
+            --output-dir artifacts/aster-real-habs-haer-drawings \
+            --max-assets 20 \
+            --max-candidates 100 \
+            --max-bytes 20000000 \
+            --width 3840 \
+            --seed-only
+      - name: Optional 20-minute bulk HABS/HAER category scan
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.include_bulk_scan == true)
+        run: |
+          python -m aster_core.real_drawing_corpus \
+            --output-dir artifacts/aster-real-habs-haer-drawings-bulk \
+            --max-assets 1000 \
+            --max-candidates 10000 \
+            --max-bytes 20000000 \
+            --width 3840
+      - name: Upload source images, page-level provenance and rights audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTER-real-HABS-HAER-drawing-assets
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30

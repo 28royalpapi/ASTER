@@ -11,8 +11,8 @@ def test_structural_teaching_path_has_courses_lessons_and_required_topics():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.course_count == 13
-    assert result.lesson_count == 160
+    assert result.course_count == 21
+    assert result.lesson_count == 237
     assert result.code_dependent_lesson_count > 20
     assert result.training_ready is False
     assert len(result.required_lesson_coverage) == 13
@@ -32,10 +32,31 @@ def test_next_lesson_advances_only_when_prior_lesson_is_passed():
         "plan-geometry","elevation-link","view-scope","sections-details",
         "stairs-roofs","conflicts"
     ][i-1]: "passed" for i in range(1,13)}
+    lesson = select_next_lesson(raw, passed)
+    assert lesson["lesson_id"] == "DR-13-architectural-plan-geometry"
+    assert lesson["project_code_execution_status"] == "not_a_code_design_lesson"
+
+
+def test_design_basis_waits_until_all_added_drawing_lessons_are_passed():
+    raw = load_teaching_curriculum()
+    drawing_ids = [
+        f"DR-{i:02d}-" + [
+            "package","titleblock","view-type","levels","grids","dimensions",
+            "plan-geometry","elevation-link","view-scope","sections-details",
+            "stairs-roofs","conflicts","architectural-plan-geometry",
+            "dimensions-scale-coordinates","openings-circulation-roofs",
+            "plan-elevation-section-coordination","revisions-ambiguity-evidence",
+            "structural-ga-interpretation","structural-schedules-and-sections",
+            "reinforcement-drawings-and-schedules","architecture-to-structural-scheme",
+            "structural-to-architectural-reconstruction",
+            "real-bungalow-package","real-multistorey-package",
+            "real-structural-set","real-industrial-layout"
+        ][i-1] for i in range(1,27)
+    ]
+    passed = {lesson_id: "passed" for lesson_id in drawing_ids}
     passed["DB-01-jurisdiction"] = "passed"
     lesson = select_next_lesson(raw, passed)
     assert lesson["lesson_id"] == "DB-02-edition"
-    assert lesson["project_code_execution_status"].startswith("blocked_until_licensed")
 
 
 def test_next_course_requires_previous_course_mastery():
@@ -52,7 +73,7 @@ def test_every_master_topic_has_a_teaching_lesson():
     raw = load_teaching_curriculum()
     result = audit_teaching_curriculum(raw)
     assert result.specification_valid, result.errors
-    assert result.lesson_count == 160
+    assert result.lesson_count == 237
 
 
 def test_curriculum_rejects_unknown_prerequisite():

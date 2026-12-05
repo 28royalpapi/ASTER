@@ -516,6 +516,185 @@
           "deterministic_engine_status": "not_claimed_implemented",
           "worked_examples_status": "not_generated",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-plan-geometry-and-room-topology",
+          "title": "Architectural floor-plan geometry, room topology and element recognition",
+          "competency": "Reconstruct wall lines, spaces, room polygons, openings and architectural object relationships from dimensioned floor-plan evidence.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Vector/raster plan, units, scale, dimension chains, layer legend and source page/region.",
+          "explainable_outputs": "Semantic plan graph with geometry, room boundaries, topology, confidence and unresolved entities.",
+          "critical_failure_modes": [
+            "Treating every wall as load-bearing",
+            "closing incorrect room polygons",
+            "promoting symbols without a legend."
+          ],
+          "assessment_and_oracle": "Geometry annotations and room topology compared against an independent polygon/area oracle and human-confirmed source regions.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-dimensions-scale-and-coordinate-calibration",
+          "title": "Architectural dimensions, drawing scale, units and coordinate calibration",
+          "competency": "Resolve dimension strings, scales, units, grid coordinates, offsets and raster/vector transforms without inventing dimensions.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Dimension strings, unit declaration, known scale, calibration anchors, grid labels, page geometry and revision.",
+          "explainable_outputs": "Coordinate model with dimensions, transformations, uncertainty and source-linked measurements.",
+          "critical_failure_modes": [
+            "mm/m/inch confusion",
+            "measuring pixels before checking dimensions",
+            "mixing dimensions across revisions."
+          ],
+          "assessment_and_oracle": "Independent dimension-chain and coordinate reconstruction, unit mutation and scale calibration against verified anchors.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-openings-circulation-and-roof-geometry",
+          "title": "Architectural doors, windows, stairs, shafts and roof geometry",
+          "competency": "Interpret openings, door swings, windows, stairs, landings, shafts and roof geometry across plan, elevation and section.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Plans, sections, elevations, door/window schedule, stair dimensions, roof details and annotations.",
+          "explainable_outputs": "Opening/host relationships, stair geometry, roof candidates and missing-evidence report.",
+          "critical_failure_modes": [
+            "Door/window hosted to wrong wall",
+            "stairs with inconsistent rise/going",
+            "roof pitch inferred from perspective."
+          ],
+          "assessment_and_oracle": "Hosted-opening consistency, stair dimensional closure and cross-view roof geometry checks.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-plan-elevation-section-coordination",
+          "title": "Architectural plan, elevation and section correspondence",
+          "competency": "Link each plan, elevation, section and detail to the correct storeys, grids, orientations and extents.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "View labels, section arrows, grids, level datums, opening identifiers, north arrow and dimension chains.",
+          "explainable_outputs": "Cross-view correspondence graph and unresolved alternative interpretations.",
+          "critical_failure_modes": [
+            "Assuming rear elevation means ground floor",
+            "mirrored facade assignment",
+            "false level alignment."
+          ],
+          "assessment_and_oracle": "Known multi-view correspondence graph with conflicting orientations, floors, extents and revision cases.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-revisions-ambiguity-and-evidence",
+          "title": "Architectural drawing revisions, contradictions and evidence resolution",
+          "competency": "Detect superseded sheets, inconsistent dimensions, conflicting annotations, incomplete views and missing details; propagate their effects.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Issue register, sheet numbers, revision table, drawing status, conflicting source regions and precedence rules.",
+          "explainable_outputs": "Revision-aware evidence graph, conflict register and affected downstream geometry/design decisions.",
+          "critical_failure_modes": [
+            "Blending revisions",
+            "selecting convenient dimensions",
+            "silently completing missing information."
+          ],
+          "assessment_and_oracle": "Revision-lineage oracle with known superseded/current sources and downstream impact assertions.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-ga-grid-member-and-slab-interpretation",
+          "title": "Structural general-arrangement drawings: grids, columns, beams, walls and slabs",
+          "competency": "Interpret structural grids, member marks, column continuity, beams, slabs, walls, openings and storey-specific layouts.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Issued structural GA plans, grid dimensions, column/beam/slab symbols, levels, legends and member details.",
+          "explainable_outputs": "Source-linked structural geometry graph with member connectivity and sheet references.",
+          "critical_failure_modes": [
+            "Treating architectural walls as structural walls",
+            "missing transfer members",
+            "assuming continuity without section evidence."
+          ],
+          "assessment_and_oracle": "Grid/member connectivity invariants, source-link checks and independent node/beam count and coordinate reconstruction.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-member-schedules-sections-and-callouts",
+          "title": "Structural member schedules, sections, levels and drawing callouts",
+          "competency": "Reconcile member marks, sizes, levels, sections, details and schedules across the correct structural drawing revision.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Member GA, beam/column schedules, sections, detail bubbles, revision register and material notes.",
+          "explainable_outputs": "Member property register with exact source references and unknown fields preserved.",
+          "critical_failure_modes": [
+            "Joining a member to a similarly named schedule row",
+            "guessing missing material grades",
+            "using an obsolete detail."
+          ],
+          "assessment_and_oracle": "Independent mark-to-schedule joins, duplicate-mark detection and revision/source traceability.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "reinforcement-drawings-and-bar-schedules",
+          "title": "Reinforcement drawings, bar marks, sections and bending schedules",
+          "competency": "Read reinforcement callouts from the drawing legend, connect bar marks to schedules, and preserve dimensions, shapes, spacing and laps as explicit evidence.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Reinforcement plans, sections, bar marks, bending schedule, notation legend, product certificates and exact design basis for compliance checks.",
+          "explainable_outputs": "Bar mark/shape/quantity interpretation and unresolved grade, anchorage, lap, cover or compliance fields.",
+          "critical_failure_modes": [
+            "Reading bar notation as universal steel grade",
+            "confusing top/bottom or face/axis",
+            "inferring compliance from a callout."
+          ],
+          "assessment_and_oracle": "Legend-driven callout parser, bar-mark schedule reconciliation and explicit unknown-grade/anchorage tests.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "architectural-to-structural-scheme-and-feature-column-role",
+          "title": "Architectural-to-structural interpretation, load paths and facade feature columns",
+          "competency": "Develop structural-system candidates from architecture while distinguishing primary gravity supports, load-bearing walls, facade features and unknown elements.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Architectural plans/elevations/sections, structural GA, member schedules, connection/support details, occupancy/actions, geotechnical basis and design criteria.",
+          "explainable_outputs": "Alternative structural scheme candidates, evidence-backed role classification, load-path graph and design-gate list.",
+          "critical_failure_modes": [
+            "Assuming a facade column is load-bearing",
+            "assuming it carries zero load when outside the primary frame",
+            "selecting interior columns without analysis."
+          ],
+          "assessment_and_oracle": "Adjudicated cross-sheet role evidence, load-path topology checks, alternative-system review and required not-assessable cases.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-to-architectural-reconstruction-and-coordination",
+          "title": "Structural-drawing interpretation and evidence-limited architectural reconstruction",
+          "competency": "Reconstruct only the geometry and spatial constraints evidenced by structural plans/sections, then coordinate as an overlay with architectural information.",
+          "engineering_reason": "Accurate interpretation of the complete drawing set is a prerequisite to geometry, load-path and structural design decisions; false interpretation can propagate into unsafe work.",
+          "required_inputs": "Structural GA, sections, grids, slabs, beams, columns, walls, openings, levels and any available architectural package.",
+          "explainable_outputs": "Partial structure-derived overlay plus explicit list of architectural facts that cannot be recovered.",
+          "critical_failure_modes": [
+            "Inventing room use, doors, windows, finishes or facade design from structural drawings",
+            "treating structural outline as architectural envelope."
+          ],
+          "assessment_and_oracle": "Reconstruction is compared only against source-backed structural entities; absent architectural spaces/openings must remain unknown.",
+          "source_clause_map_status": "drawing interpretation is not itself a code design approval; downstream checks require exact adopted code and licensed clause sources",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -1925,6 +2104,60 @@
           "deterministic_engine_status": "not_claimed_implemented",
           "worked_examples_status": "not_generated",
           "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "masonry-unit-mortar-selection",
+          "title": "Masonry unit, mortar and material selection",
+          "competency": "Match masonry unit type, strength, durability, absorption and mortar specification to structural role and exposure.",
+          "engineering_reason": "Masonry performance depends on the unit-mortar interaction, workmanship and exposure, not nominal block size alone.",
+          "required_inputs": "Unit type, declared/tested properties, dimensions, absorption, mortar designation, exposure and structural/non-structural role.",
+          "explainable_outputs": "Masonry material schedule and acceptance checks.",
+          "critical_failure_modes": [
+            "Assuming every block has the same strength",
+            "Using unsuitable mortar or incompatible unit properties",
+            "Treating non-loadbearing partition blocks as structural supports"
+          ],
+          "assessment_and_oracle": "Select evidence required for loadbearing and partition wall scenarios.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "masonry-bond-workmanship-tolerances",
+          "title": "Masonry bond, workmanship and construction tolerances",
+          "competency": "Interpret bond patterns, jointing, coursing, movement joints and workmanship evidence for a specified wall system.",
+          "engineering_reason": "Bond, joint filling, alignment and construction tolerances affect load transfer, cracking and appearance.",
+          "required_inputs": "Wall layout, unit dimensions, bond, mortar, opening locations, movement-joint layout and workmanship specification.",
+          "explainable_outputs": "Masonry setting/inspection checklist and deviation record.",
+          "critical_failure_modes": [
+            "Leaving continuous vertical joints where the specified bond requires interlock",
+            "Poorly filled joints or misaligned courses",
+            "Closing movement joints or openings without authority"
+          ],
+          "assessment_and_oracle": "Review a marked-up wall elevation and identify unacceptable bond and tolerance defects.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "masonry-wall-restraint-stability",
+          "title": "Masonry wall restraint, slenderness and stability",
+          "competency": "Identify restraint conditions, lateral support, eccentricity and stability checks for masonry walls.",
+          "engineering_reason": "Wall capacity depends on actual support at top, bottom and edges and on openings and lateral loads.",
+          "required_inputs": "Wall height/length/thickness, support conditions, openings, lateral actions, unit/mortar properties and connection details.",
+          "explainable_outputs": "Wall stability model, restraint schedule and missing-evidence list.",
+          "critical_failure_modes": [
+            "Assuming a slab restrains a wall without a verified connection",
+            "Ignoring eccentricity, openings or slenderness",
+            "Treating an architectural partition as a designed shear wall"
+          ],
+          "assessment_and_oracle": "Compare a fully restrained wall with a free-top wall and identify the required design evidence.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
         }
       ]
     },
@@ -3046,67 +3279,823 @@
           "human_review_required_for_safety_critical": true
         }
       ]
+    },
+    {
+      "id": "concrete_technology",
+      "title": "Concrete technology, constituent materials and production",
+      "domain_learning_goal": "Understand concrete as a specified material system from constituent qualification and water control through mix trials, fresh tests, hardened strength, curing and conformity.",
+      "topics": [
+        {
+          "id": "concrete-constituent-materials",
+          "title": "Concrete constituent materials and qualification",
+          "competency": "Assess cementitious materials, aggregates, water and admixtures as a compatible specified concrete system using test evidence and product documentation.",
+          "engineering_reason": "Concrete performance depends on the combined constituent system, not cement quantity alone.",
+          "required_inputs": "Project specification, constituent product data, certificates, aggregate grading/moisture/absorption, water source, admixture data and trial-mix results.",
+          "explainable_outputs": "Constituent acceptance register, missing evidence list and approved mix-design input set.",
+          "critical_failure_modes": [
+            "Assuming a material is suitable from its name or appearance",
+            "Ignoring aggregate moisture, absorption or contamination",
+            "Mixing incompatible admixture/cement systems"
+          ],
+          "assessment_and_oracle": "Compare two constituent submittal packs; identify rejected, conditional and accepted materials with evidence.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "mixing-water-suitability",
+          "title": "Mixing-water quality and suitability",
+          "competency": "Classify water sources and require sampling/testing or accepted suitability evidence before concrete production.",
+          "engineering_reason": "Dissolved salts, contaminants and unsuitable water can affect setting, strength, reinforcement corrosion and durability.",
+          "required_inputs": "Water source, sample identity, chemistry/test results, intended concrete use and applicable adopted water specification.",
+          "explainable_outputs": "Water suitability decision, test requirements, restrictions and source record.",
+          "critical_failure_modes": [
+            "Treating clear-looking water as automatically suitable",
+            "Assuming all borehole, surface, recovered or industrial water is acceptable",
+            "Using saline or contaminated water with embedded steel without checking requirements"
+          ],
+          "assessment_and_oracle": "Evaluate potable, borehole, surface, recovered and saline-water scenarios; select test/abstention decisions.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "effective-water-cementitious-ratio",
+          "title": "Effective water-to-cementitious-material ratio",
+          "competency": "Calculate and interpret effective water/binder ratio from corrected batch water and binder mass without imposing a universal design ratio.",
+          "engineering_reason": "The water/binder ratio influences strength, permeability, workability and durability, but the acceptable value depends on specified performance and exposure.",
+          "required_inputs": "Specified mix, cementitious binder masses, added water, aggregate free moisture/absorption, admixture water contribution where applicable and batch records.",
+          "explainable_outputs": "Transparent effective-water and binder balance with source assumptions and limits.",
+          "critical_failure_modes": [
+            "Using a remembered universal ratio without specification evidence",
+            "Ignoring aggregate surface moisture or water absorption",
+            "Adding uncontrolled water at site to restore slump"
+          ],
+          "assessment_and_oracle": "Reconcile a batch sheet with wet aggregates and compare calculated effective ratio with a supplied project limit.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "concrete-mix-proportioning",
+          "title": "Concrete mix proportioning and trial mixes",
+          "competency": "Explain performance-based concrete specification and distinguish a trial mix from a project-approved production mix.",
+          "engineering_reason": "Nominal volume ratios do not establish characteristic strength, durability, workability or production conformity.",
+          "required_inputs": "Strength/performance class, exposure, consistence, aggregate grading and moisture, binder options, water limits, admixture data and trial results.",
+          "explainable_outputs": "Mix design record, trial-mix test plan, batch corrections and approval hold point.",
+          "critical_failure_modes": [
+            "Treating a nominal 1:2:4 ratio as proof of a specified concrete class",
+            "Ignoring aggregate grading and moisture",
+            "Accepting a trial without testing and approval"
+          ],
+          "assessment_and_oracle": "Prepare a trial-mix plan from project requirements; reject unsupported nominal mix claims.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "fresh-concrete-workability",
+          "title": "Fresh concrete workability and consistence",
+          "competency": "Select and interpret the specified consistence test and relate workability to placement geometry, reinforcement congestion and compaction.",
+          "engineering_reason": "Workability must support placing and compaction without segregation, bleeding or uncontrolled water addition.",
+          "required_inputs": "Specified consistence class/test method, delivery time, temperature, reinforcement spacing, member geometry and test record.",
+          "explainable_outputs": "Consistence decision and placement/compaction constraints.",
+          "critical_failure_modes": [
+            "Equating slump with strength",
+            "Adding water without authorisation",
+            "Using a test outside its applicability or ignoring segregation"
+          ],
+          "assessment_and_oracle": "Interpret a supplied slump/flow record and identify an invalid on-site adjustment.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "concrete-strength-sampling-acceptance",
+          "title": "Concrete sampling, strength testing and conformity",
+          "competency": "Trace fresh-concrete samples to a batch, test age, curing regime, specimen identity and acceptance criterion.",
+          "engineering_reason": "A cube result is meaningful only when sampling, making, curing, testing and conformity rules are controlled.",
+          "required_inputs": "Batch ticket, sample time/location, specimen IDs, mould/compaction records, curing log, test age, test machine calibration and specified conformity rules.",
+          "explainable_outputs": "Traceable test report and pass/hold/reject decision under the adopted specification.",
+          "critical_failure_modes": [
+            "Comparing a test at the wrong age with the specified criterion",
+            "Losing the link between specimen and pour location",
+            "Applying an acceptance rule from another edition or jurisdiction"
+          ],
+          "assessment_and_oracle": "Audit a test register with duplicate IDs, missing curing records and a late test.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "concrete-curing-temperature-maturity",
+          "title": "Concrete curing, temperature and maturity evidence",
+          "competency": "Explain curing objectives and distinguish elapsed time from measured strength or authorised formwork/prop release.",
+          "engineering_reason": "Curing conditions affect hydration, strength development, cracking and durability; time alone does not establish safe striking.",
+          "required_inputs": "Mix, cementitious system, member dimensions, ambient conditions, curing method/log, test results and project release criterion.",
+          "explainable_outputs": "Curing record, test/evidence requirements and hold-point release recommendation.",
+          "critical_failure_modes": [
+            "Assuming a fixed number of days proves stripping strength",
+            "Ignoring hot-weather moisture loss or cold-weather temperature",
+            "Removing props before authorised acceptance"
+          ],
+          "assessment_and_oracle": "Compare two curing histories and decide whether evidence is sufficient for a release.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        }
+      ]
+    },
+    {
+      "id": "special_structures_and_shells",
+      "title": "Special structures, domes, shells and long-span systems",
+      "domain_learning_goal": "Understand curved and non-routine structural forms, load paths, support actions, analysis methods, erection and design evidence.",
+      "topics": [
+        {
+          "id": "arches-vaults-domes",
+          "title": "Arches, vaults and domes: structural families",
+          "competency": "Classify curved compression structures and distinguish arch, barrel vault, groin vault, spherical dome and other shell forms.",
+          "engineering_reason": "Curved geometry creates different membrane, bending, thrust and stability behaviour from ordinary slab-and-beam framing.",
+          "required_inputs": "Geometry, span, rise, thickness, supports, openings, material and loading.",
+          "explainable_outputs": "Structural form classification and analysis-method selection.",
+          "critical_failure_modes": [
+            "Treating a dome as a flat slab",
+            "Ignoring horizontal thrust and support restraint",
+            "Using a geometric mesh as proof of structural capacity"
+          ],
+          "assessment_and_oracle": "Classify five curved structures and sketch the load path and support reactions.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "dome-geometry-structural-scheme",
+          "title": "Dome geometry, segmentation and structural scheme",
+          "competency": "Build a traceable dome geometry model and identify meridional, circumferential and support-system elements.",
+          "engineering_reason": "Dome curvature, rise-to-span ratio, thickness variation, openings and edge conditions govern structural behaviour and constructability.",
+          "required_inputs": "Plan diameter, rise, profile, thickness, base support, openings, ring beams, materials and construction method.",
+          "explainable_outputs": "Dome geometry schema, structural idealisation and review questions.",
+          "critical_failure_modes": [
+            "Confusing spherical cap, ellipsoid and pointed dome profiles",
+            "Omitting the base ring or support transition",
+            "Ignoring openings and construction joints"
+          ],
+          "assessment_and_oracle": "Create comparable section profiles and identify their support/load-path differences.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "dome-shell-membrane-bending-analysis",
+          "title": "Dome shell membrane forces, bending and stability",
+          "competency": "Explain membrane force resultants, bending boundary layers, buckling sensitivity and the need for a suitable shell analysis model.",
+          "engineering_reason": "Real domes experience bending, local effects, imperfections and support disturbances that simplified membrane-only assumptions can miss.",
+          "required_inputs": "Surface geometry, thickness, material stiffness, supports, openings, self-weight, imposed/environmental actions and imperfections.",
+          "explainable_outputs": "Shell model definition, resultants, critical regions and verification plan.",
+          "critical_failure_modes": [
+            "Assuming pure membrane behaviour everywhere",
+            "Using an unverified mesh or element formulation",
+            "Ignoring asymmetrical loading and geometric imperfections"
+          ],
+          "assessment_and_oracle": "Compare symmetric and asymmetric load cases and identify where membrane assumptions break down.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "dome-thrust-ring-beam-support",
+          "title": "Dome thrust, ring beams and support transitions",
+          "competency": "Trace horizontal thrust and circumferential forces into ring beams, buttresses, supporting walls and foundations.",
+          "engineering_reason": "A dome shell cannot be designed independently of the restraint and supporting structure.",
+          "required_inputs": "Dome reactions, edge geometry, ring stiffness, support layout, material properties and foundation response.",
+          "explainable_outputs": "Support load path, ring-beam design actions and coordination requirements.",
+          "critical_failure_modes": [
+            "Assuming the ring beam carries only vertical load",
+            "Ignoring opening/lantern discontinuities",
+            "Failing to transfer horizontal forces to supports/foundations"
+          ],
+          "assessment_and_oracle": "Trace a simplified dome-edge force path and identify missing design actions.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "shell-folded-plate-space-frame",
+          "title": "Shells, folded plates and space-frame systems",
+          "competency": "Compare thin shells, folded plates and triangulated space frames and identify their analysis and stability needs.",
+          "engineering_reason": "Long-span structural forms rely on geometry, continuity and global stability rather than conventional beam-only reasoning.",
+          "required_inputs": "Span, supports, geometry, thickness/member layout, material, load patterns and erection method.",
+          "explainable_outputs": "Structural-system comparison and analysis requirements.",
+          "critical_failure_modes": [
+            "Modelling a space frame as independent pin-ended bars without checking connection stiffness",
+            "Ignoring shell boundary conditions",
+            "Neglecting erection-stage stability"
+          ],
+          "assessment_and_oracle": "Select an analysis approach for a shell, folded plate and space-frame roof.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "long-span-roof-truss-systems",
+          "title": "Long-span roofs, trusses and spatial roof systems",
+          "competency": "Compare trusses, portal frames, arches, space frames and cable-supported roofs against span, geometry, support and construction constraints.",
+          "engineering_reason": "Roof-system choice affects forces, deflections, stability, fabrication and lifting sequence.",
+          "required_inputs": "Clear span, roof pitch/profile, grid, support locations, cladding, wind actions, drainage, material and erection access.",
+          "explainable_outputs": "System shortlist and load-path/constructability comparison.",
+          "critical_failure_modes": [
+            "Ignoring lateral restraint and bracing",
+            "Using an unverified purlin or truss spacing",
+            "Ignoring temporary stability during lifting"
+          ],
+          "assessment_and_oracle": "Compare two long-span roof solutions and state the missing inputs before design.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "precast-concrete-systems-connections",
+          "title": "Precast concrete systems, lifting and connections",
+          "competency": "Trace precast element design actions from manufacture through lifting, transport, erection, temporary bracing and final composite action.",
+          "engineering_reason": "Precast elements experience different design situations before the completed building load path exists.",
+          "required_inputs": "Element geometry/weight, lifting points, transport supports, temporary bracing, connection details, erection sequence and final design.",
+          "explainable_outputs": "Precast lifecycle action register and connection/temporary stability checks.",
+          "critical_failure_modes": [
+            "Checking only final in-service actions",
+            "Inventing lifting anchors or rigging positions",
+            "Removing temporary braces before connection acceptance"
+          ],
+          "assessment_and_oracle": "Build an erection-stage checklist for a precast beam and wall panel.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "prestressed-concrete-design-principles",
+          "title": "Prestressed concrete systems and construction stages",
+          "competency": "Explain pre-tensioning/post-tensioning concepts, tendon profiles, losses, anchorage zones and staged effects.",
+          "engineering_reason": "Prestress introduces deliberate forces and time-dependent losses that interact with construction and service stages.",
+          "required_inputs": "Tendon system, concrete strength at stressing, tendon profile, jacking force, friction/anchorage data, losses and sequence.",
+          "explainable_outputs": "Prestress action/stage model and source/evidence requirements.",
+          "critical_failure_modes": [
+            "Using jacking force as permanent effective prestress",
+            "Ignoring anchorage-zone bursting and local effects",
+            "Stressing before concrete acceptance"
+          ],
+          "assessment_and_oracle": "Identify the sequence and evidence needed before stressing and release.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "water-retaining-structures",
+          "title": "Water-retaining structures and serviceability",
+          "competency": "Recognise liquid pressure, crack control, watertightness, joints, uplift and durability requirements in tanks and reservoirs.",
+          "engineering_reason": "Water-retaining performance depends on serviceability and leakage control in addition to ultimate strength.",
+          "required_inputs": "Water depth, geometry, restraint, exposure, joints, groundwater, crack/watertightness criteria and operating conditions.",
+          "explainable_outputs": "Load-case and serviceability checklist with structural model requirements.",
+          "critical_failure_modes": [
+            "Checking only ULS strength",
+            "Ignoring hydrostatic uplift and empty/full cases",
+            "Treating waterproofing as a substitute for structural crack control"
+          ],
+          "assessment_and_oracle": "Compare full, empty and groundwater cases for an underground tank.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-fire-resistance",
+          "title": "Structural fire design and robustness",
+          "competency": "Identify fire design situations and material/member resistance checks using the applicable fire strategy and adopted standards.",
+          "engineering_reason": "Fire resistance is a structural design situation with material degradation, restraint and load combination implications.",
+          "required_inputs": "Fire strategy, required resistance period, member protection, exposure faces, load ratio, restraint, material and adopted fire code.",
+          "explainable_outputs": "Fire design basis and affected member/check register.",
+          "critical_failure_modes": [
+            "Assuming a generic fire rating applies to every element",
+            "Ignoring connection, restraint and spalling considerations",
+            "Applying a fire clause from the wrong code edition"
+          ],
+          "assessment_and_oracle": "Audit a fire design brief and identify missing design-basis inputs.",
+          "source_clause_map_status": "licensed_standard_and_project_adoption_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        }
+      ]
+    },
+    {
+      "id": "construction_methodology_and_4d",
+      "title": "Construction methodology, temporary works and 4D scene intelligence",
+      "domain_learning_goal": "Understand build sequence, temporary stability, access, plant, quality gates and how accepted construction operations become traceable 4D playback.",
+      "topics": [
+        {
+          "id": "temporary-works-design-checking",
+          "title": "Temporary works design, checking and control",
+          "competency": "Identify temporary works, design responsibility, design check category and release controls before construction tasks.",
+          "engineering_reason": "Temporary works can govern safety and stability before permanent elements are complete.",
+          "required_inputs": "Method statement, temporary works register, load cases, design sketches/calculations, ground/support data, checks and permits.",
+          "explainable_outputs": "Temporary-works register, hold points and release status.",
+          "critical_failure_modes": [
+            "Treating temporary works as incidental props",
+            "Building from an unreviewed sketch",
+            "Loading or striking before an authorised release"
+          ],
+          "assessment_and_oracle": "Audit a temporary works package and identify missing design/check/permit evidence.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "formwork-falsework-load-path-striking",
+          "title": "Formwork, falsework load paths and striking",
+          "competency": "Model formwork pressures, support reactions, stability, erection sequence and authorised removal of temporary support.",
+          "engineering_reason": "Fresh concrete, workers, equipment and construction operations impose loads before the permanent member achieves its release condition.",
+          "required_inputs": "Pour rate/height, fresh concrete properties, member geometry, formwork layout, props, ties, braces, bearing, pour sequence and strength release evidence.",
+          "explainable_outputs": "Temporary works model, pour/inspection stages and strike gate.",
+          "critical_failure_modes": [
+            "Assuming props are adequately founded",
+            "Ignoring lateral bracing, eccentricity or pour rate",
+            "Striking because a fixed number of days has elapsed"
+          ],
+          "assessment_and_oracle": "Trace a slab pour load path through formwork and props to the ground; list acceptance gates.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "scaffold-access-stability-inspection",
+          "title": "Scaffold access, stability, loading and inspection",
+          "competency": "Distinguish access scaffold from lifting plant and identify foundation, tying, bracing, loading and inspection requirements.",
+          "engineering_reason": "Scaffold is a temporary structure that provides access/working platforms; it does not automatically hoist materials.",
+          "required_inputs": "Scaffold type, height, bay geometry, tie pattern, foundation, platform loading, sheeting, access, inspection and local requirements.",
+          "explainable_outputs": "Scaffold model, access routes, design/inspection gate and load limits source.",
+          "critical_failure_modes": [
+            "Treating scaffold as a material hoist",
+            "Ignoring base support, tie pattern or wind effects",
+            "Overloading platforms or removing ties without review"
+          ],
+          "assessment_and_oracle": "Compare independent scaffold, tied scaffold and a material-hoist arrangement.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "construction-stage-stability",
+          "title": "Construction-stage stability and sequence effects",
+          "competency": "Check structural stability throughout erection, not only in the completed building state.",
+          "engineering_reason": "Partially built structures lack completed diaphragms, bracing, ties and composite action and may be more vulnerable than the final structure.",
+          "required_inputs": "Erection sequence, temporary bracing, partially completed frame, wind/construction actions, connection release status and pour/striking stages.",
+          "explainable_outputs": "Stage-by-stage stability cases and temporary support requirements.",
+          "critical_failure_modes": [
+            "Assuming final-state stability exists during erection",
+            "Removing temporary bracing before permanent systems connect",
+            "Ignoring construction wind and incomplete diaphragm action"
+          ],
+          "assessment_and_oracle": "Identify the unstable stage in a multi-storey frame erection sequence.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "lifting-plans-crane-support-load-path",
+          "title": "Lifting plans, crane support and load paths",
+          "competency": "Require a defined lift plan, load data, radius/capacity check, rigging, ground bearing and exclusion zone before crane animation.",
+          "engineering_reason": "A crane lift is a safety-critical temporary condition with equipment and ground-support constraints.",
+          "required_inputs": "Load mass/centre of gravity, crane model/configuration, radius, boom, rigging, wind limits, outrigger reactions, ground bearing and lift route.",
+          "explainable_outputs": "Lift-plan data contract, machine/rigging model and hold-point state.",
+          "critical_failure_modes": [
+            "Choosing crane by building height alone",
+            "Ignoring crane capacity at working radius",
+            "Placing outriggers over unverified ground or allowing people under a suspended load"
+          ],
+          "assessment_and_oracle": "Reject an incomplete lift plan and identify every missing critical input.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "excavation-methods-manual-mechanised",
+          "title": "Excavation methods: manual and mechanised",
+          "competency": "Compare manual tools and excavators against excavation volume, access, soil, services, support and logistics.",
+          "engineering_reason": "A site may use hoes and shovels for small or constrained excavations, or excavators for suitable larger work; the method is project-dependent.",
+          "required_inputs": "Excavation volume/depth, soil/ground model, site access, underground services, groundwater, spoil location, temporary support and equipment constraints.",
+          "explainable_outputs": "Method alternatives and task sequence with safety gates.",
+          "critical_failure_modes": [
+            "Assuming every excavation uses an excavator",
+            "Ignoring underground services and edge stability",
+            "Treating manual excavation as automatically safe at depth"
+          ],
+          "assessment_and_oracle": "Select a candidate excavation method for a narrow service trench and a large open excavation; state evidence required.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "concrete-placement-pump-headpan-access",
+          "title": "Concrete placement and vertical movement methods",
+          "competency": "Model site-mixer batching, head-pan handling, wheelbarrows, dumper, hoist, crane/skip and concrete pump as distinct alternatives.",
+          "engineering_reason": "Different sites use different material movement systems; a 4D scene must depict the actual selected method.",
+          "required_inputs": "Pour volume/location, storey level, access routes, lift height, available plant, crew, workability, pour rate, placement plan and site constraints.",
+          "explainable_outputs": "Selected method package, worker/plant allocations and linked Gantt sequence.",
+          "critical_failure_modes": [
+            "Showing a pump when head pans were selected",
+            "Treating scaffold as the lifting mechanism",
+            "Using a multi-storey productivity benchmark outside its source scope"
+          ],
+          "assessment_and_oracle": "Rebuild the same floor pour using head pans, material hoist and boom pump; compare dependencies and evidence.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "concrete-compaction-defect-prevention",
+          "title": "Concrete placing, vibration and defect prevention",
+          "competency": "Explain concrete discharge, layer placement, internal/external vibration, finishing and common defects in relation to the actual member and mix.",
+          "engineering_reason": "Poor placement and compaction can cause voids, honeycombing, segregation, cold joints and reinforcement exposure.",
+          "required_inputs": "Member geometry, reinforcement congestion, mix consistence, delivery, pour sequence, vibrator type, access and inspection records.",
+          "explainable_outputs": "Placement/compaction choreography and quality hold point.",
+          "critical_failure_modes": [
+            "Over-vibration or under-compaction",
+            "Blocking vibrator access with congested reinforcement",
+            "Pouring in a sequence that causes segregation or cold joints"
+          ],
+          "assessment_and_oracle": "Identify compaction access and likely defects for a congested column and a slab.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "masonry-work-sequence-quality-control",
+          "title": "Masonry construction sequence and inspection",
+          "competency": "Sequence setting, first course, lifts, bond, openings, lintels, movement joints, curing/protection and inspection.",
+          "engineering_reason": "Masonry progress is controlled by geometry, workmanship, material delivery, support and interface dependencies.",
+          "required_inputs": "Accepted wall layout, unit/mortar specification, openings/lintels, restraints, scaffold access, work rates and inspection requirements.",
+          "explainable_outputs": "Work-package schedule, visible courses and hold-point list.",
+          "critical_failure_modes": [
+            "Starting without accepted setting-out/reference geometry",
+            "Closing openings or omitting specified lintels",
+            "Building too high/fast for the specified mortar and site limits"
+          ],
+          "assessment_and_oracle": "Create a work sequence for a ground-floor blockwork wall with two openings.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "construction-hold-points-testing-records",
+          "title": "Construction quality hold points and inspection records",
+          "competency": "Link inspections and tests to the exact element, drawing revision, work package and release decision.",
+          "engineering_reason": "The simulation must distinguish work that is merely complete from work that has passed the required quality gate.",
+          "required_inputs": "ITP, inspection request, approved drawings, test records, nonconformance reports and sign-off authority.",
+          "explainable_outputs": "Traceable hold-point state and permitted next activity.",
+          "critical_failure_modes": [
+            "Marking a task complete before inspection acceptance",
+            "Using a test record for the wrong element or revision",
+            "Allowing dependent work to proceed while a hold point is open"
+          ],
+          "assessment_and_oracle": "Use an ITP scenario to determine which scheduled operations remain blocked.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-element-animation-binding",
+          "title": "Structural element identity to 4D scene binding",
+          "competency": "Map accepted BIM elements and sub-elements to construction events, visual states and source drawing evidence.",
+          "engineering_reason": "A cinematic must depict the designed element at the right location and stage, not a generic building-shaped substitute.",
+          "required_inputs": "Element IDs, storeys, geometry assets, reinforcement submodels, source references, schedule event IDs and asset verification.",
+          "explainable_outputs": "Element-to-event/asset crosswalk and playback validation report.",
+          "critical_failure_modes": [
+            "Binding a clip to the wrong storey or member",
+            "Showing unverified reinforcement geometry",
+            "Losing source drawing/revision traceability"
+          ],
+          "assessment_and_oracle": "Trace one column from drawing to BIM, calculation, rebar asset, schedule and active playback state.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "worker-tool-prop-interaction",
+          "title": "Worker, tool, prop and machinery interaction animation",
+          "competency": "Specify role-specific character rigs, PPE, hand/tool sockets, animation intent, machine safety zones and physical contact targets.",
+          "engineering_reason": "Believable 4D depends on workers manipulating actual construction objects rather than playing detached loops.",
+          "required_inputs": "Trade role, headcount from resource plan, rigged actor, clothing/PPE assets, tools, target geometry, animation beat and safe work zone.",
+          "explainable_outputs": "Actor/prop binding and beat-level animation state.",
+          "critical_failure_modes": [
+            "Wrong PPE or tool for the trade",
+            "Hands passing through tools or members",
+            "Actors active outside their assigned work beat"
+          ],
+          "assessment_and_oracle": "Specify a steel-fixer tying bars and a carpenter bracing formwork with correct objects and animation states.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "cinematic-quality-deterministic-capture",
+          "title": "Cinematic camera, lighting and deterministic 4D capture",
+          "competency": "Create a consistent shot plan from simulation events and render reproducible frames from the authoritative playback clock.",
+          "engineering_reason": "Camera, rendering and frame timing must be coherent with model geometry and the exact construction operation.",
+          "required_inputs": "Active event/beat, target element bounds, camera shot plan, lens/framing, render profile, simulation clock and frame capture status.",
+          "explainable_outputs": "Shot list, active camera state, deterministic frame sequence and render audit.",
+          "critical_failure_modes": [
+            "Running Gantt and scene on different clocks",
+            "Capturing before the scene state is updated",
+            "Skipping frames or changing materials/lighting between shots unintentionally"
+          ],
+          "assessment_and_oracle": "Reproduce a frame sequence at selected timestamps and verify exact event, camera and frame count.",
+          "source_clause_map_status": "not_code_dependent_or_clause_mapping_by_project",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        }
+      ]
+    },
+    {
+      "id": "quantities_boq_and_project_controls",
+      "title": "Quantity surveying, BOQ and project controls",
+      "domain_learning_goal": "Translate accepted drawing and BIM evidence into traceable quantities, unpriced BOQs, procurement demand and source-backed construction programme/resource controls.",
+      "topics": [
+        {
+          "id": "geometry-to-quantity-takeoff",
+          "title": "Geometry-to-quantity take-off and measurement rules",
+          "competency": "Convert accepted drawing/BIM geometry into traceable measured quantities with explicit measurement rules, units, deductions and revision references.",
+          "engineering_reason": "Quantities are only meaningful when their measured geometry, units, rules, source revision and exclusions remain traceable.",
+          "required_inputs": "Accepted architectural/structural geometry, scale/unit calibration, measurement standard or project rules, opening schedules, element IDs and drawing revision.",
+          "explainable_outputs": "Auditable measurement sheets for excavation, concrete, formwork, reinforcement, masonry and finishes, with unresolved quantities clearly marked.",
+          "critical_failure_modes": [
+            "Scaling from an uncalibrated raster",
+            "double counting openings",
+            "mixing net and gross quantities",
+            "measuring superseded geometry."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "structural-element-quantity-measurement",
+          "title": "Structural member quantity measurement and reconciliation",
+          "competency": "Measure foundations, columns, beams, slabs, walls and reinforcement from accepted structural geometry and schedules.",
+          "engineering_reason": "Member quantities must reconcile across plans, sections, schedules and calculation/BIM element identity.",
+          "required_inputs": "Structural GA, sections, member marks, reinforcement schedules, element geometry, material definitions and revision status.",
+          "explainable_outputs": "Member-by-member quantity ledger with cross-view checks and discrepancy flags.",
+          "critical_failure_modes": [
+            "Inferring missing sizes",
+            "double-counting junction volumes",
+            "assuming reinforcement from architectural drawings",
+            "failing to reconcile member marks."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "unpriced-boq-work-package-mapping",
+          "title": "Unpriced BOQ preparation and work-package mapping",
+          "competency": "Organise measured quantities into transparent, unpriced BOQ items linked to specifications, work packages and evidence.",
+          "engineering_reason": "A BOQ is an auditable scope/quantity statement, not a price estimate or substitute for a specification.",
+          "required_inputs": "Measured quantities, specification, work breakdown structure, units, inclusions/exclusions and measurement rules.",
+          "explainable_outputs": "Unpriced BOQ with item descriptions, units, quantities, source references and unresolved scope.",
+          "critical_failure_modes": [
+            "Inventing unit rates",
+            "combining unlike materials",
+            "treating assumptions as measured quantities",
+            "omitting temporary or ancillary work."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "procurement-material-balance-and-logistics",
+          "title": "Procurement, material balance and logistics planning",
+          "competency": "Relate approved quantity take-offs to procurement lots, delivery sequence, storage, waste assumptions and site capacity.",
+          "engineering_reason": "Material availability and delivery constraints affect build sequence, but procurement allowances need explicit evidence.",
+          "required_inputs": "Approved BOQ, supplier submittals, delivery batch sizes, lead times, storage constraints, wastage evidence and programme.",
+          "explainable_outputs": "Material demand profile, delivery milestones and stock/shortage flags with source provenance.",
+          "critical_failure_modes": [
+            "Inventing supplier lead times",
+            "applying generic wastage rates without source",
+            "ignoring storage, access or batch constraints."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        },
+        {
+          "id": "construction-productivity-schedule-and-cost-control",
+          "title": "Construction productivity, programme and cost control",
+          "competency": "Connect measured work quantities to source-backed crew productivity, dependencies, calendars and project cost records.",
+          "engineering_reason": "Construction duration and cost depend on work method, crew, access, location, conditions, calendars and procurement.",
+          "required_inputs": "Work-package quantities, selected method statement, crew composition, productivity source, calendar, resource constraints and approved rates where pricing is requested.",
+          "explainable_outputs": "Quantity-driven programme/resource model and cost-control ledger with estimates separated from actuals.",
+          "critical_failure_modes": [
+            "Linear scaling of crew size",
+            "mixing calendar and working days",
+            "treating benchmark productivity as guaranteed",
+            "inventing prices."
+          ],
+          "assessment_and_oracle": "Use an independent geometry/measurement oracle and revision-controlled project case; compare measured quantities against a separately prepared reference bill and abstain where dimensions, units or specification are missing.",
+          "source_clause_map_status": "measurement_rules_and_project_specification_required",
+          "deterministic_engine_status": "not_claimed_implemented",
+          "worked_examples_status": "not_generated",
+          "human_review_required_for_safety_critical": true
+        }
+      ]
     }
   ],
   "dataset_scale_plan": {
     "status": "target_only_not_generated",
-    "target_total_examples": 350000,
-    "target_definition": "350,000 distinct, quality-controlled training/evaluation records across multiple task types, not 350,000 paraphrases of a small seed set.",
+    "target_total_examples": 2020000,
+    "target_definition": "At least 10,000 distinct, quality-controlled, answer-bearing records per each of the 202 master topics (2,020,000 total planned records). The former 500,000 target remains a minimum floor. Count one record once by primary topic; integrated records may reference secondary topics but may not be double-counted. Paraphrase-only or template-copy variants do not count.",
     "allocation": [
       {
-        "domain": "drawing_and_building_document_intelligence",
+        "domain": "drawing_intelligence",
+        "target_records": 220000
+      },
+      {
+        "domain": "engineering_fundamentals",
+        "target_records": 100000
+      },
+      {
+        "domain": "standards_intelligence",
+        "target_records": 140000
+      },
+      {
+        "domain": "actions_load_paths",
+        "target_records": 110000
+      },
+      {
+        "domain": "structural_analysis",
+        "target_records": 130000
+      },
+      {
+        "domain": "reinforced_concrete",
+        "target_records": 210000
+      },
+      {
+        "domain": "other_structural_materials",
+        "target_records": 130000
+      },
+      {
+        "domain": "geotechnical_engineering",
+        "target_records": 160000
+      },
+      {
+        "domain": "foundation_engineering",
+        "target_records": 100000
+      },
+      {
+        "domain": "materials_execution",
+        "target_records": 90000
+      },
+      {
+        "domain": "structural_bim_drawings",
+        "target_records": 100000
+      },
+      {
+        "domain": "service_life_existing",
+        "target_records": 100000
+      },
+      {
+        "domain": "independent_assurance",
+        "target_records": 80000
+      },
+      {
+        "domain": "concrete_technology",
+        "target_records": 70000
+      },
+      {
+        "domain": "special_structures_and_shells",
+        "target_records": 100000
+      },
+      {
+        "domain": "construction_methodology_and_4d",
+        "target_records": 130000
+      },
+      {
+        "domain": "quantities_boq_and_project_controls",
         "target_records": 50000
-      },
-      {
-        "domain": "engineering_math_mechanics_and_materials",
-        "target_records": 25000
-      },
-      {
-        "domain": "structural_actions_load_paths_and_analysis",
-        "target_records": 50000
-      },
-      {
-        "domain": "reinforced_concrete_design_and_detailing",
-        "target_records": 65000
-      },
-      {
-        "domain": "steel_masonry_timber_and_composite_design",
-        "target_records": 25000
-      },
-      {
-        "domain": "geotechnical_investigation_and_foundations",
-        "target_records": 45000
-      },
-      {
-        "domain": "standards_code_selection_and_application",
-        "target_records": 30000
-      },
-      {
-        "domain": "structural_bim_drawings_and_reconciliation",
-        "target_records": 20000
-      },
-      {
-        "domain": "durability_existing_structures_and_service_life",
-        "target_records": 20000
-      },
-      {
-        "domain": "independent_checking_and_engineering_decisions",
-        "target_records": 20000
       }
     ],
     "quality_requirements": [
-      "lawful source provenance and exact standard edition for code-dependent records",
-      "deterministic solver output with version and reproducible inputs for numerical records",
-      "independent oracle not copied from the primary calculation path",
-      "full worked calculation and units for manual-calculation examples",
-      "drawing/page coordinates and revision provenance for document records",
-      "explicit missing-input, contradiction, wrong-unit and wrong-edition cases",
-      "whole-building/project-level train-validation-test partition with no page/member leakage",
-      "qualified reviewer approval for safety-critical reference cases",
-      "deduplication by semantic and numerical fingerprints",
-      "explicit status separating generated, checked, reviewed and accepted examples"
+      "Exact jurisdiction, authority, edition, amendment, corrigendum and applicable National Annex for every code-dependent record",
+      "Only licensed source access for clause-level/code-dependent examples; do not reproduce copyrighted standards text in training records",
+      "Deterministic solver output with solver/version, units and reproducible inputs for numerical examples",
+      "Independent oracle implemented separately from the production calculation path",
+      "Full worked solution and dimensional checks for calculation examples",
+      "Drawing/page/region/revision provenance for document and multimodal examples",
+      "Explicit wrong-unit, missing-input, contradictory-drawing, wrong-edition, boundary-condition and adversarial negative cases",
+      "Whole-project and revision-lineage partitioning to prevent train/validation/test leakage",
+      "Qualified engineering review for safety-critical references and code-dependent gold answers",
+      "Deduplication by semantic, geometry, numeric and source fingerprints",
+      "Lifecycle states: authored, generated, solver_checked, independently_checked, engineer_reviewed, accepted_for_training",
+      "A case may be excluded from training if its answer oracle, source or reviewer record is absent",
+      "Drawing examples retain full sheet/revision manifests, source coordinates, vector/raster representation, notation legends and independently recomputed geometry/topology checks.",
+      "Synthetic vector drawings remain labelled synthetic and distinct from real project drawing benchmarks; synthetic geometry is never represented as an issued construction drawing.",
+      "Architectural evidence alone cannot classify load-bearing walls or structural columns; structural-role decisions require cross-referenced structural GA, schedules/details and a verified load path."
     ],
-    "generation_rule": "Generate from parametrically bounded cases and verified solvers, then independently check and sample-review. Never invent standard clauses, material properties, solver outputs or drawing ground truth."
+    "record_mix": [
+      {
+        "type": "worked_calculation",
+        "share": 0.22,
+        "oracle": "independent analytical or numerical solver"
+      },
+      {
+        "type": "code_application",
+        "share": 0.16,
+        "oracle": "licensed edition/NA clause map plus independently checked solver"
+      },
+      {
+        "type": "drawing_multimodal_interpretation",
+        "share": 0.14,
+        "oracle": "annotated drawing coordinates, revision register and human ground truth"
+      },
+      {
+        "type": "structural_model_and_detailing",
+        "share": 0.12,
+        "oracle": "model invariants, detailing rules and geometry validation"
+      },
+      {
+        "type": "materials_testing_and_execution",
+        "share": 0.1,
+        "oracle": "specification/test standards plus verified lab/example data"
+      },
+      {
+        "type": "geotechnical_and_foundation",
+        "share": 0.08,
+        "oracle": "independent analytical/geotechnical checks and source data"
+      },
+      {
+        "type": "construction_method_and_4d",
+        "share": 0.08,
+        "oracle": "dependency/resource constraints, element links and task validation"
+      },
+      {
+        "type": "negative_adversarial_and_abstention",
+        "share": 0.06,
+        "oracle": "known-invalid inputs and expected safe abstention"
+      },
+      {
+        "type": "explain_and_teach",
+        "share": 0.04,
+        "oracle": "expert-reviewed lesson rubric and misconception diagnostics"
+      }
+    ],
+    "generation_rule": "Generate only from bounded, explicit inputs and verified sources/solvers. Every generated variation must have a distinct input state and an independently checked expected result. Never invent code clauses, material limits, test results, drawing ground truth or solver outputs.",
+    "minimum_total_examples": 500000,
+    "per_topic_target": 10000,
+    "initial_priority_wave": {
+      "course_id": "C14_superstructure_start",
+      "topic_ids": [
+        "masonry-work-sequence-quality-control",
+        "rc-column-axial-biaxial",
+        "gravity-load-path",
+        "rc-column-slenderness",
+        "rc-column-longitudinal-bars"
+      ],
+      "target_records": 50000,
+      "status": "first_wave_generation_pipeline_implemented_pending_artifact_audit"
+    }
   },
   "evaluation_gates": [
     "drawing_page_classification_and_floor_view_assignment",
@@ -3144,6 +4133,36 @@
       "url": "https://github.com/fib-international/structuralcodes",
       "role": "candidate code-oriented structural material/member calculation components; Apache-2.0 licence; scope and National Annex coverage must be verified",
       "status": "evaluate_not_integrated"
+    },
+    {
+      "name": "European Commission JRC Second Generation Eurocodes",
+      "url": "https://eurocodes.jrc.ec.europa.eu/second-generation-eurocodes",
+      "role": "official timeline and second-generation Eurocode adoption status",
+      "status": "metadata_reference_only; verify the project country's national adoption and annex"
+    },
+    {
+      "name": "BSI BS EN 1992-1-1:2023",
+      "url": "https://knowledge.bsigroup.com/products/eurocode-2-design-of-concrete-structures-general-rules-and-rules-for-buildings-bridges-and-civil-engineering-structures",
+      "role": "second-generation Eurocode 2 metadata for concrete structural design",
+      "status": "metadata_reference_only; licensed text and project-country adoption pending"
+    },
+    {
+      "name": "BSI BS EN 206-1:2026 and BS EN 206-2:2026",
+      "url": "https://knowledge.bsigroup.com/products/concrete-specification-performance-production-and-conformity-performance-requirements-factory-production-control-and-assessment-criteria-for-individual-values",
+      "role": "current concrete specification/production/conformity metadata",
+      "status": "metadata_reference_only; verify project-country adoption and licensed parts"
+    },
+    {
+      "name": "BSI BS EN 1008:2002",
+      "url": "https://knowledge.bsigroup.com/products/mixing-water-for-concrete-specification-for-sampling-testing-and-assessing-the-suitability-of-water-including-water-recovered-from-processes-in-the-concrete-industry-as-mixing-water-for-concrete",
+      "role": "mixing-water suitability metadata",
+      "status": "metadata_reference_only; verify project-country adoption and licensed text"
+    },
+    {
+      "name": "Nigeria National Building Code presentation hosted by COREN",
+      "url": "https://coren.gov.ng/wp-content/uploads/simple-file-list/National-Building-Code-ARCON-Presentation.pdf",
+      "role": "Nigeria-specific building-design scope and stated structural/geotechnical information categories",
+      "status": "secondary metadata; verify governing law, state adoption and current authority requirements per project"
     }
   ],
   "non_claims": [
@@ -3153,19 +4172,21 @@
     "No structural solver listed in the source register is integrated or validated by this specification.",
     "No architectural drawing recognition, structural design or service-life calculation is claimed complete by adding this curriculum file."
   ],
-  "topic_count": 154,
+  "topic_count": 202,
   "student_teaching_path": {
     "file": "data/curriculum/aster_structural_design_teaching_path_v1.json",
     "audit_module": "src/aster_core/teaching_curriculum.py",
     "cli": "aster-teach",
-    "course_count": 13,
-    "lesson_count": 160,
-    "status": "instructional_content_authored_pending_qualified_engineer_review_model_training_not_started",
+    "course_count": 21,
+    "lesson_count": 237,
+    "status": "instructional_curriculum_authored_pending_qualified_engineer_review_training_not_started",
     "teaching_order": "Prerequisite-gated: each lesson's prerequisites must be passed before it can be selected as the next lesson.",
     "core_rule": "Teach code basis, actions and combinations before structural analysis and member design; teach slab/beam/column behaviour and design conditions before allowing the corresponding tools.",
     "worked_examples_file": "data/training/aster_structural_core_teaching_cases_v1.json",
     "worked_example_count": 8,
     "training_ready": false,
-    "note": "The detailed lesson path is cross-checked against all 154 master topic IDs; all topics are mapped to at least one lesson. This remains instructional material, not a completed training corpus or evidence of model competence."
+    "note": "The expanded teaching path is cross-checked against all 202 master topic IDs; all topics are mapped to at least one lesson. It remains provisional instructional material, not an accepted training corpus or evidence of model competence.",
+    "superstructure_priority_course_id": "C14_superstructure_start",
+    "superstructure_priority_lesson_count": 5
   }
 }

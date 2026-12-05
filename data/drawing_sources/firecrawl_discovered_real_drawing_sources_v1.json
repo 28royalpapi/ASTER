@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "discovery_method": "Firecrawl web_and_image_search plus Firecrawl scraping of source file pages",
+  "discovered_at": "2026-12-05",
+  "policy": {
+    "public_visibility_is_not_training_permission": true,
+    "rights_required_for_underlying_image_and_technical_content": true,
+    "commercial_training_default": false,
+    "allowed_bulk_harvest": "Only HABS/HAER files whose Commons page carries PD-US-NPS or PD-US-Gov category and explicit public-domain usage metadata; keep United States rights scope visible.",
+    "mandatory_after_download": [
+      "page-level annotation",
+      "human drawing-domain review",
+      "duplicate/project-family review",
+      "legal review for intended distribution territories"
+    ],
+    "do_not_use_for": [
+      "structural capacity claims",
+      "code-compliance examples",
+      "design working-life claims",
+      "remaining service-life prediction"
+    ]
+  },
+  "firecrawl_discoveries": [
+    {
+      "id": "FC-HABS-AMOUREAUX-STRUCT-1956",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Basement_Floor_and_Structural_Plan--_Amoureaux_House_in_Ste_Genevieve_MO.png",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Basement_Floor_and_Structural_Plan--_Amoureaux_House_in_Ste_Genevieve_MO.png",
+      "title": "Basement Floor and Structural Plan — Amoureaux House, Ste. Genevieve, Missouri",
+      "date": "May 1956",
+      "author": "James F. O’Gorman",
+      "source_record": "Historic American Engineering Record, National Park Service; Record MO-1113",
+      "detected_sheet_types": [
+        "basement_plan",
+        "structural_foundations"
+      ],
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Commons file page states Public domain and explains the drawing is based on work by a National Park Service employee in official duties; hidden category PD US NPS.",
+      "legal_scope": "United States; review territorial rights for global product distribution",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation",
+      "downloaded_asset_title": "Basement Floor and Structural Plan — Amoureaux House"
+    },
+    {
+      "id": "FC-HAER-ORANGE-PACKING-HOUSE-1991",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Ground_Floor_Plan-1959_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_3_of_8).png",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ground_Floor_Plan-1959_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_3_of_8).png",
+      "title": "Ground Floor Plan — National Orange Company Packing House, Riverside, California",
+      "date": "1991",
+      "author": "Not asserted in this seed; read from the live source record",
+      "source_record": "Historic American Engineering Record, HAER CA-121; sheet 3 of 8",
+      "detected_sheet_types": [
+        "ground_floor_plan"
+      ],
+      "related_sheets_linked_by_source_page": [
+        "framing_system_and_truss_details",
+        "north_elevation_and_section_A-A",
+        "section_B-B",
+        "west_and_east_elevations",
+        "title_sheet"
+      ],
+      "building_type_candidate": "industrial",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons file page displays Public domain and the National Park Service official-duty basis.",
+      "legal_scope": "United States; review territorial rights for global product distribution",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation",
+      "paired_structural_sheet": {
+        "title": "Framing System and Truss Details — sheet 8 of 8",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Framing_System_and_Truss_Details_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_8_of_8).png",
+        "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Framing_System_and_Truss_Details_-_National_Orange_Company_Packing_House%2C_3604_Commerce_Street%2C_Riverside%2C_Riverside_County%2C_CA_HAER_CAL%2C33-RIVSI%2C4-_%28sheet_8_of_8%29.png",
+        "date": "1991",
+        "source_record": "Library of Congress item ca1677.sheet.00008a; HAER CA-121; sheet 8 of 8",
+        "dimensions_px": [
+          14442,
+          9632
+        ],
+        "file_size_bytes": 4865392,
+        "detected_sheet_types": [
+          "structural_framing",
+          "roof_truss_details"
+        ],
+        "rights_status": "verified_public_domain_us_nps",
+        "rights_evidence": "Firecrawl-scraped Commons page displays Public domain and states that the drawing is based on work by an NPS employee within official duties; the file is explicitly identified as HAER sheet 8 of 8.",
+        "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+        "downloaded_asset_title": "Framing System and Truss Details — National Orange Company Packing House (sheet 8 of 8)"
+      },
+      "paired_project_learning_status": "Both sheets were successfully downloaded in GitHub Actions run 47492660648: architectural ground-floor plan (sheet 3 of 8) and structural framing/truss details (sheet 8 of 8). Both are visually confirmed as real drawing sheets; neither has region-level annotations or qualified engineering review.",
+      "downloaded_asset_title": "Ground Floor Plan — National Orange Company Packing House (sheet 3 of 8)",
+      "source_image_width_px": 0,
+      "source_image_height_px": 0
+    },
+    {
+      "id": "FC-NYPL-SIX-STORY-APARTMENT-1908",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Six-story_elevator_apartment_house,_northwest_corner_Broadway_and_180th_Street._Plan_of_first_floor;_Plan_of_upper_floors_(NYPL_b12647274-465516).jpg",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Six-story_elevator_apartment_house%2C_northwest_corner_Broadway_and_180th_Street._Plan_of_first_floor%3B_Plan_of_upper_floors_%28NYPL_b12647274-465516%29.jpg",
+      "title": "Six-story elevator apartment house — first-floor and upper-floor plans",
+      "date": "1908",
+      "source_record": "New York Public Library Digital Collections; source ID 510d47db-9ee9-a3d9-e040-e00a18064a99",
+      "detected_sheet_types": [
+        "architectural_floor_plan"
+      ],
+      "storey_count_candidate": 6,
+      "rights_status": "blocked_pending_territorial_rights_review",
+      "rights_evidence": "Commons page identifies US public-domain pre-1931 status and PD-scan, but warns that the original must also be public domain in its source country; retain outside the training corpus until reviewed.",
+      "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-HAER-STEEL-BLOOMING-MILL",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:44%27_Blooming_Mill_-_Bethlehem_Steel_Corporation,_Lackawanna_Plant,_Route_5_on_Lake_Erie,_Buffalo,_Erie_County,_NY_HAER_NY,15-LACK,1-_(sheet_5_of_8).png",
+      "title": "44-foot Blooming Mill — Bethlehem Steel Corporation, Lackawanna Plant",
+      "source_record": "Historic American Engineering Record; sheet 5 of 8",
+      "building_type_candidate": "industrial",
+      "detected_sheet_types": [
+        "industrial_process_or_structural_drawing_candidate"
+      ],
+      "rights_status": "not_individually_verified",
+      "rights_evidence": "Firecrawl search result only; file page not yet scraped for per-file license.",
+      "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-WA-CRAFTSMAN-BUNGALOWS-1920",
+      "source_page_url": "https://dahp.wa.gov/sites/default/files/CraftsmanBungalows_1920.pdf",
+      "title": "Craftsman Bungalows, 1920",
+      "source_record": "Washington State Department of Archaeology and Historic Preservation PDF",
+      "detected_sheet_types": [
+        "historical_bungalow_plan_reference_candidate"
+      ],
+      "building_type_candidate": "single_storey_residential_candidate",
+      "rights_status": "rights_pending_source_page_and_page_level_review",
+      "rights_evidence": "Firecrawl search result describes a 1920 historical bungalow-plan publication; actual page types and source-specific reuse terms still need review.",
+      "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-HABS-FORT-BENNING-BUNGALOW-2007",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Southeast_and_Southwest_Elevations_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_4_of_6).png",
+      "title": "Fort Benning Building No. 296 Hunt Club — HABS GA-2392-A",
+      "date": "2007",
+      "source_record": "Historic American Buildings Survey; Library of Congress item ga0982.sheet.00004a; HABS GA-2392-A, six-sheet drawing set",
+      "architect": "Not stated in the scraped file page",
+      "drawing_sheet_reviewed": "Sheet 4 of 6 — southeast and southwest elevations",
+      "related_sheets": [
+        "https://commons.wikimedia.org/wiki/File:Cover_sheet_and_site_plan_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_1_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Floor_Plan_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_2_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Northwest_and_Northeast_Elevations_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_3_of_6).png",
+        "https://commons.wikimedia.org/wiki/File:Door_and_Window_Details_-_Fort_Benning,_Building_No._296,_Hunt_Club,_Marne_Road,_Fort_Benning_Military_Reservation,_Chattahoochee_County,_GA_HABS_GA-2392-A_(sheet_6_of_6).png"
+      ],
+      "building_type_candidate": "residential bungalow",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons page states Public domain; identifies the image as work by a National Park Service employee created in official duties. Related sheets from the same HABS GA-2392-A six-sheet project are linked on the page.",
+      "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Southeast_and_Southwest_Elevations_-_Fort_Benning%2C_Building_No._296%2C_Hunt_Club%2C_Marne_Road%2C_Fort_Benning_Military_Reservation%2C_Chattahoochee_County%2C_GA_HABS_GA-2392-A_%28sheet_4_of_6%29.png",
+      "downloaded_asset_title": "Southeast and Southwest Elevations — Fort Benning Building No. 296 (sheet 4 of 6)",
+      "source_image_width_px": 9622,
+      "source_image_height_px": 7628
+    },
+    {
+      "id": "FC-HABS-BUGBEE-RANCH-HOUSE-1914",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Basement_and_First_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House,_Clarendon,_Donley_County,_TX_HABS_TX-3528_(sheet_2_of_6).png",
+      "title": "Charles H. Bugbee and Harold Dow Bugbee Ranch House — HABS TX-3528",
+      "date": "Documentation compiled after 1933; building constructed 1914",
+      "author": "Lewis A. Dow, architect (as stated on Commons page)",
+      "source_record": "Historic American Buildings Survey; Library of Congress item tx1055.sheet.00002a; HABS TX-3528, six-sheet drawing set",
+      "drawing_sheet_reviewed": "Sheet 2 of 6 — basement and first-floor plan",
+      "related_sheets": [
+        "https://commons.wikimedia.org/wiki/File:East_Elevation_and_Second_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House,_Clarendon,_Donley_County,_TX_HABS_TX-3528_(sheet_3_of_6).png"
+      ],
+      "building_type_candidate": "residential Prairie-style house with basement and upper-floor drawing evidence",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons page states Public domain and identifies the drawing as based on National Park Service work performed in official duties.",
+      "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation_and_global_rights_review",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Basement_and_First_Floor_Plan_-_Charles_H._Bugbee_and_Harold_Dow_Bugbee_Ranch_House%2C_Clarendon%2C_Donley_County%2C_TX_HABS_TX-3528_%28sheet_2_of_6%29.png",
+      "downloaded_asset_title": "Basement and First Floor Plan — Bugbee Ranch House (sheet 2 of 6)",
+      "source_image_width_px": 9656,
+      "source_image_height_px": 14434
+    },
+    {
+      "id": "FC-NIGERIA-LAGOS-STATE-PRIMARY-SCHOOL-1976",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Lagos_State_Primary_Sch_Building_Plan_Nigeria_Designed_by_Michael_Olutusen_Onafowokan_Ground_Floor_Elevation_Section_002.jpg",
+      "title": "Lagos State Primary School — ground-floor, elevation and section drawing",
+      "date": "1976",
+      "author": "Michael Olutusen Onafowokan",
+      "source_record": "Wikimedia Commons file page; VRT permission ticket 2024060410008591",
+      "drawing_sheet_reviewed": "Ground-floor, elevation and section 002",
+      "rights_status": "CC-BY-SA-4.0-permission-confirmed-but-training-use-quarantined",
+      "rights_evidence": "Commons page records CC BY-SA 4.0 and reviewed VRT permission from the copyright holder. Original source field is blank.",
+      "legal_scope": "Nigeria and other jurisdictions; attribution and share-alike obligations require legal review for dataset and model use",
+      "training_state": "quarantine_pending_sharealike_model_training_legal_review",
+      "annotations": [
+        "Nigerian historical drawing candidate",
+        "Do not redistribute/encode into training before share-alike and attribution review"
+      ]
+    }
+  ],
+  "training_status": "five real image files downloaded to GitHub Actions artifact 15921157537; no image binaries are committed to the source repository; no visual annotations or training-ready records generated",
+  "discovery_status": "candidate discovery and source-page review only; bulk image acquisition is performed by the rights-screened collector and only accepted records pass its PD-US-NPS/PD-US-Gov filter",
+  "latest_acquisition_result": {
+    "workflow_run_id": 47492660648,
+    "artifact_id": 15921157537,
+    "artifact_name": "ASTER-real-HABS-HAER-drawing-assets",
+    "downloaded_asset_count": 5,
+    "distinct_project_families": 4,
+    "paired_architectural_structural_projects": 1,
+    "asset_manifest_path": "aster-real-habs-haer-drawings/manifest.jsonl",
+    "audit_path": "aster-real-habs-haer-drawings/audit.json",
+    "annotation_ready": false,
+    "training_ready": false,
+    "engineering_design_ready": false
+  }
+}
