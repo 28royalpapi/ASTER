@@ -44,6 +44,15 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - Local road, weather, geotechnical and printer data packs are not bundled. Users must import properly licensed, versioned local datasets or project test records.
 - The local model weights, retrieval engine and fine-tuning pipeline are not implemented yet.
 
+## Real architectural and structural drawing corpus
+
+The three drawing acquisition targets are tracked separately in [`data/drawings/corpus_targets_v1.json`](data/drawings/corpus_targets_v1.json):
+- 10,000 unique real architectural drawing sheets.
+- 10,000 unique real structural drawing sheets.
+- 2,000 verified same-project architectural/structural drawing sets (a subset of the two sheet targets).
+
+See [`docs/DRAWING_CORPUS_ACQUISITION.md`](docs/DRAWING_CORPUS_ACQUISITION.md) for the source audit, building/use-case quotas, strict pairing criteria and crash-resistant batch limits. Published dataset sizes and discovered catalogue items are not counted as acquired sheets. Raw licensed drawing files must remain in private storage unless redistribution is expressly permitted.
+
 ## Quick start
 
 Requires Python 3.11 or newer.
