@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-05",
+  "title": "ASTER Real Architectural + Structural Drawing Corpus",
+  "scope": "Only three acquisition targets are in scope for this phase: 10,000 real architectural drawing sheets, 10,000 real structural drawing sheets, and 2,000 verified project-level architectural/structural pairs. No other curriculum expansion is part of this phase.",
+  "counting_policy": {
+    "real_drawings_only": true,
+    "synthetic_examples_count_towards_targets": false,
+    "one_physical_sheet_counts_once": true,
+    "PDF_and_PNG_of_same_sheet_count_as_one": true,
+    "one_multi_page_PDF_counts_per_valid_drawing_sheet_page": true,
+    "cover_sheets_blank_pages_and_non_drawing_attachments_do_not_count": true,
+    "exact_duplicate_sha256_counted_once": true,
+    "visually_duplicate_revisions_must_be_reviewed": true,
+    "a_pair_is_a_project_level_set_not_two_unrelated_images": true,
+    "paired_project_sets_are_subsets_of_architectural_and_structural_sheet_targets": true,
+    "accepted_count_requires": {
+      "source_and_project_provenance": true,
+      "per_file_commercial_training_rights": true,
+      "downloaded_source_file": true,
+      "sha256_checksum": true,
+      "file_integrity_pass": true,
+      "sheet_type_and_level_review": true,
+      "duplicate_check_pass": true
+    }
+  },
+  "targets": {
+    "architectural": {
+      "target_unique_real_sheets": 10000,
+      "accepted_unique_real_sheets": 0,
+      "distribution": [
+        {
+          "use_case": "bungalows_and_single_storey_houses",
+          "target": 2000
+        },
+        {
+          "use_case": "duplexes_and_two_storey_houses",
+          "target": 1500
+        },
+        {
+          "use_case": "low_and_mid_rise_multi_unit_residential",
+          "target": 1500
+        },
+        {
+          "use_case": "high_rise_and_mixed_use",
+          "target": 1000
+        },
+        {
+          "use_case": "commercial_office_and_retail",
+          "target": 1250
+        },
+        {
+          "use_case": "education_health_civic_and_assembly",
+          "target": 1000
+        },
+        {
+          "use_case": "industrial_warehouse_and_utility",
+          "target": 1000
+        },
+        {
+          "use_case": "long_span_transport_and_special_buildings",
+          "target": 750
+        }
+      ],
+      "required_sheet_types": [
+        "site plan",
+        "basement plan",
+        "ground floor plan",
+        "upper floor plans",
+        "roof plan",
+        "elevations",
+        "sections",
+        "stair and core plans",
+        "door/window schedules",
+        "architectural details"
+      ],
+      "model_use_cases": [
+        "identify building type and likely storey count from explicit drawing evidence",
+        "read each floor separately from a multi-page PDF",
+        "recognise bungalow roof and roof-space drawings",
+        "extract grids dimensions room boundaries doors windows stairs and shafts",
+        "understand elevations sections and floor-to-floor relationships",
+        "recognise residential commercial institutional and industrial drawing conventions"
+      ]
+    },
+    "structural": {
+      "target_unique_real_sheets": 10000,
+      "accepted_unique_real_sheets": 0,
+      "distribution": [
+        {
+          "use_case": "foundations_piles_rafts_ground_beams_and_retaining_bases",
+          "target": 1500
+        },
+        {
+          "use_case": "columns_shear_walls_cores_and_schedules",
+          "target": 1200
+        },
+        {
+          "use_case": "beams_girders_transfer_members_and_framing",
+          "target": 1200
+        },
+        {
+          "use_case": "slab_systems_and_reinforcement_plans",
+          "target": 1200
+        },
+        {
+          "use_case": "roof_trusses_portal_frames_and_space_frames",
+          "target": 1000
+        },
+        {
+          "use_case": "reinforcement_details_junctions_laps_and_connections",
+          "target": 1500
+        },
+        {
+          "use_case": "industrial_equipment_crane_and_machine_supports",
+          "target": 800
+        },
+        {
+          "use_case": "stairs_ramps_cantilevers_and_landings",
+          "target": 500
+        },
+        {
+          "use_case": "retaining_water_bridges_shells_and_special_structures",
+          "target": 700
+        },
+        {
+          "use_case": "general_notes_design_loads_sections_and_schedules",
+          "target": 400
+        }
+      ],
+      "required_sheet_types": [
+        "foundation layout",
+        "pile and pile-cap layout",
+        "column layout and schedule",
+        "beam framing plan",
+        "slab layout and reinforcement",
+        "roof framing",
+        "stair reinforcement",
+        "bar bending schedule",
+        "typical reinforcement details",
+        "steel connection and base-plate details",
+        "design criteria and loading notes"
+      ],
+      "model_use_cases": [
+        "read foundation and framing sheets",
+        "recognise columns beams slabs shear walls and stairs",
+        "read reinforcement callouts dimensions bar marks and schedules",
+        "trace candidate grid and level references",
+        "distinguish reinforced concrete structural details from architectural linework",
+        "classify steel industrial long-span and special structural systems"
+      ]
+    },
+    "paired_project_sets": {
+      "target_verified_project_sets": 2000,
+      "accepted_verified_project_sets": 0,
+      "definition": "One identified real building project and revision containing at least one architectural drawing sheet and at least one corresponding structural drawing sheet. A strong set contains the full available architecture and structure packages, not only a single isolated sheet.",
+      "distribution": [
+        {
+          "building_type": "bungalows_and_single_storey_residential",
+          "target": 400
+        },
+        {
+          "building_type": "duplexes_and_two_storey_residential",
+          "target": 450
+        },
+        {
+          "building_type": "multi_unit_apartments",
+          "target": 350
+        },
+        {
+          "building_type": "commercial_office_and_retail",
+          "target": 250
+        },
+        {
+          "building_type": "schools_hospitals_and_public_buildings",
+          "target": 200
+        },
+        {
+          "building_type": "industrial_warehouse_and_utility",
+          "target": 200
+        },
+        {
+          "building_type": "high_rise_mixed_use_and_special",
+          "target": 150
+        }
+      ],
+      "pair_verification_requirements": [
+        "same project identifier or independently evidenced same building/site",
+        "architectural and structural title blocks identify same project",
+        "revision and issue status recorded; mismatched revisions quarantined",
+        "floor/level and grid references can be cross-checked",
+        "at least one human reviewer confirms the pair; no pairing by visual similarity alone",
+        "rights permit commercial model training for both sides of the pair"
+      ]
+    }
+  },
+  "discovered_candidates_not_yet_accepted": {
+    "architectural": {
+      "habs_ct0332_measured_drawing_series": {
+        "project_id": "HABS-CT0332",
+        "discovered_sheets": 14,
+        "url": "https://www.loc.gov/pictures/collection/hh/item/CT0332/",
+        "status": "rights_review_and_download_pending",
+        "classification": "real_measured_existing_building_documentation_not_original_construction_design"
+      }
+    },
+    "structural": {
+      "loc_ade_framing_plan": {
+        "discovered_sheets": 1,
+        "url": "https://www.loc.gov/pictures/collection/ade/item/95860786/",
+        "status": "reference_discovered_not_downloaded",
+        "rights_information": "No known restrictions on publication.",
+        "classification": "historic_structural_framing_drawing"
+      },
+      "pn_engineering_datasets": {
+        "declared_unique_sheets_across_six_packages": 175,
+        "dataset_ids": [
+          "RC_Columns_Dataset_V1",
+          "RC_Walls_Dataset_V1",
+          "RC_PrecastColumns_Dataset_V1",
+          "RC_Foundations_Dataset_V1",
+          "RC_Beams_Dataset_V1",
+          "RC_Walls_Dataset_V2"
+        ],
+        "status": "commercial_training_license_published_full_bulk_package_and_checksums_not_verified",
+        "url": "https://huggingface.co/PNEngineeringDatasets"
+      }
+    },
+    "paired_projects": {
+      "verified_pairs_discovered": 0,
+      "status": "not_yet_sourced",
+      "acquisition_route": "Request complete coordinated architecture + structure drawing packages from design firms, developers, institutional estate teams and public project owners under explicit commercial AI training permissions."
+    }
+  },
+  "source_strategy": {
+    "architectural": "Prioritise rights-cleared HABS/HALS measured-building sheets for real-world existing-building and drawing-reading tasks; acquire original design/construction plan sets directly from architects, developers, public estate agencies and rights-cleared dataset publishers. ResPlan, FloorPlanCAD, CubiCasa5K and ArchCAD-400K remain blocked or conditional until underlying drawing rights are resolved.",
+    "structural": "Acquire the six PN Engineering RC packages under their CEDL rights, after full file access and checksum validation; add complete foundation, beam, slab, wall, precast and steel detailing packages. Use HABS/HAER structural records and public procurement plans only when each sheet's rights permit commercial training.",
+    "paired": "Make paired project sets a dedicated acquisition stream. Request both A-series architectural and S-series structural sheets for the same project/revision, including sheet indexes, project metadata and permission. Keep unmatched or conflicting revisions unpaired."
+  },
+  "crash_resistant_acquisition": {
+    "maximum_source_documents_per_batch": 20,
+    "maximum_pages_per_batch": 250,
+    "maximum_bytes_per_batch": 524288000,
+    "stop_when_any_limit_reached": true,
+    "checkpoint_after_each_completed_source_file": true,
+    "append_only_manifest": true,
+    "resume_from_last_successful_checksum": true,
+    "separate_discovery_rights_review_download_validation_and_indexing": true,
+    "download_raw_licensed_files_to_private_storage_not_public_github": true,
+    "never_embed_large_images_or_binary_files_in_tool_output": true,
+    "never_process_all_20000_sheets_in_one_job": true
+  },
+  "progress": {
+    "as_of": "2026-12-05",
+    "architectural_verified_ingested": 0,
+    "structural_verified_ingested": 0,
+    "paired_project_sets_verified_ingested": 0,
+    "declared_or_discovered_sources_are_not_ingested_counts": true
+  }
+}

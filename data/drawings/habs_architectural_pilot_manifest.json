@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-05",
+  "purpose": "Verified discovery manifest for real HABS architectural drawing sheets. A catalogue discovery is not an ingested training example: counts remain zero until the actual drawing image is downloaded, checksummed, visually validated, rights-reviewed, and stored in ASTER's private corpus.",
+  "source": "Library of Congress HABS",
+  "rights_gate": "Each record carries the LOC HABS advisory: no known restrictions on images made by the U.S. Government; images copied from other sources may be restricted. Verify creator and item rights per sheet. LOC states it does not own rights to all material in its collections.",
+  "projects": [
+    {
+      "project_id": "HABS-CT0332",
+      "title": "Mark Twain House",
+      "catalog_url": "https://www.loc.gov/pictures/collection/hh/item/CT0332/",
+      "index_url": "https://www.loc.gov/pictures/search/?q=Drawing%3A%20ct0332&fi=number&op=PHRASE&va=exact&co%20=hh&st=gallery&sg%20=true",
+      "building_class": "historic_detached_residential_house",
+      "architectural_style": "Eclectic European-inspired Continental Picturesque; locally described as Mississippi Steamboat style",
+      "storey_count": {
+        "above_ground": 3,
+        "evidence": "HABS drawing index explicitly names first, second, and third floor plans; attic and basement are separately drawn.",
+        "confidence": "high"
+      },
+      "historic_context": "Initial construction 1874; subsequent work 1881, 1886 and 1929.",
+      "discovered_unique_drawing_sheets": 14,
+      "sheets": [
+        {"sheet": 1, "type": "title_sheet", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00001a/resource/"},
+        {"sheet": 2, "type": "basement_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00002a/resource/"},
+        {"sheet": 3, "type": "first_floor_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00003a/resource/"},
+        {"sheet": 4, "type": "second_floor_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00004a/resource/"},
+        {"sheet": 5, "type": "third_floor_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00005a/resource/"},
+        {"sheet": 6, "type": "attic_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00006a/resource/"},
+        {"sheet": 7, "type": "roof_plan", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00007a/resource/"},
+        {"sheet": 8, "type": "east_elevation", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00008a/resource/"},
+        {"sheet": 9, "type": "north_elevation", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00009a/resource/"},
+        {"sheet": 10, "type": "west_elevation", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00010a/resource/"},
+        {"sheet": 11, "type": "south_elevation", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00011a/resource/"},
+        {"sheet": 12, "type": "section_A_A", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00012a/resource/"},
+        {"sheet": 13, "type": "section_B_B", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00013a/resource/"},
+        {"sheet": 14, "type": "section_C_C", "url": "https://www.loc.gov/pictures/item/ct0332.sheet.00014a/resource/"}
+      ],
+      "rights_status": "item_level_advisory_no_known_restrictions_on_us_government_made_images; confirm source of each sheet",
+      "download_status": "catalogue_and_sheet_resource_pages_verified; full_resolution_TIFF_not_yet_ingested",
+      "aster_accepted_count": 0
+    },
+    {
+      "project_id": "HABS-FL0095",
+      "title": "Castillo de San Marcos (Spanish Castle San Marcos / Fort Marion)",
+      "catalog_url": "https://www.loc.gov/item/fl0095/",
+      "sheet_index_url": "https://www.loc.gov/pictures/search/?q=Drawing%3A%20fl0095&fi=number&op=PHRASE&va=exact&co%20=hh&st=gallery&sg%20=true",
+      "building_class": "star_fort_castle_and_masonry_fortification",
+      "subclasses": ["bastioned_fort", "moated_fortification", "stone_masonry_defensive_structure", "military_complex"],
+      "storey_count": {
+        "above_ground": null,
+        "evidence": "Available record identifies a fort with terreplein, casements, elevations and sections; a single conventional building storey count is not an appropriate classification.",
+        "confidence": "not_applicable"
+      },
+      "historic_context": "Initial construction 1672-1695; subsequent work 1738-1740, 1752-1756 and 1762.",
+      "discovered_unique_drawing_sheets": 21,
+      "sheets": [
+        {"sheet": 1, "type": "fortification_plan_or_sheet_1_0", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00000a/resource/"},
+        {"sheet": 2, "type": "fortification_plan_or_sheet_1_1", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00001a/resource/"},
+        {"sheet": 3, "type": "fortification_plan_or_sheet_1_2", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00002a/resource/"},
+        {"sheet": 4, "type": "fortification_plan_or_sheet_1_3", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00003a/resource/"},
+        {"sheet": 5, "type": "fortification_plan_or_sheet_1_4", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00004a/resource/"},
+        {"sheet": 6, "type": "fortification_plan_or_sheet_1_5", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00005a/resource/"},
+        {"sheet": 7, "type": "fortification_plan_or_sheet_1_6", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00006a/resource/"},
+        {"sheet": 8, "type": "fortification_plan_or_sheet_1_7", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00007a/resource/"},
+        {"sheet": 9, "type": "fortification_plan_or_sheet_1_8", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00008a/resource/"},
+        {"sheet": 10, "type": "fortification_plan_or_sheet_1_9", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00009a/resource/"},
+        {"sheet": 20, "type": "title_sheet", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00010a/resource/"},
+        {"sheet": 11, "type": "floor_plan", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00011a/resource/"},
+        {"sheet": 12, "type": "southeast_terreplein", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00012a/resource/"},
+        {"sheet": 13, "type": "northeast_terreplein", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00013a/resource/"},
+        {"sheet": 14, "type": "northwest_terreplein", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00014a/resource/"},
+        {"sheet": 15, "type": "southwest_terreplein", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00015a/resource/"},
+        {"sheet": 16, "type": "casement_sections", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00016a/resource/"},
+        {"sheet": 17, "type": "east_elevations", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00017a/resource/"},
+        {"sheet": 18, "type": "south_elevations", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00018a/resource/"},
+        {"sheet": 19, "type": "west_elevations", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00019a/resource/"},
+        {"sheet": 21, "type": "west_elevations_or_final_sheet", "url": "https://www.loc.gov/pictures/item/fl0095.sheet.00020a/resource/"}
+      ],
+      "rights_status": "item_level_advisory_no_known_restrictions_on_us_government_made_images; confirm source of each sheet",
+      "download_status": "catalogue_and_sheet_resource_pages_verified; full_resolution_TIFF_not_yet_ingested",
+      "aster_accepted_count": 0
+    }
+  ],
+  "summary": {
+    "discovered_architectural_project_sets": 2,
+    "discovered_architectural_sheets": 35,
+    "accepted_architectural_sheets": 0,
+    "accepted_structural_sheets": 0,
+    "accepted_paired_project_sets": 0,
+    "warning": "These are real drawing records and indexed sheet resources, but not yet binary-ingested, checksum-verified ASTER training examples. The castle is a fortification, not a conventional residential castle. HABS records are measured/as-built documentation and must be labelled separately from original design/construction drawing sets."
+  }
+}
