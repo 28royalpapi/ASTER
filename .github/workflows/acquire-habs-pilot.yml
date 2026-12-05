@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: aster-habs-acquisition
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   acquire-habs-pilot:
