@@ -103,3 +103,14 @@ def test_seed_only_collection_downloads_curated_real_files_without_catalogue_api
     assert all(row["is_real_historical_drawing"] is True for row in manifest)
     assert all(row["training_use_gate"].endswith("_pending") for row in manifest)
     assert all((tmp_path / "seeded" / row["local_image_path"].split("seeded/")[-1]).exists() for row in manifest)
+    fort = next(row for row in manifest if "Fort Benning" in row["source_title"])
+    assert fort["sheet_type_candidate"] == "elevation"
+    assert fort["building_type_candidate"] == "residential"
+    assert fort["building_form_candidate"] == "bungalow"
+    assert fort["project_group_candidate"] is not None
+    industrial = [row for row in manifest if "National Orange Company" in row["source_title"]]
+    assert len(industrial) == 2
+    assert {row["sheet_type_candidate"] for row in industrial} == {
+        "architectural_floor_plan_candidate", "structural_or_foundation"
+    }
+    assert {row["project_group_candidate"] for row in industrial} == {"HAER CA-121"}
