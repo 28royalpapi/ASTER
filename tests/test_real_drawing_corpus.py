@@ -114,3 +114,15 @@ def test_seed_only_collection_downloads_curated_real_files_without_catalogue_api
         "architectural_floor_plan_candidate", "structural_or_foundation"
     }
     assert {row["project_group_candidate"] for row in industrial} == {"HAER CA-121"}
+
+
+def test_corpus_audit_rejects_duplicate_image_content_hashes():
+    row = {
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Plan.png",
+        "image_sha256": "same-hash",
+        "rights_basis": "PD-US-NPS",
+        "training_use_gate": "rights_gate_passed_annotation_and_domain_review_pending",
+        "not_for_structural_design_or_code_compliance": True,
+    }
+    report = audit_records([{**row, "asset_id": "one"}, {**row, "asset_id": "two"}])
+    assert "duplicate_image_content_hashes" in report["errors"]
