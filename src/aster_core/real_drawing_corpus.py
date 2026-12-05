@@ -218,7 +218,7 @@ def collect(
                 "action": "query", "format": "json", "generator": "categorymembers",
                 "gcmtitle": "Category:" + category, "gcmtype": "file", "gcmlimit": "500",
                 "prop": "imageinfo|categories", "iiprop": "url|size|mime|extmetadata",
-                "iiurlwidth": str(width), "cllimit": "max",
+                "iiurlwidth": str(width), "cllimit": "max", "clshow": "hidden",
             }
             params.update(continuation)
             payload = fetch_json(API + "?" + urlencode(params))
