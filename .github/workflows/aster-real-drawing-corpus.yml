@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       include_bulk_scan:
-        description: "Also crawl the HABS/HAER categories (up to 10,000 page candidates)"
+        description: "Also crawl up to 10,000 HABS/HAER page candidates"
         required: false
         type: boolean
         default: false
@@ -52,8 +52,8 @@ jobs:
             --max-bytes 20000000 \
             --width 3840 \
             --seed-only
-      - name: Optional bulk HABS/HAER category scan
-        if: github.event_name == 'workflow_dispatch' && inputs.include_bulk_scan == true
+      - name: Optional 20-minute bulk HABS/HAER category scan
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.include_bulk_scan == true)
         run: |
           python -m aster_core.real_drawing_corpus \
             --output-dir artifacts/aster-real-habs-haer-drawings-bulk \
