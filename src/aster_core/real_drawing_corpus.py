@@ -401,7 +401,7 @@ def collect(
         "curated_seed_candidates_examined": seed_candidates,
         "curated_seed_download_errors": seed_download_errors,
         "catalogue_api_available": catalogue_api_available,
-        "bulk_catalogue_scan_complete": catalogue_api_available and candidate_count >= min(max_candidates, candidate_count),
+        "bulk_catalogue_scan_complete": catalogue_api_available and candidate_count < max_candidates and len(records) < max_assets,
         "skipped_by_reason": skipped,
         "downloaded_assets": len(records),
         "manifest_path": str(manifest_path),
