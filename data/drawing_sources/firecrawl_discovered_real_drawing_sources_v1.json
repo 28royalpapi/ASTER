@@ -82,7 +82,7 @@
         "legal_scope": "United States; review territorial rights before worldwide commercial deployment",
         "downloaded_asset_title": "Framing System and Truss Details — National Orange Company Packing House (sheet 8 of 8)"
       },
-      "paired_project_learning_status": "same-project architectural ground-floor plan (sheet 3 of 8), industrial machinery plan (sheet 4 of 8), elevations/sections (sheets 5-7) and structural framing/truss details (sheet 8 of 8) have been identified and rights-screened at their Commons file pages; they are not yet downloaded, visually annotated or engineer-reviewed.",
+      "paired_project_learning_status": "Both sheets were successfully downloaded in GitHub Actions run 47492660648: architectural ground-floor plan (sheet 3 of 8) and structural framing/truss details (sheet 8 of 8). Both are visually confirmed as real drawing sheets; neither has region-level annotations or qualified engineering review.",
       "downloaded_asset_title": "Ground Floor Plan — National Orange Company Packing House (sheet 3 of 8)",
       "source_image_width_px": 0,
       "source_image_height_px": 0
@@ -191,6 +191,19 @@
       ]
     }
   ],
-  "training_status": "not_generated_no_assets_copied_into_repository_by_this_manifest",
-  "discovery_status": "candidate discovery and source-page review only; bulk image acquisition is performed by the rights-screened collector and only accepted records pass its PD-US-NPS/PD-US-Gov filter"
+  "training_status": "five real image files downloaded to GitHub Actions artifact 15921157537; no image binaries are committed to the source repository; no visual annotations or training-ready records generated",
+  "discovery_status": "candidate discovery and source-page review only; bulk image acquisition is performed by the rights-screened collector and only accepted records pass its PD-US-NPS/PD-US-Gov filter",
+  "latest_acquisition_result": {
+    "workflow_run_id": 47492660648,
+    "artifact_id": 15921157537,
+    "artifact_name": "ASTER-real-HABS-HAER-drawing-assets",
+    "downloaded_asset_count": 5,
+    "distinct_project_families": 4,
+    "paired_architectural_structural_projects": 1,
+    "asset_manifest_path": "aster-real-habs-haer-drawings/manifest.jsonl",
+    "audit_path": "aster-real-habs-haer-drawings/audit.json",
+    "annotation_ready": false,
+    "training_ready": false,
+    "engineering_design_ready": false
+  }
 }
