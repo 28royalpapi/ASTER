@@ -144,24 +144,43 @@ def _fetch_json(url: str, timeout: int = 45, retries: int = 5) -> dict[str, Any]
     )
 
 
-def _download(url: str, destination: Path, max_bytes: int, timeout: int = 90) -> bytes:
+def _download(url: str, destination: Path, max_bytes: int, timeout: int = 90,
+              retries: int = 4) -> bytes:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != "upload.wikimedia.org":
         raise ValueError("Refusing asset URL outside HTTPS upload.wikimedia.org")
-    request = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=timeout) as response:
-        content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
-        declared_length = response.headers.get("Content-Length")
-        if declared_length and int(declared_length) > max_bytes:
-            raise ValueError("asset exceeds configured byte limit")
-        data = response.read(max_bytes + 1)
-    if len(data) > max_bytes:
-        raise ValueError("asset exceeds configured byte limit")
-    if not content_type.startswith("image/") or not data:
-        raise ValueError(f"expected image response, received {content_type or 'unknown'}")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(data)
-    return data
+    last_error: Exception | None = None
+    for attempt in range(retries):
+        request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
+                declared_length = response.headers.get("Content-Length")
+                if declared_length and int(declared_length) > max_bytes:
+                    raise ValueError("asset exceeds configured byte limit")
+                data = response.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ValueError("asset exceeds configured byte limit")
+            if not content_type.startswith("image/") or not data:
+                raise ValueError(f"expected image response, received {content_type or 'unknown'}")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+            return data
+        except HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504}:
+                raise
+            last_error = exc
+            retry_header = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                wait_seconds = float(retry_header) if retry_header else min(2 ** (attempt + 1), 16)
+            except ValueError:
+                wait_seconds = min(2 ** (attempt + 1), 16)
+        except (URLError, TimeoutError) as exc:
+            last_error = exc
+            wait_seconds = min(2 ** (attempt + 1), 16)
+        if attempt + 1 < retries:
+            time.sleep(wait_seconds)
+    raise RuntimeError(f"Image server unavailable after {retries} attempts: {last_error}")
 
 
 def _page_record(page: Mapping[str, Any], collection: str, images_dir: Path,
@@ -318,6 +337,7 @@ def collect(
     fetch_json: Callable[[str], dict[str, Any]] = _fetch_json,
     sleep_seconds: float = 0.25,
     seed_manifest_path: str | Path = DEFAULT_SEED_MANIFEST_PATH,
+    seed_only: bool = False,
 ) -> dict[str, Any]:
     if max_assets < 1 or max_candidates < 1 or max_bytes < 1024 or width < 512:
         raise ValueError("invalid collection limits")
@@ -356,7 +376,7 @@ def collect(
         if sleep_seconds:
             time.sleep(sleep_seconds)
 
-    for category in categories:
+    for category in (() if seed_only else categories):
         continuation: dict[str, str] = {}
         while candidate_count < max_candidates and len(records) < max_assets:
             params: dict[str, str] = {
@@ -401,7 +421,8 @@ def collect(
         "curated_seed_candidates_examined": seed_candidates,
         "curated_seed_download_errors": seed_download_errors,
         "catalogue_api_available": catalogue_api_available,
-        "bulk_catalogue_scan_complete": catalogue_api_available and candidate_count < max_candidates and len(records) < max_assets,
+        "bulk_scan_requested": not seed_only,
+        "bulk_catalogue_scan_complete": (catalogue_api_available and candidate_count < max_candidates and len(records) < max_assets) if not seed_only else None,
         "skipped_by_reason": skipped,
         "downloaded_assets": len(records),
         "manifest_path": str(manifest_path),
@@ -455,10 +476,11 @@ def main() -> int:
     parser.add_argument("--max-candidates", type=int, default=10000)
     parser.add_argument("--max-bytes", type=int, default=20_000_000)
     parser.add_argument("--width", type=int, default=3840)
+    parser.add_argument("--seed-only", action="store_true", help="Download only individually verified curated seed files; skip the Commons category crawl.")
     args = parser.parse_args()
     report = collect(args.output_dir, max_assets=args.max_assets,
                      max_candidates=args.max_candidates, max_bytes=args.max_bytes,
-                     width=args.width)
+                     width=args.width, seed_only=args.seed_only)
     print(json.dumps(report, indent=2))
     return 0 if report["rights_gate_valid"] else 2
 
