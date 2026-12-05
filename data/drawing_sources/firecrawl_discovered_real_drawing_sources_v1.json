@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "discovery_method": "Firecrawl web_and_image_search plus Firecrawl scraping of source file pages",
+  "discovered_at": "2026-12-05",
+  "policy": {
+    "public_visibility_is_not_training_permission": true,
+    "rights_required_for_underlying_image_and_technical_content": true,
+    "commercial_training_default": false,
+    "allowed_bulk_harvest": "Only HABS/HAER files whose Commons page carries PD-US-NPS or PD-US-Gov category and explicit public-domain usage metadata; keep United States rights scope visible.",
+    "mandatory_after_download": [
+      "page-level annotation",
+      "human drawing-domain review",
+      "duplicate/project-family review",
+      "legal review for intended distribution territories"
+    ],
+    "do_not_use_for": [
+      "structural capacity claims",
+      "code-compliance examples",
+      "design working-life claims",
+      "remaining service-life prediction"
+    ]
+  },
+  "firecrawl_discoveries": [
+    {
+      "id": "FC-HABS-AMOUREAUX-STRUCT-1956",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Basement_Floor_and_Structural_Plan--_Amoureaux_House_in_Ste_Genevieve_MO.png",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Basement_Floor_and_Structural_Plan--_Amoureaux_House_in_Ste_Genevieve_MO.png",
+      "title": "Basement Floor and Structural Plan — Amoureaux House, Ste. Genevieve, Missouri",
+      "date": "May 1956",
+      "author": "James F. O’Gorman",
+      "source_record": "Historic American Engineering Record, National Park Service; Record MO-1113",
+      "detected_sheet_types": [
+        "basement_plan",
+        "structural_foundations"
+      ],
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Commons file page states Public domain and explains the drawing is based on work by a National Park Service employee in official duties; hidden category PD US NPS.",
+      "legal_scope": "United States; review territorial rights for global product distribution",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation"
+    },
+    {
+      "id": "FC-HAER-ORANGE-PACKING-HOUSE-1991",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Ground_Floor_Plan-1959_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_3_of_8).png",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ground_Floor_Plan-1959_-_National_Orange_Company_Packing_House,_3604_Commerce_Street,_Riverside,_Riverside_County,_CA_HAER_CAL,33-RIVSI,4-_(sheet_3_of_8).png",
+      "title": "Ground Floor Plan — National Orange Company Packing House, Riverside, California",
+      "date": "1991",
+      "author": "Not asserted in this seed; read from the live source record",
+      "source_record": "Historic American Engineering Record, HAER CA-121; sheet 3 of 8",
+      "detected_sheet_types": [
+        "ground_floor_plan"
+      ],
+      "related_sheets_linked_by_source_page": [
+        "framing_system_and_truss_details",
+        "north_elevation_and_section_A-A",
+        "section_B-B",
+        "west_and_east_elevations",
+        "title_sheet"
+      ],
+      "building_type_candidate": "industrial",
+      "rights_status": "verified_public_domain_us_nps",
+      "rights_evidence": "Firecrawl-scraped Commons file page displays Public domain and the National Park Service official-duty basis.",
+      "legal_scope": "United States; review territorial rights for global product distribution",
+      "training_state": "eligible_for_rights_screened_acquisition_pending_annotation"
+    },
+    {
+      "id": "FC-NYPL-SIX-STORY-APARTMENT-1908",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Six-story_elevator_apartment_house,_northwest_corner_Broadway_and_180th_Street._Plan_of_first_floor;_Plan_of_upper_floors_(NYPL_b12647274-465516).jpg",
+      "original_asset_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Six-story_elevator_apartment_house%2C_northwest_corner_Broadway_and_180th_Street._Plan_of_first_floor%3B_Plan_of_upper_floors_%28NYPL_b12647274-465516%29.jpg",
+      "title": "Six-story elevator apartment house — first-floor and upper-floor plans",
+      "date": "1908",
+      "source_record": "New York Public Library Digital Collections; source ID 510d47db-9ee9-a3d9-e040-e00a18064a99",
+      "detected_sheet_types": [
+        "architectural_floor_plan"
+      ],
+      "storey_count_candidate": 6,
+      "rights_status": "blocked_pending_territorial_rights_review",
+      "rights_evidence": "Commons page identifies US public-domain pre-1931 status and PD-scan, but warns that the original must also be public domain in its source country; retain outside the training corpus until reviewed.",
+      "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-HAER-STEEL-BLOOMING-MILL",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:44%27_Blooming_Mill_-_Bethlehem_Steel_Corporation,_Lackawanna_Plant,_Route_5_on_Lake_Erie,_Buffalo,_Erie_County,_NY_HAER_NY,15-LACK,1-_(sheet_5_of_8).png",
+      "title": "44-foot Blooming Mill — Bethlehem Steel Corporation, Lackawanna Plant",
+      "source_record": "Historic American Engineering Record; sheet 5 of 8",
+      "building_type_candidate": "industrial",
+      "detected_sheet_types": [
+        "industrial_process_or_structural_drawing_candidate"
+      ],
+      "rights_status": "not_individually_verified",
+      "rights_evidence": "Firecrawl search result only; file page not yet scraped for per-file license.",
+      "training_state": "quarantine_not_eligible"
+    },
+    {
+      "id": "FC-WA-CRAFTSMAN-BUNGALOWS-1920",
+      "source_page_url": "https://dahp.wa.gov/sites/default/files/CraftsmanBungalows_1920.pdf",
+      "title": "Craftsman Bungalows, 1920",
+      "source_record": "Washington State Department of Archaeology and Historic Preservation PDF",
+      "detected_sheet_types": [
+        "historical_bungalow_plan_reference_candidate"
+      ],
+      "building_type_candidate": "single_storey_residential_candidate",
+      "rights_status": "rights_pending_source_page_and_page_level_review",
+      "rights_evidence": "Firecrawl search result describes a 1920 historical bungalow-plan publication; actual page types and source-specific reuse terms still need review.",
+      "training_state": "quarantine_not_eligible"
+    }
+  ],
+  "training_status": "not_generated_no_assets_copied_into_repository_by_this_manifest"
+}
