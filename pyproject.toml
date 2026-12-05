@@ -56,6 +56,7 @@ aster-generate-superstructure-wave2 = "aster_core.superstructure_wave2_cli:main"
 aster-generate-drawing-intelligence = "aster_core.drawing_intelligence_examples_cli:main"
 aster-assess-drawing-packages = "aster_core.drawing_package_assessment_cli:main"
 aster-audit-drawing-sources = "aster_core.drawing_source_registry_cli:main"
+aster-collect-real-drawings = "aster_core.real_drawing_corpus:main"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=6.0", "pypdfium2>=4.30", "Pillow>=10.0"]
