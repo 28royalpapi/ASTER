@@ -28,7 +28,7 @@ def test_expansion_covers_every_master_topic_and_allocates_10k_each():
     assert audit.dataset_target==2_020_000
     assert audit.per_topic_quota_total==2_020_000
     assert audit.generated_example_count==59
-    assert audit.domain_count==16
+    assert audit.domain_count==17
     assert audit.example_blueprint_count==145
     assert audit.training_ready is False
 
