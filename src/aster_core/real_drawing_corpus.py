@@ -26,7 +26,7 @@ DEFAULT_CATEGORIES = (
 )
 USER_AGENT = "ASTER-RealDrawingCorpus/0.1 (research and provenance; contact: repository maintainers)"
 RIGHTS_CATEGORY_ALLOWLIST = {"pd us nps", "pd us gov", "pd-usgov", "pd-us-nps"}
-STOREY_RE = re.compile(r"\b(?P<count>\d{1,2})[\s-]*(?:story|storey)\b", re.I)
+STOREY_RE = re.compile(r"\b(?P<count>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[\s-]*(?:story|storey)\b", re.I)
 SHEET_RE = re.compile(r"\bsheet\s*(\d+)\s*of\s*(\d+)\b", re.I)
 GROUP_RE = re.compile(r"\b(?:HAER|HABS|HALS)\s+([A-Z]{2,3}(?:[-,][A-Z0-9,-]+)?)", re.I)
 
