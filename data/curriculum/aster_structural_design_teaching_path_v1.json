@@ -11087,8 +11087,9 @@
       "teaching_content": "A bungalow case should include the ground-floor plan plus roof/elevation/section and supporting structural evidence; floor count is not guessed from one sheet. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
       "linked_master_topic_ids": [
         "drawing-package-manifest",
-        "roof-plan-recognition",
-        "architectural-floor-plan-recognition"
+        "floor-view-scope",
+        "architectural-plan-geometry-and-room-topology",
+        "architectural-openings-circulation-and-roof-geometry"
       ],
       "standards_scope": "mechanics_independent",
       "key_relations": [],
@@ -11133,8 +11134,10 @@
       "competency": "Reconcile every level, stairs/lift, vertical members, framing plans, lateral system and floor-by-floor loads.",
       "teaching_content": "A multi-storey case tests vertical continuity, load take-down, lateral stability and architectural/structural coordination. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
       "linked_master_topic_ids": [
-        "building-levels-and-storey-coordination",
-        "structural-grid-design"
+        "storey-level-normalisation",
+        "grid-and-coordinate-reconciliation",
+        "gravity-load-path",
+        "structural-ga-grid-member-and-slab-interpretation"
       ],
       "standards_scope": "mechanics_independent",
       "key_relations": [],
@@ -11180,7 +11183,9 @@
       "teaching_content": "Industrial buildings add heavy equipment, openings, crane/maintenance loads, long spans and process constraints. This lesson is taught through actual source-backed project records where legal rights permit; any unavailable or ambiguous evidence remains explicitly unknown and blocks unsafe conclusions.",
       "linked_master_topic_ids": [
         "long-span-roof-truss-systems",
-        "building-load-path"
+        "roof-structural-system",
+        "gravity-load-path",
+        "foundation-option-screening"
       ],
       "standards_scope": "mechanics_independent",
       "key_relations": [],
@@ -11227,7 +11232,7 @@
       "linked_master_topic_ids": [
         "structural-condition-survey",
         "as-built-verification",
-        "existing-structure-reanalysis"
+        "concrete-deterioration"
       ],
       "standards_scope": "mechanics_independent",
       "key_relations": [],
