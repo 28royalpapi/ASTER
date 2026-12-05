@@ -1,6 +1,8 @@
 name: ASTER — Acquire CC0 architecture and structural CAD drawings
 
 on:
+  schedule:
+    - cron: "17 * * * *"
   push:
     branches:
       - work/architectural-structural-drawing-intake-20261205
