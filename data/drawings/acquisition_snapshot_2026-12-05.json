@@ -8,8 +8,8 @@
   },
   "acquired_raw_files": {
     "architectural_habs": {
-      "count": 31,
-      "bytes": 35773252,
+      "count": 66,
+      "bytes": 87927222,
       "repository": "https://github.com/28royalpapi/ASTER/tree/work/architectural-structural-drawing-intake-20261205/data/drawings/acquired/architectural/habs",
       "commit": "https://github.com/28royalpapi/ASTER/commit/4bac822",
       "projects": [
@@ -23,21 +23,35 @@
           "id": "HABS-FL0095",
           "name": "Castillo de San Marcos",
           "type": "castle / bastioned fortification",
-          "measured_sheets": 18
+          "measured_sheets": 20
+        },
+        {
+          "id": "HABS-NJ1029",
+          "name": "Roosevelt Stadium",
+          "type": "stadium / baseball grandstand",
+          "measured_sheets": 1
+        },
+        {
+          "id": "HABS-VA0315",
+          "name": "Westover",
+          "type": "Georgian historic residential manor",
+          "measured_sheets": 32
         }
       ],
       "sheet_type_counts": {
-        "basement_plan": 1,
-        "ground_floor_plan": 1,
-        "second_floor_plan": 1,
-        "third_floor_plan": 1,
-        "attic_plan": 1,
+        "basement_plan": 2,
+        "ground_floor_plan": 4,
+        "second_floor_plan": 3,
+        "third_floor_plan": 3,
+        "attic_plan": 2,
         "roof_plan": 1,
-        "elevation": 8,
-        "section": 3,
+        "elevation": 12,
+        "section": 8,
+        "fortification_measured_plan_unlabelled_requires_visual_review": 10,
         "floor_plan": 1,
         "fortification_terreplein_plan": 4,
-        "fortification_plan_unlabelled_visual_review": 9
+        "measured_plan_unlabelled_requires_visual_review": 7,
+        "architectural_or_masonry_detail": 9
       },
       "training_status": "not_formally_accepted_pending_visual_creator_and_source_rights_review",
       "classification": "historic measured/as-built architectural documentation; not original design issue"
@@ -104,7 +118,7 @@
     "rule": "Only count one matched pair when the architectural and structural sheets are from the same documented building project. Generic element details and unrelated drawings are not pairs."
   },
   "totals_and_gates": {
-    "acquired_raw_file_count_across_public_and_private_storage": 54,
+    "acquired_raw_file_count_across_public_and_private_storage": 89,
     "formal_accepted_sheet_count": 0,
     "verified_matched_project_level_pairs": 0,
     "synthetic_files_counted": 0,
