@@ -19,7 +19,7 @@ concurrency:
 jobs:
   acquire-commons-nigeria:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - name: Check out ASTER acquisition branch
         uses: actions/checkout@v4
@@ -30,41 +30,49 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download first bounded batch (120 drawings / 500 MB)
-        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 120 --max-bytes 524288000
+      - name: Download first bounded batch (up to 100 files / 200 MB)
+        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 100 --max-bytes 209715200
       - name: Download second bounded batch
-        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 120 --max-bytes 524288000
+        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 100 --max-bytes 209715200
       - name: Download third bounded batch
-        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 120 --max-bytes 524288000
-      - name: Commit the original licensed drawing files and per-sheet attribution
+        run: python scripts/drawings/ingest_commons_nigeria.py --max-files 100 --max-bytes 209715200
+      - name: Commit original images, per-sheet provenance and curriculum index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/drawings/acquired/commons_nigeria
+          git add data/drawings/acquired/commons_nigeria data/curriculum/aster_commons_nigeria_examples_v1.json
           if git diff --cached --quiet; then
-            echo "No new licensed drawing sheets in this run."
+            echo "No new licensed drawing sheets."
             exit 0
           fi
-          git commit -m "Acquire licensed Nigerian architectural and structural drawing sheets"
+          git commit -m "Acquire licensed Nigerian drawing images and curriculum index"
           git pull --rebase origin work/architectural-structural-drawing-intake-20261205
           git push origin HEAD:work/architectural-structural-drawing-intake-20261205
-      - name: Verify the manifest against actual files and report project pairs
+      - name: Verify actual files and curriculum records
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          manifest = Path("data/drawings/acquired/commons_nigeria/commons_nigeria_manifest.jsonl")
+          base = Path("data/drawings/acquired/commons_nigeria")
+          manifest = base / "commons_nigeria_manifest.jsonl"
           rows = [json.loads(x) for x in manifest.read_text().splitlines() if x.strip()] if manifest.exists() else []
           good = [r for r in rows if r.get("sha256") and Path(r.get("local_path", "")).is_file()]
+          index_path = Path("data/curriculum/aster_commons_nigeria_examples_v1.json")
+          index = json.loads(index_path.read_text()) if index_path.exists() else {}
           projects = {}
           for row in good:
               projects.setdefault(row["project_id"], set()).add(row["domain"])
           pairs = [p for p, domains in projects.items() if {"architectural", "structural"}.issubset(domains)]
-          print(f"Verified original drawing sheets: {len(good)}")
-          print(f"Architectural: {sum(r['domain'] == 'architectural' for r in good)}")
-          print(f"Structural: {sum(r['domain'] == 'structural' for r in good)}")
-          print(f"Projects with both disciplines (candidates for pair review): {len(pairs)}")
-          print(f"Bytes: {sum(r.get('bytes', 0) for r in good)}")
-          if not good:
-              raise SystemExit("No Commons drawings were acquired.")
+          print("VERIFIED_ORIGINAL_IMAGE_FILES", len(good))
+          print("ARCHITECTURAL", sum(r["domain"] == "architectural" for r in good))
+          print("STRUCTURAL", sum(r["domain"] == "structural" for r in good))
+          print("COMBINED_DISCIPLINE_SHEETS", sum(r["domain"] == "architectural_structural" for r in good))
+          print("PROJECT_PAIR_CANDIDATES", len(pairs))
+          print("CURRICULUM_RECORDS", len(index.get("curriculum_records", [])))
+          print("BY_BUILDING_TYPE", index.get("counts", {}).get("by_building_type", {}))
+          print("BY_DISCIPLINE", index.get("counts", {}).get("by_discipline", {}))
+          print("BYTES", sum(r.get("bytes", 0) for r in good))
+          if not good: raise SystemExit("No Commons drawings were acquired.")
+          if len(index.get("curriculum_records", [])) != len(good):
+              raise SystemExit("The curriculum index does not match verified original files.")
           PY
