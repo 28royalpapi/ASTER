@@ -1,13 +1,14 @@
 {
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
-  "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T14:35:00Z",
+  "status": "real_cc0_dxf_sources_with_rendered_previews_human_review_pending",
+  "generated_at": "2026-12-06T13:45:35.942096+00:00",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
     "verified_original_drawing_files": 41,
-    "verified_visual_previews": 0,
+    "verified_visual_previews": 41,
+    "preview_render_failures": 0,
     "by_discipline": {
       "architectural": 17,
       "architectural_structural": 1,
@@ -43,7 +44,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/three-bedroom-bungalow-plan-drawing-0a096c88",
       "file_format": "dxf",
       "sha256": "82ef47dc6650ffe0c9737fde71785188850c6d8e67255467ad81b8f9eac1ce1b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -51,7 +52,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "three-bedroom-bungalow-120-m2-d049de51",
@@ -66,7 +68,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/three-bedroom-bungalow-120-m2-d049de51",
       "file_format": "dxf",
       "sha256": "4a8e55c0e9560fedc80c0a6be67562a28dc8e4dd072245d6c810db44450fda2c",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -74,7 +76,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "4-bedroom-duplex-house-ground-floor-plan-55275fdc",
@@ -89,7 +92,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-ground-floor-plan-55275fdc",
       "file_format": "dxf",
       "sha256": "5b6111da88c5a612e7ba0764b36bec242a3effcab63447f2d9c34552d9cbdfde",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -97,7 +100,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "4-bedroom-duplex-house-first-floor-plan-92d6f74b",
@@ -112,7 +116,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-first-floor-plan-92d6f74b",
       "file_format": "dxf",
       "sha256": "97f3579ecdc8577d0eabf754c8c514aabe81d10e00ce67afb87c1b101b29cc85",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -120,7 +124,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "4-bedroom-duplex-house-roof-plan-16f2909c",
@@ -135,7 +140,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-roof-plan-16f2909c",
       "file_format": "dxf",
       "sha256": "d9a04acd67472e132f1d3d25a8e41c38671eb3ed1272d1a58232948ec0237df1",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -143,7 +148,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "4-bedroom-duplex-house-section-a-a-705d889e",
@@ -158,7 +164,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-section-a-a-705d889e",
       "file_format": "dxf",
       "sha256": "d51957779fd77eed9f17f3e0e30ee2c69da729323a9c15ad4a0f31ec34706c46",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -166,7 +172,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "4-bedroom-duplex-house-front-and-side-elevations-da18d9f4",
@@ -181,7 +188,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4",
       "file_format": "dxf",
       "sha256": "f7ac6c12c8581a13822a048a80e817ce29067f8237e596c507f0264c8e5cadeb",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -189,7 +196,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "5-bedroom-duplex-house-ground-floor-plan-c4f3baf1",
@@ -204,7 +212,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-ground-floor-plan-c4f3baf1",
       "file_format": "dxf",
       "sha256": "285c523ac8c4e539fd90efac7dd76815d03c11d067e24b1b8cef5ee10f93d236",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -212,7 +220,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "5-bedroom-duplex-house-first-floor-plan-871f1ba9",
@@ -227,7 +236,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-first-floor-plan-871f1ba9",
       "file_format": "dxf",
       "sha256": "1fedea7a4181f601896f5087a327c08ac6da52d946f45b39a63878e9cfd52d7b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -235,7 +244,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "5-bedroom-duplex-house-roof-plan-fc271c89",
@@ -250,7 +260,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-roof-plan-fc271c89",
       "file_format": "dxf",
       "sha256": "a29188c3df3fa21ba78a1539aaa2fe0e2538a6a46dcffa73e0ce7a9808d33aa6",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -258,7 +268,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "5-bedroom-duplex-house-section-a-a-570d8777",
@@ -273,7 +284,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-section-a-a-570d8777",
       "file_format": "dxf",
       "sha256": "2344c63477470c989e4ba7a97fd1829ab55da940b86ba1f255b9d7ffd331fc5b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -281,7 +292,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "5-bedroom-duplex-house-front-and-side-elevations-89d0ded2",
@@ -296,7 +308,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-front-and-side-elevations-89d0ded2",
       "file_format": "dxf",
       "sha256": "04ff290113ddfb3afffcb7a2a3f768196fa9fd9314619a46ef441612cf1231f1",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -304,7 +316,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0",
@@ -319,7 +332,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0",
       "file_format": "dxf",
       "sha256": "5930a6d25348fb06f882fa14382409042174f052a8be8e88dda42a299363c3e9",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -327,7 +340,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "health-post-12-x-10-m-section-and-room-schedule-f1325131",
@@ -342,7 +356,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/health-post-12-x-10-m-section-and-room-schedule-f1325131",
       "file_format": "dxf",
       "sha256": "3e1be3897b6cb4be81d048ca5272e4c669f3c63743a369b5e72bccc110601f32",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -350,7 +364,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "factory-site-and-floor-plan-1-200-f66ce057",
@@ -365,7 +380,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/factory-site-and-floor-plan-1-200-f66ce057",
       "file_format": "dxf",
       "sha256": "0d4fe9c32ca47aee461f6170019291210faa1d42c0165d6080b1969cfd5cfb58",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -373,7 +388,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378",
@@ -388,7 +404,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378",
       "file_format": "dxf",
       "sha256": "091bcd5d9d7c2fe52126e7a89e3592c87c0e6772b1907bbc6e8b027330e9806b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -396,7 +412,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "first-floor-plan-a-03-00727e85",
@@ -411,7 +428,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/first-floor-plan-a-03-00727e85",
       "file_format": "dxf",
       "sha256": "a06d5d926aa7fa61972528a42d510a8c6c545bda514c943fc9b14f89ffe106ad",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -419,7 +436,8 @@
         "architectural-elements-and-spatial-geometry"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8",
@@ -434,7 +452,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8",
       "file_format": "dxf",
       "sha256": "4947f6e3f8c88378888314d9c6053388766e995e2ad8fae199b57b701c39f032",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -444,7 +462,8 @@
         "architectural-structural-coordination"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-foundation-plan-s-r01-c350cb75",
@@ -459,7 +478,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-foundation-plan-s-r01-c350cb75",
       "file_format": "dxf",
       "sha256": "00244c2065c17dc86f04e56fb036f667bba62dd3cc18f1b388bbf8ccc11e8e32",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -467,7 +486,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-column-layout-and-schedule-s-r02-c467ee5a",
@@ -482,7 +502,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-column-layout-and-schedule-s-r02-c467ee5a",
       "file_format": "dxf",
       "sha256": "bb42c918200d484695b82e1d7db35f20bff64113dc475ed31294edeef3797899",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -490,7 +510,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-first-floor-beam-layout-s-r03-d7d72b1d",
@@ -505,7 +526,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-first-floor-beam-layout-s-r03-d7d72b1d",
       "file_format": "dxf",
       "sha256": "b5209b91eb5fa54b15c58f17c84b81859f8db75b671c481877549c78a00acd70",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -513,7 +534,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-first-floor-slab-reinforcement-s-r04-35d82b05",
@@ -528,7 +550,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-first-floor-slab-reinforcement-s-r04-35d82b05",
       "file_format": "dxf",
       "sha256": "3dcfd58221767bbd7ff72579f93d2275447efd02116cfd2323e563927548dc92",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -536,7 +558,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-roof-slab-plan-s-r05-dd8b4c05",
@@ -551,7 +574,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-roof-slab-plan-s-r05-dd8b4c05",
       "file_format": "dxf",
       "sha256": "622e9ee1f95d87ecd4aa83d5983607302b5ccafb12ac70957a24dc3c18e8409c",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -559,7 +582,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "rc-house-typical-beam-column-slab-details-s-r06-1ed742dd",
@@ -574,7 +598,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-typical-beam-column-slab-details-s-r06-1ed742dd",
       "file_format": "dxf",
       "sha256": "5644e3e018ec73410d4fb7bb8a3667dd869e9d8d04bd8c26565e63dd6882c90e",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -582,7 +606,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "masonry-house-foundation-plan-s-m01-b5085ebe",
@@ -597,7 +622,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-foundation-plan-s-m01-b5085ebe",
       "file_format": "dxf",
       "sha256": "6b3f2be012979908e372424fecec3fc9d9b294c15d1cbb32bd3ebc06c2f75593",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -605,7 +630,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654",
@@ -620,7 +646,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654",
       "file_format": "dxf",
       "sha256": "0063fcde578fa772ae0512ebaf7411ccc8336b9fec7fe5bc7dfb50f4c57afc2b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -628,7 +654,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba",
@@ -643,7 +670,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba",
       "file_format": "dxf",
       "sha256": "c5957cbe3c05f18b6b32fa9e504d0d2ad35f0c17683a929197eb185a48b1303c",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -651,7 +678,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "masonry-house-stair-structure-s-m04-9e44d87e",
@@ -666,7 +694,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-stair-structure-s-m04-9e44d87e",
       "file_format": "dxf",
       "sha256": "a9ee4d4c7c04a3106c2e1351f78d2d0ecf21f5b94e6a1faf169e085904452b96",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -674,7 +702,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "timber-house-foundation-plan-s-t01-c6e01881",
@@ -689,7 +718,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-foundation-plan-s-t01-c6e01881",
       "file_format": "dxf",
       "sha256": "aa0e173a045eab87bf9bfe0954bc2b06c73bdfbe93a318731edb1bcf0963e018",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -697,7 +726,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "timber-house-floor-framing-plan-s-t02-f4bb15e1",
@@ -712,7 +742,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-floor-framing-plan-s-t02-f4bb15e1",
       "file_format": "dxf",
       "sha256": "c1e7ce3d4720c21a82112c35a290bc5cfb39d766531ab48f879d1e6cd2e367b4",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -720,7 +750,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "timber-house-roof-framing-plan-s-t04-7d973883",
@@ -735,7 +766,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-roof-framing-plan-s-t04-7d973883",
       "file_format": "dxf",
       "sha256": "991276ad1b9cccba5b22af884d79e9547fb6b88bf7e5aabc001a2007220e9809",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -743,7 +774,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "timber-house-wall-framing-elevations-s-t03-86100e98",
@@ -758,7 +790,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-wall-framing-elevations-s-t03-86100e98",
       "file_format": "dxf",
       "sha256": "a1d5d425d41d05dc7df71f5ae5a9d26f2cb84406cbcc9048311fd0512a8eac5c",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -766,7 +798,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "timber-house-typical-section-s-t05-66923848",
@@ -781,7 +814,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-typical-section-s-t05-66923848",
       "file_format": "dxf",
       "sha256": "dc890f5164d12b71ef92615ff48a20c6c96b5bef35d5d1e234dc58dff06c9153",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -789,7 +822,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60",
@@ -804,7 +838,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60",
       "file_format": "dxf",
       "sha256": "ea5ef1e80aac29c36486ca402c9638154021e629c0b13399f2e9e75af64bc2dd",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -812,7 +846,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1",
@@ -827,7 +862,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1",
       "file_format": "dxf",
       "sha256": "6ffa5940d0693b721f11317001ac91be382374caff3012e410be89fced253277",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -835,7 +870,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582",
@@ -850,7 +886,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582",
       "file_format": "dxf",
       "sha256": "d79ad8282426683bd0ee97d4fd6703587fc55cd9b27130d18a64db442b0a0de8",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -858,7 +894,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-steel-12-m-section-dxf-1-50-1097a817",
@@ -873,7 +910,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-section-dxf-1-50-1097a817",
       "file_format": "dxf",
       "sha256": "5bc466937f4422ea9a4f2b90979b96217fef2c18baa89a7a148c2a1d6967e8a1",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -881,7 +918,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32",
@@ -896,7 +934,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32",
       "file_format": "dxf",
       "sha256": "bf12da7a53800fb3e7da6e75b1767ce98dde0394912fff2cc6eeaed2570276d1",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -904,7 +942,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-timber-8-m-details-dxf-1-10-8126f601",
@@ -919,7 +958,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-details-dxf-1-10-8126f601",
       "file_format": "dxf",
       "sha256": "36c9e405737bf2462954a269d98285d853f015807e0c48df9ac33f1a7842c078",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -927,7 +966,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8",
@@ -942,7 +982,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8",
       "file_format": "dxf",
       "sha256": "5680471eff27bff4c4fc17c5e0ef4e91ba110fcc4ed25061ed02679b3ff1477b",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -950,7 +990,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     },
     {
       "asset_id": "circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb",
@@ -965,7 +1006,7 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb",
       "file_format": "dxf",
       "sha256": "4b519cb4c0d585a4507cd16a1df882d54032637837f165126e11f6acd6e0ef4f",
-      "preview_validated": false,
+      "preview_validated": true,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
         "architectural-document-reading",
@@ -973,7 +1014,8 @@
         "structural-design-reasoning"
       ],
       "human_review_status": "pending",
-      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+      "preview_status": "rendered_verified"
     }
   ]
 }
