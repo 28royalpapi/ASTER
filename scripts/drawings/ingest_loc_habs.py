@@ -24,6 +24,7 @@ API = "https://www.loc.gov/pictures"
 ROOT = Path("data/drawings/acquired/habs_loc")
 MANIFEST = ROOT / "manifest.jsonl"
 SUMMARY = ROOT / "run_summary.json"
+CURRICULUM_INDEX = Path("data/curriculum/aster_habs_drawing_examples_v1.json")
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "ASTER-Research-Drawing-Intake/1.0 (public-domain HABS measured drawings)"})
 TIMEOUT = (20, 120)
@@ -214,6 +215,34 @@ def main():
         "manifest": MANIFEST.as_posix(),
         "note": "These are measured/as-built HABS records, not automatically issued design drawings. TIFFs are source masters; no reduced preview is counted as a separate sheet."
     }
+    CURRICULUM_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    curriculum_rows = []
+    for row in rows:
+        curriculum_rows.append({
+            "asset_id": row["sha256"][:16],
+            "title": row["title"],
+            "source_url": row["item_url"],
+            "original_path": row["local_path"],
+            "sha256": row["sha256"],
+            "discipline": "architectural_or_engineering_measured_drawing",
+            "building_type": row["building_type"],
+            "sheet_type": "measured_existing_building_drawing",
+            "source_class": row["source_class"],
+            "rights_status": row["rights_status"],
+            "human_review_status": "pending",
+            "training_use": "drawing_reading_reference_after_human_review",
+            "curriculum_courses": ["architectural-document-reading", "building-level-and-roof-recognition", "structural-document-reading", "existing-building-diagnosis-and-service-life"]
+        })
+    CURRICULUM_INDEX.write_text(json.dumps({
+        "curriculum_index_id": "aster_habs_drawing_examples_v1",
+        "schema_version": "1.0.0",
+        "source": "Library of Congress HABS collection",
+        "status": "source_files_acquired_human_review_pending",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "counts": {"verified_original_tiff_sheets": len(rows), "by_building_type": summary["by_building_type"]},
+        "curriculum_records": curriculum_rows
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    summary["curriculum_index"] = CURRICULUM_INDEX.as_posix()
     SUMMARY.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2), flush=True)
     return 0 if rows else 1
