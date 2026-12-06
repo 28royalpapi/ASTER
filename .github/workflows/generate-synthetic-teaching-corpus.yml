@@ -1,0 +1,134 @@
+name: ASTER — Generate 120 paired synthetic teaching drawings
+
+on:
+  push:
+    branches:
+      - work/architectural-structural-drawing-intake-20261205
+    paths:
+      - ".github/workflows/generate-synthetic-teaching-corpus.yml"
+      - "scripts/drawings/generate_synthetic_teaching_corpus.py"
+      - "scripts/drawings/generate_synthetic_teaching_corpus_source.py.gz.b64"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aster-synthetic-teaching-corpus
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/architectural-structural-drawing-intake-20261205
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install DXF and preview generation dependencies
+        run: python -m pip install --disable-pip-version-check ezdxf cairosvg Pillow
+      - name: Generate 120 paired building projects
+        run: python scripts/drawings/generate_synthetic_teaching_corpus.py --projects 120 --seed 20261206
+      - name: Add corpus README and dated report
+        run: |
+          cat > data/drawings/generated/synthetic_teaching_v1/README.md <<'EOF'
+          # ASTER Synthetic Teaching Drawing Corpus v1
+
+          This pack contains 120 synthetic paired building packages. Each project has one editable architectural DXF sheet (A-101), one editable structural DXF sheet (S-101), SVG sources, PNG previews and project metadata.
+
+          | Building type | Projects |
+          |---|---:|
+          | Bungalows | 24 |
+          | Single-storey public / institutional | 16 |
+          | Two-storey buildings | 24 |
+          | Three-storey buildings | 16 |
+          | Industrial buildings | 20 |
+          | Historical / heritage-style buildings | 20 |
+
+          Total: 120 synthetic matched pairs, 120 architectural sheets, 120 structural sheets, and 240 PNG previews. Credit to the real-drawing corpus targets: **zero**.
+
+          These are parametric synthetic teaching illustrations, not real projects or approved designs. They teach drawing appearance, building/storey classification, drawing-view recognition and basic architecture/structure coordination. Loads, soils, material strengths, reinforcement sizing, member design and code checks are intentionally absent. They must never be used for construction.
+          EOF
+          cp data/drawings/generated/synthetic_teaching_v1/INTAKE_REPORT.md docs/SYNTHETIC_TEACHING_CORPUS_REPORT_2026-12-06.md
+      - name: Verify every generated pair, DXF master and image preview
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import ezdxf
+          from PIL import Image
+
+          root = Path("data/drawings/generated/synthetic_teaching_v1")
+          manifest = json.loads((root / "manifest.json").read_text())
+          counts = manifest["counts"]
+          assert counts["synthetic_projects"] == 120, counts
+          assert counts["architectural_dxf_sheets"] == 120, counts
+          assert counts["structural_dxf_sheets"] == 120, counts
+          assert counts["synthetic_matched_project_pairs"] == 120, counts
+          assert counts["architectural_png_previews"] == 120, counts
+          assert counts["structural_png_previews"] == 120, counts
+          expected = {
+              "bungalow": 24,
+              "single_storey_public_building": 16,
+              "two_storey_building": 24,
+              "three_storey_building": 16,
+              "industrial_building": 20,
+              "historical_building": 20,
+          }
+          assert counts["by_building_type"] == expected, counts["by_building_type"]
+
+          checked = 0
+          for project in manifest["projects"]:
+              assert project["pair_id"] == project["project_id"]
+              assert project["combined_pair"]["pair_is_synthetic"] is True
+              assert project["architectural_sheet"]["discipline"] == "architectural"
+              assert project["structural_sheet"]["discipline"] == "structural"
+              assert project["architectural_sheet"]["sheet_number"] == "A-101"
+              assert project["structural_sheet"]["sheet_number"] == "S-101"
+              assert project["length_m"] > 0 and project["width_m"] > 0
+              assert project["grid_x_count"] >= 3 and project["grid_y_count"] >= 3
+              for key in ("architectural_sheet", "structural_sheet"):
+                  item = project[key]
+                  dxf = Path(item["dxf_path"])
+                  png = Path(item["png_preview_path"])
+                  svg = Path(item["svg_preview_path"])
+                  assert dxf.is_file() and dxf.stat().st_size > 1000, dxf
+                  assert png.is_file() and png.stat().st_size > 1000, png
+                  assert svg.is_file() and svg.stat().st_size > 1000, svg
+                  doc = ezdxf.readfile(dxf)
+                  assert len(doc.modelspace()) >= 80
+                  with Image.open(png) as image:
+                      assert image.size == (1200, 850), (png, image.size)
+                  checked += 1
+
+          curriculum = json.loads((Path("data/curriculum") / "aster_synthetic_drawing_examples_v1.json").read_text())
+          assert curriculum["counts"]["synthetic_matched_project_pairs"] == 120
+          assert curriculum["synthetic_only"] is True
+          print("SYNTHETIC_PROJECTS", len(manifest["projects"]))
+          print("DXF_MASTERS_REOPENED", checked)
+          print("BUILDING_TYPE_COUNTS", expected)
+          print("REAL_DRAWING_TARGET_CREDIT", manifest["real_drawing_target_credit"])
+          print("IMAGE_PREVIEWS_VERIFIED", 240)
+          PY
+      - name: Commit the generated teaching corpus to the intake branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/drawings/generated/synthetic_teaching_v1 data/curriculum/aster_synthetic_drawing_examples_v1.json docs/SYNTHETIC_TEACHING_CORPUS_REPORT_2026-12-06.md
+          if git diff --cached --quiet; then echo "No generated corpus changes"; exit 0; fi
+          git commit -m "Generate 120 paired synthetic building drawing examples"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
+          git push origin HEAD:work/architectural-structural-drawing-intake-20261205
+      - name: Upload complete corpus bundle as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTER-Synthetic-Teaching-Corpus-120
+          path: |
+            data/drawings/generated/synthetic_teaching_v1/
+            data/curriculum/aster_synthetic_drawing_examples_v1.json
+          if-no-files-found: error
+          retention-days: 30
