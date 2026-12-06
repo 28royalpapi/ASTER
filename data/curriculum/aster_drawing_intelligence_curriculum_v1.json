@@ -1,0 +1,322 @@
+{
+  "curriculum_id": "aster-drawing-and-building-intelligence-v1",
+  "schema_version": "1.0.0",
+  "status": "course_map_authored_real_drawing_assets_acquired_visual_previews_verified_training_not_started",
+  "parent_curriculum": "aster_structural_curriculum_expansion_v2",
+  "as_of": "2026-12-06",
+  "purpose": "Extend ASTER's existing 187-topic/193-lesson engineering curriculum with explicit multi-page architectural and structural drawing literacy, building-type coverage, drawing coordination, existing-building diagnosis, and construction decision-making.",
+  "relationship_to_parent_target": {
+    "overall_training_target": 500000,
+    "is_additive_to_parent_target": false,
+    "real_drawing_sheet_acquisition_target": {
+      "architectural_sheets": 10000,
+      "structural_sheets": 10000,
+      "paired_project_sets": 2000,
+      "paired_sets_are_subset_of_sheet_targets": true
+    },
+    "current_generated_examples_in_parent_spec": 59,
+    "target_counts_are_not_completion_counts": true
+  },
+  "record_requirements": [
+    "Every real drawing record must retain source URL, owner/publisher, retrieval date, licence evidence, training permission, original filename, page number and SHA-256 checksum.",
+    "Store the complete original PDF/DXF source reference and a page-level preview derived from it; do not detach a screenshot from its source identity.",
+    "Separate original real drawing, human-annotated derivative, programmatically extracted vector geometry, and synthetic exercise into different provenance classes.",
+    "No synthetic drawing may count towards the 10,000 real architectural or 10,000 real structural sheet targets.",
+    "A real architectural and structural pair must come from the same building project and be verified as a true pair; similarity is not proof of pairing.",
+    "Retain source units, scale, sheet number, revision, project type, floor label, drawing discipline and human-review status.",
+    "Training labels must distinguish observed facts, derived geometry, reviewer interpretation and unknown fields.",
+    "No generated design or predicted reinforcement may be presented as an as-built or approved design.",
+    "No service-life number may be predicted from the drawing alone; require exposure, materials, construction quality, maintenance and condition evidence."
+  ],
+  "courses": [
+    {
+      "course_id": "architectural-document-reading",
+      "title": "Architectural Drawing Reading and Document Intelligence",
+      "outcomes": [
+        "Read multi-page PDF drawing sets",
+        "identify title blocks, sheet numbers, revisions, scales and units",
+        "distinguish plans, elevations, sections, schedules and details",
+        "identify missing or illegible pages without guessing"
+      ],
+      "lessons": [
+        "Drawing-set navigation and sheet indexing",
+        "PDF page extraction and visual previews",
+        "Scales, dimensions, units and title blocks",
+        "Architectural symbols and line conventions",
+        "Plans versus elevations versus sections",
+        "Revision history and superseded drawings"
+      ]
+    },
+    {
+      "course_id": "building-level-and-roof-recognition",
+      "title": "Storey Recognition, Building Typology and Roof Interpretation",
+      "outcomes": [
+        "Count above-ground floor levels from explicit drawing evidence",
+        "distinguish basement, ground, mezzanine, upper floors and roof",
+        "avoid treating page count as storey count",
+        "identify bungalow candidates only when roof evidence is present"
+      ],
+      "lessons": [
+        "Bungalows and single-storey houses",
+        "Duplexes and two-storey houses",
+        "Low-rise apartments and multi-unit blocks",
+        "Mid-rise and high-rise buildings",
+        "Industrial sheds, factories and warehouses",
+        "Commercial, institutional and mixed-use buildings",
+        "Roof plans, trusses, parapets and roof spaces"
+      ]
+    },
+    {
+      "course_id": "architectural-elements-and-spatial-geometry",
+      "title": "Architectural Elements, Space and Geometry",
+      "outcomes": [
+        "Recognise room boundaries, walls and openings",
+        "extract dimension chains and grid references",
+        "identify stairs, ramps, shafts, balconies and circulation",
+        "preserve geometry and coordinate systems through conversion"
+      ],
+      "lessons": [
+        "Room, corridor and functional-space classification",
+        "External and internal wall interpretation",
+        "Door, window and opening recognition",
+        "Staircase, lift, shaft and ramp interpretation",
+        "Dimension chains, grids and setting-out",
+        "Areas, adjacency and circulation relationships"
+      ]
+    },
+    {
+      "course_id": "structural-document-reading",
+      "title": "Structural Drawing Reading and Detailing",
+      "outcomes": [
+        "Index a structural drawing set",
+        "identify foundations, columns, beams, slabs and stairs",
+        "read reinforcement notation and schedules",
+        "trace references between plans, sections and details"
+      ],
+      "lessons": [
+        "Structural title blocks, notes and design criteria",
+        "Foundation, footing, pile-cap and ground-beam plans",
+        "Column grids, layouts and column schedules",
+        "Beam framing plans, sections and beam schedules",
+        "Slab systems and reinforcement plans",
+        "Stair and roof structural drawings",
+        "Bar marks, laps, anchorage, cover and bar-bending schedules",
+        "Steel member, base plate, bolt and connection details"
+      ]
+    },
+    {
+      "course_id": "architectural-structural-coordination",
+      "title": "Architectural–Structural Drawing Coordination",
+      "outcomes": [
+        "Pair sheets from the same project",
+        "compare floor-level coverage and grid labels",
+        "flag missing or conflicting openings, grids and elevations",
+        "produce review issues rather than silently changing design"
+      ],
+      "lessons": [
+        "Project identity and revision matching",
+        "Architectural versus structural grids",
+        "Column position and wall alignment review",
+        "Openings, shafts and stair coordination",
+        "Level, datum and dimension consistency",
+        "Beam-depth and ceiling/service-space coordination",
+        "Foundation setting-out versus architectural footprint",
+        "Issue register and engineer review workflow"
+      ]
+    },
+    {
+      "course_id": "structural-design-reasoning",
+      "title": "Structural Design Reasoning and Analysis",
+      "outcomes": [
+        "Explain continuous load paths",
+        "identify governing actions and boundary conditions",
+        "build analysis-ready models from reviewed geometry",
+        "compare design alternatives using applicable standards and verified inputs"
+      ],
+      "lessons": [
+        "Structural systems and stability",
+        "Dead, imposed, wind, seismic and accidental actions",
+        "Load combinations and tributary areas",
+        "Slabs, beams and one-way/two-way action",
+        "Columns, walls, frames and bracing",
+        "Deflection, cracking, vibration and serviceability",
+        "Robustness, disproportionate collapse and fire situations",
+        "Independent checks and model verification"
+      ]
+    },
+    {
+      "course_id": "existing-building-diagnosis-and-service-life",
+      "title": "Existing Building Diagnosis, Repair and Service-Life Assessment",
+      "outcomes": [
+        "Separate drawing evidence from observed site condition",
+        "classify defects and investigation needs",
+        "compare original design intent with measured as-built condition",
+        "produce evidence-based condition and durability reports"
+      ],
+      "lessons": [
+        "Document versus as-built verification",
+        "Condition surveys and photographic records",
+        "Cracks, settlement, deflection and corrosion",
+        "Concrete deterioration and reinforcement loss",
+        "Masonry distress and water ingress",
+        "Non-destructive and destructive testing evidence",
+        "Repair, strengthening, retrofit and demolition decision criteria",
+        "Exposure, maintenance and service-life uncertainty"
+      ]
+    },
+    {
+      "course_id": "geotechnical-and-foundation-engineering",
+      "title": "Geotechnical Investigation and Foundation Selection",
+      "outcomes": [
+        "Read borehole and soil-investigation reports",
+        "relate loads and soil evidence to foundation alternatives",
+        "identify settlement, groundwater and construction risks",
+        "stop when investigation evidence is insufficient"
+      ],
+      "lessons": [
+        "Site investigation planning and sampling",
+        "Soil classification and index properties",
+        "Groundwater and seasonal variation",
+        "Bearing resistance and settlement",
+        "Shallow foundations and rafts",
+        "Piles, pile groups and piled rafts",
+        "Ground improvement and retaining systems",
+        "Foundation drawings and construction inspection"
+      ]
+    },
+    {
+      "course_id": "materials-and-reinforced-concrete",
+      "title": "Construction Materials, Concrete and Reinforcement",
+      "outcomes": [
+        "Interpret material specifications and test records",
+        "distinguish nominal proportions from approved mix design",
+        "read concrete and reinforcement schedules",
+        "assess durability and workmanship evidence"
+      ],
+      "lessons": [
+        "Cementitious materials, aggregates and water",
+        "Concrete mix design and trial mixes",
+        "Workability, segregation and compaction",
+        "Sampling, cubes/cylinders and conformity",
+        "Curing, temperature and early-age strength",
+        "Reinforcement grades, bending, laps and anchorage",
+        "Steel, masonry, timber and composite materials",
+        "Corrosion protection and exposure classes"
+      ]
+    },
+    {
+      "course_id": "steel-masonry-and-special-structures",
+      "title": "Steel, Masonry, Industrial and Long-Span Structures",
+      "outcomes": [
+        "Recognise non-residential structural systems",
+        "read steel framing and connection drawings",
+        "understand masonry restraint and stability",
+        "identify special analysis needs for shells and long spans"
+      ],
+      "lessons": [
+        "Steel frames, trusses and portal systems",
+        "Bolted and welded connections",
+        "Base plates, holding-down bolts and foundations",
+        "Masonry units, mortar, bond and restraint",
+        "Industrial floors, cranes and equipment supports",
+        "Space frames, arches, shells, domes and folded plates",
+        "Precast and prestressed concrete systems",
+        "Water-retaining and retaining structures"
+      ]
+    },
+    {
+      "course_id": "construction-methodology-temporary-works",
+      "title": "Construction Methodology, Temporary Works and 4D Sequencing",
+      "outcomes": [
+        "Translate reviewed drawings into a staged work breakdown",
+        "model temporary stability and resource dependencies",
+        "distinguish access equipment from lifting equipment",
+        "link simulated activities to evidence and hold points"
+      ],
+      "lessons": [
+        "Site establishment, survey and setting out",
+        "Excavation, shoring and dewatering",
+        "Formwork, falsework and striking",
+        "Rebar fabrication and fixing sequences",
+        "Concrete batching, transport, placement and curing",
+        "Crane lifts, rigging, scaffold and hoists",
+        "Construction-stage stability and inspection hold points",
+        "4D activity, labour, plant and material simulation"
+      ]
+    },
+    {
+      "course_id": "standards-and-professional-assurance",
+      "title": "Jurisdiction, Design Standards and Independent Assurance",
+      "outcomes": [
+        "Capture country, state and approving authority",
+        "select only an adopted applicable standard edition",
+        "maintain clause/source provenance without reproducing protected text",
+        "prepare engineering outputs for independent professional review"
+      ],
+      "lessons": [
+        "Jurisdiction and approving-authority identification",
+        "Standards editions, amendments and national annexes",
+        "Eurocode and British legacy-code distinctions",
+        "Nigeria-specific project approval and code verification",
+        "Design basis, assumptions and limitations register",
+        "Independent calculation checking and sign-off"
+      ]
+    }
+  ],
+  "evaluation_gates": [
+    "Page-level classification is checked against a human-reviewed labelled test set.",
+    "Storey count is scored only against explicit level labels and independent reviewer interpretation.",
+    "Bungalow classification is rejected when roof/floor evidence is missing or contradictory.",
+    "Architectural/structural pairing is measured at project and revision level, not just by visual resemblance.",
+    "Geometry extraction is evaluated for dimensions, units, coordinate orientation, openings and round-trip consistency.",
+    "Structural reasoning is scored only against deterministic calculations and independently checked engineering solutions.",
+    "Every output includes uncertainty and an abstention option for insufficient evidence."
+  ],
+  "real_drawing_acquisition": {
+    "acquisition_snapshot_date": "2026-12-06",
+    "asset_index_path": "data/curriculum/aster_real_drawing_examples_v1.json",
+    "source_manifest_path": "data/drawings/acquired/innerscene_cc0/manifest.jsonl",
+    "source_report_path": "docs/REAL_DRAWING_INTAKE_REPORT_2026-12-06.md",
+    "latest_verified_intake": {
+      "source": "Innerscene Drawing Library",
+      "original_dxf_sheets": 41,
+      "verified_png_previews": 41,
+      "preview_failures": 0,
+      "original_bytes": 5412401,
+      "preview_bytes": 6810939,
+      "discipline_counts": {
+        "architectural": 17,
+        "structural": 23,
+        "architectural_structural": 1
+      },
+      "source_project_groups": 15,
+      "verified_architecture_structure_project_pairs": 0,
+      "building_type_counts": {
+        "bungalow_single_storey_residential": 2,
+        "two_storey_duplex_residential": 10,
+        "single_storey_healthcare_institutional": 2,
+        "industrial_factory": 1,
+        "industrial_warehouse": 1,
+        "two_storey_house_4bed_residential": 1,
+        "raised_cabin_special_residential": 1,
+        "rc_house_storey_count_unknown": 6,
+        "masonry_house_two_level": 4,
+        "timber_house_storey_count_unknown": 5,
+        "steel_circular_pavilion": 4,
+        "timber_circular_pavilion": 3,
+        "concrete_circular_pavilion": 1
+      }
+    },
+    "record_policy": {
+      "original_dxf_preserved": true,
+      "pngs_are_rendered_derivatives": true,
+      "sha256_checksums_recorded": true,
+      "embedded_cc0_notice_checked": true,
+      "human_visual_review_pending": true,
+      "approved_for_construction": false,
+      "real_drawing_sheet_target_credit": 41,
+      "png_preview_counted_as_additional_drawing_sheets": false
+    },
+    "training_status": "source_assets_acquired_and_previewed; dataset curation and supervised-label authoring not yet completed"
+  }
+}

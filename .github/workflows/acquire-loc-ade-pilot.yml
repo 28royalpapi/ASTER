@@ -1,0 +1,63 @@
+name: ASTER — Acquire one matched LOC building-project drawing candidate
+
+on:
+  push:
+    branches:
+      - work/architectural-structural-drawing-intake-20261205
+    paths:
+      - ".github/workflows/acquire-loc-ade-pilot.yml"
+      - "scripts/drawings/ingest_loc_ade_pilot.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aster-loc-ade-unit2043
+  cancel-in-progress: true
+
+jobs:
+  acquire-loc-ade-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out ASTER acquisition branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/architectural-structural-drawing-intake-20261205
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install downloader dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Download architectural and structural sheets from the same LOC project
+        run: python scripts/drawings/ingest_loc_ade_pilot.py
+      - name: Commit verified source drawings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/drawings/acquired/paired_project_candidates/LOC-ADE-UNIT2043-THOMAS-JEFFERSON-BUILDING
+          if git diff --cached --quiet; then
+            echo "No new project sheets."
+            exit 0
+          fi
+          git commit -m "Acquire same-project LOC architectural and structural drawing candidates"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
+          git push origin HEAD:work/architectural-structural-drawing-intake-20261205
+      - name: Verify both disciplines exist in the same project package
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = Path("data/drawings/acquired/paired_project_candidates/LOC-ADE-UNIT2043-THOMAS-JEFFERSON-BUILDING/manifest.jsonl")
+          rows = [json.loads(line) for line in manifest.read_text().splitlines() if line.strip()]
+          good = [r for r in rows if r.get("sha256") and Path(r["local_path"]).is_file()]
+          disciplines = {r["discipline"] for r in good}
+          print(f"Verified files: {len(good)}")
+          print(f"Disciplines: {sorted(disciplines)}")
+          print(f"Bytes: {sum(r.get('bytes', 0) for r in good)}")
+          if not {"architectural", "structural"}.issubset(disciplines):
+              raise SystemExit("A paired-project candidate must have both architectural and structural sheets.")
+          PY

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-05",
+  "visibility": "metadata_public_raw_structural_files_private",
+  "purpose": "Track actual ASTER drawing assets without copying restricted raw structural drawings into the public ASTER repository.",
+  "totals": {
+    "private_structural_drawing_pngs": 23,
+    "private_structural_bytes": 64708069,
+    "public_aster_architectural_habs_tiffs": 66,
+    "public_aster_architectural_bytes": 87927222,
+    "total_raw_drawing_files_acquired_across_locations": 89,
+    "verified_matched_architectural_structural_project_sets": 0,
+    "accepted_training_sheets_after_visual_rights_review": 0
+  },
+  "structural_private_repositories": [
+    {
+      "family": "foundations",
+      "repo": "https://huggingface.co/datasets/Justin75685/aster-structural-foundations-v1",
+      "source": "https://huggingface.co/datasets/PNEngineeringDatasets/RC_Foundations_Dataset_V1",
+      "verified_drawing_pngs": 6,
+      "bytes": 16609010,
+      "building_type": "generic RC foundation element details",
+      "file_names": [
+        "RC_Foundation_V1-F001-2451_1.png",
+        "RC_Foundation_V1-F005-2409_1.png",
+        "RC_Foundation_V1-F010-2409_1.png",
+        "RC_Foundation_V1-F015-2451_1.png",
+        "RC_Foundation_V1-F020-2510_1.png",
+        "RC_Foundation_V1-F025-2510_1.png"
+      ]
+    },
+    {
+      "family": "beams",
+      "repo": "https://huggingface.co/datasets/Justin75685/aster-structural-beams-v1",
+      "source": "https://huggingface.co/datasets/PNEngineeringDatasets/RC_Beams_Dataset_V1",
+      "verified_drawing_pngs": 6,
+      "bytes": 21142922,
+      "building_type": "generic RC beam reinforcement/detail sheets",
+      "file_names": [
+        "RC_Beams_V1-B001-2414_1.png",
+        "RC_Beams_V1-B005-2414_1.png",
+        "RC_Beams_V1-B009-2414_1.png",
+        "RC_Beams_V1-B012-2414_1.png",
+        "RC_Beams_V1-B020-2414_1.png",
+        "RC_Beams_V1-B025-2414_1.png"
+      ]
+    },
+    {
+      "family": "columns",
+      "repo": "https://huggingface.co/datasets/Justin75685/aster-structural-columns-v1",
+      "source": "https://huggingface.co/datasets/PNEngineeringDatasets/RC_Columns_Dataset_V1",
+      "verified_drawing_pngs": 6,
+      "bytes": 9211043,
+      "building_type": "generic RC column reinforcement/detail sheets",
+      "file_names": [
+        "RC_Column_V1-C001-2451_1.png",
+        "RC_Column_V1-C005-2451_1.png",
+        "RC_Column_V1-C020-2414_1.png",
+        "RC_Column_V1-C030-2304_1.png",
+        "RC_Column_V1-C045-2328_1.png",
+        "RC_Column_V1-C050-2328_1.png"
+      ]
+    },
+    {
+      "family": "walls",
+      "repo": "https://huggingface.co/datasets/Justin75685/aster-structural-walls-v2",
+      "source": "https://huggingface.co/datasets/PNEngineeringDatasets/RC_Walls_Dataset_V2",
+      "verified_drawing_pngs": 5,
+      "bytes": 17745094,
+      "building_type": "generic RC wall reinforcement/detail sheets",
+      "file_names": [
+        "RC_Wall_V2-W001-2414_1.png",
+        "RC_Wall_V2-W005-2414_1.png",
+        "RC_Wall_V2-W010-2414_1.png",
+        "RC_Wall_V2-W015-2414_1.png",
+        "RC_Wall_V2-W020-2414_1.png"
+      ]
+    }
+  ],
+  "licence": {
+    "name": "PN Engineering Datasets CEDL – Commercial Engineering Dataset License (Extended)",
+    "verified_from_each_source_LICENSE_txt": true,
+    "internal_commercial_ai_training_allowed": true,
+    "raw_public_redistribution_prohibited": true,
+    "not_for_real_world_construction_use": true,
+    "storage_decision": "Keep original raw structural sheets in the user's private Hugging Face datasets; public ASTER contains only this metadata registry.",
+    "caveat": "Do not publish raw images, or treat this as approval for construction decisions."
+  },
+  "project_pairing": {
+    "verified_pairs": 0,
+    "reason": "These are standalone, anonymised reinforcement/detail examples. No shared project identifiers or matching architectural drawing package were supplied.",
+    "cannot_count_as_paired_project_sets": true
+  },
+  "quality_gate": {
+    "downloaded_and_repository_file_presence_verified": true,
+    "source_listing_bytes_verified": true,
+    "individual_visual_inspection_pending": true,
+    "accepted_training_count": 0,
+    "explanation": "The files are acquired and stored, but ASTER's formal accepted count remains zero until visual review, source provenance checks and hash/duplicate audit are completed."
+  },
+  "architectural_habs_projects": [
+    {
+      "id": "HABS-CT0332",
+      "name": "Mark Twain House",
+      "type": "historic residential house",
+      "verified_measured_sheets": 13
+    },
+    {
+      "id": "HABS-FL0095",
+      "name": "Castillo de San Marcos",
+      "type": "castle / bastioned fortification",
+      "verified_measured_sheets": 20
+    },
+    {
+      "id": "HABS-NJ1029",
+      "name": "Roosevelt Stadium",
+      "type": "stadium / baseball grandstand",
+      "verified_measured_sheets": 1
+    },
+    {
+      "id": "HABS-VA0315",
+      "name": "Westover",
+      "type": "Georgian historic residential manor",
+      "verified_measured_sheets": 32
+    }
+  ]
+}

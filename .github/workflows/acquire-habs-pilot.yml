@@ -1,0 +1,73 @@
+name: ASTER — Acquire real HABS drawing sheets
+
+on:
+  push:
+    branches:
+      - work/architectural-structural-drawing-intake-20261205
+    paths:
+      - ".github/workflows/acquire-habs-pilot.yml"
+      - "scripts/drawings/ingest_habs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aster-habs-acquisition-direct-tiff
+  cancel-in-progress: true
+
+jobs:
+  acquire-habs-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out ASTER acquisition branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/architectural-structural-drawing-intake-20261205
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download first bounded batch (max 20 sheets / 500 MB)
+        run: |
+          python scripts/drawings/ingest_habs.py --max-files 20 --max-bytes 524288000
+
+      - name: Download next bounded batch (resume from JSONL checkpoints)
+        run: |
+          python scripts/drawings/ingest_habs.py --max-files 20 --max-bytes 524288000
+
+      - name: Commit actual drawing files and checksummed manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/drawings/acquired
+          if git diff --cached --quiet; then
+            echo "No new HABS drawing files were downloaded."
+            exit 0
+          fi
+          git commit -m "Ingest real HABS measured architectural drawing sheets"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
+          git push origin HEAD:work/architectural-structural-drawing-intake-20261205
+
+      - name: Verify ingested file count and size
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = Path("data/drawings/acquired/habs_manifest.jsonl")
+          rows = [json.loads(line) for line in manifest.read_text().splitlines() if line.strip()] if manifest.exists() else []
+          good = [r for r in rows if r.get("sha256") and r.get("local_path") and Path(r["local_path"]).is_file()]
+          print(f"Downloaded and locally present: {len(good)} unique HABS sheets")
+          print(f"Manifest rows: {len(rows)}")
+          print(f"Bytes: {sum(r.get('bytes', 0) for r in good)}")
+          print("Project counts:")
+          for project in sorted({r.get("project_id") for r in good}):
+              group = [r for r in good if r.get("project_id") == project]
+              print(f"  {project}: {len(group)}")
+          if not good:
+              raise SystemExit("No drawing files were acquired.")
+          PY

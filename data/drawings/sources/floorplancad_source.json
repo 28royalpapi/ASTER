@@ -1,0 +1,83 @@
+{
+  "source_id": "floorplancad_fan_2021",
+  "name": "FloorPlanCAD",
+  "source_type": "external_architectural_cad_dataset",
+  "official_url": "https://floorplancad.github.io/",
+  "paper": "Fan et al., FloorPlanCAD: A Large-Scale CAD Drawing Dataset for Panoptic Symbol Spotting, ICCV 2021",
+  "published_updated_release_count": 15663,
+  "published_format": [
+    "SVG with semantic/instance annotation fields",
+    "PNG raster previews",
+    "COCO visualizations"
+  ],
+  "published_classes": 30,
+  "building_types_reported": [
+    "residential towers",
+    "schools",
+    "hospitals",
+    "shopping malls",
+    "office buildings"
+  ],
+  "known_limitations": [
+    "20m x 20m crops, not necessarily complete project sheets",
+    "sensitive text removed",
+    "not a structural drawing dataset",
+    "not inherently classified by bungalow/storey count"
+  ],
+  "official_archives": [
+    {
+      "name": "train-00.tar.xz",
+      "url": "https://drive.google.com/file/d/1HcyKt6qWeXog-tRfvEjdO3O3TN91PXGL/view?usp=share_link"
+    },
+    {
+      "name": "train-01.tar.xz",
+      "url": "https://drive.google.com/file/d/1kSS7OB_EEu7VJzb0W8DK9_nu1EvshioV/view?usp=sharing"
+    },
+    {
+      "name": "test-00.tar.xz",
+      "url": "https://drive.google.com/file/d/1jxpYgxnLUbXEzMOsjaMPQFSuvmvHimiZ/view?usp=sharing"
+    }
+  ],
+  "huggingface_mirrors": [
+    {
+      "repo": "Voxel51/FloorPlanCAD",
+      "url": "https://huggingface.co/datasets/Voxel51/FloorPlanCAD",
+      "verified_png_count": 5308,
+      "approx_total_file_bytes": 454168143,
+      "contains_original_svg": false,
+      "is_complete_15663_release": false,
+      "notes": "Image-only mirror; dataset card identifies it as the test split."
+    },
+    {
+      "repo": "moinmiami/FloorPlanCAD",
+      "url": "https://huggingface.co/datasets/moinmiami/FloorPlanCAD",
+      "duplicate_of": "Voxel51/FloorPlanCAD",
+      "count_as_additional_samples": false
+    },
+    {
+      "repo": "saiashish29/FloorPlanCAD",
+      "url": "https://huggingface.co/datasets/saiashish29/FloorPlanCAD",
+      "kind": "derived_vector_primitive_graphs",
+      "license": "cc-by-nc-4.0",
+      "notes": "Derived graph dataset, not original drawing sheets."
+    }
+  ],
+  "rights": {
+    "official_annotations_license": "CC-BY-NC-4.0",
+    "underlying_drawing_copyright_owned_by_dataset_authors": false,
+    "commercial_ai_training_cleared": false,
+    "status": "blocked_pending_written_permission",
+    "policy": "Do not copy drawings into ASTER production training or train commercial model weights until written commercial AI-training permission is obtained from the relevant drawing rights holders."
+  },
+  "aster": {
+    "integration_mode": "external_source_registry_only",
+    "accepted_production_training_sheets": 0,
+    "architectural_sheets_added": 0,
+    "structural_sheets_added": 0,
+    "matched_project_sets_added": 0,
+    "downloaded_into_aster": false,
+    "quarantined_from_training": true
+  },
+  "last_audited": "2026-12-06",
+  "audit_document": "docs/FLOORPLANCAD_SOURCE_AUDIT.md"
+}
