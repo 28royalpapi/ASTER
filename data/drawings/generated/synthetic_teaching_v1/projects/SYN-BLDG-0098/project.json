@@ -1,0 +1,57 @@
+{
+  "project_id": "SYN-BLDG-0098",
+  "building_type": "industrial_building",
+  "building_title": "INDUSTRIAL FACTORY / WAREHOUSE BUILDING",
+  "storey_count": 2,
+  "length_m": 52.0,
+  "width_m": 26.0,
+  "grid_x_count": 5,
+  "grid_y_count": 4,
+  "variant": 10,
+  "seed": 20270722,
+  "pair_id": "SYN-BLDG-0098",
+  "pair_type": "synthetic_architectural_structural_matched_teaching_pair",
+  "project_status": "synthetic_parametric_teaching_example",
+  "provenance_class": "synthetic_generated_not_real_source_drawing",
+  "is_real_drawing": false,
+  "is_synthetic": true,
+  "engineering_status": "not_for_construction_no_code_compliance_or_engineering_design_claim",
+  "design_inputs_status": "loads_soil_material_strengths_code_checks_and_member_sizing_not_provided",
+  "architectural_sheet": {
+    "sheet_number": "A-101",
+    "discipline": "architectural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_A-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_A-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_A-101.png",
+    "sha256_dxf": "23e10e6af3704620e7c5e3dbee2ab80e23aafc5e194520b8a4e4c8c4fae8f04f",
+    "sha256_png": "4ae0b2591d5965065b1a0b8a06f49b1a8cb821d91f2dbde46c9df7c6ef725c34",
+    "curriculum_courses": [
+      "architectural-document-reading",
+      "building-level-and-roof-recognition",
+      "architectural-elements-and-spatial-geometry"
+    ]
+  },
+  "structural_sheet": {
+    "sheet_number": "S-101",
+    "discipline": "structural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_S-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_S-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0098/SYN-BLDG-0098_S-101.png",
+    "sha256_dxf": "d7253e8a7c3fcc22ce8b098189ed431566f7450aeb31c30d238e5f6688351338",
+    "sha256_png": "bb4f605c4990e19fcd2e3a8484753fdbbfc28c39840331e2e621eded5d3bd6bd",
+    "curriculum_courses": [
+      "structural-document-reading",
+      "structural-design-reasoning",
+      "architectural-structural-coordination"
+    ]
+  },
+  "combined_pair": {
+    "pair_id": "SYN-BLDG-0098",
+    "architectural_sheet": "A-101",
+    "structural_sheet": "S-101",
+    "same_project_id": true,
+    "same_variant_seed": true,
+    "pair_is_synthetic": true,
+    "human_review_status": "pending"
+  }
+}

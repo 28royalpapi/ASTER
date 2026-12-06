@@ -1,0 +1,57 @@
+{
+  "project_id": "SYN-BLDG-0105",
+  "building_type": "historical_building",
+  "building_title": "HISTORICAL / HERITAGE-STYLE BUILDING",
+  "storey_count": 2,
+  "length_m": 31.9,
+  "width_m": 14.5,
+  "grid_x_count": 5,
+  "grid_y_count": 4,
+  "variant": 6,
+  "seed": 20271397,
+  "pair_id": "SYN-BLDG-0105",
+  "pair_type": "synthetic_architectural_structural_matched_teaching_pair",
+  "project_status": "synthetic_parametric_teaching_example",
+  "provenance_class": "synthetic_generated_not_real_source_drawing",
+  "is_real_drawing": false,
+  "is_synthetic": true,
+  "engineering_status": "not_for_construction_no_code_compliance_or_engineering_design_claim",
+  "design_inputs_status": "loads_soil_material_strengths_code_checks_and_member_sizing_not_provided",
+  "architectural_sheet": {
+    "sheet_number": "A-101",
+    "discipline": "architectural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_A-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_A-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_A-101.png",
+    "sha256_dxf": "a4483973570657cc4d4ff8ef73207ac828c4db2871e8edf65660b122426d2750",
+    "sha256_png": "0a523708a0e5d25a0321fc0bd7da19bb906dbf66b17b31291cbc7725c09b1ffc",
+    "curriculum_courses": [
+      "architectural-document-reading",
+      "building-level-and-roof-recognition",
+      "architectural-elements-and-spatial-geometry"
+    ]
+  },
+  "structural_sheet": {
+    "sheet_number": "S-101",
+    "discipline": "structural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_S-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_S-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0105/SYN-BLDG-0105_S-101.png",
+    "sha256_dxf": "caa2820f792be8d3b39291901a3ec8f4349f0067e021143075af806158ec40df",
+    "sha256_png": "18e067ba15505ebea510efda4942417c4ed9e90183d744212cc4b775c3d35a03",
+    "curriculum_courses": [
+      "structural-document-reading",
+      "structural-design-reasoning",
+      "architectural-structural-coordination"
+    ]
+  },
+  "combined_pair": {
+    "pair_id": "SYN-BLDG-0105",
+    "architectural_sheet": "A-101",
+    "structural_sheet": "S-101",
+    "same_project_id": true,
+    "same_variant_seed": true,
+    "pair_is_synthetic": true,
+    "human_review_status": "pending"
+  }
+}

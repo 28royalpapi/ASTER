@@ -1,0 +1,57 @@
+{
+  "project_id": "SYN-BLDG-0014",
+  "building_type": "bungalow",
+  "building_title": "SINGLE-STOREY RESIDENTIAL BUNGALOW",
+  "storey_count": 1,
+  "length_m": 12.9,
+  "width_m": 12.0,
+  "grid_x_count": 4,
+  "grid_y_count": 3,
+  "variant": 3,
+  "seed": 20262567,
+  "pair_id": "SYN-BLDG-0014",
+  "pair_type": "synthetic_architectural_structural_matched_teaching_pair",
+  "project_status": "synthetic_parametric_teaching_example",
+  "provenance_class": "synthetic_generated_not_real_source_drawing",
+  "is_real_drawing": false,
+  "is_synthetic": true,
+  "engineering_status": "not_for_construction_no_code_compliance_or_engineering_design_claim",
+  "design_inputs_status": "loads_soil_material_strengths_code_checks_and_member_sizing_not_provided",
+  "architectural_sheet": {
+    "sheet_number": "A-101",
+    "discipline": "architectural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_A-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_A-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_A-101.png",
+    "sha256_dxf": "23b380f58ee7e0b277750f54feb14e961995cf1786c07e8a371e8871c51f2c7c",
+    "sha256_png": "d478680fb0946e108a0e099b03a7927303712942f91b7c0dc3f5a28e7433a34f",
+    "curriculum_courses": [
+      "architectural-document-reading",
+      "building-level-and-roof-recognition",
+      "architectural-elements-and-spatial-geometry"
+    ]
+  },
+  "structural_sheet": {
+    "sheet_number": "S-101",
+    "discipline": "structural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_S-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_S-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0014/SYN-BLDG-0014_S-101.png",
+    "sha256_dxf": "f70d0414f521ee6f50aebcf54de67040bc55f615f929df2b5b97b00579fefcfb",
+    "sha256_png": "f9220a506d1b418ae6502c6e0f75c8ff57fa63fc167fd112f698ef4f8f6361a5",
+    "curriculum_courses": [
+      "structural-document-reading",
+      "structural-design-reasoning",
+      "architectural-structural-coordination"
+    ]
+  },
+  "combined_pair": {
+    "pair_id": "SYN-BLDG-0014",
+    "architectural_sheet": "A-101",
+    "structural_sheet": "S-101",
+    "same_project_id": true,
+    "same_variant_seed": true,
+    "pair_is_synthetic": true,
+    "human_review_status": "pending"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "project_id": "SYN-BLDG-0060",
+  "building_type": "two_storey_building",
+  "building_title": "TWO-STOREY RESIDENTIAL BUILDING",
+  "storey_count": 2,
+  "length_m": 16.5,
+  "width_m": 9.8,
+  "grid_x_count": 4,
+  "grid_y_count": 3,
+  "variant": 5,
+  "seed": 20267031,
+  "pair_id": "SYN-BLDG-0060",
+  "pair_type": "synthetic_architectural_structural_matched_teaching_pair",
+  "project_status": "synthetic_parametric_teaching_example",
+  "provenance_class": "synthetic_generated_not_real_source_drawing",
+  "is_real_drawing": false,
+  "is_synthetic": true,
+  "engineering_status": "not_for_construction_no_code_compliance_or_engineering_design_claim",
+  "design_inputs_status": "loads_soil_material_strengths_code_checks_and_member_sizing_not_provided",
+  "architectural_sheet": {
+    "sheet_number": "A-101",
+    "discipline": "architectural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_A-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_A-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_A-101.png",
+    "sha256_dxf": "4a8bbef6bd8a93385965aacbe7e34efb578b817de2d8ac237cffead1fb9e3fd1",
+    "sha256_png": "9957b7e85993db989427102b7a6935d8b6f35bfa0d15d703d5d731fa3392b4f2",
+    "curriculum_courses": [
+      "architectural-document-reading",
+      "building-level-and-roof-recognition",
+      "architectural-elements-and-spatial-geometry"
+    ]
+  },
+  "structural_sheet": {
+    "sheet_number": "S-101",
+    "discipline": "structural",
+    "dxf_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_S-101.dxf",
+    "svg_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_S-101.svg",
+    "png_preview_path": "data/drawings/generated/synthetic_teaching_v1/projects/SYN-BLDG-0060/SYN-BLDG-0060_S-101.png",
+    "sha256_dxf": "bc65f3d2f834cb381ff2df56ff3aa17abc4eaf09e633303401fd86614ee147ae",
+    "sha256_png": "3530ef5a6f839a4ae51b87c7a909588da58c198aae3c09c01be25011cf0ec58b",
+    "curriculum_courses": [
+      "structural-document-reading",
+      "structural-design-reasoning",
+      "architectural-structural-coordination"
+    ]
+  },
+  "combined_pair": {
+    "pair_id": "SYN-BLDG-0060",
+    "architectural_sheet": "A-101",
+    "structural_sheet": "S-101",
+    "same_project_id": true,
+    "same_variant_seed": true,
+    "pair_is_synthetic": true,
+    "human_review_status": "pending"
+  }
+}
