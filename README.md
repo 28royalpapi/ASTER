@@ -44,6 +44,10 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - Local road, weather, geotechnical and printer data packs are not bundled. Users must import properly licensed, versioned local datasets or project test records.
 - The local model weights, retrieval engine and fine-tuning pipeline are not implemented yet.
 
+## Additional public-domain measured-drawing intake
+
+A separate Library of Congress HABS acquisition lane is implemented at `scripts/drawings/ingest_loc_habs.py`, with workflow `.github/workflows/acquire-loc-habs.yml`. It discovers HABS measured drawing records through the LOC JSON API, retains archival TIFF masters with SHA-256 provenance, and writes a separate curriculum index at `data/curriculum/aster_habs_drawing_examples_v1.json`. HABS sheets are labelled as existing-building measured documentation, not assumed to be original construction design or approved structural drawings. Human review remains required.
+
 ## Real architectural and structural drawing corpus
 
 The three drawing acquisition targets are tracked separately in [`data/drawings/corpus_targets_v1.json`](data/drawings/corpus_targets_v1.json):
