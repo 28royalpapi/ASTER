@@ -1,0 +1,55 @@
+name: ASTER — Acquire public-domain HABS measured drawings
+
+on:
+  push:
+    branches:
+      - work/architectural-structural-drawing-intake-20261205
+    paths:
+      - ".github/workflows/acquire-loc-habs.yml"
+      - "scripts/drawings/ingest_loc_habs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aster-loc-habs-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/architectural-structural-drawing-intake-20261205
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HTTP client
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Acquire up to 40 HABS TIFF masters
+        run: python scripts/drawings/ingest_loc_habs.py --max-files 40 --max-bytes 524288000 --max-pages 8
+      - name: Verify downloaded TIFFs and manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/drawings/acquired/habs_loc/manifest.jsonl")
+          rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+          valid = [r for r in rows if r.get("sha256") and Path(r.get("local_path", "")).is_file()]
+          print("VERIFIED_HABS_TIFFS", len(valid))
+          print("NEW_INTAKE_SUMMARY", Path("data/drawings/acquired/habs_loc/run_summary.json").read_text())
+          if not valid:
+              raise SystemExit("No HABS TIFF masters were acquired")
+          PY
+      - name: Commit public-domain originals and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/drawings/acquired/habs_loc
+          if git diff --cached --quiet; then echo "No new HABS records"; exit 0; fi
+          git commit -m "Acquire rights-screened HABS measured drawing masters"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
+          git push origin HEAD:work/architectural-structural-drawing-intake-20261205
