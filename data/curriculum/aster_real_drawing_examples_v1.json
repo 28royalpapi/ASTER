@@ -1,0 +1,136 @@
+{
+  "curriculum_index_id": "aster_real_drawing_examples_v1",
+  "schema_version": "1.0.0",
+  "status": "real_source_files_ingested_visual_review_pending",
+  "generated_at": "2026-12-06T13:40:00Z",
+  "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
+  "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
+  "counts": {
+    "verified_original_drawing_files": 5,
+    "verified_visual_previews": 0,
+    "by_discipline": {
+      "architectural": 5
+    },
+    "by_building_type": {
+      "bungalow_single_storey_residential": 2,
+      "two_storey_duplex_residential": 3
+    }
+  },
+  "curriculum_records": [
+    {
+      "asset_id": "three-bedroom-bungalow-plan-drawing-0a096c88",
+      "title": "Three-bedroom bungalow plan drawing",
+      "discipline": "architectural",
+      "building_type": "bungalow_single_storey_residential",
+      "storey_count_evidence": 1,
+      "view_type": "floor_plan_with_section",
+      "project_group": "bungalow-3bed-14x11m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-plan-drawing-0a096c88.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-plan-drawing-0a096c88.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/three-bedroom-bungalow-plan-drawing-0a096c88",
+      "file_format": "dxf",
+      "sha256": "82ef47dc6650ffe0c9737fde71785188850c6d8e67255467ad81b8f9eac1ce1b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "three-bedroom-bungalow-120-m2-d049de51",
+      "title": "Three-bedroom bungalow - 120 m2",
+      "discipline": "architectural",
+      "building_type": "bungalow_single_storey_residential",
+      "storey_count_evidence": 1,
+      "view_type": "floor_plan",
+      "project_group": "bungalow-3bed-120m2",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-120-m2-d049de51.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-120-m2-d049de51.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/three-bedroom-bungalow-120-m2-d049de51",
+      "file_format": "dxf",
+      "sha256": "4a8e55c0e9560fedc80c0a6be67562a28dc8e4dd072245d6c810db44450fda2c",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-ground-floor-plan-55275fdc",
+      "title": "4-bedroom duplex house, ground floor plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "ground_floor_plan",
+      "project_group": "4bed-duplex-house-12x13m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-ground-floor-plan-55275fdc",
+      "file_format": "dxf",
+      "sha256": "5b6111da88c5a612e7ba0764b36bec242a3effcab63447f2d9c34552d9cbdfde",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-first-floor-plan-92d6f74b",
+      "title": "4-bedroom duplex house, first floor plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "first_floor_plan",
+      "project_group": "4bed-duplex-house-12x13m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-first-floor-plan-92d6f74b",
+      "file_format": "dxf",
+      "sha256": "97f3579ecdc8577d0eabf754c8c514aabe81d10e00ce67afb87c1b101b29cc85",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-roof-plan-16f2909c",
+      "title": "4-bedroom duplex house, roof plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "roof_plan",
+      "project_group": "4bed-duplex-house-12x13m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-roof-plan-16f2909c",
+      "file_format": "dxf",
+      "sha256": "d9a04acd67472e132f1d3d25a8e41c38671eb3ed1272d1a58232948ec0237df1",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    }
+  ]
+}
