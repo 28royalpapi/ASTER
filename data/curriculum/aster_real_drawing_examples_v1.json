@@ -2,16 +2,16 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T14:25:00Z",
+  "generated_at": "2026-12-06T14:35:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 35,
+    "verified_original_drawing_files": 41,
     "verified_visual_previews": 0,
     "by_discipline": {
       "architectural": 17,
       "architectural_structural": 1,
-      "structural": 17
+      "structural": 23
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
@@ -24,7 +24,9 @@
       "rc_house_storey_count_unknown": 6,
       "masonry_house_two_level": 4,
       "timber_house_storey_count_unknown": 5,
-      "steel_circular_pavilion": 2
+      "steel_circular_pavilion": 4,
+      "timber_circular_pavilion": 3,
+      "concrete_circular_pavilion": 1
     }
   },
   "curriculum_records": [
@@ -825,6 +827,144 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1",
       "file_format": "dxf",
       "sha256": "6ffa5940d0693b721f11317001ac91be382374caff3012e410be89fced253277",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582",
+      "title": "Circular pavilion steel 12 m - connection details",
+      "discipline": "structural",
+      "building_type": "steel_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "connection_details",
+      "project_group": "steel-circular-pavilion-12m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-connection-details-dxf-1-10-12754582",
+      "file_format": "dxf",
+      "sha256": "d79ad8282426683bd0ee97d4fd6703587fc55cd9b27130d18a64db442b0a0de8",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-steel-12-m-section-dxf-1-50-1097a817",
+      "title": "Circular pavilion steel 12 m - section",
+      "discipline": "structural",
+      "building_type": "steel_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "structural_section",
+      "project_group": "steel-circular-pavilion-12m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-section-dxf-1-50-1097a817.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-section-dxf-1-50-1097a817.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-section-dxf-1-50-1097a817",
+      "file_format": "dxf",
+      "sha256": "5bc466937f4422ea9a4f2b90979b96217fef2c18baa89a7a148c2a1d6967e8a1",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32",
+      "title": "Circular pavilion timber 8 m - structural plan",
+      "discipline": "structural",
+      "building_type": "timber_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "structural_plan",
+      "project_group": "timber-circular-pavilion-8m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-structural-plan-dxf-1-50-e418af32",
+      "file_format": "dxf",
+      "sha256": "bf12da7a53800fb3e7da6e75b1767ce98dde0394912fff2cc6eeaed2570276d1",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-timber-8-m-details-dxf-1-10-8126f601",
+      "title": "Circular pavilion timber 8 m - details",
+      "discipline": "structural",
+      "building_type": "timber_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "structural_connection_details",
+      "project_group": "timber-circular-pavilion-8m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-details-dxf-1-10-8126f601.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-details-dxf-1-10-8126f601.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-details-dxf-1-10-8126f601",
+      "file_format": "dxf",
+      "sha256": "36c9e405737bf2462954a269d98285d853f015807e0c48df9ac33f1a7842c078",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8",
+      "title": "Circular pavilion timber 8 m - section",
+      "discipline": "structural",
+      "building_type": "timber_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "structural_section",
+      "project_group": "timber-circular-pavilion-8m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_circular_pavilion/circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-timber-8-m-section-dxf-1-50-f50186d8",
+      "file_format": "dxf",
+      "sha256": "5680471eff27bff4c4fc17c5e0ef4e91ba110fcc4ed25061ed02679b3ff1477b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb",
+      "title": "Circular pavilion concrete 16 m - column/beam layout and section",
+      "discipline": "structural",
+      "building_type": "concrete_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "column_beam_layout_and_section",
+      "project_group": "concrete-circular-pavilion-16m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/concrete_circular_pavilion/circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/concrete_circular_pavilion/circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-concrete-16-m-column-beam-layout-and-secti-51e86cbb",
+      "file_format": "dxf",
+      "sha256": "4b519cb4c0d585a4507cd16a1df882d54032637837f165126e11f6acd6e0ef4f",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
