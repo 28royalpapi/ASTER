@@ -1,0 +1,76 @@
+name: ASTER — Render acquired CC0 DXF sheets into curriculum images
+
+on:
+  push:
+    branches:
+      - work/architectural-structural-drawing-intake-20261205
+    paths:
+      - ".github/workflows/render-innerscene-dxf-previews.yml"
+      - "scripts/drawings/render_innerscene_dxf_previews.py"
+      - "data/drawings/acquired/innerscene_cc0/**/*.dxf"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aster-innerscene-dxf-render
+  cancel-in-progress: true
+
+jobs:
+  render-previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the ASTER drawing intake branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/architectural-structural-drawing-intake-20261205
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install DXF renderer
+        run: python -m pip install --disable-pip-version-check ezdxf==1.4.5 "matplotlib>=3.8,<4" "Pillow>=10,<13"
+      - name: Render original DXF modelspace and validate PNG previews
+        run: python scripts/drawings/render_innerscene_dxf_previews.py
+      - name: Commit validated previews, updated curriculum index and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/drawings/acquired/innerscene_cc0 data/curriculum/aster_real_drawing_examples_v1.json
+          if git diff --cached --quiet; then
+            echo "No preview changes."
+            exit 0
+          fi
+          git commit -m "Render CC0 DXF originals into ASTER curriculum image previews"
+          git pull --rebase origin work/architectural-structural-drawing-intake-20261205
+          git push origin HEAD:work/architectural-structural-drawing-intake-20261205
+      - name: Verify original files and preview/image index consistency
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("data/drawings/acquired/innerscene_cc0")
+          manifest = root / "manifest.jsonl"
+          rows = [json.loads(line) for line in manifest.read_text().splitlines() if line.strip()]
+          originals = [r for r in rows if Path(r.get("local_path", "")).is_file() and r.get("sha256")]
+          previews = [r for r in rows if r.get("preview_status") == "rendered_verified" and Path(r.get("local_preview_path", "")).is_file()]
+          index = json.loads(Path("data/curriculum/aster_real_drawing_examples_v1.json").read_text())
+          pngs = list((root / "previews").rglob("*.png"))
+          print("VERIFIED_DXF_ORIGINALS", len(originals))
+          print("VERIFIED_PNG_PREVIEWS", len(previews))
+          print("PNG_FILES_ON_DISK", len(pngs))
+          print("PREVIEW_FAILURES", len(originals) - len(previews))
+          print("DISCIPLINE_COUNTS", index.get("counts", {}).get("by_discipline", {}))
+          print("BUILDING_TYPE_COUNTS", index.get("counts", {}).get("by_building_type", {}))
+          if len(originals) != len(rows):
+              raise SystemExit("Manifest rows and actual DXF files do not match")
+          if len(previews) != len(pngs):
+              raise SystemExit("Validated previews and PNG files do not match")
+          if not previews:
+              raise SystemExit("No valid PNG previews were rendered")
+          if index.get("counts", {}).get("verified_visual_previews") != len(previews):
+              raise SystemExit("Curriculum index preview count is stale")
+          PY
