@@ -2,16 +2,16 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T14:15:00Z",
+  "generated_at": "2026-12-06T14:20:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 25,
+    "verified_original_drawing_files": 30,
     "verified_visual_previews": 0,
     "by_discipline": {
       "architectural": 17,
       "architectural_structural": 1,
-      "structural": 7
+      "structural": 12
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
@@ -22,7 +22,8 @@
       "two_storey_house_4bed_residential": 1,
       "raised_cabin_special_residential": 1,
       "rc_house_storey_count_unknown": 6,
-      "masonry_house_two_level": 1
+      "masonry_house_two_level": 4,
+      "timber_house_storey_count_unknown": 2
     }
   },
   "curriculum_records": [
@@ -593,6 +594,121 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-foundation-plan-s-m01-b5085ebe",
       "file_format": "dxf",
       "sha256": "6b3f2be012979908e372424fecec3fc9d9b294c15d1cbb32bd3ebc06c2f75593",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654",
+      "title": "Masonry house - ground and first floor structural plans (S-M02)",
+      "discipline": "structural",
+      "building_type": "masonry_house_two_level",
+      "storey_count_evidence": 2,
+      "view_type": "two_floor_structural_plans",
+      "project_group": "masonry-house-structural-9x10",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/masonry_house_two_level/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/masonry_house_two_level/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-ground-and-first-floor-structural-plans-s-m02-efed2654",
+      "file_format": "dxf",
+      "sha256": "0063fcde578fa772ae0512ebaf7411ccc8336b9fec7fe5bc7dfb50f4c57afc2b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba",
+      "title": "Masonry house - first-floor slab reinforcement (S-M03)",
+      "discipline": "structural",
+      "building_type": "masonry_house_two_level",
+      "storey_count_evidence": 2,
+      "view_type": "slab_reinforcement",
+      "project_group": "masonry-house-structural-9x10",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/masonry_house_two_level/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/masonry_house_two_level/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-first-floor-slab-reinforcement-s-m03-1aad4fba",
+      "file_format": "dxf",
+      "sha256": "c5957cbe3c05f18b6b32fa9e504d0d2ad35f0c17683a929197eb185a48b1303c",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "masonry-house-stair-structure-s-m04-9e44d87e",
+      "title": "Masonry house - stair structure (S-M04)",
+      "discipline": "structural",
+      "building_type": "masonry_house_two_level",
+      "storey_count_evidence": 2,
+      "view_type": "stair_structure_detail",
+      "project_group": "masonry-house-structural-9x10",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/masonry_house_two_level/masonry-house-stair-structure-s-m04-9e44d87e.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/masonry_house_two_level/masonry-house-stair-structure-s-m04-9e44d87e.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-stair-structure-s-m04-9e44d87e",
+      "file_format": "dxf",
+      "sha256": "a9ee4d4c7c04a3106c2e1351f78d2d0ecf21f5b94e6a1faf169e085904452b96",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "timber-house-foundation-plan-s-t01-c6e01881",
+      "title": "Timber house - foundation plan (S-T01)",
+      "discipline": "structural",
+      "building_type": "timber_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "foundation_plan",
+      "project_group": "timber-house-structural-12x9",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_house_storey_count_unknown/timber-house-foundation-plan-s-t01-c6e01881.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_house_storey_count_unknown/timber-house-foundation-plan-s-t01-c6e01881.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-foundation-plan-s-t01-c6e01881",
+      "file_format": "dxf",
+      "sha256": "aa0e173a045eab87bf9bfe0954bc2b06c73bdfbe93a318731edb1bcf0963e018",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "timber-house-floor-framing-plan-s-t02-f4bb15e1",
+      "title": "Timber house - floor framing plan (S-T02)",
+      "discipline": "structural",
+      "building_type": "timber_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "floor_framing_plan",
+      "project_group": "timber-house-structural-12x9",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_house_storey_count_unknown/timber-house-floor-framing-plan-s-t02-f4bb15e1.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_house_storey_count_unknown/timber-house-floor-framing-plan-s-t02-f4bb15e1.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-floor-framing-plan-s-t02-f4bb15e1",
+      "file_format": "dxf",
+      "sha256": "c1e7ce3d4720c21a82112c35a290bc5cfb39d766531ab48f879d1e6cd2e367b4",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
