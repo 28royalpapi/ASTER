@@ -2,18 +2,18 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T13:40:00Z",
+  "generated_at": "2026-12-06T13:50:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 5,
+    "verified_original_drawing_files": 10,
     "verified_visual_previews": 0,
     "by_discipline": {
-      "architectural": 5
+      "architectural": 10
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
-      "two_storey_duplex_residential": 3
+      "two_storey_duplex_residential": 8
     }
   },
   "curriculum_records": [
@@ -122,6 +122,121 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-roof-plan-16f2909c",
       "file_format": "dxf",
       "sha256": "d9a04acd67472e132f1d3d25a8e41c38671eb3ed1272d1a58232948ec0237df1",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-section-a-a-705d889e",
+      "title": "4-bedroom duplex house, section A-A",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "building_section",
+      "project_group": "4bed-duplex-house-12x13m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-section-a-a-705d889e",
+      "file_format": "dxf",
+      "sha256": "d51957779fd77eed9f17f3e0e30ee2c69da729323a9c15ad4a0f31ec34706c46",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-front-and-side-elevations-da18d9f4",
+      "title": "4-bedroom duplex house, front and side elevations",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "elevations",
+      "project_group": "4bed-duplex-house-12x13m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4",
+      "file_format": "dxf",
+      "sha256": "f7ac6c12c8581a13822a048a80e817ce29067f8237e596c507f0264c8e5cadeb",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "5-bedroom-duplex-house-ground-floor-plan-c4f3baf1",
+      "title": "5-bedroom duplex house, ground floor plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "ground_floor_plan",
+      "project_group": "5bed-duplex-house-15x14m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-ground-floor-plan-c4f3baf1.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-ground-floor-plan-c4f3baf1.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-ground-floor-plan-c4f3baf1",
+      "file_format": "dxf",
+      "sha256": "285c523ac8c4e539fd90efac7dd76815d03c11d067e24b1b8cef5ee10f93d236",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "5-bedroom-duplex-house-first-floor-plan-871f1ba9",
+      "title": "5-bedroom duplex house, first floor plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "first_floor_plan",
+      "project_group": "5bed-duplex-house-15x14m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-first-floor-plan-871f1ba9.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-first-floor-plan-871f1ba9.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-first-floor-plan-871f1ba9",
+      "file_format": "dxf",
+      "sha256": "1fedea7a4181f601896f5087a327c08ac6da52d946f45b39a63878e9cfd52d7b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "5-bedroom-duplex-house-roof-plan-fc271c89",
+      "title": "5-bedroom duplex house, roof plan",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "roof_plan",
+      "project_group": "5bed-duplex-house-15x14m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-roof-plan-fc271c89.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-roof-plan-fc271c89.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-roof-plan-fc271c89",
+      "file_format": "dxf",
+      "sha256": "a29188c3df3fa21ba78a1539aaa2fe0e2538a6a46dcffa73e0ce7a9808d33aa6",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
