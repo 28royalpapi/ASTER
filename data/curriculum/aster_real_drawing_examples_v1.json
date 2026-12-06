@@ -2,18 +2,20 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T13:50:00Z",
+  "generated_at": "2026-12-06T13:55:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 10,
+    "verified_original_drawing_files": 15,
     "verified_visual_previews": 0,
     "by_discipline": {
-      "architectural": 10
+      "architectural": 15
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
-      "two_storey_duplex_residential": 8
+      "two_storey_duplex_residential": 10,
+      "single_storey_healthcare_institutional": 2,
+      "industrial_factory": 1
     }
   },
   "curriculum_records": [
@@ -237,6 +239,121 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-roof-plan-fc271c89",
       "file_format": "dxf",
       "sha256": "a29188c3df3fa21ba78a1539aaa2fe0e2538a6a46dcffa73e0ce7a9808d33aa6",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "5-bedroom-duplex-house-section-a-a-570d8777",
+      "title": "5-bedroom duplex house, section A-A",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "building_section",
+      "project_group": "5bed-duplex-house-15x14m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-section-a-a-570d8777.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-section-a-a-570d8777.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-section-a-a-570d8777",
+      "file_format": "dxf",
+      "sha256": "2344c63477470c989e4ba7a97fd1829ab55da940b86ba1f255b9d7ffd331fc5b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "5-bedroom-duplex-house-front-and-side-elevations-89d0ded2",
+      "title": "5-bedroom duplex house, front and side elevations",
+      "discipline": "architectural",
+      "building_type": "two_storey_duplex_residential",
+      "storey_count_evidence": 2,
+      "view_type": "elevations",
+      "project_group": "5bed-duplex-house-15x14m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-front-and-side-elevations-89d0ded2.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/5-bedroom-duplex-house-front-and-side-elevations-89d0ded2.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/5-bedroom-duplex-house-front-and-side-elevations-89d0ded2",
+      "file_format": "dxf",
+      "sha256": "04ff290113ddfb3afffcb7a2a3f768196fa9fd9314619a46ef441612cf1231f1",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0",
+      "title": "Health post 12 x 10 m dimensioned floor plan",
+      "discipline": "architectural",
+      "building_type": "single_storey_healthcare_institutional",
+      "storey_count_evidence": 1,
+      "view_type": "floor_plan",
+      "project_group": "health-post-12x10m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/single_storey_healthcare_institutional/health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/single_storey_healthcare_institutional/health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/health-post-12-x-10-m-dimensioned-floor-plan-ca8e49f0",
+      "file_format": "dxf",
+      "sha256": "5930a6d25348fb06f882fa14382409042174f052a8be8e88dda42a299363c3e9",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "health-post-12-x-10-m-section-and-room-schedule-f1325131",
+      "title": "Health post 12 x 10 m section and room schedule",
+      "discipline": "architectural",
+      "building_type": "single_storey_healthcare_institutional",
+      "storey_count_evidence": 1,
+      "view_type": "section_and_room_schedule",
+      "project_group": "health-post-12x10m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/single_storey_healthcare_institutional/health-post-12-x-10-m-section-and-room-schedule-f1325131.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/single_storey_healthcare_institutional/health-post-12-x-10-m-section-and-room-schedule-f1325131.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/health-post-12-x-10-m-section-and-room-schedule-f1325131",
+      "file_format": "dxf",
+      "sha256": "3e1be3897b6cb4be81d048ca5272e4c669f3c63743a369b5e72bccc110601f32",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "factory-site-and-floor-plan-1-200-f66ce057",
+      "title": "Factory site and floor plan 1:200",
+      "discipline": "architectural",
+      "building_type": "industrial_factory",
+      "storey_count_evidence": null,
+      "view_type": "site_and_ground_floor_plan",
+      "project_group": "factory-site-56x40m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/industrial_factory/factory-site-and-floor-plan-1-200-f66ce057.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/industrial_factory/factory-site-and-floor-plan-1-200-f66ce057.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/factory-site-and-floor-plan-1-200-f66ce057",
+      "file_format": "dxf",
+      "sha256": "0d4fe9c32ca47aee461f6170019291210faa1d42c0165d6080b1969cfd5cfb58",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
