@@ -1,0 +1,57 @@
+name: Quarantine rejected synthetic teaching corpus
+
+on:
+  push:
+    branches:
+      - work/floorplancad-research-intake-20261206
+    paths:
+      - ".github/workflows/quarantine-rejected-synthetic.yml"
+      - "docs/FLOORPLANCAD_SOURCE_AUDIT.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  quarantine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/floorplancad-research-intake-20261206
+          fetch-depth: 0
+      - name: Remove rejected generated examples and generator
+        run: |
+          set -euo pipefail
+          git rm -rf --ignore-unmatch \
+            data/drawings/generated/synthetic_teaching_v1 \
+            data/curriculum/aster_synthetic_drawing_examples_v1.json \
+            docs/SYNTHETIC_TEACHING_CORPUS_REPORT_2026-12-06.md \
+            scripts/drawings/generate_synthetic_teaching_corpus.py \
+            scripts/drawings/generate_synthetic_teaching_corpus_source.py.gz.b64 \
+            .github/workflows/generate-synthetic-teaching-corpus.yml
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          text=p.read_text()
+          start=text.find("## Synthetic paired architectural + structural teaching corpus")
+          if start >= 0:
+              end=text.find("## Quick start", start)
+              if end < 0:
+                  raise SystemExit("Could not find README section end; refusing unsafe edit")
+              text=text[:start]+text[end:]
+          p.write_text(text)
+          PY
+          cat >> docs/FLOORPLANCAD_SOURCE_AUDIT.md <<'EOF'
+
+          The 120-project synthetic teaching corpus was rejected after visual inspection. It has been removed from the active corpus, curriculum index, generator and README. It is not counted as ASTER training data. The original real drawing collection is unchanged.
+          EOF
+          git add README.md docs/FLOORPLANCAD_SOURCE_AUDIT.md
+          if git diff --cached --quiet; then
+            echo "No cleanup changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove rejected synthetic drawings and document FloorPlanCAD rights gate"
+          git push origin HEAD:work/floorplancad-research-intake-20261206
