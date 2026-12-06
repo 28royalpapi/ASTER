@@ -2,16 +2,16 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T14:20:00Z",
+  "generated_at": "2026-12-06T14:25:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 30,
+    "verified_original_drawing_files": 35,
     "verified_visual_previews": 0,
     "by_discipline": {
       "architectural": 17,
       "architectural_structural": 1,
-      "structural": 12
+      "structural": 17
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
@@ -23,7 +23,8 @@
       "raised_cabin_special_residential": 1,
       "rc_house_storey_count_unknown": 6,
       "masonry_house_two_level": 4,
-      "timber_house_storey_count_unknown": 2
+      "timber_house_storey_count_unknown": 5,
+      "steel_circular_pavilion": 2
     }
   },
   "curriculum_records": [
@@ -709,6 +710,121 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-floor-framing-plan-s-t02-f4bb15e1",
       "file_format": "dxf",
       "sha256": "c1e7ce3d4720c21a82112c35a290bc5cfb39d766531ab48f879d1e6cd2e367b4",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "timber-house-roof-framing-plan-s-t04-7d973883",
+      "title": "Timber house - roof framing plan (S-T04)",
+      "discipline": "structural",
+      "building_type": "timber_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "roof_framing_plan",
+      "project_group": "timber-house-structural-12x9",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_house_storey_count_unknown/timber-house-roof-framing-plan-s-t04-7d973883.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_house_storey_count_unknown/timber-house-roof-framing-plan-s-t04-7d973883.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-roof-framing-plan-s-t04-7d973883",
+      "file_format": "dxf",
+      "sha256": "991276ad1b9cccba5b22af884d79e9547fb6b88bf7e5aabc001a2007220e9809",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "timber-house-wall-framing-elevations-s-t03-86100e98",
+      "title": "Timber house - wall framing elevations (S-T03)",
+      "discipline": "structural",
+      "building_type": "timber_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "wall_framing_elevations",
+      "project_group": "timber-house-structural-12x9",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_house_storey_count_unknown/timber-house-wall-framing-elevations-s-t03-86100e98.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_house_storey_count_unknown/timber-house-wall-framing-elevations-s-t03-86100e98.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-wall-framing-elevations-s-t03-86100e98",
+      "file_format": "dxf",
+      "sha256": "a1d5d425d41d05dc7df71f5ae5a9d26f2cb84406cbcc9048311fd0512a8eac5c",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "timber-house-typical-section-s-t05-66923848",
+      "title": "Timber house - typical section (S-T05)",
+      "discipline": "structural",
+      "building_type": "timber_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "typical_section",
+      "project_group": "timber-house-structural-12x9",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/timber_house_storey_count_unknown/timber-house-typical-section-s-t05-66923848.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/timber_house_storey_count_unknown/timber-house-typical-section-s-t05-66923848.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/timber-house-typical-section-s-t05-66923848",
+      "file_format": "dxf",
+      "sha256": "dc890f5164d12b71ef92615ff48a20c6c96b5bef35d5d1e234dc58dff06c9153",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60",
+      "title": "Circular pavilion steel 12 m - roof framing plan",
+      "discipline": "structural",
+      "building_type": "steel_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "roof_framing_plan",
+      "project_group": "steel-circular-pavilion-12m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-roof-framing-plan-dxf-1-100-8ad07c60",
+      "file_format": "dxf",
+      "sha256": "ea5ef1e80aac29c36486ca402c9638154021e629c0b13399f2e9e75af64bc2dd",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1",
+      "title": "Circular pavilion steel 12 m - foundation plan",
+      "discipline": "structural",
+      "building_type": "steel_circular_pavilion",
+      "storey_count_evidence": null,
+      "view_type": "foundation_plan",
+      "project_group": "steel-circular-pavilion-12m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/steel_circular_pavilion/circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/circular-pavilion-steel-12-m-foundation-plan-dxf-1-100-877445a1",
+      "file_format": "dxf",
+      "sha256": "6ffa5940d0693b721f11317001ac91be382374caff3012e410be89fced253277",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
