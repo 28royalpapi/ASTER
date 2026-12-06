@@ -231,6 +231,120 @@ def load_done() -> tuple[set[str], set[str]]:
     return ids, hashes
 
 
+def classify_building_type(title: str, description: str, category_paths: list[str]) -> tuple[str, int | None, str]:
+    text = " ".join([title, description, *category_paths]).lower()
+    rules = [
+        (r"\b(bungalow|single[ -]?storey|single[ -]?story|one[ -]?storey|one[ -]?story)\b", "bungalow_or_single_storey", 1, "explicit_single_storey_or_bungalow_term"),
+        (r"\b(two[ -]?storey|two[ -]?story|2[ -]?storey|2[ -]?story|double[ -]?storey|duplex)\b", "two_storey_or_duplex", 2, "explicit_two_storey_or_duplex_term"),
+        (r"\b(three[ -]?storey|three[ -]?story|3[ -]?storey|3[ -]?story)\b", "three_storey", 3, "explicit_three_storey_term"),
+        (r"\b(four[ -]?storey|four[ -]?story|4[ -]?storey|4[ -]?story)\b", "four_storey", 4, "explicit_four_storey_term"),
+        (r"\b(factory|factories|warehouse|industrial|workshop|manufacturing|production plant|hangar)\b", "industrial", None, "explicit_industrial_term"),
+        (r"\b(office|bank|shop|retail|showroom|hotel|market|commercial|mall)\b", "commercial", None, "explicit_commercial_term"),
+        (r"\b(school|college|university|hospital|clinic|stadium|arena|church|mosque|museum|library|civic|government|public building)\b", "institutional_or_public", None, "explicit_institutional_term"),
+        (r"\b(bridge|culvert|tower|silo|tank|reservoir|pavilion|terminal|station|hangar)\b", "special_structure_or_infrastructure", None, "explicit_special_structure_term"),
+        (r"\b(house|residence|residential|home|villa|apartment|flat|hostel|dormitory|terrace)\b", "residential_storey_count_unknown", None, "residential_term_storey_count_not_established"),
+    ]
+    for pattern, label, storeys, evidence in rules:
+        if re.search(pattern, text, re.I):
+            return label, storeys, evidence
+    return "building_type_unclassified", None, "insufficient_title_or_description_evidence"
+
+
+def classify_view_type(title: str, description: str) -> str:
+    text = title + " " + description
+    patterns = [
+        (r"\b(site plan|site layout|block plan)\b", "site_plan"),
+        (r"\b(foundation|footing|pile cap|raft)\b", "foundation_plan_or_detail"),
+        (r"\b(column|beam|slab|reinforcement|rebar|truss|framing|structural)\b", "structural_plan_or_detail"),
+        (r"\b(elevation)\b", "elevation"),
+        (r"\b(section|cross.section)\b", "section"),
+        (r"\b(roof plan|roofing plan)\b", "roof_plan"),
+        (r"\b(floor plan|ground floor|first floor|second floor|third floor)\b", "floor_plan"),
+        (r"\b(detail|schedule)\b", "detail_or_schedule"),
+    ]
+    for pattern, label in patterns:
+        if re.search(pattern, text, re.I):
+            return label
+    return "drawing_view_unspecified"
+
+
+def curriculum_courses(domain: str, building_type: str) -> list[str]:
+    courses = ["architectural-document-reading"]
+    if domain == "architectural":
+        courses += ["building-level-and-roof-recognition", "architectural-elements-and-spatial-geometry"]
+    elif domain == "structural":
+        courses += ["structural-document-reading", "structural-design-reasoning"]
+    else:
+        courses += ["building-level-and-roof-recognition", "architectural-elements-and-spatial-geometry",
+                    "structural-document-reading", "architectural-structural-coordination", "structural-design-reasoning"]
+    if building_type == "industrial":
+        courses.append("industrial-and-large-span-building-systems")
+    if building_type == "special_structure_or_infrastructure":
+        courses.append("special-structures-and-shells")
+    return list(dict.fromkeys(courses))
+
+
+def write_curriculum_index(rows: list[dict]) -> dict:
+    verified = []
+    for row in rows:
+        local = Path(row.get("local_path", ""))
+        if not row.get("sha256") or not local.is_file():
+            continue
+        verified.append({
+            "asset_id": row.get("sha256"),
+            "source_file_title": row.get("source_file_title"),
+            "project_id": row.get("project_id"),
+            "project_name": row.get("project_name"),
+            "discipline": row.get("domain"),
+            "sheet_class": row.get("sheet_class"),
+            "building_type": row.get("building_type"),
+            "storey_count_evidence": row.get("storey_count_evidence"),
+            "building_type_evidence": row.get("building_type_evidence"),
+            "view_type": row.get("view_type"),
+            "original_image_path": local.as_posix(),
+            "source_page": row.get("source_file_page"),
+            "source_download_url": row.get("source_download_url"),
+            "creator": row.get("creator"),
+            "credit": row.get("credit"),
+            "licence": row.get("licence"),
+            "licence_url": row.get("licence_url"),
+            "licence_obligations": row.get("licence_obligations"),
+            "sha256": row.get("sha256"),
+            "bytes": row.get("bytes"),
+            "dimensions_px": {"width": row.get("width"), "height": row.get("height")},
+            "curriculum_courses": curriculum_courses(row.get("domain", ""), row.get("building_type", "")),
+            "human_review_status": "pending_visual_and_project_identity_review",
+            "training_rights_review": "licence metadata captured; verify rights-holder/source terms and model-training derivative implications before production training",
+            "engineering_use_status": "reference_and_learning_only_not_approved_for_construction",
+        })
+    from collections import Counter
+    discipline_counts = Counter(row["discipline"] for row in verified)
+    building_counts = Counter(row["building_type"] for row in verified)
+    index_path = Path("data/curriculum/aster_commons_nigeria_examples_v1.json")
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.write_text(json.dumps({
+        "curriculum_index_id": "aster_commons_nigeria_examples_v1",
+        "schema_version": "1.0.0",
+        "status": "real_source_images_ingested_human_review_pending",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "Wikimedia Commons digitised archive associated with Nigerian architect Michael Olutusen Onafowokan",
+        "provenance_policy": "Each row points to the original image, source file page, creator/credit and licence evidence. A project-level grouping is only a pairing candidate until manually reviewed.",
+        "counts": {
+            "verified_original_image_files": len(verified),
+            "by_discipline": dict(discipline_counts),
+            "by_building_type": dict(building_counts),
+            "project_ids": len({row["project_id"] for row in verified}),
+        },
+        "curriculum_records": verified,
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {
+        "index_path": index_path.as_posix(),
+        "verified_curriculum_records": len(verified),
+        "by_discipline": dict(discipline_counts),
+        "by_building_type": dict(building_counts),
+    }
+
+
 def download_one(page: dict, category_paths: list[str], output_root: Path) -> dict | None:
     title = page.get("title", "")
     info = (page.get("imageinfo") or [{}])[0]
@@ -251,6 +365,8 @@ def download_one(page: dict, category_paths: list[str], output_root: Path) -> di
     if domain == "exclude":
         return None
     project_id, project_name = normalise_project(title, description)
+    building_type, storey_count, building_type_evidence = classify_building_type(title, description, category_paths)
+    view_type = classify_view_type(title, description)
     suffix = Path(url.split("?", 1)[0]).suffix.lower()
     if suffix not in (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"):
         suffix = {"image/jpeg": ".jpg", "image/png": ".png", "image/tiff": ".tif", "image/webp": ".webp"}.get(mime, ".bin")
@@ -285,6 +401,10 @@ def download_one(page: dict, category_paths: list[str], output_root: Path) -> di
         "country_region_hint": "Nigeria (archive includes Nigerian building projects; confirm per sheet)",
         "domain": domain,
         "sheet_class": sheet_class,
+        "building_type": building_type,
+        "storey_count_evidence": storey_count,
+        "building_type_evidence": building_type_evidence,
+        "view_type": view_type,
         "sheet_title": title[5:] if title.startswith("File:") else title,
         "description": description,
         "creator": artist,
@@ -397,12 +517,15 @@ def main() -> int:
     for row in all_rows:
         by_project.setdefault(row["project_id"], set()).add(row["domain"])
     candidate_pairs = sorted(project for project, domains in by_project.items() if {"architectural", "structural"}.issubset(domains))
-    print(json.dumps({
+    curriculum = write_curriculum_index(all_rows)
+    summary = {
+        "run_at": datetime.now(timezone.utc).isoformat(),
         "new_downloads": new_count,
         "new_bytes": new_bytes,
         "total_verified_downloads": len(all_rows),
         "verified_architectural_sheets": sum(r["domain"] == "architectural" for r in all_rows),
         "verified_structural_sheets": sum(r["domain"] == "structural" for r in all_rows),
+        "verified_combined_discipline_sheets": sum(r["domain"] == "architectural_structural" for r in all_rows),
         "project_ids_with_both_architectural_and_structural_sheets": candidate_pairs,
         "paired_project_candidates": len(candidate_pairs),
         "discovered_unique_commons_files": len(unique),
@@ -411,7 +534,11 @@ def main() -> int:
         "skipped_non_drawing_or_other_discipline": skipped_non_drawing,
         "failures": failures,
         "manifest": MANIFEST.as_posix(),
-    }, indent=2), flush=True)
+        "curriculum": curriculum,
+    }
+    summary_path = OUT_ROOT / "commons_nigeria_summary.json"
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2), flush=True)
     return 0 if new_count or not failures else 1
 
 
