@@ -74,3 +74,4 @@ The current Hugging Face connection authenticates as Justin75685 with read-repos
 
 ## Synthetic corpus disposition
 The 120-project synthetic teaching corpus was rejected after visual inspection because its sheets were repetitive and schematic. It is to be removed from the active corpus, curriculum index, generator and README. It is not counted as ASTER training data. The original real drawing collection must remain unchanged.
+The 120-project synthetic teaching corpus was rejected after visual inspection. It has been removed from the active corpus, curriculum index, generator and README. It is not counted as ASTER training data. The original real drawing collection is unchanged.
