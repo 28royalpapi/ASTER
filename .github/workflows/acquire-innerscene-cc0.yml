@@ -1,8 +1,6 @@
 name: ASTER — Acquire CC0 architecture and structural CAD drawings
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   push:
     branches:
       - work/architectural-structural-drawing-intake-20261205
@@ -21,7 +19,7 @@ concurrency:
 jobs:
   acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,31 +28,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install acquisition dependencies
-        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
-      - name: Download up to 200 genuine CC0 architectural and structural CAD files
-        run: python scripts/drawings/ingest_innerscene_cc0.py --max-files 200
-      - name: Commit original drawing files and manifest
+      - name: Install acquisition and image-validation dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 Pillow
+      - name: Download up to 180 genuine CC0 drawing files and visual previews
+        run: python scripts/drawings/ingest_innerscene_cc0.py --max-files 180 --max-bytes 524288000
+      - name: Commit original files, visual previews, manifests and curriculum index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/drawings/acquired/innerscene_cc0
+          git add data/drawings/acquired/innerscene_cc0 data/curriculum/aster_real_drawing_examples_v1.json
           if git diff --cached --quiet; then echo "No new eligible CC0 files"; exit 0; fi
-          git commit -m "Acquire original CC0 architectural and structural CAD drawings"
+          git commit -m "Acquire CC0 architectural and structural drawings with previews"
           git pull --rebase origin work/architectural-structural-drawing-intake-20261205
           git push origin HEAD:work/architectural-structural-drawing-intake-20261205
-      - name: Verify actual files by discipline and size
+      - name: Verify actual CAD files, images and curriculum records
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          p=Path("data/drawings/acquired/innerscene_cc0/manifest.jsonl")
-          rows=[json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
-          good=[r for r in rows if r.get("sha256") and Path(r.get("local_path","")).is_file()]
-          from collections import Counter
-          print("VERIFIED_FILES",len(good))
-          print("BY_DISCIPLINE",dict(Counter(r["discipline"] for r in good)))
-          print("BY_FORMAT",dict(Counter(r["file_format"] for r in good)))
-          print("BYTES",sum(r["bytes"] for r in good))
-          if not good: raise SystemExit("No original CC0 drawing files were acquired")
+          manifest = Path("data/drawings/acquired/innerscene_cc0/manifest.jsonl")
+          rows = [json.loads(x) for x in manifest.read_text().splitlines() if x.strip()] if manifest.exists() else []
+          originals = [r for r in rows if r.get("sha256") and Path(r.get("local_path", "")).is_file()]
+          previews = [r for r in originals if r.get("local_preview_path") and Path(r["local_preview_path"]).is_file()]
+          index_path = Path("data/curriculum/aster_real_drawing_examples_v1.json")
+          index = json.loads(index_path.read_text()) if index_path.exists() else {}
+          print("VERIFIED_ORIGINAL_FILES", len(originals))
+          print("VERIFIED_VISUAL_PREVIEWS", len(previews))
+          print("BY_DISCIPLINE", index.get("counts", {}).get("by_discipline", {}))
+          print("BY_BUILDING_TYPE", index.get("counts", {}).get("by_building_type", {}))
+          print("CURRICULUM_RECORDS", len(index.get("curriculum_records", [])))
+          if not originals: raise SystemExit("No original CC0 drawings were acquired")
+          if not previews: raise SystemExit("No corresponding preview images were validated")
+          if len(index.get("curriculum_records", [])) != len(originals):
+              raise SystemExit("Curriculum index and verified original-file count do not match")
           PY
