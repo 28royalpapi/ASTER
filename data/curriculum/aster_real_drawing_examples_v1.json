@@ -2,20 +2,26 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T13:55:00Z",
+  "generated_at": "2026-12-06T14:05:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 15,
+    "verified_original_drawing_files": 20,
     "verified_visual_previews": 0,
     "by_discipline": {
-      "architectural": 15
+      "architectural": 17,
+      "architectural_structural": 1,
+      "structural": 2
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
       "two_storey_duplex_residential": 10,
       "single_storey_healthcare_institutional": 2,
-      "industrial_factory": 1
+      "industrial_factory": 1,
+      "industrial_warehouse": 1,
+      "two_storey_house_4bed_residential": 1,
+      "raised_cabin_special_residential": 1,
+      "rc_house_storey_count_unknown": 2
     }
   },
   "curriculum_records": [
@@ -360,6 +366,123 @@
         "architectural-document-reading",
         "building-level-and-roof-recognition",
         "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378",
+      "title": "Godown warehouse 30 x 20 m with loading dock plan drawing",
+      "discipline": "architectural",
+      "building_type": "industrial_warehouse",
+      "storey_count_evidence": null,
+      "view_type": "ground_floor_plan",
+      "project_group": "warehouse-godown-30x20m",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/industrial_warehouse/godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/industrial_warehouse/godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/godown-warehouse-30-x-20-m-with-loading-dock-plan-drawing-f2ed1378",
+      "file_format": "dxf",
+      "sha256": "091bcd5d9d7c2fe52126e7a89e3592c87c0e6772b1907bbc6e8b027330e9806b",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "first-floor-plan-a-03-00727e85",
+      "title": "First floor plan (A-03)",
+      "discipline": "architectural",
+      "building_type": "two_storey_house_4bed_residential",
+      "storey_count_evidence": 2,
+      "view_type": "first_floor_plan",
+      "project_group": "4bed-house-20x35m-10sheet-set",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_house_4bed_residential/first-floor-plan-a-03-00727e85.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_house_4bed_residential/first-floor-plan-a-03-00727e85.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/first-floor-plan-a-03-00727e85",
+      "file_format": "dxf",
+      "sha256": "a06d5d926aa7fa61972528a42d510a8c6c545bda514c943fc9b14f89ffe106ad",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "building-level-and-roof-recognition",
+        "architectural-elements-and-spatial-geometry"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8",
+      "title": "Scandinavian cabin on screw piles - plan and section 1:100",
+      "discipline": "architectural_structural",
+      "building_type": "raised_cabin_special_residential",
+      "storey_count_evidence": null,
+      "view_type": "plan_and_structural_section",
+      "project_group": "scandinavian-cabin-on-piles",
+      "original_path": "data/drawings/acquired/innerscene_cc0/architectural_structural/raised_cabin_special_residential/scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/architectural_structural/raised_cabin_special_residential/scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/scandinavian-cabin-on-screw-piles-plan-and-section-1-100-a0cabfb8",
+      "file_format": "dxf",
+      "sha256": "4947f6e3f8c88378888314d9c6053388766e995e2ad8fae199b57b701c39f032",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "architectural-elements-and-spatial-geometry",
+        "building-level-and-roof-recognition",
+        "structural-document-reading",
+        "architectural-structural-coordination"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-foundation-plan-s-r01-c350cb75",
+      "title": "RC house - foundation plan (S-R01)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "foundation_plan",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-foundation-plan-s-r01-c350cb75.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-foundation-plan-s-r01-c350cb75.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-foundation-plan-s-r01-c350cb75",
+      "file_format": "dxf",
+      "sha256": "00244c2065c17dc86f04e56fb036f667bba62dd3cc18f1b388bbf8ccc11e8e32",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-column-layout-and-schedule-s-r02-c467ee5a",
+      "title": "RC house - column layout and schedule (S-R02)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "column_layout_and_schedule",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-column-layout-and-schedule-s-r02-c467ee5a.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-column-layout-and-schedule-s-r02-c467ee5a.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-column-layout-and-schedule-s-r02-c467ee5a",
+      "file_format": "dxf",
+      "sha256": "bb42c918200d484695b82e1d7db35f20bff64113dc475ed31294edeef3797899",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
       ],
       "human_review_status": "pending",
       "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
