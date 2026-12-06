@@ -2,16 +2,16 @@
   "curriculum_index_id": "aster_real_drawing_examples_v1",
   "schema_version": "1.0.0",
   "status": "real_source_files_ingested_visual_review_pending",
-  "generated_at": "2026-12-06T14:05:00Z",
+  "generated_at": "2026-12-06T14:15:00Z",
   "source": "Innerscene item-level CC0 drawings retrieved directly as full DXF source text",
   "provenance_policy": "Each source DXF embeds CC0 1.0 dedication; previews are generated derivatives; one file equals one source drawing sheet.",
   "counts": {
-    "verified_original_drawing_files": 20,
+    "verified_original_drawing_files": 25,
     "verified_visual_previews": 0,
     "by_discipline": {
       "architectural": 17,
       "architectural_structural": 1,
-      "structural": 2
+      "structural": 7
     },
     "by_building_type": {
       "bungalow_single_storey_residential": 2,
@@ -21,7 +21,8 @@
       "industrial_warehouse": 1,
       "two_storey_house_4bed_residential": 1,
       "raised_cabin_special_residential": 1,
-      "rc_house_storey_count_unknown": 2
+      "rc_house_storey_count_unknown": 6,
+      "masonry_house_two_level": 1
     }
   },
   "curriculum_records": [
@@ -477,6 +478,121 @@
       "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-column-layout-and-schedule-s-r02-c467ee5a",
       "file_format": "dxf",
       "sha256": "bb42c918200d484695b82e1d7db35f20bff64113dc475ed31294edeef3797899",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-first-floor-beam-layout-s-r03-d7d72b1d",
+      "title": "RC house - first-floor beam layout (S-R03)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "beam_layout",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-first-floor-beam-layout-s-r03-d7d72b1d.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-first-floor-beam-layout-s-r03-d7d72b1d.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-first-floor-beam-layout-s-r03-d7d72b1d",
+      "file_format": "dxf",
+      "sha256": "b5209b91eb5fa54b15c58f17c84b81859f8db75b671c481877549c78a00acd70",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-first-floor-slab-reinforcement-s-r04-35d82b05",
+      "title": "RC house - first-floor slab reinforcement (S-R04)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "slab_reinforcement",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-first-floor-slab-reinforcement-s-r04-35d82b05.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-first-floor-slab-reinforcement-s-r04-35d82b05.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-first-floor-slab-reinforcement-s-r04-35d82b05",
+      "file_format": "dxf",
+      "sha256": "3dcfd58221767bbd7ff72579f93d2275447efd02116cfd2323e563927548dc92",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-roof-slab-plan-s-r05-dd8b4c05",
+      "title": "RC house - roof slab plan (S-R05)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "roof_slab_plan",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-roof-slab-plan-s-r05-dd8b4c05.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-roof-slab-plan-s-r05-dd8b4c05.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-roof-slab-plan-s-r05-dd8b4c05",
+      "file_format": "dxf",
+      "sha256": "622e9ee1f95d87ecd4aa83d5983607302b5ccafb12ac70957a24dc3c18e8409c",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "rc-house-typical-beam-column-slab-details-s-r06-1ed742dd",
+      "title": "RC house - typical beam, column, slab details (S-R06)",
+      "discipline": "structural",
+      "building_type": "rc_house_storey_count_unknown",
+      "storey_count_evidence": null,
+      "view_type": "beam_column_slab_details",
+      "project_group": "rc-house-structural-10x12",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-typical-beam-column-slab-details-s-r06-1ed742dd.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/rc_house_storey_count_unknown/rc-house-typical-beam-column-slab-details-s-r06-1ed742dd.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/rc-house-typical-beam-column-slab-details-s-r06-1ed742dd",
+      "file_format": "dxf",
+      "sha256": "5644e3e018ec73410d4fb7bb8a3667dd869e9d8d04bd8c26565e63dd6882c90e",
+      "preview_validated": false,
+      "rights_status": "CC0 1.0 Universal",
+      "curriculum_courses": [
+        "architectural-document-reading",
+        "structural-document-reading",
+        "structural-design-reasoning"
+      ],
+      "human_review_status": "pending",
+      "engineering_use_status": "reference_and_learning_only_not_approved_for_construction"
+    },
+    {
+      "asset_id": "masonry-house-foundation-plan-s-m01-b5085ebe",
+      "title": "Masonry house - foundation plan (S-M01)",
+      "discipline": "structural",
+      "building_type": "masonry_house_two_level",
+      "storey_count_evidence": 2,
+      "view_type": "foundation_plan",
+      "project_group": "masonry-house-structural-9x10",
+      "original_path": "data/drawings/acquired/innerscene_cc0/structural/masonry_house_two_level/masonry-house-foundation-plan-s-m01-b5085ebe.dxf",
+      "preview_image_path": "data/drawings/acquired/innerscene_cc0/previews/structural/masonry_house_two_level/masonry-house-foundation-plan-s-m01-b5085ebe.png",
+      "source_url": "https://www.innerscene.com/tools/library/drawings/masonry-house-foundation-plan-s-m01-b5085ebe",
+      "file_format": "dxf",
+      "sha256": "6b3f2be012979908e372424fecec3fc9d9b294c15d1cbb32bd3ebc06c2f75593",
       "preview_validated": false,
       "rights_status": "CC0 1.0 Universal",
       "curriculum_courses": [
