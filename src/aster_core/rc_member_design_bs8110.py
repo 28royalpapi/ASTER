@@ -820,8 +820,8 @@ def design_simply_supported_beam_from_architecture(
     fy_N_mm2: float,
     cover_mm: float,
     aggregate_size_mm: float,
-    bottom_bar_count: int,
-    bottom_bar_diameter_mm: float,
+    bottom_bar_count: int | None = None,
+    bottom_bar_diameter_mm: float | None = None,
     link_diameter_mm: float,
     support_link_spacing_mm: float,
     span_link_spacing_mm: float,
@@ -855,6 +855,32 @@ def design_simply_supported_beam_from_architecture(
 
     M = wu * L**2 / 8.0
     V = wu * L / 2.0
+    reinforcement_selection = None
+    if bottom_bar_count is None and bottom_bar_diameter_mm is None:
+        required = required_rectangular_tension_steel(
+            moment_kNm=M,
+            breadth_mm=b,
+            overall_depth_mm=h,
+            effective_depth_mm=d,
+            fcu_N_mm2=fcu_N_mm2,
+            fy_N_mm2=fy_N_mm2,
+            redistribution_ratio=beta_b,
+        )
+        reinforcement_selection = select_single_layer_tension_bars(
+            required_area_mm2=required["required_after_minimum_mm2"],
+            breadth_mm=b,
+            overall_depth_mm=h,
+            cover_mm=cover,
+            link_diameter_mm=link_diameter_mm,
+            aggregate_size_mm=agg,
+            fy_N_mm2=fy_N_mm2,
+            redistribution_ratio=beta_b,
+        )
+        bottom_bar_count = int(reinforcement_selection["selected"]["bar_count"])
+        bottom_bar_diameter_mm = float(reinforcement_selection["selected"]["bar_diameter_mm"])
+    elif bottom_bar_count is None or bottom_bar_diameter_mm is None:
+        raise ValueError("Provide both bottom_bar_count and bottom_bar_diameter_mm, or omit both for automatic selection")
+
     flexure = design_rectangular_flexure(
         moment_kNm=M,
         breadth_mm=b,
@@ -869,6 +895,12 @@ def design_simply_supported_beam_from_architecture(
         aggregate_size_mm=agg,
         redistribution_ratio=beta_b,
     )
+    maximum_bar_distance = _two_leg_bar_distance_estimate_mm(
+        breadth_mm=b,
+        cover_mm=cover,
+        link_diameter_mm=link_diameter_mm,
+        longitudinal_bar_diameter_mm=bottom_bar_diameter_mm,
+    )
 
     high_zone = design_beam_shear_links(
         shear_kN=V,
@@ -880,7 +912,7 @@ def design_simply_supported_beam_from_architecture(
         link_diameter_mm=link_diameter_mm,
         link_legs=2,
         provided_spacing_mm=support_link_spacing_mm,
-        maximum_tension_bar_distance_from_link_leg_mm=40.0,
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
     )
     vc = high_zone["concrete_shear_stress_vc_N_mm2"]
     threshold_shear_kN = (vc + 0.4) * b * d / 1000.0
@@ -940,8 +972,10 @@ def design_simply_supported_beam_from_architecture(
             "moment_model": "wL^2/8",
             "shear_model": "wL/2",
         },
+        "reinforcement_selection": reinforcement_selection,
         "flexure": asdict(flexure),
         "shear_detailing": {
+            "two_leg_link_horizontal_bar_distance_screen_mm": maximum_bar_distance,
             "support_zone": {
                 "length_from_each_support_m": support_zone_m,
                 "link_design": high_zone,
@@ -962,7 +996,9 @@ def design_simply_supported_beam_from_architecture(
             if flexure.flexural_check == "pass"
             and flexure.detailing_check == "pass"
             and high_zone["link"]["spacing_check"] == "pass"
+            and high_zone["link"]["horizontal_leg_spacing_check"] == "pass"
             and centre_zone["link"]["spacing_check"] == "pass"
+            and centre_zone["link"]["horizontal_leg_spacing_check"] == "pass"
             and deflection["check"] == "pass"
             else "fail_or_incomplete"
         ),
