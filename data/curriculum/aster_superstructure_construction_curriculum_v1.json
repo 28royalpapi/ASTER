@@ -1,0 +1,1892 @@
+{
+  "curriculum_id": "aster_superstructure_construction_curriculum_v1",
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-07",
+  "status": "authored_stage_curriculum_and_example_generation_contract_examples_not_generated_not_trained",
+  "purpose": "Teach ASTER how to understand, explain, inspect, reason about and plan conventional multi-storey and bungalow superstructure construction from approved architectural and structural evidence. It connects engineering design, material/product standards, construction execution, temporary works and inspection.",
+  "scope": "Two distinct pathways: multi-storey reinforced-concrete frame, and bungalow masonry/hybrid construction. The system must classify the real structural system before choosing a pathway.",
+  "governing_principles": [
+    "The approved project drawings, specifications, jurisdiction, governing standards and qualified professional decisions control the work sequence.",
+    "A construction step is not complete merely because an animation shows it. ASTER requires the relevant inspection, test, release or certificate evidence.",
+    "Structural design codes, building regulations, material/product standards, execution standards and temporary-works standards are separate but coordinated layers.",
+    "Do not invent a universal dimension, reinforcement size, grade, lap, cover, lintel size, concrete mix, prop spacing, stair size, wall thickness or stripping time.",
+    "Construction sequence and structural design sequence are related but not identical; some operations can occur concurrently or in a project-specific order.",
+    "Every stage records why the operation is performed, what supports what, what can go wrong, what evidence is required and what allows the next stage to proceed.",
+    "Generated learning cases must be distinguishable from real project drawings and must never be presented as as-built or construction-approved evidence.",
+    "A hold point blocks the next operation until the named inspection, test, document or professional release evidence is recorded."
+  ],
+  "structural_system_classifier": {
+    "required_before_path_selection": true,
+    "systems": [
+      {
+        "id": "reinforced_concrete_frame",
+        "description": "Columns, beams and slabs carry the primary frame actions; walls may be infill, partitions, envelope or separately designed structural walls."
+      },
+      {
+        "id": "load_bearing_masonry",
+        "description": "Masonry walls carry assigned vertical and/or lateral actions; openings, lintels, wall restraint, bond/ring beams and foundation reactions are part of the structural system."
+      },
+      {
+        "id": "hybrid_or_confined_masonry",
+        "description": "Masonry works with explicitly designed reinforced-concrete tie-columns, bond beams or other structural elements; details and load paths must be explicit."
+      },
+      {
+        "id": "other_or_unresolved",
+        "description": "Steel, timber, precast, transfer, unusual or insufficiently documented systems; ASTER must select a validated route or abstain."
+      }
+    ],
+    "abstention_conditions": [
+      "Structural system cannot be established from the drawings and design notes.",
+      "Structural and architectural drawings show conflicting grids, levels, openings or member positions.",
+      "A wall appears to bear a floor or roof but its structural role is unresolved.",
+      "The supporting foundation/base for a wall or column is not verified.",
+      "The required code edition, material properties or essential geometry are absent.",
+      "A requested construction method is outside the approved project method statement or validated engineering model."
+    ]
+  },
+  "multi_storey_pathway": {
+    "title": "Multi-storey reinforced-concrete building superstructure",
+    "pathway_id": "multi_storey_rc_frame",
+    "sequence_policy": "Use the order below as a learning and work-package dependency map, not an inflexible universal site programme. Staircase work may be coordinated with floor construction; walling may be staged by floor; upper-floor cycles repeat only after release criteria are met.",
+    "stages": [
+      {
+        "id": "ms-01-column-starter-bars-and-kickers",
+        "path": "multi_storey_rc_frame",
+        "order": 1,
+        "title": "Ground-floor column starter bars and kickers",
+        "purpose": "Establish the designed vertical reinforcement continuity and the base geometry for the first column lift.",
+        "dependencies": [
+          "Approved foundation/raft/ground-beam drawings and setting-out datum",
+          "Foundation reinforcement and concrete pour sequence confirmed",
+          "Column schedule, bar marks and construction-joint detail issued"
+        ],
+        "actions": [
+          "Locate each column grid intersection and confirm the column mark, orientation and set-out coordinates.",
+          "Position starter/dowel bars or approved mechanical couplers before the relevant foundation, pedestal or ground-beam concrete pour, as detailed.",
+          "Check bar number, diameter, grade, projection, anchorage/development, lap or coupler arrangement, spacing, embedment and restraint against the approved structural detail.",
+          "Provide a kicker only where the approved detail/method uses one; establish its location, level, section and interface with the base concrete.",
+          "Record pre-pour reinforcement inspection, photographs, bar schedule references, material certificates and any approved nonconformance disposition."
+        ],
+        "engineering_reason": "Starter bars provide the designed force-transfer and reinforcement continuity between the foundation/previous pour and the column lift. A kicker is a short concrete upstand often used to locate column formwork and reduce grout loss at the base; it is not a substitute for designed anchorage and is not universally mandatory.",
+        "inputs": [
+          "Column schedule and reinforcement detail",
+          "Foundation or ground-beam detail",
+          "Concrete and reinforcement specifications",
+          "Bar material certificates and test evidence",
+          "Grid coordinates, levels and tolerances",
+          "Construction-joint and coupler detail where applicable"
+        ],
+        "outputs": [
+          "Verified starter-bar setting-out record",
+          "Starter-bar and coupler inspection report",
+          "Kicker detail and level record where specified",
+          "Pre-pour hold-point release evidence"
+        ],
+        "standards_routes": [
+          "selected concrete design code for anchorage, laps, couplers and reinforcement detailing",
+          "reinforcement product specification and material testing standard",
+          "selected concrete execution standard for placing and construction-joint execution",
+          "Lagos/Nigerian building-control stage inspection requirements where applicable"
+        ],
+        "no_universal_dimensions": [
+          "starter projection",
+          "lap or development length",
+          "anchorage length",
+          "kicker height or thickness",
+          "bar spacing and cover"
+        ],
+        "failure_modes": [
+          "starter bars placed at the wrong grid or orientation",
+          "insufficient anchorage or unsupported splice assumption",
+          "wrong bar grade or diameter",
+          "bars moved during concrete placement",
+          "starter bars contaminated, damaged or excessively corroded",
+          "kicker mistaken for a structural anchorage device",
+          "unapproved construction joint"
+        ],
+        "hold_points": [
+          "foundation reinforcement inspection before pour",
+          "starter-bar position and restraint check",
+          "kicker/base interface inspection",
+          "concrete and steel test records accepted"
+        ],
+        "lesson_ids": [
+          "MS01-L01-why-starter-bars-exist",
+          "MS01-L02-anchorage-laps-and-couplers",
+          "MS01-L03-kickers-and-construction-joints",
+          "MS01-L04-pre-pour-inspection"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [],
+        "required_evidence_ids": [
+          "approved_substructure_release_and_foundation_drawings",
+          "current_column_schedule_and_bar_details",
+          "reinforcement_product_identity_and_test_certificate",
+          "starter_bar_setout_and_anchorage_inspection",
+          "kicker_or_base_interface_detail_approved"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-02-ground-floor-column-lift",
+        "path": "multi_storey_rc_frame",
+        "order": 2,
+        "title": "Ground-floor columns: cage, formwork, concrete and curing",
+        "purpose": "Build the first vertical reinforced-concrete frame lift from the verified starter-bar assembly.",
+        "dependencies": [
+          "MS-01 accepted where starter bars/kickers form the column base",
+          "Column schedule and concrete specification issued",
+          "Formwork/temporary-works method statement approved"
+        ],
+        "actions": [
+          "Continue or erect the column cage with longitudinal bars, links/ties, laps or couplers exactly as designed.",
+          "Install cover spacers, restraint and joint reinforcement; verify cage position and clearances.",
+          "Erect timber, steel or proprietary column formwork with suitable ties, bracing, clean-out access and dimensional control.",
+          "Check column cross-section, verticality, grid position, level, cover, joints, openings and formwork stability before casting.",
+          "Place and compact the specified concrete using the approved pour sequence and access method; prevent segregation and displacement of reinforcement.",
+          "Cure and protect the concrete; record batch, sampling, test specimens, weather, placement, defects and release evidence.",
+          "Remove or adjust formwork only in accordance with the approved execution specification and demonstrated strength/stability requirements."
+        ],
+        "engineering_reason": "The cage provides the designed axial, bending, shear and confinement resistance. Formwork maintains geometry and contains fresh-concrete pressure. Concrete placement and curing determine whether the member achieves its specified performance; elapsed time alone is not proof of safe stripping or loading.",
+        "inputs": [
+          "column design forces and schedule",
+          "bar sizes, grades, links and spacing",
+          "cover and exposure/fire requirements",
+          "formwork drawings, ties and bracing",
+          "concrete specification and delivery method",
+          "pour height/rate and compaction access",
+          "curing and strength-release criteria"
+        ],
+        "outputs": [
+          "as-built column geometry and reinforcement record",
+          "formwork inspection and pre-pour checklist",
+          "concrete placement and cube/test traceability record",
+          "curing log and formwork-release authorisation"
+        ],
+        "standards_routes": [
+          "selected concrete member design code",
+          "selected concrete execution standard (e.g. BS EN 13670:2009 where contractually adopted)",
+          "temporary-works/formwork design and management standard (e.g. BS 5975 series where adopted)",
+          "reinforcement product and scheduling standards",
+          "local building-control regulations and approved project specifications"
+        ],
+        "no_universal_dimensions": [
+          "column section",
+          "longitudinal bar count and diameter",
+          "link diameter and spacing",
+          "cover",
+          "formwork tie spacing",
+          "stripping time or release strength"
+        ],
+        "failure_modes": [
+          "wrong column section or orientation",
+          "inadequate links/confinement",
+          "cover blocks moved or omitted",
+          "formwork bulging, leakage or instability",
+          "honeycombing or segregation",
+          "unverified cube results",
+          "premature formwork removal or loading"
+        ],
+        "hold_points": [
+          "cage and cover inspection",
+          "formwork stability and dimensional inspection",
+          "pre-pour authorisation",
+          "concrete sampling and placement records",
+          "strength-based stripping/release approval"
+        ],
+        "lesson_ids": [
+          "MS02-L01-column-cage-and-links",
+          "MS02-L02-cover-and-spacers",
+          "MS02-L03-timber-steel-and-proprietary-formwork",
+          "MS02-L04-concrete-placement-and-vibration",
+          "MS02-L05-curing-and-release"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-01-column-starter-bars-and-kickers"
+        ],
+        "required_evidence_ids": [
+          "column_cage_links_and_cover_inspection",
+          "column_formwork_temporary_works_design_and_check",
+          "column_formwork_alignment_and_pre_pour_inspection",
+          "approved_concrete_specification_and_supply",
+          "column_concrete_sampling_and_curing_plan"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-03-first-floor-falsework-and-decking",
+        "path": "multi_storey_rc_frame",
+        "order": 3,
+        "title": "First-floor beam and slab formwork, falsework and decking",
+        "purpose": "Create a stable temporary support system for the first-floor beams and slab before reinforcement and concrete placement.",
+        "dependencies": [
+          "Supporting columns/structure have achieved the approved release condition",
+          "Temporary-works design and sequence approved",
+          "Lower-floor slab/foundation bearing capacity and propping arrangement verified"
+        ],
+        "actions": [
+          "Set out beam lines, slab edges, levels, soffit levels, falls and openings from the coordinated structural/architectural package.",
+          "Erect the designed falsework: install sole plates/base supports, props, frames, bracing, bearers, joists and decking according to the temporary-works design.",
+          "Keep access scaffold and falsework explicitly identified as different systems; use separate designs and inspection records where both are present.",
+          "Install beam soffit and side forms, slab decking, edge forms and stop ends.",
+          "Check prop capacity, spacing, verticality, bracing, base bearing, settlement risk and the full load path to the supporting floor or ground.",
+          "Plan back-propping/reshoring where required so loads from fresh concrete and construction operations are not transferred unsafely to young slabs.",
+          "Inspect deck level, camber where specified, dimensions, access openings and formwork tightness before reinforcement begins."
+        ],
+        "engineering_reason": "Falsework carries formwork, reinforcement, fresh concrete, workers, equipment and construction loads before the permanent floor system can carry them. The temporary load path and supporting floors must be checked; scaffold access is not a substitute for designed falsework.",
+        "inputs": [
+          "beam/slab drawings and levels",
+          "pour sequence and fresh-concrete loads",
+          "formwork and falsework design",
+          "prop/frame product capacities",
+          "ground/lower-floor bearing information",
+          "back-propping/reshoring plan",
+          "site access and erection constraints"
+        ],
+        "outputs": [
+          "deck and beam-formwork geometry record",
+          "falsework inspection certificate/checklist",
+          "propping and reshoring layout",
+          "pre-reinforcement readiness record"
+        ],
+        "standards_routes": [
+          "BS 5975-1:2024 temporary-works management and BS 5975-2:2024 falsework design where adopted",
+          "applicable scaffold/access standards for access equipment only",
+          "selected concrete execution standard",
+          "Lagos building-control stage certification"
+        ],
+        "no_universal_dimensions": [
+          "prop spacing",
+          "joist/bearer size",
+          "deck thickness",
+          "falsework bracing layout",
+          "camber",
+          "striking/back-propping sequence"
+        ],
+        "failure_modes": [
+          "props on weak or unverified bearing",
+          "unbraced falsework",
+          "wrong prop capacity or extension",
+          "uncontrolled load transfer to young slabs",
+          "omitted edge protection/opening protection",
+          "deck levels or beam depths inconsistent with drawings"
+        ],
+        "hold_points": [
+          "temporary-works design approval",
+          "falsework erection inspection",
+          "bearing and bracing check",
+          "deck level and dimensional release"
+        ],
+        "lesson_ids": [
+          "MS03-L01-falsework-vs-access-scaffold",
+          "MS03-L02-load-path-and-bearing",
+          "MS03-L03-props-bracing-and-reshoring",
+          "MS03-L04-beam-and-slab-decking-inspection"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-02-ground-floor-column-lift"
+        ],
+        "required_evidence_ids": [
+          "falsework_design_and_temporary_works_check",
+          "prop_bearing_bracing_and_sole_plate_inspection",
+          "supporting_floor_capacity_and_reshoring_check",
+          "beam_and_slab_deck_level_survey"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-04-first-floor-beam-and-slab-reinforcement",
+        "path": "multi_storey_rc_frame",
+        "order": 4,
+        "title": "First-floor beam and slab reinforcement, embeds and pre-pour inspection",
+        "purpose": "Install the designed steel reinforcement and all coordinated cast-in items before the floor pour.",
+        "dependencies": [
+          "MS-03 formwork/decking inspected and released",
+          "Coordinated structural and services drawings available",
+          "Bar schedules and concrete pour sequence approved"
+        ],
+        "actions": [
+          "Fix beam longitudinal bars, top/support bars, bottom/span bars, links/stirrups, torsion reinforcement and anchorage as detailed.",
+          "Fix slab bottom and top reinforcement, distribution bars, local support reinforcement, punching/shear reinforcement and trimming bars around openings as applicable.",
+          "Check laps, couplers, anchorage, curtailment, bar marks, spacings, chairs, cover and bar continuity through beam-column joints.",
+          "Coordinate service sleeves, conduits, cast-in plates, openings and embedded items; do not cut or displace structural bars to accommodate services.",
+          "Confirm concrete placing and vibrator access, cover, cleanliness and stability of the reinforcement cage.",
+          "Complete pre-pour inspection and test/documentation checks before the slab and beam concrete placement."
+        ],
+        "engineering_reason": "The reinforcement provides the calculated tensile, shear, torsional, crack-control and integrity capacity. Its exact position is part of the design: moving bars, omitting links or cutting steel for services can invalidate the calculation and detailing.",
+        "inputs": [
+          "beam and slab reinforcement drawings",
+          "bar bending schedules",
+          "material grade and certificates",
+          "concrete cover/exposure specification",
+          "opening and MEP coordination drawings",
+          "pour sequence and concrete placing method"
+        ],
+        "outputs": [
+          "reinforcement inspection report by member mark",
+          "bar schedule reconciliation",
+          "services/opening coordination report",
+          "signed pre-pour hold-point release"
+        ],
+        "standards_routes": [
+          "selected concrete design code for beam/slab design and detailing",
+          "reinforcement product standard such as Nigeria NIS 117:2024 Grade 420 where the specified product/grade is applicable",
+          "BS 8666:2020 for scheduling, dimensioning, cutting and bending where adopted",
+          "selected concrete execution standard"
+        ],
+        "no_universal_dimensions": [
+          "bar diameter and grade",
+          "bar spacing",
+          "lap and anchorage length",
+          "cover",
+          "link spacing",
+          "slab thickness",
+          "beam width/depth"
+        ],
+        "failure_modes": [
+          "missing top/support bars",
+          "wrong link spacing near supports",
+          "insufficient anchorage through joints",
+          "incorrect bar shape or bar mark",
+          "openings not trimmed",
+          "services clash solved by cutting reinforcement",
+          "reinforcement displaced during concreting"
+        ],
+        "hold_points": [
+          "bar material/certificate verification",
+          "beam reinforcement inspection",
+          "slab reinforcement and opening inspection",
+          "MEP embedment check",
+          "pre-pour approval"
+        ],
+        "lesson_ids": [
+          "MS04-L01-beam-bar-arrangements",
+          "MS04-L02-slab-reinforcement-zones",
+          "MS04-L03-shear-links-and-support-zones",
+          "MS04-L04-laps-anchorage-and-joints",
+          "MS04-L05-services-and-openings",
+          "MS04-L06-pre-pour-release"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-03-first-floor-falsework-and-decking"
+        ],
+        "required_evidence_ids": [
+          "approved_beam_and_slab_reinforcement_drawings_and_schedules",
+          "beam_links_support_bars_and_anchorage_inspection",
+          "slab_top_bottom_bars_cover_and_support_reinforcement_inspection",
+          "services_openings_and_cast_in_items_coordination",
+          "pre_pour_reinforcement_release"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-05-first-floor-beam-and-slab-concrete",
+        "path": "multi_storey_rc_frame",
+        "order": 5,
+        "title": "First-floor beam and slab concrete placement, curing and propping",
+        "purpose": "Execute the floor pour and control the concrete quality and construction-stage support.",
+        "dependencies": [
+          "MS-04 pre-pour hold point released",
+          "approved pour plan, concrete supply and testing arrangements available",
+          "falsework/reshoring remains in its approved configuration"
+        ],
+        "actions": [
+          "Confirm concrete grade, consistence/workability, delivery tickets, sampling and approved placement method.",
+          "Place concrete in the planned sequence so that the beam/slab system is filled without uncontrolled cold joints or overloading a local area.",
+          "Compact concrete with suitable equipment while protecting reinforcement, cover, embeds and formwork.",
+          "Finish slab surface and levels to the project specification; record construction joints and any permitted interruptions.",
+          "Take and identify samples; cure and protect the slab/beam concrete to the execution specification.",
+          "Maintain props or back-props until the design and temporary-works release criteria are met; do not remove based only on a calendar-day rule."
+        ],
+        "engineering_reason": "Fresh concrete imposes temporary loads and must be compacted and cured to achieve the specified properties. Slab/beam support removal changes the load path and is controlled by strength, sequence and the temporary-works design.",
+        "inputs": [
+          "approved concrete specification",
+          "pour area and volume",
+          "delivery and sampling plan",
+          "placement/compaction method",
+          "weather and curing plan",
+          "formwork/falsework release criteria"
+        ],
+        "outputs": [
+          "pour record and concrete traceability",
+          "test specimen register",
+          "curing and inspection log",
+          "authorised back-propping/striking record"
+        ],
+        "standards_routes": [
+          "selected concrete execution and concrete specification standards",
+          "local test standards and accredited testing requirements",
+          "temporary-works falsework release procedures",
+          "Lagos LASBCA stage certification where applicable"
+        ],
+        "no_universal_dimensions": [
+          "concrete grade",
+          "slump/consistence range",
+          "pour rate",
+          "curing period",
+          "striking time",
+          "prop removal sequence"
+        ],
+        "failure_modes": [
+          "unapproved water addition",
+          "segregation or honeycombing",
+          "cold joint outside approved plan",
+          "failed or untraceable test specimens",
+          "early striking or removal of back-props",
+          "floor overload during construction"
+        ],
+        "hold_points": [
+          "concrete delivery and sampling acceptance",
+          "continuous pour monitoring",
+          "test review",
+          "curing completion/strength release",
+          "falsework removal approval"
+        ],
+        "lesson_ids": [
+          "MS05-L01-concrete-specification-and-delivery",
+          "MS05-L02-pour-sequence",
+          "MS05-L03-compaction-and-finishing",
+          "MS05-L04-sampling-and-curing",
+          "MS05-L05-strength-based-striking"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-04-first-floor-beam-and-slab-reinforcement"
+        ],
+        "required_evidence_ids": [
+          "approved_concrete_delivery_and_pour_plan",
+          "batch_delivery_and_sample_traceability",
+          "concrete_placement_and_compaction_record",
+          "curing_and_protection_record",
+          "strength_based_formwork_and_reshoring_release"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-06-staircase-geometry-and-structure",
+        "path": "multi_storey_rc_frame",
+        "order": 6,
+        "title": "Staircase geometry, landings, structural design and construction",
+        "purpose": "Design and construct the staircase as both a structural element and a safe means of vertical circulation.",
+        "dependencies": [
+          "Floor-to-floor levels and opening dimensions fixed",
+          "occupancy/use group and means-of-egress strategy known",
+          "stair structural support and framing details coordinated"
+        ],
+        "actions": [
+          "Identify stair type, number of flights, landing arrangement, floor-to-floor rise, stairwell opening, direction of travel and headroom.",
+          "Calculate an integer riser count and equal riser height; calculate going/tread depth and total run from the available geometry.",
+          "Verify required clear width, landing width, headroom, handrails, guards, uniformity and egress constraints under the applicable building regulations.",
+          "Design the waist/flight slab, landing, supports, reinforcement, anchorage and serviceability using the selected structural design standard.",
+          "Detail stair formwork/falsework and reinforcement; coordinate the pour sequence with the adjacent floor and construction joints.",
+          "Inspect dimensions before and after casting and retain the as-built rise, going, landing and headroom records."
+        ],
+        "engineering_reason": "Risers and treads control safe movement and code compliance; the waist slab, landings and supports carry structural actions. These are separate checks: passing stair geometry does not prove structural adequacy, and a structurally adequate flight may still fail egress/access rules.",
+        "inputs": [
+          "floor-to-floor elevation",
+          "stairwell width/length",
+          "occupancy and egress classification",
+          "building regulation edition",
+          "landing and support conditions",
+          "stair loads and material properties",
+          "architectural headroom constraints"
+        ],
+        "outputs": [
+          "stair geometry schedule",
+          "flight and landing structural calculation",
+          "reinforcement and formwork drawings",
+          "as-built dimensional inspection"
+        ],
+        "standards_routes": [
+          "applicable building code for width, riser, going, headroom, landing, guarding and egress",
+          "selected structural concrete code for flight/landing resistance and serviceability",
+          "selected concrete execution and falsework standards"
+        ],
+        "code_reference_dimensions": {
+          "source": "Nigeria National Building Code 2006, Section 7.17, interior exit stairways; use only after confirming adoption, applicable use group and current authority requirements",
+          "general_exit_stair_reference": {
+            "width_mm": 1118,
+            "exceptions_mm": 914,
+            "exception_context": "the Code lists, among other cases, stairways contained within a single residential dwelling unit and certain low-occupant/single-exit cases",
+            "minimum_headroom_mm": 2100,
+            "maximum_vertical_rise_between_landings_mm": 3000,
+            "minimum_riser_mm": 100,
+            "maximum_riser_mm": 180,
+            "minimum_tread_depth_mm": 280,
+            "maximum_adjacent_riser_or_tread_variation_mm": 5,
+            "maximum_total_riser_or_tread_variation_per_flight_mm": 10,
+            "landing_minimum_dimension_rule": "not less than the required stair width"
+          },
+          "warning": "These are building/egress provisions in the cited 2006 Nigerian code excerpt for interior exit stairways, not universal design dimensions for every stair or every use group. The actual locally adopted code, occupancy, accessibility requirements and approved project drawings must be checked. Structural reinforcement and thickness are separately calculated."
+        },
+        "no_universal_dimensions": [
+          "stair waist thickness",
+          "flight reinforcement",
+          "landing reinforcement",
+          "stair support detail",
+          "riser/going where another occupancy/use group or adopted code applies"
+        ],
+        "failure_modes": [
+          "unequal risers",
+          "tread depth measured incorrectly",
+          "insufficient headroom",
+          "stair opening clashes with beam",
+          "landing unsupported or incorrectly modelled",
+          "stair assumed to be a cantilever without design evidence",
+          "reinforcement interrupted at landing/flight interface"
+        ],
+        "hold_points": [
+          "geometry and egress design approval",
+          "stair support and reinforcement inspection",
+          "formwork inspection",
+          "pre-pour release",
+          "as-built dimensions and guards/handrails inspection"
+        ],
+        "lesson_ids": [
+          "MS06-L01-stair-parts-and-terminology",
+          "MS06-L02-riser-going-and-flight-geometry",
+          "MS06-L03-egress-width-headroom-and-landings",
+          "MS06-L04-waist-slab-and-landing-structural-design",
+          "MS06-L05-stair-formwork-reinforcement-and-casting"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-03-first-floor-falsework-and-decking"
+        ],
+        "required_evidence_ids": [
+          "stair_geometry_and_egress_compliance_review",
+          "stair_structural_calculation_and_support_detail",
+          "stair_formwork_falsework_and_reinforcement_inspection",
+          "stair_concrete_curing_and_release_record",
+          "as_built_riser_tread_landing_and_headroom_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-07-upper-floor-frame-cycle",
+        "path": "multi_storey_rc_frame",
+        "order": 7,
+        "title": "Upper-floor column, beam and slab cycle repeated by storey",
+        "purpose": "Repeat the verified structural frame process at each upper level without blindly copying the previous floor.",
+        "dependencies": [
+          "Current-floor concrete strength and temporary-works release approved",
+          "updated storey drawings and revision status checked",
+          "vertical load path and construction-stage stability reviewed"
+        ],
+        "actions": [
+          "Transfer grid and level datums to the next storey using survey control.",
+          "Check column starter bars, couplers/laps and reinforcement continuity at each storey joint.",
+          "Erect and inspect upper-storey column cages and formwork; cast, cure and release by approved strength criteria.",
+          "Design and install the next floor's falsework/decking and beam/slab reinforcement using the same controlled work-package gates.",
+          "Check whether column sizes, reinforcement, beam depths, slab system, loads, wind effects, transfer conditions or architectural layouts change at this level.",
+          "Maintain temporary stability and reshoring across multiple floors; record the actual floor cycle and any changed method."
+        ],
+        "engineering_reason": "A repeated storey is not automatically identical. Cumulative axial loads, changes in member sizes, wind/stability demands, transfer floors, construction loads and altered geometry may change design and sequence requirements.",
+        "inputs": [
+          "storey-by-storey structural plans and schedules",
+          "level and grid control",
+          "column splice details",
+          "upper-floor loading and member changes",
+          "temporary stability/reshoring design",
+          "approved construction programme"
+        ],
+        "outputs": [
+          "storey cycle checklist by level",
+          "vertical continuity and splice record",
+          "floor-by-floor inspection pack",
+          "change and deviation register"
+        ],
+        "standards_routes": [
+          "selected concrete design code",
+          "selected actions/loading code",
+          "concrete execution standard",
+          "temporary-works standards and local stage certification"
+        ],
+        "no_universal_dimensions": [
+          "storey column splice location/length",
+          "column size by floor",
+          "beam/slab size",
+          "prop removal timing"
+        ],
+        "failure_modes": [
+          "blindly duplicating a typical floor where design changes",
+          "misaligned columns or grids",
+          "incorrect splice zone",
+          "removing back-props too early",
+          "omitting transfer-floor or roof-level changes",
+          "losing inspection records between floors"
+        ],
+        "hold_points": [
+          "each storey's column starter and cage inspection",
+          "each floor's falsework and reinforcement inspection",
+          "pour/curing/release",
+          "survey and as-built check"
+        ],
+        "lesson_ids": [
+          "MS07-L01-storey-cycle-dependencies",
+          "MS07-L02-cumulative-load-and-member-changes",
+          "MS07-L03-splices-and-vertical-continuity",
+          "MS07-L04-multi-floor-reshoring-and-stability",
+          "MS07-L05-records-by-storey"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-05-first-floor-beam-and-slab-concrete",
+          "ms-06-staircase-geometry-and-structure"
+        ],
+        "required_evidence_ids": [
+          "current_upper_storey_structural_drawings_and_revision_check",
+          "upper_storey_grid_level_and_column_splice_survey",
+          "upper_storey_column_cage_and_frame_inspection",
+          "multi_floor_temporary_stability_and_reshoring_review",
+          "previous_floor_strength_and_release_records"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-08-frame-masonry-infill-and-partitions",
+        "path": "multi_storey_rc_frame",
+        "order": 8,
+        "title": "Blockwork, masonry infill and partitions",
+        "purpose": "Build walls after classifying their structural role and coordinating movement, restraint, openings and frame interaction.",
+        "dependencies": [
+          "Structural system classified as RC frame, load-bearing masonry or hybrid",
+          "frame stability/release and wall-support detail approved",
+          "wall schedule, unit specification and mortar specification issued"
+        ],
+        "actions": [
+          "Classify each wall as load-bearing masonry, RC-frame infill, partition, external envelope, fire wall or retaining wall as applicable.",
+          "Verify actual block/unit type, declared dimensions, density/strength, absorption, durability and test evidence; do not infer properties from nominal 225 mm thickness.",
+          "Set out wall lines and openings from approved architectural and structural grids.",
+          "Lay units with specified mortar, bond, joint thickness, coursing, alignment and workmanship tolerances.",
+          "Install specified wall ties, restraints, movement joints, frame interfaces and lateral support.",
+          "Coordinate wall height and lift sequence with slab deflection, beam soffit, temporary support, openings, lintels and services.",
+          "Protect and cure/protect the masonry as required by its materials and execution specification."
+        ],
+        "engineering_reason": "Infill and partitions generally do not replace the designed RC frame. Load-bearing masonry is a different structural system. Unit strength, mortar, wall slenderness, restraint and movement govern performance; block thickness alone cannot establish capacity.",
+        "inputs": [
+          "wall role and location",
+          "block/unit product data and test results",
+          "mortar class/specification",
+          "wall height, thickness and support conditions",
+          "ties/restraints and movement-joint details",
+          "opening and lintel schedule",
+          "frame deflection and interface requirements"
+        ],
+        "outputs": [
+          "wall classification and set-out record",
+          "masonry material acceptance record",
+          "wall tie/restraint and movement-joint inspection",
+          "as-built openings and wall geometry"
+        ],
+        "standards_routes": [
+          "selected masonry design code for load-bearing walls and structural checks",
+          "NIS 978:2017 sandcrete block product standard where applicable in Nigeria",
+          "EN 1996-2 and relevant EN 771/EN 998 product routes where contractually adopted",
+          "selected concrete/steel code for structural frame and lintels"
+        ],
+        "no_universal_dimensions": [
+          "nominal block size",
+          "wall thickness",
+          "mortar mix ratio",
+          "bed/head joint thickness",
+          "wall tie spacing",
+          "maximum unsupported wall height"
+        ],
+        "failure_modes": [
+          "assuming all 225 mm blocks have equal strength",
+          "using a partition as a load-bearing wall without design",
+          "missing movement joints or restraints",
+          "uncoordinated wall-to-column interface",
+          "building too high in one lift for material/workmanship conditions",
+          "wall blocking required ventilation/egress or services"
+        ],
+        "hold_points": [
+          "block and mortar product acceptance",
+          "first-course/set-out inspection",
+          "wall restraint and tie inspection",
+          "opening/lintel coordination",
+          "completed wall and workmanship inspection"
+        ],
+        "lesson_ids": [
+          "MS08-L01-wall-roles-and-system-classification",
+          "MS08-L02-sandcrete-blocks-and-product-evidence",
+          "MS08-L03-mortar-and-joint-workmanship",
+          "MS08-L04-wall-restraint-and-movement",
+          "MS08-L05-225mm-is-not-a-strength-class"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-07-upper-floor-frame-cycle"
+        ],
+        "required_evidence_ids": [
+          "wall_role_classification_and_wall_schedule",
+          "block_unit_product_identity_and_test_results",
+          "mortar_specification_and_material_acceptance",
+          "wall_ties_restraints_and_movement_joint_inspection",
+          "frame_interface_and_wall_setout_record"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-09-lintels-and-opening-supports",
+        "path": "multi_storey_rc_frame",
+        "order": 9,
+        "title": "Door and window lintels, bearings and opening details",
+        "purpose": "Support masonry and other specified actions over openings and transfer them safely to their supports.",
+        "dependencies": [
+          "Wall role and material properties verified",
+          "opening size, level and adjacent supports confirmed",
+          "lintel material and design route selected"
+        ],
+        "actions": [
+          "Read clear opening, wall thickness, supported masonry height, floor/roof proximity and any point or concentrated actions above.",
+          "Select a designed lintel type: reinforced concrete, steel, precast/proprietary or another specified system.",
+          "Calculate lintel span, section, resistance, deflection, bearing and connection/support conditions using the correct material code.",
+          "Detail reinforcement, links, anchorage, cover and temporary propping for an RC lintel, or the correct steel section/connection and corrosion/fire protection for steel.",
+          "Inspect bearing seats, level, support length, reinforcement/section and masonry interface before loading.",
+          "Do not remove temporary support or build above until the specified strength/release conditions are met."
+        ],
+        "engineering_reason": "A lintel spans an opening and transfers the load above it to its bearings. Its design depends on opening width, supported masonry, loads, material, bearing and construction sequence. There is no single universal lintel size or bearing length.",
+        "inputs": [
+          "opening width and height",
+          "wall thickness and unit properties",
+          "height/type of masonry above",
+          "other loads or floor/roof actions",
+          "support and bearing material",
+          "lintel type and specified code"
+        ],
+        "outputs": [
+          "lintel design calculation and member schedule",
+          "bearing and support detail",
+          "reinforcement/connection drawing",
+          "inspection and propping release record"
+        ],
+        "standards_routes": [
+          "reinforced-concrete design code for RC lintels",
+          "steel design code for steel lintels",
+          "masonry design code for wall bearing and adjacent masonry",
+          "product approval/technical assessment for proprietary lintel"
+        ],
+        "no_universal_dimensions": [
+          "lintel width/depth",
+          "reinforcement diameter/count",
+          "bearing length",
+          "propping period",
+          "maximum span"
+        ],
+        "failure_modes": [
+          "lintel assumed unnecessary for an opening",
+          "bearing too short or weak",
+          "masonry load height misread",
+          "reinforcement/connection not developed",
+          "temporary support removed too soon",
+          "lintel deflection cracks masonry or jams openings"
+        ],
+        "hold_points": [
+          "lintel type/design approval",
+          "bearing and installation inspection",
+          "pre-concealment inspection",
+          "strength/release approval"
+        ],
+        "lesson_ids": [
+          "MS09-L01-lintel-vs-floor-beam",
+          "MS09-L02-supported-loads-and-span",
+          "MS09-L03-rc-steel-and-proprietary-lintels",
+          "MS09-L04-bearings-and-temporary-propping"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-08-frame-masonry-infill-and-partitions"
+        ],
+        "required_evidence_ids": [
+          "approved_lintel_design_or_proprietary_product_capacity",
+          "opening_dimensions_and_supported_load_schedule",
+          "lintel_bearing_and_installation_inspection",
+          "temporary_propping_and_release_evidence"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-10-roof-level-beams-ring-beams-and-parapets",
+        "path": "multi_storey_rc_frame",
+        "order": 10,
+        "title": "Roof beams, ring/tie beams, roof-level columns and concrete parapets",
+        "purpose": "Complete the roof-level structural support and any specified parapet without confusing separate elements.",
+        "dependencies": [
+          "Roof plan and structural framing system approved",
+          "roof reactions, wind actions and support details available",
+          "parapet required height/location and restraint details confirmed"
+        ],
+        "actions": [
+          "Distinguish roof beam, ring/tie beam, edge beam, eaves beam and parapet; do not assume they are the same member.",
+          "Design roof-level beams and ring/tie beams for actual roof, wall, equipment and wind actions and their support conditions.",
+          "Continue roof-level columns or structural walls as detailed and verify anchorage/continuity into the roof framing.",
+          "Design concrete parapets separately for their own stability, wind actions, restraint, durability, waterproofing and coping details.",
+          "Coordinate roof slope, falls, drainage, openings, roof truss bearings and services.",
+          "Inspect reinforcement/formwork/embeds and cast/curing/release using the same structural hold points as other RC members."
+        ],
+        "engineering_reason": "Roof beams/ring beams collect and transfer roof reactions or tie supporting walls/frames. A parapet is a separate exposed wall element with wind and stability demands; it is not automatically a substitute for a ring beam.",
+        "inputs": [
+          "roof layout, geometry and material system",
+          "roof dead/imposed/wind actions",
+          "beam and column support conditions",
+          "parapet height, thickness and restraint",
+          "drainage and waterproofing details",
+          "concrete and reinforcement specifications"
+        ],
+        "outputs": [
+          "roof-level structural framing plan",
+          "beam/ring-beam and parapet details",
+          "roof support and anchorage schedule",
+          "pre-pour and as-built inspection records"
+        ],
+        "standards_routes": [
+          "selected concrete design code",
+          "selected actions/wind code",
+          "masonry/steel/timber codes for adjoining roof system",
+          "concrete execution and product standards"
+        ],
+        "no_universal_dimensions": [
+          "roof beam section",
+          "ring beam section/reinforcement",
+          "parapet height/thickness",
+          "parapet reinforcement/anchorage"
+        ],
+        "failure_modes": [
+          "ring beam omitted where required by the structural system",
+          "parapet treated as non-structural without wind check",
+          "roof reactions not transferred to supports",
+          "roof drainage blocked by parapet detail",
+          "uncoordinated roof opening or tank support"
+        ],
+        "hold_points": [
+          "roof load-path design review",
+          "reinforcement and roof-support inspection",
+          "parapet restraint/anchorage check",
+          "waterproofing and drainage interface review"
+        ],
+        "lesson_ids": [
+          "MS10-L01-roof-beam-and-ring-beam-roles",
+          "MS10-L02-roof-loads-and-supports",
+          "MS10-L03-parapet-stability-and-wind",
+          "MS10-L04-roof-drainage-and-structural-coordination"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-07-upper-floor-frame-cycle",
+          "ms-09-lintels-and-opening-supports"
+        ],
+        "required_evidence_ids": [
+          "roof_beam_ring_beam_and_support_design",
+          "roof_gravity_and_wind_action_basis",
+          "parapet_stability_and_restraint_detail_if_present",
+          "roof_level_reinforcement_formwork_and_pre_pour_inspection",
+          "concrete_strength_and_release_record"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "ms-11-roof-carpentry-and-covering",
+        "path": "multi_storey_rc_frame",
+        "order": 11,
+        "title": "Roof carpentry, trusses, purlins, bracing and roof covering",
+        "purpose": "Install the selected roof structure and covering with a complete gravity and wind-uplift load path.",
+        "dependencies": [
+          "Roof support/ring-beam design released",
+          "roof type, pitch, covering and drainage strategy selected",
+          "timber/steel product data and erection/lifting method available"
+        ],
+        "actions": [
+          "Classify the roof as timber truss, rafters/purlins, steel truss/portal, concrete roof slab or another engineered system.",
+          "Verify member species/strength class or steel grade, section, connections, preservative/corrosion protection and product documentation.",
+          "Install trusses/rafters, purlins, bracing, ties, straps and anchors in the designed order.",
+          "Check wind uplift and lateral stability from roof covering through battens/purlins/trusses to ring beam/columns/foundations.",
+          "Install roof sheeting/tiles, underlay, flashings, ridges, valleys, gutters and weatherproofing according to the product and roof system requirements.",
+          "Inspect roof geometry, fixings, drainage, access and weather-tightness."
+        ],
+        "engineering_reason": "The roof structure must carry gravity and environmental actions and transfer wind uplift and lateral actions through connections to the main building. Carpentry and roofing are construction trades, but truss/member sizes and connections require structural design.",
+        "inputs": [
+          "roof plan and sections",
+          "span, pitch and support spacing",
+          "roof covering weight and maintenance loads",
+          "wind exposure and uplift actions",
+          "timber/steel grade and product records",
+          "connection and bracing design",
+          "drainage and waterproofing details"
+        ],
+        "outputs": [
+          "roof framing and connection schedule",
+          "truss/rafter installation inspection",
+          "wind tie-down and bracing record",
+          "roof-covering and water-tightness checklist"
+        ],
+        "standards_routes": [
+          "selected timber design standard (e.g. EN 1995 where adopted) or selected steel design standard",
+          "selected wind/actions standard (e.g. applicable EN 1991-1-4 edition and national parameters where adopted)",
+          "product standards for timber/steel/roof covering and fasteners",
+          "local building code and approved roof drawings"
+        ],
+        "no_universal_dimensions": [
+          "truss member sizes",
+          "rafter/purlin spacing",
+          "roof pitch",
+          "bracing layout",
+          "fastener number/spacing",
+          "roof sheet thickness"
+        ],
+        "failure_modes": [
+          "truss not anchored to supporting structure",
+          "missing permanent bracing",
+          "incorrect timber grade or wet/damaged material",
+          "wind uplift path incomplete",
+          "improper fasteners/corrosion protection",
+          "roof penetration or flashing leaks",
+          "roof covering load exceeds design basis"
+        ],
+        "hold_points": [
+          "roof structure design approval",
+          "first truss/rafter setting-out check",
+          "bracing and tie-down inspection",
+          "covering/fixing inspection",
+          "water ingress and drainage check"
+        ],
+        "lesson_ids": [
+          "MS11-L01-roof-system-types",
+          "MS11-L02-timber-and-steel-member-properties",
+          "MS11-L03-trusses-rafters-and-purlins",
+          "MS11-L04-wind-uplift-and-tie-down",
+          "MS11-L05-roof-coverings-flashings-and-drainage"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-10-roof-level-beams-ring-beams-and-parapets"
+        ],
+        "required_evidence_ids": [
+          "roof_member_product_grade_and_identity",
+          "roof_member_connection_bracing_and_tie_down_design",
+          "support_and_anchor_inspection",
+          "roof_covering_product_and_fastener_approval",
+          "roof_drainage_flashing_and_waterproofing_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      }
+    ]
+  },
+  "bungalow_pathway": {
+    "title": "Bungalow superstructure",
+    "pathway_id": "bungalow_masonry_or_hybrid",
+    "sequence_policy": "The bungalow route has no upper-floor staircase by default. First determine whether walls are load-bearing masonry or infill within an RC/hybrid frame. Wall setting-out may start on a designed foundation/ground beam/raft/base; a thin oversite slab must not be assumed to carry wall line loads.",
+    "stages": [
+      {
+        "id": "bg-01-bungalow-wall-setting-out",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 1,
+        "title": "Bungalow: setting out wall lines on the approved base",
+        "purpose": "Transfer the approved architectural wall layout to the correct load-bearing foundation/ground-beam/base level.",
+        "dependencies": [
+          "Foundation/ground-beam/raft/ground-floor base design and construction accepted",
+          "DPC/DPM and base preparation details issued",
+          "building grids, offsets, diagonals and survey benchmark available"
+        ],
+        "actions": [
+          "Confirm whether the wall bears on a strip footing, ground beam, raft, structural slab or another approved support.",
+          "Do not assume a thin oversite/floor slab is designed to carry wall loads; confirm the wall reaction and support design.",
+          "Set out external/internal wall lines, corners, returns, openings, wall thicknesses and column/tie locations from approved drawings.",
+          "Check overall dimensions, diagonals, offsets, levels and relationship to DPC/DPM and foundation waterproofing.",
+          "Record setting-out survey and obtain release before masonry starts."
+        ],
+        "engineering_reason": "Wall loads must be delivered to a foundation/base designed for them. Setting out on an oversite slab is only acceptable if the approved design establishes that the slab/base supports the wall loads and the moisture barrier/detail is correct.",
+        "inputs": [
+          "foundation and ground-floor details",
+          "wall layout and wall role",
+          "grid/dimension chains",
+          "DPC/DPM detail",
+          "setting-out levels and survey data"
+        ],
+        "outputs": [
+          "wall setting-out drawing/check record",
+          "dimension and diagonal check",
+          "base support and DPC/DPM inspection",
+          "masonry start approval"
+        ],
+        "standards_routes": [
+          "selected masonry design code for load-bearing masonry",
+          "selected structural concrete/geotechnical code for supporting base/foundation",
+          "NIS 978:2017 sandcrete block product route where applicable",
+          "Lagos project/building-control requirements"
+        ],
+        "no_universal_dimensions": [
+          "wall thickness",
+          "foundation width/depth",
+          "DPC height",
+          "set-out offsets"
+        ],
+        "failure_modes": [
+          "wall set out on a slab not designed for its line load",
+          "wrong wall line or thickness",
+          "DPC/DPM discontinuity",
+          "architectural/structural grid mismatch",
+          "openings set out from wrong revision"
+        ],
+        "hold_points": [
+          "foundation/base support acceptance",
+          "survey setting-out inspection",
+          "DPC/DPM inspection",
+          "masonry start release"
+        ],
+        "lesson_ids": [
+          "BG01-L01-wall-support-systems",
+          "BG01-L02-grid-setting-out-and-diagonals",
+          "BG01-L03-dpc-dpm-and-moisture-control"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [],
+        "required_evidence_ids": [
+          "approved_foundation_ground_beam_or_base_design",
+          "base_capacity_for_wall_line_loads",
+          "wall_setout_survey_and_dimension_check",
+          "dpc_dpm_and_moisture_interface_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-02-bungalow-blockwork-to-window-level",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 2,
+        "title": "Bungalow: blockwork from base to window/sill level",
+        "purpose": "Build the first wall lifts while preserving bond, material quality, plumb, level and the designed load path.",
+        "dependencies": [
+          "BG-01 setting-out and support inspection released",
+          "wall role and block specification known",
+          "mortar and workmanship specification available"
+        ],
+        "actions": [
+          "Verify sandcrete block type, actual dimensions, declared strength/density and batch/test evidence.",
+          "Prepare mortar to the approved specification; do not infer mix ratio from block thickness.",
+          "Lay the first course to the set-out line and level, then build successive courses with specified bond and jointing.",
+          "Maintain plumb, level, straightness, corner bonding and opening positions.",
+          "Build to the drawing's sill/window datum and maintain the specified sill support and moisture details.",
+          "Protect fresh masonry and inspect before continuing above openings."
+        ],
+        "engineering_reason": "The first courses establish geometry and load transfer for the wall above. Masonry performance depends on the combination of unit properties, mortar, bond, workmanship, restraint and support—not the nominal block dimension alone.",
+        "inputs": [
+          "block product standard and test reports",
+          "mortar specification",
+          "wall thickness and role",
+          "sill level/opening schedule",
+          "bond and workmanship requirements"
+        ],
+        "outputs": [
+          "material acceptance record",
+          "course-by-course wall inspection",
+          "window sill/opening dimensions",
+          "as-built wall plumb/level report"
+        ],
+        "standards_routes": [
+          "NIS 978:2017 sandcrete block product standard where applicable",
+          "selected masonry design standard",
+          "EN 1996-2 and product standards where adopted",
+          "approved project specification"
+        ],
+        "no_universal_dimensions": [
+          "block nominal dimensions",
+          "mortar proportions",
+          "joint thickness",
+          "sill height",
+          "maximum daily lift"
+        ],
+        "failure_modes": [
+          "weak or untested blocks",
+          "incorrect mortar or uncontrolled water",
+          "poor bonding or unfilled joints",
+          "wall out of plumb",
+          "wrong sill height/opening position",
+          "wall built on unapproved base"
+        ],
+        "hold_points": [
+          "block batch acceptance",
+          "first-course inspection",
+          "sill level and opening inspection",
+          "wall verticality/workmanship review"
+        ],
+        "lesson_ids": [
+          "BG02-L01-sandcrete-block-identification",
+          "BG02-L02-first-course-and-bond",
+          "BG02-L03-mortar-and-joint-quality",
+          "BG02-L04-sill-level-and-opening-control"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-01-bungalow-wall-setting-out"
+        ],
+        "required_evidence_ids": [
+          "wall_role_and_block_material_specification",
+          "sandcrete_block_batch_test_and_product_acceptance",
+          "mortar_specification_and_material_acceptance",
+          "first_course_bond_plumb_and_sill_level_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-03-bungalow-blockwork-to-lintel-level",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 3,
+        "title": "Bungalow: blockwork from window level to lintel level",
+        "purpose": "Continue wall construction while forming correctly located door/window openings and preparing lintel bearings.",
+        "dependencies": [
+          "BG-02 wallwork accepted",
+          "door/window schedule and opening elevations coordinated",
+          "lintel type/support details known or design in progress"
+        ],
+        "actions": [
+          "Continue masonry in the specified bond and workmanship pattern.",
+          "Check door and window widths/heights, jamb locations, sill datum and lintel soffit level against approved elevations.",
+          "Maintain vertical joint alignment, wall restraint and temporary stability at jambs and returns.",
+          "Prepare lintel bearing zones and any required local reinforcement or tie elements.",
+          "Inspect openings before lintels are installed or cast."
+        ],
+        "engineering_reason": "Openings interrupt the masonry load path. The masonry above must be supported by a designed lintel or other approved structural arrangement, with adequate bearings and wall stability at the jambs.",
+        "inputs": [
+          "door/window schedule",
+          "wall dimensions and material data",
+          "opening width and height",
+          "lintel material/design route",
+          "wall support and restraint"
+        ],
+        "outputs": [
+          "opening set-out/as-built register",
+          "lintel bearing preparation inspection",
+          "wall geometry and stability check"
+        ],
+        "standards_routes": [
+          "selected masonry design and execution standards",
+          "material-specific lintel design standard",
+          "approved building/fire/egress requirements"
+        ],
+        "no_universal_dimensions": [
+          "opening sizes",
+          "bearing lengths",
+          "lintel depth",
+          "jamb reinforcement"
+        ],
+        "failure_modes": [
+          "openings shifted or enlarged on site",
+          "masonry above opening left unsupported",
+          "bearing width/strength inadequate",
+          "wall returns unstable",
+          "opening conflicts with columns/services"
+        ],
+        "hold_points": [
+          "opening dimensions before lintel",
+          "bearing-zone inspection",
+          "temporary support approval where necessary"
+        ],
+        "lesson_ids": [
+          "BG03-L01-opening-set-out",
+          "BG03-L02-jamb-and-bearing-zones",
+          "BG03-L03-opening-stability-and-coordination"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-02-bungalow-blockwork-to-window-level"
+        ],
+        "required_evidence_ids": [
+          "current_door_window_and_opening_schedule",
+          "opening_jamb_sill_and_lintel_level_dimension_check",
+          "wall_bond_restraint_and_bearing_zone_inspection",
+          "lintel_design_readiness_or_approved_product_data"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-04-bungalow-lintels-and-columns",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 4,
+        "title": "Bungalow: lintels and designed columns/tie-columns",
+        "purpose": "Install opening-support members and any columns/tie elements explicitly required by the selected structural system.",
+        "dependencies": [
+          "Wall system classified as load-bearing, framed or hybrid",
+          "lintel schedule and column/tie details issued",
+          "bearing and temporary support arrangement approved"
+        ],
+        "actions": [
+          "Install or cast lintels using the material-specific design and execution requirements.",
+          "For reinforced-concrete lintels, verify bars, links, anchorage, cover, section, bearing and temporary formwork/propping.",
+          "For steel/precast/proprietary lintels, verify product identification, capacity, orientation, bearing and corrosion/fire requirements.",
+          "Construct columns/tie-columns only where the approved structural design specifies them; coordinate their reinforcement and bond/connection with masonry.",
+          "Verify curing/strength or product release before loading the lintel or continuing the wall above."
+        ],
+        "engineering_reason": "Lintels transfer opening loads to their bearings. Columns/tie-columns may belong to an RC frame or a designed confined/hybrid masonry arrangement; they are not automatically required at every opening or corner without design.",
+        "inputs": [
+          "lintel design and material specification",
+          "opening span and supported load",
+          "bearing masonry properties",
+          "column/tie schedule if present",
+          "reinforcement and concrete specification"
+        ],
+        "outputs": [
+          "lintel installation/design inspection",
+          "column/tie reinforcement inspection",
+          "bearing/anchorage and release record"
+        ],
+        "standards_routes": [
+          "concrete design/execution code for RC lintels and columns",
+          "steel design/product route for steel lintels",
+          "masonry code for bearings, walls and ties",
+          "NIS 117:2024 Grade 420 only where the specified reinforcement product/grade matches"
+        ],
+        "no_universal_dimensions": [
+          "lintel size and bearing",
+          "column size",
+          "reinforcement diameters",
+          "tie spacing",
+          "cover"
+        ],
+        "failure_modes": [
+          "un-designed lintel assumed adequate",
+          "bearing onto weak or hollow unit without a designed detail",
+          "tie-column improvised without load-path design",
+          "lintel overloaded before strength release",
+          "steel lintel without corrosion/fire protection"
+        ],
+        "hold_points": [
+          "lintel product/steel inspection",
+          "RC reinforcement and formwork inspection",
+          "pre-pour release",
+          "strength/product release before loading"
+        ],
+        "lesson_ids": [
+          "BG04-L01-lintel-material-families",
+          "BG04-L02-rc-lintel-design-and-detailing",
+          "BG04-L03-steel-precast-and-proprietary-lintels",
+          "BG04-L04-when-columns-or-tie-columns-are-required"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-03-bungalow-blockwork-to-lintel-level"
+        ],
+        "required_evidence_ids": [
+          "material_specific_lintel_design_or_product_capacity",
+          "lintel_bearing_and_temporary_propping_inspection",
+          "column_or_tie_column_design_if_present",
+          "reinforcement_or_steel_product_and_pre_installation_check",
+          "strength_or_product_release_before_loading"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-05-bungalow-overhead-courses-and-headroom",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 5,
+        "title": "Bungalow: overhead masonry courses, headroom and roof bearing",
+        "purpose": "Complete wall height to the designed roof-bearing/ring-beam level while preserving clear headroom and wall stability.",
+        "dependencies": [
+          "BG-04 lintel and column/tie release accepted",
+          "roof level, ceiling level, eaves/gable geometry known",
+          "wall restraint and temporary stability details available"
+        ],
+        "actions": [
+          "Continue masonry above lintels to the designed roof-bearing, ring-beam or gable level.",
+          "Check floor-to-soffit/ceiling/roof clear headroom separately from the number of masonry courses.",
+          "Coordinate gable shape, roof pitch, eaves, fascia, ventilation openings and roof access.",
+          "Maintain wall restraint, ties, movement joints and temporary bracing.",
+          "Check masonry end conditions and bearing surfaces before the roof beam or truss installation."
+        ],
+        "engineering_reason": "Headroom is a clear spatial dimension measured between finished floor and the relevant soffit/ceiling/roof surface; it is not itself a masonry course or a universal wall height. Wall height and roof support need to follow the architectural levels and structural system.",
+        "inputs": [
+          "floor and ceiling levels",
+          "roof pitch/eaves/ridge geometry",
+          "wall and gable elevations",
+          "roof support reactions",
+          "restraint/bracing and movement details"
+        ],
+        "outputs": [
+          "as-built wall height and headroom schedule",
+          "gable/eaves geometry record",
+          "roof bearing and restraint inspection"
+        ],
+        "standards_routes": [
+          "selected masonry design/execution code",
+          "selected roof structural design code",
+          "building regulations for minimum room/headroom and access where applicable"
+        ],
+        "no_universal_dimensions": [
+          "wall height",
+          "headroom",
+          "gable geometry",
+          "movement joint spacing"
+        ],
+        "failure_modes": [
+          "confusing wall course height with headroom",
+          "roof pitch makes internal clearance inadequate",
+          "wall not laterally restrained",
+          "roof bearing line does not match drawings",
+          "uncoordinated ventilation opening"
+        ],
+        "hold_points": [
+          "wall top-level survey",
+          "gable and eaves geometry check",
+          "roof-bearing and restraint inspection"
+        ],
+        "lesson_ids": [
+          "BG05-L01-wall-height-and-roof-bearing",
+          "BG05-L02-headroom-vs-course-height",
+          "BG05-L03-gable-eaves-and-restraint"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-04-bungalow-lintels-and-columns"
+        ],
+        "required_evidence_ids": [
+          "approved_wall_elevations_and_roof_bearing_level",
+          "clear_headroom_and_gable_geometry_check",
+          "wall_restraint_and_roof_bearing_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 6,
+        "title": "Bungalow: roof beams/ring beams and concrete parapets",
+        "purpose": "Provide the designed roof-support/tie system and any separately designed parapet.",
+        "dependencies": [
+          "BG-05 wall height and bearing inspection accepted",
+          "roof reactions and support details known",
+          "parapet presence/height/restraint and drainage detail confirmed"
+        ],
+        "actions": [
+          "Determine whether the drawing requires a roof beam, ring/tie beam, eaves beam or another support; do not treat names as interchangeable.",
+          "Design and detail beam/ring-beam reinforcement, section, anchorage and connection to columns or masonry as appropriate.",
+          "Design any concrete parapet as a separate exposed wall element for stability, wind actions, restraint and durability.",
+          "Coordinate roof truss anchors, bearing plates, drainage falls, waterproofing, coping and flashing.",
+          "Inspect reinforcement/formwork/embeds, cast, cure and release according to the specification."
+        ],
+        "engineering_reason": "A ring/tie beam may tie walls and distribute/transfer roof reactions, while a roof beam spans between supports. A parapet is a separate wall above roof level and must be checked for its own lateral stability and weathering details.",
+        "inputs": [
+          "roof support reactions and framing plan",
+          "wall system and bearing conditions",
+          "beam/ring-beam geometry",
+          "parapet height/thickness/restraint",
+          "wind actions and exposure",
+          "waterproofing/drainage/coping details"
+        ],
+        "outputs": [
+          "roof support/ring-beam design and detail",
+          "parapet design and anchorage detail",
+          "reinforcement/formwork inspection",
+          "drainage and waterproofing interface record"
+        ],
+        "standards_routes": [
+          "selected concrete design and execution code",
+          "selected wind/action code",
+          "masonry design code for supporting wall/bearing",
+          "product standards for waterproofing/coping where specified"
+        ],
+        "no_universal_dimensions": [
+          "roof beam section",
+          "ring beam size/reinforcement",
+          "parapet dimensions",
+          "anchorage"
+        ],
+        "failure_modes": [
+          "parapet built without design",
+          "ring beam confused with lintel",
+          "roof truss anchorage omitted",
+          "drainage/waterproofing interrupted",
+          "beam/ring-beam does not align with structural support"
+        ],
+        "hold_points": [
+          "roof support design review",
+          "reinforcement and embedment inspection",
+          "pre-pour approval",
+          "parapet and waterproofing review"
+        ],
+        "lesson_ids": [
+          "BG06-L01-roof-beam-vs-ring-beam",
+          "BG06-L02-roof-reaction-and-wall-tie",
+          "BG06-L03-concrete-parapet-stability",
+          "BG06-L04-roof-anchor-and-waterproofing-interface"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-05-bungalow-overhead-courses-and-headroom"
+        ],
+        "required_evidence_ids": [
+          "roof_beam_or_ring_beam_structural_design",
+          "roof_reaction_and_wind_action_basis",
+          "parapet_design_and_restraint_detail_if_present",
+          "reinforcement_formwork_and_pre_pour_inspection",
+          "concrete_release_and_waterproofing_interface_review"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-07-bungalow-roof-carpentry-and-covering",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 7,
+        "title": "Bungalow: roof carpentry, framing, bracing and covering",
+        "purpose": "Install the designed bungalow roof system and complete the load path to its supports.",
+        "dependencies": [
+          "BG-06 roof support/ring beam released",
+          "roof type and geometry approved",
+          "timber/steel product and connection data verified"
+        ],
+        "actions": [
+          "Classify the roof as timber truss, rafters/purlins, steel truss or another specified system.",
+          "Verify timber species/strength class or steel grade, member sizes and treatment/protection.",
+          "Erect trusses/rafters and install purlins, battens, bracing, ties, anchors and connections in the approved sequence.",
+          "Check wind uplift and lateral stability from the roof covering through the frame to the support structure.",
+          "Install roof sheets/tiles, underlay, ridge/hip/valley components, flashing, gutters and drainage.",
+          "Inspect geometry, fastening, restraint, weather tightness and water discharge."
+        ],
+        "engineering_reason": "The roof must resist its gravity and environmental actions and transfer uplift/lateral actions through the connection chain into the supporting structure. Roofing sheet selection and carpentry appearance do not replace structural verification.",
+        "inputs": [
+          "roof geometry/pitch/span",
+          "roof covering and dead load",
+          "wind exposure/actions",
+          "timber or steel grade",
+          "member and connection details",
+          "roof drainage/waterproofing plan"
+        ],
+        "outputs": [
+          "roof member and connection schedule",
+          "erection/bracing inspection",
+          "wind tie-down record",
+          "roof covering and weather-tightness report"
+        ],
+        "standards_routes": [
+          "selected timber or steel structural design code",
+          "selected wind/actions code",
+          "product standards for roof covering/fasteners",
+          "approved building-control and project specifications"
+        ],
+        "no_universal_dimensions": [
+          "roof pitch",
+          "truss member size",
+          "rafter/purlin spacing",
+          "batten spacing",
+          "fastener pattern"
+        ],
+        "failure_modes": [
+          "wrong timber/steel grade",
+          "missing bracing",
+          "roof not tied down",
+          "wrong sheet type or fastener",
+          "leaks at ridge/valley/flashing",
+          "roof loads not included in support design"
+        ],
+        "hold_points": [
+          "first truss/rafter inspection",
+          "bracing and tie-down check",
+          "roof-covering fixing inspection",
+          "drainage and water-tightness check"
+        ],
+        "lesson_ids": [
+          "BG07-L01-bungalow-roof-types",
+          "BG07-L02-trusses-and-rafter-geometry",
+          "BG07-L03-bracing-and-anchorage",
+          "BG07-L04-coverings-and-weatherproofing"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-06-bungalow-roof-beam-ring-beam-and-parapet"
+        ],
+        "required_evidence_ids": [
+          "roof_type_and_member_design",
+          "timber_or_steel_product_grade_and_certificate",
+          "roof_bracing_connections_and_wind_tie_down_inspection",
+          "roof_covering_and_fastener_product_approval",
+          "roof_flashing_drainage_and_weatherproofing_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      },
+      {
+        "id": "bg-08-bungalow-ceiling-and-finish-interface",
+        "path": "bungalow_masonry_or_hybrid",
+        "order": 8,
+        "title": "Bungalow: ceiling installation and roof/ceiling interfaces",
+        "purpose": "Coordinate non-structural ceiling finishes with the roof structure, services, ventilation and maintenance access.",
+        "dependencies": [
+          "Roof is weather-tight and roof structure accepted",
+          "ceiling system and services coordinated",
+          "fire/ventilation/access requirements checked"
+        ],
+        "actions": [
+          "Classify ceiling as suspended, fixed board, timber lining or another specified system.",
+          "Coordinate ceiling framing/hangers and fixings with the roof structure without cutting or overloading structural members.",
+          "Provide access panels and coordinate lights, fans, ducts, wiring and ventilation openings.",
+          "Maintain required fire, moisture and ventilation provisions.",
+          "Record the ceiling as a non-structural finish unless it is explicitly designed as a diaphragm or structural component."
+        ],
+        "engineering_reason": "The ceiling finish is not the roof structure. It must not conceal defects or interfere with truss bracing, ties, ventilation, roof drainage, fire protection or structural access.",
+        "inputs": [
+          "roof structure and member layout",
+          "ceiling type/product data",
+          "lighting and MEP drawings",
+          "fire/ventilation requirements",
+          "access and maintenance provisions"
+        ],
+        "outputs": [
+          "ceiling coordination plan",
+          "hanger/fixing inspection",
+          "service/ventilation clearance report"
+        ],
+        "standards_routes": [
+          "manufacturer installation specifications",
+          "applicable building/fire/MEP regulations",
+          "structural roof code only where the ceiling system is assigned structural action"
+        ],
+        "no_universal_dimensions": [
+          "ceiling suspension spacing",
+          "ceiling level",
+          "service void height"
+        ],
+        "failure_modes": [
+          "fixings damage truss members",
+          "roof ventilation blocked",
+          "services conflict with bracing",
+          "ceiling described as roof structure",
+          "concealed leak or moisture issue"
+        ],
+        "hold_points": [
+          "roof inspection before concealment",
+          "service and ventilation coordination",
+          "ceiling framing/fixing inspection"
+        ],
+        "lesson_ids": [
+          "BG08-L01-ceiling-vs-roof",
+          "BG08-L02-hangers-and-fixings",
+          "BG08-L03-services-ventilation-and-maintenance"
+        ],
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-07-bungalow-roof-carpentry-and-covering"
+        ],
+        "required_evidence_ids": [
+          "roof_weather_tightness_and_pre_concealment_inspection",
+          "ceiling_system_and_hanger_product_specification",
+          "ceiling_services_lighting_and_ventilation_coordination",
+          "truss_bracing_and_maintenance_access_clearance_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
+      }
+    ]
+  },
+  "cross_pathway_rules": [
+    {
+      "id": "stair-not-in-bungalow-by-default",
+      "rule": "Do not insert the multi-storey stair stage into the bungalow pathway unless the architectural design contains a stair, mezzanine or split-level arrangement."
+    },
+    {
+      "id": "wall-role-not-assumed",
+      "rule": "Do not treat a 225 mm nominal sandcrete block as automatically load-bearing, or as automatically non-load-bearing. Determine wall role, unit properties, mortar, height, support and restraint."
+    },
+    {
+      "id": "lintel-not-floor-beam",
+      "rule": "A lintel spans a local wall opening; a floor beam belongs to the structural floor framing. They require different load models and may follow different material codes."
+    },
+    {
+      "id": "kicker-not-starter-bar",
+      "rule": "Starter bars/dowels provide designed reinforcement continuity and force transfer. A kicker is a concrete upstand used in some details for formwork location/base interface; it does not replace anchorage."
+    },
+    {
+      "id": "headroom-not-wall-course",
+      "rule": "Headroom is a clear spatial dimension to the relevant soffit/ceiling/roof surface. It is not a name for the masonry courses above a lintel."
+    },
+    {
+      "id": "ring-beam-not-parapet",
+      "rule": "A ring/tie beam is a structural member; a parapet is a wall above roof level. They may meet but must be modelled and designed as distinct elements."
+    },
+    {
+      "id": "ceiling-not-roof",
+      "rule": "A ceiling finish is not the roof structure. Keep roof members, covering, weatherproofing, ventilation and ceiling finish as separate model layers."
+    },
+    {
+      "id": "column-concealment-visual-only",
+      "rule": "A user may hide or integrate a column visually only when its designed cross-section, reinforcement, cover, fire protection, access and load path remain unchanged."
+    },
+    {
+      "id": "strength-not-time-only",
+      "rule": "Do not strike formwork, remove back-props, load a lintel or advance a construction stage based only on elapsed days. Use the specified strength, design, temporary-works and inspection release criteria."
+    }
+  ],
+  "construction_stage_record_contract": {
+    "required_fields": [
+      "stage_id",
+      "building_pathway",
+      "storey_or_zone",
+      "source_drawing_ids",
+      "drawing_revisions",
+      "purpose",
+      "dependencies",
+      "actions",
+      "engineering_reason",
+      "required_inputs",
+      "standards_routes",
+      "outputs",
+      "inspection_hold_points",
+      "release_evidence",
+      "failure_modes",
+      "material_traceability",
+      "site_photos_or_records",
+      "professional_review_status",
+      "depends_on_stage_ids",
+      "required_evidence_ids",
+      "evidence_review_status",
+      "professional_release_record",
+      "predecessor_stage_professional_release_references"
+    ],
+    "lesson_structure": [
+      "physical_construction_operation",
+      "why_the_operation_is_required",
+      "structural_load_path",
+      "material_and_product_properties",
+      "dimensions_and_units",
+      "applicable_code_or_standard_route",
+      "worked_case",
+      "inspection_and_quality_control",
+      "common_defects_and_nonconforming_cases",
+      "independent_check_and_mastery_assessment"
+    ],
+    "numerical_truth_policy": "Any calculated bar size, splice, cover, concrete strength, lintel, stair element, formwork/falsework capacity, wall restraint or roof member must be computed from structured inputs by a versioned calculation/verification engine and checked independently. LLM-only numeric answers are not accepted as gold data.",
+    "stage_release_rule": "The evaluator requires a traceable released_by_responsible_professional sign-off record for every predecessor stage and reviewer identity/reference on accepted evidence items. It can report ready_for_professional_signoff only when dependencies are supported by those records and every required evidence item is verified or explicitly approved not-applicable by an identified reviewer. This structural validation does not authenticate the person, registration or signature and never issues the professional or regulatory release itself."
+  },
+  "example_programme": {
+    "dataset_id": "aster_superstructure_construction_examples_v1",
+    "target_records_per_stage": 5000,
+    "stage_count": 19,
+    "total_target_records": 95000,
+    "generated_records": 0,
+    "accepted_records": 0,
+    "trained_records": 0,
+    "status": "target_and_generation_contract_only",
+    "required_case_families": [
+      "complete_normal_case_with_drawing_and_specification_evidence",
+      "reason_for_each_construction_action",
+      "material_grade_and_product_verification",
+      "geometry_and_dimension_variation",
+      "load_path_and_construction_stage_variation",
+      "missing_information_and_safe_abstention",
+      "wrong_unit_or_wrong_drawing_scale",
+      "conflicting_revision_or_architecture_structure_mismatch",
+      "nonconforming_work_and_inspection_hold_point",
+      "independent_oracle_and_professional_review"
+    ],
+    "equal_quota_per_case_family": 500,
+    "record_requirements": [
+      "Every record is assigned to one and only one stage and one primary case family.",
+      "Variation must be meaningful: support geometry, storey level, member layout, material product, code route, construction method, missing inputs, defect type or inspection outcome.",
+      "Do not count paraphrases, unit relabelling without engineering variation, duplicated drawings or copied examples as new unique cases.",
+      "Numerical design claims require independent solver/oracle or qualified engineer benchmark and dimensional checks.",
+      "Construction-method claims require source standard, specification, approved drawing or qualified reviewer evidence.",
+      "Real drawings require usage rights, page/region annotations and source/revision provenance.",
+      "Negative cases teach ASTER when to stop, request missing data, reject unsafe work or escalate to a professional.",
+      "A 5,000 target is not reported as generated, accepted or trained until files exist and pass all quality gates."
+    ],
+    "seed_case_file": "data/curriculum/aster_superstructure_construction_seed_cases_v1.json",
+    "authored_seed_case_records": 38,
+    "seed_stage_coverage": 19,
+    "seed_case_status": "38_authored_qualitative_scenarios_with_reference_guidance_pending_qualified_review_not_accepted_training_data",
+    "seed_records_with_reference_answers": 38,
+    "seed_case_scope": "qualitative construction reasoning and evidence-gate examples; no project-specific numerical design values; numeric solvers/oracles still required for member sizing and reinforcement cases"
+  },
+  "standards_framework": {
+    "nigeria_lagos_route": {
+      "national_reference": "National Building Code of Nigeria (2006), subject to confirming adoption and current local application.",
+      "lagos_local_reference": "Lagos State Building Control Agency Regulations 2019 and the responsible Lagos building-control authorities.",
+      "mandatory_project_resolution": [
+        "state and local approving authority",
+        "development/physical planning permit",
+        "approved architectural and structural drawings",
+        "project specifications and construction programme",
+        "registered professionals responsible for the work",
+        "stage inspection/certification requirements"
+      ],
+      "controls": "For Lagos projects, register project documents, retain inspection log and photographs, record required concrete/reinforcement/material tests, and treat work-stage release/certification as a workflow gate."
+    },
+    "discipline_routes": [
+      {
+        "discipline": "reinforced_concrete_design",
+        "candidate_codes": [
+          "EN 1992 applicable part/edition",
+          "ACI 318 exact edition",
+          "BS 8110 only as a legacy route where accepted",
+          "IS 456",
+          "AS 3600",
+          "other expressly selected national code"
+        ],
+        "required": "exact design standard, edition, companion loading standard, national parameters, material specifications and independent calculations"
+      },
+      {
+        "discipline": "reinforcement_product_and_schedule",
+        "candidate_codes": [
+          "NIS 117:2024 Grade 420 where applicable",
+          "specified alternative product standard",
+          "BS 8666:2020 for bar scheduling/cutting/bending where adopted"
+        ],
+        "required": "bar grade/product identity, manufacturer/test certificate, schedule and design detail reconciliation"
+      },
+      {
+        "discipline": "concrete_execution",
+        "candidate_codes": [
+          "BS EN 13670:2009 where adopted",
+          "applicable national execution/specification standard"
+        ],
+        "required": "execution specification, workmanship, inspection, curing, tolerances and release criteria"
+      },
+      {
+        "discipline": "temporary_works_and_falsework",
+        "candidate_codes": [
+          "BS 5975-1:2024",
+          "BS 5975-2:2024",
+          "project-specific engineered temporary-works design"
+        ],
+        "required": "temporary-works coordination, design check, erection/use/inspection/dismantling sequence, load path and release"
+      },
+      {
+        "discipline": "masonry_design_and_execution",
+        "candidate_codes": [
+          "EN 1996 applicable part/edition",
+          "BS 5628 only as a legacy route where accepted",
+          "NIS 978:2017 for sandcrete block products where applicable"
+        ],
+        "required": "wall structural role, unit and mortar properties, restraint, movement, exposure, execution and bearing details"
+      },
+      {
+        "discipline": "stair_geometry_and_egress",
+        "candidate_codes": [
+          "locally adopted building code and accessibility/egress rules"
+        ],
+        "required": "occupancy/use group, required exit capacity, clear width, headroom, riser/going, landing, guards/handrails and local approval"
+      },
+      {
+        "discipline": "timber_or_steel_roof_design",
+        "candidate_codes": [
+          "EN 1995 applicable edition for timber where adopted",
+          "EN 1993 applicable edition for steel where adopted",
+          "selected wind/action standard"
+        ],
+        "required": "member grade, section, connection, stability, wind uplift, bracing, roof covering and load transfer"
+      },
+      {
+        "discipline": "roof_covering_and_weatherproofing",
+        "candidate_codes": [
+          "applicable national/product standards",
+          "manufacturer's verified installation requirements",
+          "approved roof specification"
+        ],
+        "required": "product type, substrate, fasteners, underlay, flashings, drainage, corrosion environment and water-tightness"
+      }
+    ],
+    "edition_warning": "The current availability of a British or European standard does not prove adoption in Nigeria or applicability to a Lagos project. Resolve the project's authority, contract and adopted editions before numerical code rules are enabled.",
+    "known_edition_watch": "BSI currently lists BS EN 13670:2009 as current but under review. BSI's project page says BS EN 13670:2026 is scheduled for publication on 6 January 2027; as of 7 December 2026 it must not be labelled a published/current edition.",
+    "registry_reference": "data/standards/aster_construction_execution_registry_v1.json",
+    "stair_reference_section": "The 2006 Nigeria National Building Code Section 7.17 values are explicitly included as a conditional interior-exit-stair reference, not universal stair dimensions.",
+    "execution_registry_standard_count": 13
+  },
+  "source_register": [
+    {
+      "id": "nigeria-national-building-code-2006",
+      "title": "National Building Code of Nigeria (2006)",
+      "role": "Building classifications, architectural/structural design requirements, construction-stage requirements, stairs/egress and referenced standards.",
+      "url": "https://epp.lagosstate.gov.ng/regulations/National_Building_Code_of_Nigeria_2006.pdf",
+      "status": "published_edition_seen_state_adoption_and_current_local_application_must_be_confirmed"
+    },
+    {
+      "id": "lagos-lasbca-regulations-2019",
+      "title": "Lagos State Building Control Agency Regulations 2019",
+      "role": "Lagos construction authorisation, professional supervision, stage certification, testing, logs, photographs and construction method provisions.",
+      "url": "https://www.epp.lagosstate.gov.ng/regulations/REVISED_LABSCA_REGULATION_2019.pdf",
+      "status": "Lagos_state_regulation"
+    },
+    {
+      "id": "nis-117-2024",
+      "title": "NIS 117:2024 — Specification for Steel Bars for the Reinforcement of Concrete (Grade 420)",
+      "role": "Nigerian reinforcement product specification; use only when the specified product/grade matches.",
+      "url": "https://library.son.gov.ng/NA?g=civil&s=2&t=groups-opac",
+      "status": "listed_in_son_library_catalogue_obtain_current_controlled_standard_and_test_certificates"
+    },
+    {
+      "id": "nis-978-2017",
+      "title": "NIS 978:2017 — Standard for Sandcrete Block",
+      "role": "Nigerian sandcrete block product/material route; verify actual block properties and certificates.",
+      "url": "https://library.son.gov.ng/NA?g=civil&s=2&t=groups-opac",
+      "status": "listed_in_son_library_catalogue_obtain_current_controlled_standard_and_test_certificates"
+    },
+    {
+      "id": "bs-en-13670-2009",
+      "title": "BS EN 13670:2009 — Execution of concrete structures",
+      "role": "Execution specification for in-situ and precast concrete structures, including execution operations, reinforcement, falsework and inspection.",
+      "url": "https://knowledge.bsigroup.com/products/execution-of-concrete-structures",
+      "status": "current_under_review_as_of_2026_12_07"
+    },
+    {
+      "id": "bs-5975-1-2024",
+      "title": "BS 5975-1:2024 — Temporary works management procedures",
+      "role": "Management and control of temporary works.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=344447&Pub=BSI",
+      "status": "current_bsi_publication"
+    },
+    {
+      "id": "bs-5975-2-2024",
+      "title": "BS 5975-2:2024 — Falsework: design and implementation",
+      "role": "Falsework design, implementation, use and dismantling.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=344452&Pub=BSI",
+      "status": "current_bsi_publication"
+    },
+    {
+      "id": "bs-8666-2020",
+      "title": "BS 8666:2020 — Scheduling, dimensioning, cutting and bending of steel reinforcement for concrete",
+      "role": "Bar scheduling, dimensions, bar/fabric labels and cutting/bending tolerances.",
+      "url": "https://www.thenbs.com/PublicationIndex/documents/details?DocID=331034&Pub=BSI",
+      "status": "current_bsi_publication"
+    },
+    {
+      "id": "en-1992-1-1-2023",
+      "title": "BS EN 1992-1-1:2023 — Eurocode 2, second-generation general concrete design",
+      "role": "Concrete member and structure design, resistance, durability, serviceability and detailing.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=340901&Pub=BSI",
+      "status": "current_bsi_second_generation_uk_first_generation_transition_until_2028_03_30_project_adoption_not_assumed"
+    },
+    {
+      "id": "en-1996-2-2024",
+      "title": "BS EN 1996-2:2024 — Eurocode 6, masonry material selection and execution",
+      "role": "Masonry material selection, durability, detailing, movement joints and execution.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=343912&Pub=BSI",
+      "status": "current_bsi_second_generation_uk_first_generation_transition_until_2028_03_30_project_adoption_not_assumed"
+    },
+    {
+      "id": "en-1995-1-1-2025",
+      "title": "BS EN 1995-1-1:2025 — Eurocode 5, timber structure design",
+      "role": "Timber roof member and connection design, stability and durability.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=351479&Pub=BSI",
+      "status": "current_bsi_second_generation_uk_first_generation_transition_until_2028_03_30_project_adoption_not_assumed"
+    },
+    {
+      "id": "en-1991-1-4-2026",
+      "title": "BS EN 1991-1-4:2026 — Eurocode 1, wind actions",
+      "role": "Wind exposure, velocity pressure, building wind actions and related modelling.",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=354966&Pub=BSI",
+      "status": "current_bsi_publication_2026_edition_national_parameters_and_project_adoption_required"
+    }
+  ],
+  "release_gates": [
+    "Each construction stage has teaching content explaining why, not only what, work is performed.",
+    "Every stage target is 5,000, but generated/accepted/trained counters remain zero until verified records exist.",
+    "The structural-system classifier must pass frame, load-bearing masonry, hybrid and ambiguous/abstention cases.",
+    "Each construction stage includes an inspection hold point and explicit release evidence.",
+    "Every numerical dimension or structural capacity is tied to exact project inputs, material and code edition.",
+    "All bar schedules reconcile with structural drawings and reinforcement product evidence.",
+    "Temporary-works and falsework designs are checked independently before loading or use.",
+    "Stair geometry is checked separately from stair structural resistance.",
+    "Masonry wall role, block properties and lintel bearings must be established before design.",
+    "Roof gravity, wind uplift and connection load paths are verified to the supporting structure.",
+    "All 5,000-per-stage records pass deduplication, provenance, independent checking and qualified review where safety-critical.",
+    "Main branch is not changed by this curriculum implementation."
+  ]
+}

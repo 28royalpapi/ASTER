@@ -1,0 +1,279 @@
+{
+  "registry_id": "aster_construction_execution_registry_v1",
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-07",
+  "status": "researched_candidate_standards_and_local_controls_not_implementation_claim",
+  "purpose": "Identify the separate regulatory, structural-design, material/product, execution and temporary-works standards ASTER needs for multi-storey and bungalow superstructure construction.",
+  "jurisdiction_policy": {
+    "nigeria_default_not_assumed": true,
+    "project_location_may_be_lagos": true,
+    "rule": "Resolve the actual state/local authority, adopted edition, contract documents and project specifications for every project. A Nigerian Standards Organisation catalogue entry or BSI publication is not, by itself, proof that a particular edition governs a given project.",
+    "no_code_mixing": true,
+    "copyrighted_standards": "Store identifiers, edition metadata, clause references, testable rule metadata and independently written summaries. Do not copy protected clauses/tables into learning records without the necessary licence."
+  },
+  "standards": [
+    {
+      "id": "NG-NBC-2006",
+      "title": "National Building Code of Nigeria",
+      "edition": "2006 first edition",
+      "layer": "national_building_regulation",
+      "status": "published_document_state_adoption_and_current_application_must_be_confirmed",
+      "purpose": [
+        "building classification",
+        "architectural design requirements",
+        "civil/structural/geotechnical design requirements",
+        "construction-stage materials/components and construction requirements",
+        "stair/egress provisions",
+        "referenced standards and enforcement"
+      ],
+      "source_urls": [
+        "https://epp.lagosstate.gov.ng/regulations/National_Building_Code_of_Nigeria_2006.pdf"
+      ],
+      "important_rule": "The preface calls on state governments to integrate its provisions into local laws. Do not assume the PDF alone resolves the current local authority's adopted requirements."
+    },
+    {
+      "id": "LAG-LASBCA-2019",
+      "title": "Lagos State Building Control Agency Regulations",
+      "edition": "2019",
+      "layer": "state_building_control_and_execution",
+      "status": "Lagos_State_regulation",
+      "purpose": [
+        "notice before commencement",
+        "approved plan/specification and project document requirements",
+        "stage certification",
+        "site logbook and photographic records",
+        "professional supervision",
+        "material testing",
+        "method of construction and approval of new methods"
+      ],
+      "source_urls": [
+        "https://www.epp.lagosstate.gov.ng/regulations/REVISED_LABSCA_REGULATION_2019.pdf",
+        "https://lasbca.lagosstate.gov.ng/faq/"
+      ],
+      "important_rule": "Regulations specify seven days' notice before commencing construction, stage certification and records. New methods not covered by accepted codes of practice require specific Agency approval."
+    },
+    {
+      "id": "NIS-117-2024",
+      "title": "NIS 117:2024 — Specification for Steel Bars for the Reinforcement of Concrete (Grade 420)",
+      "edition": "2024",
+      "layer": "reinforcement_product_standard",
+      "status": "listed_in_son_library_catalogue",
+      "purpose": [
+        "reinforcement product identity",
+        "grade/product specification",
+        "material conformity and test-certificate linkage"
+      ],
+      "source_urls": [
+        "https://library.son.gov.ng/NA?g=civil&s=2&t=groups-opac"
+      ],
+      "important_rule": "Apply the Grade 420 route only when the project specification calls for the matching product/grade. Do not infer grade from bar appearance or diameter."
+    },
+    {
+      "id": "NIS-978-2017",
+      "title": "NIS 978:2017 — Standard for Sandcrete Block",
+      "edition": "2017",
+      "layer": "masonry_product_standard",
+      "status": "listed_in_son_library_catalogue",
+      "purpose": [
+        "sandcrete block product identification",
+        "material acceptance and strength/product verification"
+      ],
+      "source_urls": [
+        "https://library.son.gov.ng/NA?g=civil&s=2&t=groups-opac"
+      ],
+      "important_rule": "A nominal block thickness such as 225 mm is not a strength class. Obtain controlled standard requirements, batch/product identity and supporting test results."
+    },
+    {
+      "id": "BS-8666-2020",
+      "title": "BS 8666:2020 — Scheduling, dimensioning, cutting and bending of steel reinforcement for concrete",
+      "edition": "2020",
+      "layer": "reinforcement_scheduling_and_fabrication",
+      "status": "current_bsi_publication",
+      "purpose": [
+        "bar schedule format",
+        "bar and fabric labels",
+        "cutting and bending dimensions",
+        "tolerances"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/PublicationIndex/documents/details?DocID=331034&Pub=BSI"
+      ],
+      "important_rule": "This is a reinforcement scheduling/fabrication specification; it does not replace the structural code that designs anchorage, lap lengths, bar areas or link spacing."
+    },
+    {
+      "id": "BS-EN-13670-2009",
+      "title": "BS EN 13670:2009 — Execution of concrete structures",
+      "edition": "2009",
+      "layer": "concrete_execution",
+      "status": "current_under_review_at_bsi_as_of_2026-12-07",
+      "purpose": [
+        "execution requirements for in-situ and precast concrete structures",
+        "reinforcement and falsework interfaces",
+        "inspection, tolerances and execution records"
+      ],
+      "source_urls": [
+        "https://knowledge.bsigroup.com/products/execution-of-concrete-structures",
+        "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030332071"
+      ],
+      "important_rule": "BSI lists the 2009 edition as current but under review as of the as-of date. It is not the concrete design code and does not itself establish concrete production/conformity requirements."
+    },
+    {
+      "id": "BS-EN-13670-2026",
+      "title": "BS EN 13670:2026 — Execution of concrete structures",
+      "edition": "2026",
+      "layer": "concrete_execution",
+      "status": "planned_publication_not_yet_published_as_of_2026-12-07",
+      "planned_publication_date": "2027-01-06",
+      "purpose": [
+        "future edition watch only"
+      ],
+      "source_urls": [
+        "https://standardsdevelopment.bsigroup.com/projects/2025-02195"
+      ],
+      "important_rule": "Do not label this edition current, published or applicable on 7 December 2026. Recheck after the planned publication date and resolve adoption."
+    },
+    {
+      "id": "BS-5975-1-2024",
+      "title": "BS 5975-1:2024 — Temporary works. Management procedures for the control of temporary works",
+      "edition": "2024",
+      "layer": "temporary_works_management",
+      "status": "current_bsi_publication",
+      "purpose": [
+        "temporary works roles and control",
+        "design coordination/checking",
+        "construction, use and dismantling management"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=344447&Pub=BSI"
+      ],
+      "important_rule": "Use where adopted by the project. It is a management/procedure code of practice, not a substitute for the project-specific falsework design."
+    },
+    {
+      "id": "BS-5975-2-2024",
+      "title": "BS 5975-2:2024 — Temporary works. Falsework: Design and implementation",
+      "edition": "2024",
+      "layer": "falsework_design_and_execution",
+      "status": "current_bsi_publication",
+      "purpose": [
+        "falsework design",
+        "implementation and stability",
+        "use and dismantling"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=344452&Pub=BSI"
+      ],
+      "important_rule": "Falsework must be designed for the actual wet concrete, reinforcement, worker, plant and construction loads and its support conditions. Access scaffold is not automatically falsework."
+    },
+    {
+      "id": "EN-1992-1-1-2023",
+      "title": "BS EN 1992-1-1:2023 — Eurocode 2, design of concrete structures",
+      "edition": "2023 second generation",
+      "layer": "concrete_structural_design",
+      "status": "current_bsi_publication_project_adoption_required",
+      "purpose": [
+        "RC columns",
+        "beams",
+        "slabs",
+        "stairs",
+        "lintels",
+        "ring beams",
+        "parapets",
+        "resistance",
+        "serviceability",
+        "durability and detailing"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=340901&Pub=BSI"
+      ],
+      "important_rule": "The UK first-generation transition arrangement and UK National Annex do not establish adoption in Nigeria. Select only when the project design basis requires this exact route."
+    },
+    {
+      "id": "EN-1996-2-2024",
+      "title": "BS EN 1996-2:2024 — Eurocode 6, design considerations, material selection and execution",
+      "edition": "2024 second generation",
+      "layer": "masonry_design_materials_and_execution",
+      "status": "current_bsi_publication_project_adoption_required",
+      "purpose": [
+        "masonry unit and mortar selection",
+        "durability",
+        "detailing",
+        "movement joints",
+        "moisture resistance",
+        "storage and execution"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=343912&Pub=BSI",
+        "https://www.uni.com/en/uni-en-1996-2-2024"
+      ],
+      "important_rule": "Coordinate with the applicable EN 1996 design parts and actions standard. It does not turn every block wall into a load-bearing wall."
+    },
+    {
+      "id": "EN-1995-1-1-2025",
+      "title": "BS EN 1995-1-1:2025 — Eurocode 5, design of timber structures",
+      "edition": "2025 second generation",
+      "layer": "timber_roof_structural_design",
+      "status": "current_bsi_publication_project_adoption_required",
+      "purpose": [
+        "timber roof trusses",
+        "rafters and purlins",
+        "connections",
+        "stability",
+        "durability"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=351479&Pub=BSI"
+      ],
+      "important_rule": "Select only with the project jurisdiction, adopted edition and national parameters resolved. Timber grade, moisture/durability class and connections remain project inputs."
+    },
+    {
+      "id": "EN-1991-1-4-2026",
+      "title": "BS EN 1991-1-4:2026 — Eurocode 1, wind actions",
+      "edition": "2026 second generation, including June 2026 corrigendum",
+      "layer": "wind_actions_for_roofs_and_buildings",
+      "status": "current_bsi_publication_project_adoption_required",
+      "purpose": [
+        "wind exposure and pressure",
+        "roof uplift",
+        "cladding/roof actions",
+        "building wind actions and modelling"
+      ],
+      "source_urls": [
+        "https://www.thenbs.com/publicationindex/documents/details?DocId=354966&Pub=BSI"
+      ],
+      "important_rule": "Resolve site exposure, building geometry, applicable National Annex and local adoption. Do not copy UK wind parameters into a Nigerian project."
+    }
+  ],
+  "nigeria_stair_reference": {
+    "source_id": "NG-NBC-2006",
+    "section": "7.17 Interior stairways",
+    "applicability": "The cited clauses describe interior exit stairways in the 2006 National Building Code. They are building/egress requirements and must be checked against the adopted edition, occupancy/use group, exceptions and current local authority requirements.",
+    "requirements": {
+      "normal_exit_stair_width_mm": 1118,
+      "listed_exceptions_width_mm": 914,
+      "listed_exception_context": [
+        "single-exit construction where permitted",
+        "stairway within a single residential dwelling unit",
+        "total occupant load of 50 or less",
+        "other listed use-group/spiral exceptions"
+      ],
+      "minimum_headroom_mm": 2100,
+      "maximum_vertical_rise_between_landings_mm": 3000,
+      "minimum_riser_mm": 100,
+      "maximum_riser_mm": 180,
+      "minimum_tread_depth_mm": 280,
+      "maximum_difference_between_adjacent_risers_or_treads_mm": 5,
+      "maximum_difference_between_largest_and_smallest_riser_or_tread_in_one_flight_mm": 10,
+      "landing_least_dimension": "not less than the required stairway width"
+    },
+    "safety_note": "Do not use these figures as universal residential-stair dimensions or as structural design values. Check the exact applicable use group and exceptions before applying them."
+  },
+  "prohibited_shortcuts": [
+    "No universal starter-bar projection, anchorage length, lap length, coupler detail or kicker size.",
+    "No universal concrete cover, column reinforcement, link spacing or column formwork tie spacing.",
+    "No universal slab/beam prop spacing, decking member size, back-propping layout or stripping time.",
+    "No universal stair waist thickness or reinforcement based solely on the riser/tread dimensions.",
+    "No universal 225 mm block strength or assumption that a 225 mm block is load-bearing.",
+    "No universal lintel size or bearing length.",
+    "No universal roof truss/rafter/purlin size, roof pitch, tie-down detail or parapet height."
+  ]
+}

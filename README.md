@@ -120,10 +120,20 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 ## Repository map
 
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
+- src/aster_core/construction_stages.py — evidence-gated stage readiness evaluator; it never issues professional or regulatory release.
+- src/aster_core/construction_stage_cli.py — `aster-stage-check` command for evaluating stage evidence and predecessor completion.
 - data/printers/ — source-backed machine profile catalogue.
 - data/research/ — metadata registry for candidate research datasets and licences.
 - data/drawings/ — source registry for real-world architectural and structural drawing candidates, including reuse-rights gates.
 - data/curriculum/aster_drawing_intelligence_curriculum_v1.json — additional drawing, diagnosis and engineering course paths.
+- data/curriculum/aster_rc_beam_course_v1.json — authored 12-lesson reinforced-concrete beam course with a 10,000-example generation target (not yet generated or trained).
+- data/curriculum/aster_superstructure_learning_path_v1.json — canonical frame-versus-masonry classifier, column → beam → slab learning sequence, and distinct construction-stage templates.
+- data/curriculum/aster_superstructure_construction_curriculum_v1.json — 11 multi-storey and 8 bungalow work packages, each with a 5,000-example target (95,000 total target; none generated yet).
+- data/curriculum/aster_superstructure_construction_seed_cases_v1.json — 38 authored qualitative scenarios with reference explanations and validation checks (pending qualified review; not yet accepted training data).
+- data/standards/aster_construction_execution_registry_v1.json — Nigerian/Lagos controls, reinforcement/block products, concrete execution, falsework, stairs and roof standard edition records.
+- docs/SUPERSTRUCTURE_CONSTRUCTION_METHODS_AND_STANDARDS.md — researched construction sequence, engineering reasons, hold points, dimensions and standards boundaries.
+- data/standards/aster_design_code_registry_v1.json — 34 candidate code labels transcribed from Prota plus 2 masonry design routes, all catalogue-only pending edition, jurisdiction and implementation verification.
+- docs/SUPERSTRUCTURE_SEQUENCE_AND_RC_BEAMS.md — structural-frame versus masonry sequence, code gates and follow-on course order.
 - docs/DRAWING_INTELLIGENCE_AND_CORPUS_PLAN.md — acquisition targets, Firecrawl workflow and drawing quality gates.
 - data/sites/ — offline road/weather/geotechnical data-pack guidance.
 - data/mixes/ — concrete-mix evidence and qualification guidance.

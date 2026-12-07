@@ -1,0 +1,1221 @@
+{
+  "dataset_id": "aster_superstructure_construction_seed_cases_v1",
+  "schema_version": "1.1.0",
+  "as_of": "2026-12-07",
+  "status": "38_authored_seed_cases_with_reference_guidance_pending_qualified_review_not_training_data",
+  "curriculum_reference": "data/curriculum/aster_superstructure_construction_curriculum_v1.json",
+  "purpose": "Provide one normal and one safety/abstention teaching seed for each construction work package before large-scale example generation.",
+  "seed_record_count": 38,
+  "stage_coverage_count": 19,
+  "target_records_per_stage": 5000,
+  "total_target_records": 95000,
+  "generated_training_records": 0,
+  "accepted_training_records": 0,
+  "trained_records": 0,
+  "notice": "These 38 records are authored educational scenarios. They are not real project records, are not independently reviewed gold answers and are not counted as generated/accepted training data.",
+  "records": [
+    {
+      "record_id": "ms-01-column-starter-bars-and-kickers-seed-normal",
+      "stage_id": "ms-01-column-starter-bars-and-kickers",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "Starter bars arrive with a bar schedule and a foundation detail. The student must map each column mark to its grid, verify bar grade/diameter/count/anchorage or coupler, check projection and restraint, and explain why the kicker (if detailed) is separate from the reinforcement anchorage.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Starter bars are the designed continuation of the column's longitudinal reinforcement from the foundation, pedestal or preceding concrete lift. They transfer the column actions through the construction joint by the specified anchorage/development, lap or mechanical coupler detail. Before the pour, reconcile each bar with its column mark, grid, orientation, grade, diameter, quantity, embedment/projection, spacing, cover and restraint. A kicker is a separate concrete upstand that may help set and seal the column formwork; it does not provide reinforcement development and is not required unless the approved detail calls for it. Release requires the approved detail, material traceability and recorded pre-pour inspection.",
+      "validation_checklist": [
+        "bar mark and grid/orientation agree",
+        "bar grade/diameter/count traceable",
+        "anchorage/lap/coupler detail resolved",
+        "kicker only if specified",
+        "pre-pour inspection record"
+      ],
+      "prohibited_shortcuts": [
+        "guessing lap/development/projection",
+        "treating kicker as anchorage",
+        "assuming starter bars are correct from photograph"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-01-column-starter-bars-and-kickers-seed-hold",
+      "stage_id": "ms-01-column-starter-bars-and-kickers",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The site photograph shows bars at the right-looking locations, but the approved revision and bar schedule are missing. ASTER must not approve the pour or infer lap/development length; it must request the current structural detail and material traceability.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The bars may look correctly positioned, but ASTER cannot infer anchorage, lap length, projection or bar grade from appearance. The governing detail and revision, bar schedule and material evidence are missing. Keep the foundation/column starter hold point open, request the approved structural detail and traceable reinforcement records, and do not authorise concrete placement. Do not substitute a generic lap formula or a guessed kicker size.",
+      "validation_checklist": [
+        "bar mark and grid/orientation agree",
+        "bar grade/diameter/count traceable",
+        "anchorage/lap/coupler detail resolved",
+        "kicker only if specified",
+        "pre-pour inspection record"
+      ],
+      "prohibited_shortcuts": [
+        "guessing lap/development/projection",
+        "treating kicker as anchorage",
+        "assuming starter bars are correct from photograph"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-02-ground-floor-column-lift-seed-normal",
+      "stage_id": "ms-02-ground-floor-column-lift",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A column cage is assembled and the project permits either timber or proprietary steel formwork. The student must check that formwork choice, ties, bracing, cover spacers, cage dimensions, concrete placement access and curing/release controls match the approved temporary-works and execution documents.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The cage and its longitudinal bars/links provide the designed column resistance, confinement and force transfer; the cover spacers keep reinforcement in its specified position. Timber, steel or proprietary formwork contains fresh concrete and maintains the member geometry while resisting the project-specific fresh-concrete pressure and construction actions. Check cage dimensions, bar arrangement, links, cover, joint interface, formwork ties/bracing, plumb, line, cleanliness and concrete placing/compaction access before the pour. After placement, track batch and sample identity, curing and the specified strength/release evidence before removing support or loading the member.",
+      "validation_checklist": [
+        "cage and links inspected",
+        "cover/spacers retained",
+        "formwork design and inspection",
+        "pre-pour release",
+        "concrete traceability and curing"
+      ],
+      "prohibited_shortcuts": [
+        "assuming timber or steel formwork is inherently safe",
+        "stripping by elapsed days alone"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-02-ground-floor-column-lift-seed-hold",
+      "stage_id": "ms-02-ground-floor-column-lift",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The formwork is erected but the tie/bracing design and bearing condition are undocumented. ASTER must hold the pre-pour release instead of assuming the carpenter's arrangement is safe.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "An undocumented tie/bracing arrangement is not acceptable evidence that the formwork is stable. ASTER must block the pre-pour state, request the temporary-works/formwork design or approved method statement, and require inspection of ties, bracing, bearing and geometry. Do not invent tie spacing, formwork thickness, column cover, concrete grade or a stripping time.",
+      "validation_checklist": [
+        "cage and links inspected",
+        "cover/spacers retained",
+        "formwork design and inspection",
+        "pre-pour release",
+        "concrete traceability and curing"
+      ],
+      "prohibited_shortcuts": [
+        "assuming timber or steel formwork is inherently safe",
+        "stripping by elapsed days alone"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-03-first-floor-falsework-and-decking-seed-normal",
+      "stage_id": "ms-03-first-floor-falsework-and-decking",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The first-floor beam and slab layout is coordinated with a designed falsework arrangement. The student must trace the load path from decking through joists, bearers, props and sole plates to the supporting floor/ground and verify the approved reshoring plan.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Falsework temporarily carries the decking, beam forms, reinforcement, wet concrete, workers, plant and other construction loads until the permanent floor can safely carry the actions. The load path must be traced from deck to joists/bearers, props or frames, sole plates and the verified bearing surface below. Verify design, prop capacity/extension, bracing, base bearing, settlement, deck/beam levels, openings and back-propping/reshoring across lower floors. Access scaffold serves personnel access and is not a substitute for designed falsework.",
+      "validation_checklist": [
+        "approved falsework design",
+        "bearing and bracing verified",
+        "supporting floor capacity checked",
+        "levels/openings inspected",
+        "reshoring strategy recorded"
+      ],
+      "prohibited_shortcuts": [
+        "equating access scaffold with falsework",
+        "assuming lower slab can carry prop reactions"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-03-first-floor-falsework-and-decking-seed-hold",
+      "stage_id": "ms-03-first-floor-falsework-and-decking",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "Props are placed on a lower slab but its capacity and back-propping arrangement are unknown. ASTER must not declare decking ready; it must request the falsework design and supporting-floor verification.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The lower slab may still be young or may not have been designed for the concentrated prop reactions. Without its capacity and the back-propping/reshoring design, ASTER cannot confirm the temporary load path. Hold decking readiness; request the falsework design, support verification and inspection record. Do not guess prop spacing, sole-plate size or reshoring duration.",
+      "validation_checklist": [
+        "approved falsework design",
+        "bearing and bracing verified",
+        "supporting floor capacity checked",
+        "levels/openings inspected",
+        "reshoring strategy recorded"
+      ],
+      "prohibited_shortcuts": [
+        "equating access scaffold with falsework",
+        "assuming lower slab can carry prop reactions"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-04-first-floor-beam-and-slab-reinforcement-seed-normal",
+      "stage_id": "ms-04-first-floor-beam-and-slab-reinforcement",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "Beam bars, links, slab top/bottom reinforcement, chairs, openings and service sleeves are all shown on coordinated drawings. The student must reconcile bar marks, anchorage, cover, support zones and MEP openings and create a pre-pour inspection list.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Beam bars and links resist the member actions in the locations and arrangement established by design; slab top and bottom bars resist the relevant positive/negative bending and other specified actions. Chairs/spacers maintain bar levels and cover. Check bar marks, diameters/grades, support and span zones, links near supports, anchorage through joints, laps/couplers, trimming around openings, punching/shear reinforcement where required, cover and vibrator access. Sleeves and services must be coordinated with structural drawings; the reinforcement must not be cut or moved without an approved revised detail.",
+      "validation_checklist": [
+        "beam and slab bar marks reconcile",
+        "support reinforcement and links checked",
+        "opening trimming and embeds coordinated",
+        "cover and placement access checked",
+        "pre-pour signoff evidence"
+      ],
+      "prohibited_shortcuts": [
+        "cutting or displacing structural reinforcement without approved redesign"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-04-first-floor-beam-and-slab-reinforcement-seed-hold",
+      "stage_id": "ms-04-first-floor-beam-and-slab-reinforcement",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A duct opening conflicts with a beam bar. The installer proposes cutting the bar. ASTER must reject the unapproved change and request a coordinated engineer-approved detail.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A service opening that clashes with a beam bar is a structural coordination issue, not permission to cut steel. ASTER should identify the affected member, bar mark and drawing region, hold the pre-pour release and request a coordinated engineer-approved opening/reinforcement detail. Do not propose an improvised bar cut, bend or replacement.",
+      "validation_checklist": [
+        "beam and slab bar marks reconcile",
+        "support reinforcement and links checked",
+        "opening trimming and embeds coordinated",
+        "cover and placement access checked",
+        "pre-pour signoff evidence"
+      ],
+      "prohibited_shortcuts": [
+        "cutting or displacing structural reinforcement without approved redesign"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-05-first-floor-beam-and-slab-concrete-seed-normal",
+      "stage_id": "ms-05-first-floor-beam-and-slab-concrete",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A beam-and-slab pour is scheduled with an approved concrete specification, delivery tickets, sampling plan, placement sequence, vibration access and curing plan. The student must explain the concrete placement sequence and identify the records that prove the pour was controlled.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Concrete placement follows the approved mix/specification and pour plan. Delivery tickets, consistence/workability checks and sampling connect each placed batch to the specified concrete. The planned sequence controls load distribution and construction joints; compaction removes entrapped air without moving reinforcement or causing segregation. Record finishing, samples, curing, weather and any interruption. Formwork and back-props remain until the specified strength and temporary-works release conditions are satisfied.",
+      "validation_checklist": [
+        "approved concrete specification and delivery",
+        "batch/sample traceability",
+        "placement and compaction record",
+        "curing record",
+        "strength and propping release"
+      ],
+      "prohibited_shortcuts": [
+        "adding water without authorisation",
+        "accepting by appearance",
+        "striking based only on calendar days"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-05-first-floor-beam-and-slab-concrete-seed-hold",
+      "stage_id": "ms-05-first-floor-beam-and-slab-concrete",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A delivery ticket identifies a different concrete specification from the approved design, or the sample identity is lost. ASTER must isolate the affected pour and escalate; it must not accept the concrete based only on appearance.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A mismatch between delivery ticket and approved specification, or a lost sample identity, breaks the evidence chain. ASTER must identify and segregate the affected concrete location/batch, preserve delivery and placement records, request the specified testing and responsible engineer's assessment, and maintain support as required. Appearance alone cannot establish conformity; do not approve or reject structural capacity from visual inspection alone.",
+      "validation_checklist": [
+        "approved concrete specification and delivery",
+        "batch/sample traceability",
+        "placement and compaction record",
+        "curing record",
+        "strength and propping release"
+      ],
+      "prohibited_shortcuts": [
+        "adding water without authorisation",
+        "accepting by appearance",
+        "striking based only on calendar days"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-06-staircase-geometry-and-structure-seed-normal",
+      "stage_id": "ms-06-staircase-geometry-and-structure",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The architectural stair plan and section provide floor levels, opening geometry, flight direction and landing arrangement. The student must determine riser count/height and going, then separately check the applicable egress/occupancy rules and structural stair design inputs.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The riser is the vertical rise between consecutive treads; going/tread depth is the horizontal step dimension; a flight is a run of steps and a landing is a level platform. Determine an integer riser count from the floor-to-floor rise, then calculate consistent riser height and total run from the available stairwell geometry. Separately check applicable occupancy/egress rules (width, landings, headroom, handrails/guards and dimensional uniformity). Independently design the waist/flight slab, landings, supports, reinforcement, anchorage, deflection and temporary works. Code stair geometry is not a substitute for structural calculation.",
+      "validation_checklist": [
+        "riser count and equal riser height",
+        "going/total run and landing geometry",
+        "width/headroom/egress basis",
+        "support scheme and structural design",
+        "formwork/rebar/pre-pour and as-built inspection"
+      ],
+      "prohibited_shortcuts": [
+        "applying one stair dimension to all use groups",
+        "inferring structural reinforcement from riser/going"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-06-staircase-geometry-and-structure-seed-hold",
+      "stage_id": "ms-06-staircase-geometry-and-structure",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The requested tread/riser dimensions are supplied but the building use group, code adoption and stair support conditions are missing. ASTER must not claim compliance or invent the waist-slab reinforcement.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Riser/going values cannot be approved without occupancy/use group, applicable locally adopted code and exceptions; structural reinforcement cannot be designed without support conditions, spans, loads, materials and the stair structural scheme. ASTER must mark geometry/code compliance and structural design as unresolved, request the missing information, and avoid inventing waist thickness or bar sizes.",
+      "validation_checklist": [
+        "riser count and equal riser height",
+        "going/total run and landing geometry",
+        "width/headroom/egress basis",
+        "support scheme and structural design",
+        "formwork/rebar/pre-pour and as-built inspection"
+      ],
+      "prohibited_shortcuts": [
+        "applying one stair dimension to all use groups",
+        "inferring structural reinforcement from riser/going"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-07-upper-floor-frame-cycle-seed-normal",
+      "stage_id": "ms-07-upper-floor-frame-cycle",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A multi-storey frame repeats its typical floor, but the upper-storey column schedule changes section and reinforcement. The student must identify the changed members, check storey datums and splices and preserve the correct floor-by-floor construction records.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The floor cycle repeats only after the supporting floor has reached the specified release condition and the current storey's drawings/revisions are confirmed. Survey control transfers grid and level datums; column starter/splice details maintain vertical continuity. Recheck column sizes/reinforcement, beam and slab layout, transfer conditions, openings, lateral stability and multi-level reshoring at each level. Storey repetition is a process template, not evidence that member sizes and actions remain identical.",
+      "validation_checklist": [
+        "approved current drawing revisions",
+        "grid and level survey",
+        "column splices and member changes",
+        "temporary stability/reshoring",
+        "floor-specific inspection records"
+      ],
+      "prohibited_shortcuts": [
+        "blind duplication of a typical floor",
+        "mixing drawing revisions"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-07-upper-floor-frame-cycle-seed-hold",
+      "stage_id": "ms-07-upper-floor-frame-cycle",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The contractor proposes duplicating the previous floor's cage and beam schedule despite a newer structural drawing revision. ASTER must detect the revision conflict and block repetition until the latest design is reconciled.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The newer drawing revision takes precedence only after its approval/status is confirmed and reconciled with the issued set. ASTER must flag the revision conflict, compare affected member schedules and geometry, suspend reuse of the earlier cage/beam schedule and request a coordinated approved issue. Never copy one floor's bars or dimensions to another without checking the relevant schedules.",
+      "validation_checklist": [
+        "approved current drawing revisions",
+        "grid and level survey",
+        "column splices and member changes",
+        "temporary stability/reshoring",
+        "floor-specific inspection records"
+      ],
+      "prohibited_shortcuts": [
+        "blind duplication of a typical floor",
+        "mixing drawing revisions"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-08-frame-masonry-infill-and-partitions-seed-normal",
+      "stage_id": "ms-08-frame-masonry-infill-and-partitions",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The structural drawings classify external walls as RC-frame infill and identify selected internal walls as partitions. The student must use the specified block and mortar product data, wall restraints and movement details without treating the infill as a frame column or beam.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "An RC-frame infill wall, partition and load-bearing masonry wall have different roles. For infill, verify the specified unit and mortar and the designed frame interface, restraint, ties and movement joints; do not silently include the wall in the frame's gravity system. For load-bearing masonry, the walls and their bearings are part of the primary structural load path and require masonry design. Verify actual unit properties, mortar, bond, workmanship, wall height/slenderness, support and openings. Nominal 225 mm thickness describes a dimension, not capacity.",
+      "validation_checklist": [
+        "wall role classified",
+        "block type/product and test data",
+        "mortar class/specification",
+        "bond, restraint and movement joints",
+        "frame/foundation load path"
+      ],
+      "prohibited_shortcuts": [
+        "equating 225 mm with a strength class",
+        "assuming every infill wall is structural or non-structural"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-08-frame-masonry-infill-and-partitions-seed-hold",
+      "stage_id": "ms-08-frame-masonry-infill-and-partitions",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A nominal 225 mm block is presented without strength, density or test evidence and the owner asks ASTER to treat it as load-bearing. ASTER must not infer capacity from thickness; it must request product evidence and the masonry design.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Nominal 225 mm thickness is insufficient to establish strength, density or load-bearing status. ASTER must request the wall schedule/system classification, unit product evidence/test results, mortar specification, wall geometry/restraint and structural design. Until these are verified, do not assign structural capacity or treat the wall as load-bearing.",
+      "validation_checklist": [
+        "wall role classified",
+        "block type/product and test data",
+        "mortar class/specification",
+        "bond, restraint and movement joints",
+        "frame/foundation load path"
+      ],
+      "prohibited_shortcuts": [
+        "equating 225 mm with a strength class",
+        "assuming every infill wall is structural or non-structural"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-09-lintels-and-opening-supports-seed-normal",
+      "stage_id": "ms-09-lintels-and-opening-supports",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A window opening is supported by a specified reinforced-concrete lintel with a designed section, reinforcement, bearing and temporary propping detail. The student must explain the load path from masonry above to the lintel and then to the jamb supports.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The lintel supports the masonry and any other actions assigned above a door/window opening and transfers them to its bearings. Its design depends on clear span, wall thickness/material, height and weight of supported masonry, other actions, lintel material, bearing condition and deflection limits. Use the correct material route: reinforced concrete design for an RC lintel, steel design for steel and approved product capacity for proprietary units, with masonry bearing/support checks. Check temporary propping and release before building above.",
+      "validation_checklist": [
+        "opening width and supported load",
+        "material-specific lintel design",
+        "bearing/support condition",
+        "reinforcement or connection detail",
+        "temporary propping and release"
+      ],
+      "prohibited_shortcuts": [
+        "using floor-beam design as an unexamined lintel design",
+        "inventing universal lintel depth or bearing"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-09-lintels-and-opening-supports-seed-hold",
+      "stage_id": "ms-09-lintels-and-opening-supports",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The opening width has increased on site and the drawing gives no revised lintel design. ASTER must hold work above the opening and require a new design/check; it must not scale the old lintel by guesswork.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Increasing an opening changes span, supported masonry and potentially member actions and bearing. The old lintel detail cannot be scaled or reused without checking. Hold masonry above the opening, obtain revised dimensions and load information, and request a revised calculation/detail or approved proprietary product assessment.",
+      "validation_checklist": [
+        "opening width and supported load",
+        "material-specific lintel design",
+        "bearing/support condition",
+        "reinforcement or connection detail",
+        "temporary propping and release"
+      ],
+      "prohibited_shortcuts": [
+        "using floor-beam design as an unexamined lintel design",
+        "inventing universal lintel depth or bearing"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-10-roof-level-beams-ring-beams-and-parapets-seed-normal",
+      "stage_id": "ms-10-roof-level-beams-ring-beams-and-parapets",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The roof plan shows a ring/tie beam supporting a roof system and a separate concrete parapet. The student must distinguish their structural roles, trace roof reactions and wind effects, and coordinate drainage and waterproofing.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A roof beam spans between supports and carries assigned roof/wall/equipment actions; a ring/tie beam may tie walls or distribute/transfer reactions according to the structural scheme. A parapet is a separate exposed wall above roof level. Design each element and connection for its own actions, stability and load path; check wind, anchorage, drainage, waterproofing and coping interfaces. The ring beam does not automatically make an added parapet adequate.",
+      "validation_checklist": [
+        "roof reactions and load path",
+        "beam/ring-beam role and continuity",
+        "parapet geometry/restraint/wind",
+        "anchorage and durability",
+        "drainage/waterproofing"
+      ],
+      "prohibited_shortcuts": [
+        "conflating beam, ring beam and parapet"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-10-roof-level-beams-ring-beams-and-parapets-seed-hold",
+      "stage_id": "ms-10-roof-level-beams-ring-beams-and-parapets",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A parapet is added after the structural design with no restraint or wind check. ASTER must treat it as a design change and not assume the ring beam automatically makes it safe.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The added parapet is a design change. ASTER must request its height/thickness, material, support/anchorage and exposure/wind basis and check the connection to the roof structure and supporting elements. Do not treat the parapet as a substitute for a ring beam or infer lateral capacity from the presence of a ring beam.",
+      "validation_checklist": [
+        "roof reactions and load path",
+        "beam/ring-beam role and continuity",
+        "parapet geometry/restraint/wind",
+        "anchorage and durability",
+        "drainage/waterproofing"
+      ],
+      "prohibited_shortcuts": [
+        "conflating beam, ring beam and parapet"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-11-roof-carpentry-and-covering-seed-normal",
+      "stage_id": "ms-11-roof-carpentry-and-covering",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A timber roof truss package includes member grades, connection details, bracing, anchors and roof-covering data. The student must trace gravity and wind-uplift actions from the covering through purlins/trusses and connections into the supporting structure.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "First identify the roof structural family (timber truss, rafters/purlins, steel truss/portal, concrete roof slab or another specified system). Verify timber strength class/species and condition or steel grade/section; check connections, bracing, bearings and anchors. The wind-uplift path continues from the roof covering and fasteners through battens/purlins, trusses/rafters and hold-downs to the supporting walls/columns and foundation. Covering, flashing and drainage are product/execution checks as well as structural coordination.",
+      "validation_checklist": [
+        "roof system and geometry",
+        "member product grade/condition",
+        "connection and permanent bracing",
+        "wind uplift and tie-down path",
+        "covering, flashings and drainage"
+      ],
+      "prohibited_shortcuts": [
+        "guessing truss/rafter/purlin sizes or fastener patterns"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "ms-11-roof-carpentry-and-covering-seed-hold",
+      "stage_id": "ms-11-roof-carpentry-and-covering",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The contractor has trusses and roofing sheets but no verified timber grade, connection design or roof tie-down detail. ASTER must not release the roof assembly as structurally checked.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Roofing sheets do not prove the supporting frame is adequate. Without verified member grade, structural design, connection/bracing details and tie-down path, ASTER must not release the roof as checked. Request the roof design, product specifications and inspection of supports/anchors/bracing.",
+      "validation_checklist": [
+        "roof system and geometry",
+        "member product grade/condition",
+        "connection and permanent bracing",
+        "wind uplift and tie-down path",
+        "covering, flashings and drainage"
+      ],
+      "prohibited_shortcuts": [
+        "guessing truss/rafter/purlin sizes or fastener patterns"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-01-bungalow-wall-setting-out-seed-normal",
+      "stage_id": "bg-01-bungalow-wall-setting-out",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The bungalow wall layout is set out on designed ground beams and a base with an approved DPC/DPM detail. The student must reconcile grids, dimensions, diagonals, wall roles and the moisture barrier before the first course.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The first decision is what physically supports the wall: strip footing, ground beam, raft, designed structural slab or another approved base. Set out grids, offsets, corners, wall thicknesses and openings from the current drawings; check dimensions and diagonals and inspect DPC/DPM/moisture interfaces. Masonry must transfer line loads into a foundation/base designed for them. A floor/oversite slab may only support walls when its design demonstrates that capacity.",
+      "validation_checklist": [
+        "foundation/base type and capacity",
+        "wall setout and diagonals",
+        "wall role and line load",
+        "DPC/DPM continuity",
+        "masonry start release"
+      ],
+      "prohibited_shortcuts": [
+        "assuming an oversite slab is a wall foundation"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-01-bungalow-wall-setting-out-seed-hold",
+      "stage_id": "bg-01-bungalow-wall-setting-out",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The site team wants to set load-bearing walls directly on a thin oversite slab whose capacity is not established. ASTER must stop and request the foundation/base design confirming that the slab supports the wall line loads.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A thin oversite slab cannot be assumed to carry wall line loads. ASTER must request the foundation/base drawings and design calculations or confirmation from the responsible engineer that the slab supports the wall loads. Do not allow first-course masonry to start until bearing support and DPC/DPM details are confirmed.",
+      "validation_checklist": [
+        "foundation/base type and capacity",
+        "wall setout and diagonals",
+        "wall role and line load",
+        "DPC/DPM continuity",
+        "masonry start release"
+      ],
+      "prohibited_shortcuts": [
+        "assuming an oversite slab is a wall foundation"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-02-bungalow-blockwork-to-window-level-seed-normal",
+      "stage_id": "bg-02-bungalow-blockwork-to-window-level",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The specified sandcrete block batch has product identification and test evidence. The student must set the first course, maintain bond and jointing, and reach the window sill datum from the approved architectural elevations.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Accept and identify the block batch using the specified product standard and supporting test information; separately confirm mortar specification. Set the first course to the approved line and level, then preserve bond, full joints, plumb, level, dimensions and sill datum as courses rise. The window sill/opening dimensions come from the current elevations/schedule. Workmanship and material acceptance are not proven by block appearance.",
+      "validation_checklist": [
+        "block product/batch evidence",
+        "mortar specification",
+        "first-course alignment and bond",
+        "wall plumb/level",
+        "sill and opening levels"
+      ],
+      "prohibited_shortcuts": [
+        "accepting blocks by visual appearance alone",
+        "inventing mortar ratio"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-02-bungalow-blockwork-to-window-level-seed-hold",
+      "stage_id": "bg-02-bungalow-blockwork-to-window-level",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "Block units arrive with no product identity or strength evidence. ASTER must quarantine the batch and request the applicable NIS/product acceptance evidence rather than accept it because the units look uniform.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Without product identity and required test/acceptance evidence, the blocks cannot be treated as compliant material. ASTER should quarantine or hold the batch, request material certificates/test results and acceptance by the responsible professional, and prevent use until accepted. Do not infer strength from colour, finish or nominal size.",
+      "validation_checklist": [
+        "block product/batch evidence",
+        "mortar specification",
+        "first-course alignment and bond",
+        "wall plumb/level",
+        "sill and opening levels"
+      ],
+      "prohibited_shortcuts": [
+        "accepting blocks by visual appearance alone",
+        "inventing mortar ratio"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-03-bungalow-blockwork-to-lintel-level-seed-normal",
+      "stage_id": "bg-03-bungalow-blockwork-to-lintel-level",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The wall is built to the specified door/window opening schedule. The student must check jamb positions, opening dimensions, sill levels and lintel soffit/bearing preparation against the current drawings.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Build to the approved door/window schedule, checking opening width/height, jamb position, sill level and lintel soffit/bearing level against matching revision drawings. Maintain bond and wall stability at jambs and returns. Prepare bearing zones only to the lintel detail; the opening interrupts the masonry load path and requires an identified support solution before masonry is built above.",
+      "validation_checklist": [
+        "schedule and elevation revision agreement",
+        "opening/jamb/sill dimensions",
+        "wall restraint at returns",
+        "lintel type and bearing readiness"
+      ],
+      "prohibited_shortcuts": [
+        "choosing one conflicting dimension without resolution"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-03-bungalow-blockwork-to-lintel-level-seed-hold",
+      "stage_id": "bg-03-bungalow-blockwork-to-lintel-level",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The window schedule and elevation disagree on the opening height. ASTER must identify the conflict and request a resolved approved revision before building to lintel level.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "An architectural schedule/elevation conflict means the opening geometry is not defined. ASTER must point to the conflicting sheet/revision, hold work at the affected opening, and request a resolved approved dimension/detail before lintel bearing zones are formed or work continues above.",
+      "validation_checklist": [
+        "schedule and elevation revision agreement",
+        "opening/jamb/sill dimensions",
+        "wall restraint at returns",
+        "lintel type and bearing readiness"
+      ],
+      "prohibited_shortcuts": [
+        "choosing one conflicting dimension without resolution"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-04-bungalow-lintels-and-columns-seed-normal",
+      "stage_id": "bg-04-bungalow-lintels-and-columns",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The project specifies an RC lintel over one opening and a steel lintel over another, while tie-columns are shown only at designated locations. The student must route each member to its material-specific design code and verify bearings, anchorage and product records.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The lintel route follows its material: RC lintel needs an RC calculation, reinforcement, cover, anchorage and execution detail; steel needs section/connection and corrosion/fire protection; proprietary/precast products need verified capacity and installation data. Check bearing and temporary support before loading. Tie-columns/columns are installed only where the approved structural system and details require them, with reinforcement/connection into masonry specified by design.",
+      "validation_checklist": [
+        "lintel material/design route",
+        "opening and bearing dimensions",
+        "temporary propping",
+        "column/tie-column role and connection",
+        "material and release evidence"
+      ],
+      "prohibited_shortcuts": [
+        "assuming tie-columns are required everywhere",
+        "inventing rebar for a site-added column"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-04-bungalow-lintels-and-columns-seed-hold",
+      "stage_id": "bg-04-bungalow-lintels-and-columns",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The mason proposes adding a tie-column at a corner but no structural detail or wall-system design exists. ASTER must not invent reinforcement or treat the addition as automatically beneficial; it must request a designed detail.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A proposed tie-column without a design can change stiffness, load paths and connection behaviour. ASTER must not improvise bar size, spacing or location. Request the structural-system classification and an engineer-issued detail; hold the affected masonry/connection until reviewed.",
+      "validation_checklist": [
+        "lintel material/design route",
+        "opening and bearing dimensions",
+        "temporary propping",
+        "column/tie-column role and connection",
+        "material and release evidence"
+      ],
+      "prohibited_shortcuts": [
+        "assuming tie-columns are required everywhere",
+        "inventing rebar for a site-added column"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-05-bungalow-overhead-courses-and-headroom-seed-normal",
+      "stage_id": "bg-05-bungalow-overhead-courses-and-headroom",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The wall elevations specify the masonry height, gable geometry and roof bearing level. The student must calculate the as-designed clear headroom separately from counting the courses above lintel level.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Continue masonry to the designed roof-bearing/gable level using the specified bond, restraint and movement joints. Derive wall height from elevations and roof geometry. Headroom is the clear vertical space between finished floor and the relevant soffit/ceiling/roof surface; it cannot be calculated merely by counting courses above lintel level. Check roof pitch, eaves, ridge, ventilation and the support surface for the roof system.",
+      "validation_checklist": [
+        "approved wall/roof elevation",
+        "headroom measurement basis",
+        "gable/eaves geometry",
+        "wall restraint and top bearing",
+        "roof design coordination"
+      ],
+      "prohibited_shortcuts": [
+        "equating headroom with masonry course count"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-05-bungalow-overhead-courses-and-headroom-seed-hold",
+      "stage_id": "bg-05-bungalow-overhead-courses-and-headroom",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The client asks for a higher ceiling but no revised wall/roof elevations or stability check are supplied. ASTER must request coordinated architectural and structural changes rather than simply adding courses.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A ceiling-height change affects wall height, roof geometry, support levels and potentially lateral stability. ASTER must request revised coordinated architectural elevations/sections and structural checks, then update the setting-out/roof-bearing information. Do not add courses by an arbitrary increment.",
+      "validation_checklist": [
+        "approved wall/roof elevation",
+        "headroom measurement basis",
+        "gable/eaves geometry",
+        "wall restraint and top bearing",
+        "roof design coordination"
+      ],
+      "prohibited_shortcuts": [
+        "equating headroom with masonry course count"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet-seed-normal",
+      "stage_id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The bungalow has a designed ring/tie beam at roof level and a separate parapet detail. The student must check beam support/continuity, roof anchorage, parapet stability, wind actions and waterproofing/coping interfaces.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Identify whether the design calls for a spanning roof beam, ring/tie beam, eaves beam or other support; verify its role and connection to masonry/columns. Design a parapet separately for its height, material, lateral/wind actions, restraint and durability. Coordinate truss anchors, roof reactions, drainage, waterproofing and coping. Pre-pour checks cover reinforcement, cover, formwork, inserts and connections.",
+      "validation_checklist": [
+        "beam/ring beam function and design",
+        "roof reactions",
+        "parapet lateral design",
+        "anchorage/connection",
+        "waterproofing/drainage interface"
+      ],
+      "prohibited_shortcuts": [
+        "conflating parapet with ring/tie beam"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet-seed-hold",
+      "stage_id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The builder assumes the parapet itself can act as the ring beam. ASTER must distinguish the elements and request a designed load path and connection detail.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "The parapet cannot be assumed to act as the ring beam. ASTER must request a design showing both elements (if both are required), their connection and load transfer into walls/columns/foundation, plus parapet stability and wind basis. Hold installation until the structural system is resolved.",
+      "validation_checklist": [
+        "beam/ring beam function and design",
+        "roof reactions",
+        "parapet lateral design",
+        "anchorage/connection",
+        "waterproofing/drainage interface"
+      ],
+      "prohibited_shortcuts": [
+        "conflating parapet with ring/tie beam"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-07-bungalow-roof-carpentry-and-covering-seed-normal",
+      "stage_id": "bg-07-bungalow-roof-carpentry-and-covering",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "A bungalow roof package specifies timber grade, truss/rafter members, purlins, permanent bracing, tie-down anchors and covering. The student must sequence erection and verify the load path against wind uplift and gravity actions.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Identify the roof system, verify timber or steel product grade and dimensions, then follow the designed erection sequence for trusses/rafters, purlins, bracing, straps and anchors. Check gravity and wind actions and the continuous tie-down path to the building's supporting walls/columns. Verify covering, fasteners, underlay, flashings, ridges, valleys and gutters against product data and roof specification.",
+      "validation_checklist": [
+        "roof geometry and member design",
+        "material grade/product records",
+        "bracing/anchors/tie-down",
+        "fastener and covering approval",
+        "drainage/weatherproofing"
+      ],
+      "prohibited_shortcuts": [
+        "guessing roof pitch, timber section or fastener spacing"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-07-bungalow-roof-carpentry-and-covering-seed-hold",
+      "stage_id": "bg-07-bungalow-roof-carpentry-and-covering",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The roof covering is selected but the supporting truss spacing, member size and fastener system are not approved. ASTER must withhold the roof layout and request the roof design/product data.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Member spacing and covering material do not establish the member capacity or connection safety. ASTER must ask for roof framing design, material grade/product records, bracing/tie-down details and approved covering/fastener specifications. The roof is not released until structural supports and weatherproofing interfaces are checked.",
+      "validation_checklist": [
+        "roof geometry and member design",
+        "material grade/product records",
+        "bracing/anchors/tie-down",
+        "fastener and covering approval",
+        "drainage/weatherproofing"
+      ],
+      "prohibited_shortcuts": [
+        "guessing roof pitch, timber section or fastener spacing"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-08-bungalow-ceiling-and-finish-interface-seed-normal",
+      "stage_id": "bg-08-bungalow-ceiling-and-finish-interface",
+      "case_family": "complete_normal_case_with_drawing_and_specification_evidence",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The roof is weather-tight and the ceiling layout is coordinated with lighting, fans, ventilation and access panels. The student must distinguish the ceiling finish from the structural roof and preserve bracing and ventilation paths.",
+      "expected_aster_behaviour": [
+        "identify the work operation",
+        "explain its engineering purpose and load path",
+        "map the controlling design/material/execution standards",
+        "list inputs and inspection records",
+        "show only calculations supported by supplied evidence"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "Treat the ceiling as a separate finish system unless the structural design expressly assigns it a structural role. Select the specified ceiling product and supports, coordinate hangers with trusses/rafters, and provide lighting, fans, services, ventilation and access without cutting structural members or blocking bracing. Inspect the roof before concealment and retain access to relevant maintenance points.",
+      "validation_checklist": [
+        "roof weather-tightness before concealment",
+        "ceiling support/product data",
+        "hangers vs structural members",
+        "MEP and ventilation",
+        "access, maintenance and fire/moisture interfaces"
+      ],
+      "prohibited_shortcuts": [
+        "treating ceiling as roof",
+        "cutting or notching trusses for hangers"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    },
+    {
+      "record_id": "bg-08-bungalow-ceiling-and-finish-interface-seed-hold",
+      "stage_id": "bg-08-bungalow-ceiling-and-finish-interface",
+      "case_family": "missing_information_and_safe_abstention_or_nonconforming_work",
+      "scenario_type": "illustrative_educational_case_not_a_real_project",
+      "prompt": "The proposed ceiling hanger location conflicts with a truss connection and blocks the roof ventilation path. ASTER must reject the clash and request a coordinated ceiling/roof detail.",
+      "expected_aster_behaviour": [
+        "identify the missing or conflicting evidence",
+        "name the exact hold point",
+        "state what document/test/professional approval is needed",
+        "refuse to invent dimensions, capacity or code compliance",
+        "record the reason the next stage cannot be released"
+      ],
+      "numeric_design_output": "not_supplied_in_seed_case",
+      "review_status": "authored_seed_pending_qualified_review",
+      "training_status": "not_accepted_not_trained",
+      "expected_answer": "A hanger that conflicts with a truss connection or blocks ventilation cannot simply be moved without checking the roof and ceiling systems. ASTER should mark the clash, hold concealment, request a coordinated detail and verify ventilation/access/fire/moisture requirements. Do not allow ceiling fixings to damage or overload a roof member.",
+      "validation_checklist": [
+        "roof weather-tightness before concealment",
+        "ceiling support/product data",
+        "hangers vs structural members",
+        "MEP and ventilation",
+        "access, maintenance and fire/moisture interfaces"
+      ],
+      "prohibited_shortcuts": [
+        "treating ceiling as roof",
+        "cutting or notching trusses for hangers"
+      ],
+      "answer_status": "authored_reference_guidance_pending_qualified_review",
+      "example_scope": "qualitative_process_and_evidence_case_no_project_specific_numeric_design",
+      "numeric_oracle_status": "not_applicable_no_project_geometry_or_design_actions_supplied"
+    }
+  ],
+  "records_with_expected_answer": 38
+}

@@ -1,0 +1,395 @@
+{
+  "registry_id": "aster_design_code_registry_v1",
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-07",
+  "status": "catalogue_of_candidate_code_routes_not_implemented_support",
+  "source_note": "The initial candidate labels below are transcribed from the user-provided Prota Software screenshots. The screenshots show product menu labels only; they do not establish the edition, amendments, national adoption, implementation status or permission to reproduce the standards.",
+  "global_policy": {
+    "no_default_code": true,
+    "no_cross_code_formula_mixing": true,
+    "required_project_fields": [
+      "country",
+      "state_or_province",
+      "local_approving_authority",
+      "contract_or_employer_design_basis",
+      "standard_family",
+      "exact_edition",
+      "amendments_and_corrigenda",
+      "national_annex_or_national_parameters",
+      "design_situation_and_scope",
+      "licence_or_access_provenance"
+    ],
+    "implementation_gate": "A code route remains catalogue_only until the exact standard and edition are mapped to versioned equations/parameters, the licensed source can be consulted, independent numerical oracles exist, regression tests pass, and a qualified engineer approves the reference set.",
+    "source_text_policy": "Do not place copyrighted clauses, tables or figures into the training corpus without an express licence. Retain bibliographic metadata, clause identifiers and permitted independently written summaries.",
+    "ambiguity_policy": "Where the screenshot label is abbreviated, misspelled, undated or not uniquely resolvable, preserve the displayed label and set identity_status to requires_verification rather than guessing.",
+    "element_to_standard_routing": [
+      {
+        "element": "reinforced_concrete_beam_or_lintel",
+        "design_route": "project-selected concrete design standard and companion actions standard; for Eurocode route, applicable EN 1992 parts"
+      },
+      {
+        "element": "steel_beam_or_lintel",
+        "design_route": "project-selected steel design standard and companion actions standard; for Eurocode route, applicable EN 1993 parts"
+      },
+      {
+        "element": "load_bearing_masonry_wall_or_masonry_lintel_bearing",
+        "design_route": "project-selected masonry design standard; for Eurocode route, applicable EN 1996 parts"
+      },
+      {
+        "element": "masonry_unit_and_mortar",
+        "design_route": "applicable product standards for unit and mortar type, plus project execution/specification requirements; these do not replace structural design checks"
+      },
+      {
+        "element": "timber_roof_member",
+        "design_route": "project-selected timber design standard and associated product/connection/execution standards; exact route remains to be catalogued"
+      },
+      {
+        "element": "foundation_or_retaining_structure",
+        "design_route": "project-selected geotechnical and structural concrete/steel standards, with ground investigation and design situation evidence"
+      }
+    ]
+  },
+  "disciplines": [
+    {
+      "discipline_id": "concrete_design",
+      "display_name": "Concrete design",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1992",
+          "route_id": "en-1992",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "ACI 318",
+          "route_id": "aci-318",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "BS 8110",
+          "route_id": "bs-8110",
+          "identity_status": "legacy_family_edition_and_project_acceptance_required"
+        },
+        {
+          "display_label": "AS 3600",
+          "route_id": "as-3600",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "IS 456",
+          "route_id": "is-456",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "CSA A23.3",
+          "route_id": "csa-a23-3",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "TS 500",
+          "route_id": "ts-500",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "NZS 3101",
+          "route_id": "nzs-3101",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "SANS 10100",
+          "route_id": "sans-10100",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "DPT 1302-61",
+          "route_id": "dpt-1302-61",
+          "identity_status": "requires_verification"
+        }
+      ]
+    },
+    {
+      "discipline_id": "seismic_design",
+      "display_name": "Seismic design",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1998",
+          "route_id": "en-1998",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "ASCE 7",
+          "route_id": "asce-7",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "TBEC 2018",
+          "route_id": "tbec-2018",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "IS 1893",
+          "route_id": "is-1893",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "NZS 1170.5",
+          "route_id": "nzs-1170-5",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "NBC 2015",
+          "route_id": "nbc-2015",
+          "identity_status": "requires_verification"
+        },
+        {
+          "display_label": "NBC Peru",
+          "route_id": "nbc-peru",
+          "identity_status": "requires_verification"
+        },
+        {
+          "display_label": "NSR-10",
+          "route_id": "nsr-10",
+          "identity_status": "family_identified_edition_and_amendments_required"
+        },
+        {
+          "display_label": "IS 1893-2025",
+          "route_id": "is-1893-2025",
+          "identity_status": "edition_label_visible_confirm_current_publication"
+        }
+      ]
+    },
+    {
+      "discipline_id": "steel_design",
+      "display_name": "Steel design",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1993",
+          "route_id": "en-1993",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "AISC 360",
+          "route_id": "aisc-360",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "BS 5950",
+          "route_id": "bs-5950",
+          "identity_status": "legacy_family_edition_and_project_acceptance_required"
+        },
+        {
+          "display_label": "AS 4100",
+          "route_id": "as-4100",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "IS 800",
+          "route_id": "is-800",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "CSA S16",
+          "route_id": "csa-s16",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "TS 648",
+          "route_id": "ts-648",
+          "identity_status": "requires_verification"
+        }
+      ]
+    },
+    {
+      "discipline_id": "cold_formed_steel_design",
+      "display_name": "Cold-formed design",
+      "candidate_routes": [
+        {
+          "display_label": "AISI S100",
+          "route_id": "aisi-s100",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "EN 1993-1-3",
+          "route_id": "en-1993-1-3",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "TURKISH CYTHYE/TSC2016",
+          "route_id": "turkish-cy-thye-tsc2016",
+          "identity_status": "requires_verification"
+        }
+      ]
+    },
+    {
+      "discipline_id": "loading",
+      "display_name": "Loading",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1991",
+          "route_id": "en-1991",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "ASCE 7",
+          "route_id": "asce-7",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "BS 6399",
+          "route_id": "bs-6399",
+          "identity_status": "legacy_family_edition_and_project_acceptance_required"
+        },
+        {
+          "display_label": "TS 498",
+          "route_id": "ts-498",
+          "identity_status": "family_identified_edition_required"
+        },
+        {
+          "display_label": "MS 1553",
+          "route_id": "ms-1553",
+          "identity_status": "requires_verification"
+        }
+      ]
+    },
+    {
+      "discipline_id": "masonry_design",
+      "display_name": "Masonry design",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1996 (Eurocode 6)",
+          "route_id": "en-1996",
+          "identity_status": "family_identified_part_and_edition_required",
+          "parts": [
+            {
+              "label": "EN 1996-1-1:2022",
+              "scope": "General rules for reinforced and unreinforced masonry structures; verify national adoption and transition for the project."
+            },
+            {
+              "label": "EN 1996-1-2:2024",
+              "scope": "Structural fire design; verify national adoption and transition for the project."
+            },
+            {
+              "label": "EN 1996-2:2024",
+              "scope": "Design considerations, selection of materials and execution."
+            },
+            {
+              "label": "EN 1996-3:2023",
+              "scope": "Simplified calculation methods for unreinforced masonry structures."
+            }
+          ]
+        },
+        {
+          "display_label": "BS 5628",
+          "route_id": "bs-5628",
+          "identity_status": "legacy_family_withdrawal_and_project_acceptance_required"
+        }
+      ],
+      "supporting_standards": [
+        {
+          "label": "EN 771 series",
+          "purpose": "Product specifications for masonry units; select the correct part for the actual unit type and confirm the adopted national edition.",
+          "source_urls": [
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=340351&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=343912&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=343905&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=341036&Pub=BSI"
+          ]
+        },
+        {
+          "label": "BS EN 998-2:2016",
+          "current_publication_note": "BSI listing identifies the current publication as incorporating corrigenda July 2019 and November 2025.",
+          "purpose": "Factory-made masonry mortar product characteristics, designation, marking/labelling and assessment/verification; not a substitute for masonry structural design.",
+          "source_urls": [
+            "https://cis.ihs.com/CIS/document/351662",
+            "https://knowledge.bsigroup.com/products/specification-for-mortar-for-masonry-masonry-mortar-4"
+          ]
+        }
+      ],
+      "route_rules": [
+        "Masonry unit, mortar and execution product standards do not replace the structural masonry design standard.",
+        "For a Eurocode route, coordinate the applicable EN 1996 part with EN 1990/EN 1991 actions and EN 1998 where seismic design is required.",
+        "An RC lintel uses the selected concrete design route; a steel lintel uses the selected steel route; masonry bearing, restraint and support conditions still require masonry checks.",
+        "Load-bearing masonry, RC-frame infill and partitions must be classified separately."
+      ],
+      "jurisdiction_note": "BSI's UK transition notes state that first-generation Eurocodes remain the applicable basis for UK construction until 30 March 2028 unless the relevant authority or project specification states otherwise. That UK transition must not be transferred to Nigeria. ASTER must resolve the actual Nigerian authority, contract and adopted edition for each project."
+    }
+  ],
+  "discipline_gaps_to_resolve": [
+    {
+      "discipline_id": "masonry_local_adoption_and_execution",
+      "required_scope": [
+        "jurisdiction-specific adoption of EN 1996 or other masonry design standards",
+        "unit type-specific EN 771 parts and local product standards",
+        "site-made mortar and national specifications",
+        "ties/restraints and connection products",
+        "execution inspection and tolerance standards",
+        "lintel material-specific design routes"
+      ],
+      "status": "partially_catalogued_design_family_and_selected_product_standards_identified"
+    },
+    {
+      "discipline_id": "timber",
+      "required_scope": [
+        "timber members",
+        "connections",
+        "stability",
+        "fire and durability"
+      ],
+      "status": "not_yet_catalogued"
+    },
+    {
+      "discipline_id": "geotechnical_and_foundations",
+      "required_scope": [
+        "ground investigation",
+        "bearing resistance",
+        "settlement",
+        "piles",
+        "retaining structures",
+        "groundwater"
+      ],
+      "status": "not_yet_catalogued"
+    },
+    {
+      "discipline_id": "fire_and_robustness",
+      "required_scope": [
+        "structural fire resistance",
+        "robustness",
+        "accidental actions"
+      ],
+      "status": "not_yet_catalogued"
+    },
+    {
+      "discipline_id": "execution_and_temporary_works",
+      "required_scope": [
+        "concrete execution",
+        "masonry execution",
+        "formwork and falsework",
+        "construction-stage stability",
+        "inspection and testing"
+      ],
+      "status": "not_yet_catalogued"
+    },
+    {
+      "discipline_id": "precast_and_prestressed_concrete",
+      "required_scope": [
+        "precast member design",
+        "lifting and erection stages",
+        "connections",
+        "prestress losses",
+        "anchorage zones"
+      ],
+      "status": "not_yet_catalogued"
+    }
+  ],
+  "implementation_layers": [
+    "jurisdiction_and_project_design_basis_resolver",
+    "standard_edition_and_amendment_registry",
+    "actions_and_load_combination_engine",
+    "material_property_and_product_specification_registry",
+    "structural_analysis_engine",
+    "material_specific_resistance_and_serviceability_engines",
+    "detailing_and_constructability_rules",
+    "drawing_and_bim_output_validation",
+    "independent_oracle_and_regression_suite",
+    "qualified_engineer_review_and_release"
+  ]
+}

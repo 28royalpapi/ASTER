@@ -1,0 +1,440 @@
+{
+  "course_id": "aster-rc-beam-design-v1",
+  "schema_version": "1.0.0",
+  "title": "Reinforced Concrete Beams: Analysis, Design, Detailing and Construction",
+  "status": "authored_course_specification_examples_not_generated_not_trained",
+  "authored_on": "2026-12-07",
+  "course_position": {
+    "sequence": 2,
+    "follows": "reinforced_concrete_columns",
+    "precedes": "reinforced_concrete_slabs",
+    "reason": "A reinforced-concrete frame's primary load path is developed through columns, beams and slabs. Beam design must be established before slab-beam interaction and floor-system design are completed."
+  },
+  "scope": "Design and verify beams in conventional reinforced-concrete building frames, including their interaction with columns, slabs, masonry loads and construction stages. This course is a learning and engineering-software specification, not an approval to design or build a real project without qualified engineering review.",
+  "learning_outcomes": [
+    "Identify primary, secondary, edge, internal, transfer, continuous, cantilever and deep-beam cases from coordinated architectural and structural evidence.",
+    "Trace slab, wall, floor, façade and imposed actions into beam line loads and onward to columns, walls and foundations.",
+    "Build a traceable beam analysis model with explicit spans, supports, continuity, releases, stiffness assumptions and load cases.",
+    "Verify flexural resistance, shear resistance, torsion where relevant, serviceability, robustness and detailing using one selected and applicable design standard.",
+    "Produce reinforcement arrangements, sections, bar marks, schedules and constructability checks consistent with the calculated member.",
+    "Recognise when missing drawings, conflicting revisions, uncertain support conditions or code ambiguity require ASTER to stop and request review."
+  ],
+  "prerequisites": [
+    "Column geometry, axial load and bending actions",
+    "Column effective length, bracing and second-order effects",
+    "Reinforcement grades, bar diameters, cover, laps and anchorage",
+    "Statics, bending moment, shear force, compatibility and stiffness-method fundamentals",
+    "Project design basis, actions, load combinations and material-property provenance"
+  ],
+  "standards_policy": {
+    "mandatory_project_fields": [
+      "project_country",
+      "state_or_province",
+      "local_approving_authority",
+      "contractual_design_standard",
+      "standard_edition_and_amendments",
+      "national_annex_or_national_parameters_when_applicable",
+      "design_life_and_exposure_basis",
+      "independent_review_requirement"
+    ],
+    "rule": "ASTER must never blend partial factors, resistance equations, material limits, detailing rules or load combinations from different code families. The project-selected standard and its applicable national provisions control.",
+    "concrete_design_code_families": [
+      {
+        "family": "Eurocode 2",
+        "design_standard": "EN 1992 (applicable part and edition)",
+        "companion_standards": [
+          "EN 1990",
+          "EN 1991",
+          "applicable National Annex"
+        ],
+        "selection_rule": "Resolve the adopted edition, National Annex and project jurisdiction before applying numerical parameters."
+      },
+      {
+        "family": "ACI",
+        "design_standard": "ACI 318 (exact edition required)",
+        "companion_standards": [
+          "ASCE/SEI 7 or the project's governing loading standard",
+          "applicable ACI execution/specification documents"
+        ],
+        "selection_rule": "Do not combine ACI strength-reduction factors or detailing provisions with Eurocode or legacy BS equations."
+      },
+      {
+        "family": "Legacy British Standard",
+        "design_standard": "BS 8110 (edition and project acceptance required)",
+        "selection_rule": "Treat as a labelled legacy route. Do not silently select it for a new project or mix it with Eurocode 2."
+      },
+      {
+        "family": "Indian Standard",
+        "design_standard": "IS 456 (edition and amendments required)",
+        "selection_rule": "Apply only where selected by the project jurisdiction or contract."
+      },
+      {
+        "family": "Australian Standard",
+        "design_standard": "AS 3600 (edition and amendments required)",
+        "selection_rule": "Apply only with the relevant Australian project requirements."
+      },
+      {
+        "family": "Other supported families",
+        "design_standard": "CSA A23.3, TS 500, NZS 3101, SANS 10100 or another explicitly registered standard",
+        "selection_rule": "Each route needs its own edition-controlled rules, jurisdiction mapping, tests and independent calculation oracles. A menu label alone is not proof of implementation."
+      }
+    ],
+    "loading_rule": "Actions and combinations must be taken from the companion loading standard selected for the same project. ACI 318 and ASCE 7, or Eurocode 2 and EN 1990/EN 1991 with the applicable National Annex, are examples of coordinated routes, not interchangeable fragments.",
+    "licensed_content_rule": "Store standard identifiers, edition metadata, clause references and independently written explanations. Do not reproduce licensed standard clauses, tables or diagrams in training records unless the licence expressly permits it.",
+    "registry_reference": "data/standards/aster_design_code_registry_v1.json"
+  },
+  "lessons": [
+    {
+      "lesson_id": "BM-01-beam-role-and-load-path",
+      "title": "Beam function, classification and the building load path",
+      "outcomes": [
+        "Distinguish primary, secondary, edge, internal, transfer, cantilever, continuous and deep beams.",
+        "Identify whether a beam supports a slab, wall, façade, roof, plant or another beam.",
+        "Trace actions from slab and wall to beam, then to columns or structural walls and foundations."
+      ],
+      "content": [
+        "Beam versus lintel versus ring beam versus transfer beam: purpose and scale are not interchangeable.",
+        "Beam-column framing, support continuity, end restraint and the influence of the structural system.",
+        "Read beam marks, grids, levels, offsets, sections, schedules and revision references.",
+        "Recognise discontinuous load paths, floating columns and transfer conditions as special review cases."
+      ],
+      "required_example": "Given a coordinated floor plan and framing plan, classify each member and produce a load-path graph with evidence references.",
+      "assessment": "The learner must identify unsupported assumptions and explain where each beam reaction is transferred."
+    },
+    {
+      "lesson_id": "BM-02-beam-geometry-and-tributary-width",
+      "title": "Beam geometry, spans, supports and tributary dimensions",
+      "outcomes": [
+        "Extract clear span, centre-line span, support width, beam spacing, level and section dimensions.",
+        "Determine tributary widths from slab support layout without double-counting shared areas.",
+        "Classify support and continuity assumptions from drawings rather than visual guesswork."
+      ],
+      "content": [
+        "Grid-to-grid, face-to-face and effective span distinctions under the selected code.",
+        "Primary and secondary beam framing, one-way and two-way slab load sharing.",
+        "Offsets, skew supports, unequal spans, openings and local discontinuities.",
+        "Input units, drawing scale, coordinate transforms and revision consistency."
+      ],
+      "required_example": "Reconstruct a beam schedule from a multi-bay floor plan and independently reconcile span and tributary-width totals.",
+      "assessment": "All dimensions must retain source-sheet and dimension-line provenance."
+    },
+    {
+      "lesson_id": "BM-03-actions-wall-loads-and-combinations",
+      "title": "Beam actions: slab loads, masonry loads and load combinations",
+      "outcomes": [
+        "Convert verified area actions into beam line loads using the actual tributary system.",
+        "Calculate wall self-weight only from specified unit properties, wall thickness, height and openings.",
+        "Separate permanent, variable, environmental and accidental actions before combinations."
+      ],
+      "content": [
+        "Beam self-weight from section geometry and verified material density.",
+        "Slab, finishes, screed, ceiling, partitions, façade, services and equipment actions.",
+        "Masonry wall line loads: distinguish nominal block thickness from unit density and verified strength; account for wall height and supported openings only where the load path justifies it.",
+        "Point loads from secondary beams, posts, plant and transfer conditions.",
+        "Project-specific combinations, pattern loading and construction-stage actions."
+      ],
+      "required_example": "Build a source-separated action schedule for a beam supporting slab and a masonry wall; expose missing unit density, wall height or opening evidence instead of inventing values.",
+      "assessment": "Reconcile total applied area load and beam line load, with units and tributary boundaries shown."
+    },
+    {
+      "lesson_id": "BM-04-beam-analysis-model",
+      "title": "Beam analysis: simply supported, continuous and cantilever systems",
+      "outcomes": [
+        "Select a valid analysis model for the specified support and continuity conditions.",
+        "Generate shear-force and bending-moment effects for required load cases.",
+        "Explain stiffness, compatibility, equilibrium, releases and redistribution assumptions."
+      ],
+      "content": [
+        "Statically determinate beam equilibrium and diagram sign conventions.",
+        "Continuous multi-span beams, support settlement and stiffness-method modelling.",
+        "Point loads, distributed loads, partial-span loading and pattern loading.",
+        "Torsional restraint, lateral restraint and model boundary conditions.",
+        "Model verification through equilibrium, limiting cases and independent analysis."
+      ],
+      "required_example": "Solve a multi-span beam case and compare reactions, end forces and deflection against an independently checked reference model.",
+      "assessment": "The learner must explain why an apparently convenient simply-supported assumption is or is not justified."
+    },
+    {
+      "lesson_id": "BM-05-preliminary-sizing-and-flexure",
+      "title": "Beam preliminary sizing and flexural resistance",
+      "outcomes": [
+        "Choose a trial section only as an iteration, not as a rule-of-thumb final design.",
+        "Determine design bending effects from the accepted analysis model.",
+        "Verify singly or doubly reinforced flexural resistance using the selected code route."
+      ],
+      "content": [
+        "Width, overall depth, effective depth, cover, bar diameter and available reinforcement layers.",
+        "Compression block, neutral axis, lever arm and strain compatibility under the selected design method.",
+        "Tension reinforcement area, compression reinforcement where required and ductility limits.",
+        "Minimum and maximum reinforcement, bar spacing and constructible bar arrangements.",
+        "Iterative design: revise section, reinforcement and analysis where stiffness or self-weight changes materially."
+      ],
+      "required_example": "Design a rectangular beam section using one declared standard edition, then independently reproduce the resistance and utilisation calculation.",
+      "assessment": "No numerical factor or limit may be used unless its code edition and source metadata are recorded."
+    },
+    {
+      "lesson_id": "BM-06-shear-links-and-support-zones",
+      "title": "Beam shear, links and support-region design",
+      "outcomes": [
+        "Read shear-force envelopes and identify critical sections.",
+        "Determine concrete and reinforcement contributions under the selected standard.",
+        "Detail links, spacing zones, anchorage and support-region reinforcement."
+      ],
+      "content": [
+        "Shear demand, critical sections and support reaction transfer.",
+        "Concrete shear resistance and required shear reinforcement using the chosen code.",
+        "Link diameter, number of legs, spacing, anchorage and practical installation.",
+        "Local bearing, web crushing, support dimensions and load introduction.",
+        "Deep beams and discontinuity regions are referred for a suitable strut-and-tie or specialist method rather than treated as ordinary slender beams."
+      ],
+      "required_example": "Generate a shear envelope and link schedule for a continuous beam with changing shear demand.",
+      "assessment": "Detailing must satisfy both calculated demand and the exact standard's spacing and anchorage rules."
+    },
+    {
+      "lesson_id": "BM-07-torsion-and-combined-actions",
+      "title": "Torsion, biaxial effects and combined beam actions",
+      "outcomes": [
+        "Recognise eccentric loading, edge beams, curved framing and compatibility torsion.",
+        "Decide whether torsion is required, redistributed or negligible using the selected code and analysis evidence.",
+        "Coordinate closed links and longitudinal torsion reinforcement with flexure and shear."
+      ],
+      "content": [
+        "Equilibrium torsion versus compatibility torsion.",
+        "Combined bending, shear and torsion checks.",
+        "Edge-beam slab compatibility and eccentric support conditions.",
+        "Closed link arrangements, corner bars, anchorage and congestion.",
+        "Cases outside ordinary beam assumptions and the escalation boundary."
+      ],
+      "required_example": "Compare an internal beam and an eccentric edge beam; explain the presence or absence of torsional demand from the structural model.",
+      "assessment": "No torsion check may be omitted solely because the drawing does not label the beam as torsional."
+    },
+    {
+      "lesson_id": "BM-08-serviceability-deflection-and-cracking",
+      "title": "Beam serviceability: deflection, cracking and vibration",
+      "outcomes": [
+        "Distinguish ultimate resistance from serviceability performance.",
+        "Check short- and long-term deflection using the chosen code method and input evidence.",
+        "Assess crack control, restraint, creep, shrinkage and imposed movement."
+      ],
+      "content": [
+        "Immediate and time-dependent deflection.",
+        "Cracked versus uncracked stiffness and reinforcement influence.",
+        "Creep, shrinkage, construction sequence, propping and load history.",
+        "Crack width or crack-control provisions by selected code and exposure.",
+        "Vibration and special sensitivity for long spans, lightweight floors and occupancies."
+      ],
+      "required_example": "Compare two beam depths under the same loading and show the serviceability trade-off without changing code families.",
+      "assessment": "The report must list the serviceability criteria and their project/code provenance."
+    },
+    {
+      "lesson_id": "BM-09-reinforcement-detailing-and-anchorage",
+      "title": "Beam reinforcement detailing, anchorage, laps and curtailment",
+      "outcomes": [
+        "Translate design reinforcement into a buildable bar arrangement.",
+        "Check anchorage, lap locations, curtailment and support continuity.",
+        "Produce bar marks and a traceable bar-bending schedule."
+      ],
+      "content": [
+        "Top and bottom longitudinal bars, support negative reinforcement and span positive reinforcement.",
+        "Development/anchorage, hooks, bends, laps and mechanical couplers.",
+        "Curtailment and moment-envelope relationships.",
+        "Cover, spacing, aggregate passage, vibration access and reinforcement congestion.",
+        "Beam-column joint anchorage, slab bars passing through or framing into beams."
+      ],
+      "required_example": "Convert a verified beam design into longitudinal and cross-sectional details plus a bar-bending schedule, then run geometry and quantity checks.",
+      "assessment": "Every bar mark must reconcile between calculation, drawing, schedule and 3D reinforcement model."
+    },
+    {
+      "lesson_id": "BM-10-beam-column-joints-and-seismic-detailing",
+      "title": "Beam-column joints, ductility and seismic detailing",
+      "outcomes": [
+        "Classify interior, exterior and corner joints.",
+        "Identify joint shear, anchorage and confinement requirements for the selected seismic/design framework.",
+        "Recognise when a seismic detailing class or ductility system is required."
+      ],
+      "content": [
+        "Joint force transfer and continuity of the frame load path.",
+        "Strong-column/weak-beam intent where required by the selected seismic standard.",
+        "Confinement, transverse reinforcement and anchorage through joints.",
+        "Joint congestion, pourability and inspection access.",
+        "Do not infer seismic demand or detailing category from country name alone; use project hazard and governing standard."
+      ],
+      "required_example": "Audit an interior and an exterior joint for geometric compatibility and code-specific detailing evidence.",
+      "assessment": "The result must remain blocked if seismic design basis or the exact standard edition is unresolved."
+    },
+    {
+      "lesson_id": "BM-11-transfer-deep-beams-and-special-cases",
+      "title": "Transfer beams, deep beams and special load-transfer cases",
+      "outcomes": [
+        "Recognise transfer members, deep beams, discontinuity regions and concentrated load introduction.",
+        "Identify when ordinary slender-beam assumptions are invalid.",
+        "Build a specialist analysis and review request with all required geometry and loading evidence."
+      ],
+      "content": [
+        "Transfer of columns or walls, discontinuous supports and load-path discontinuities.",
+        "Deep-beam behaviour, strut-and-tie idealisation and nodal zones.",
+        "Corbels, dapped ends, openings and web penetrations.",
+        "Robustness, alternate load paths and construction-stage support.",
+        "Specialist review gates for unusual geometry, high demand or uncertain detailing."
+      ],
+      "required_example": "Compare an ordinary beam and a deep transfer member and identify which assumptions cannot be reused.",
+      "assessment": "ASTER must abstain from ordinary beam design when the case falls outside the validated model envelope."
+    },
+    {
+      "lesson_id": "BM-12-drawings-constructability-and-quality",
+      "title": "Beam drawings, coordination, construction and independent checking",
+      "outcomes": [
+        "Generate coordinated beam plans, elevations, sections, notes and schedules from an accepted design model.",
+        "Check clashes with columns, slabs, stairs, walls, ducts, pipes and openings.",
+        "Connect design outputs to formwork, reinforcement, inspection and concrete-placement stages."
+      ],
+      "content": [
+        "Beam numbering, grid and level references, section tags and drawing revision control.",
+        "Coordination with slab thickness, stair openings, service penetrations, ceiling zones and architecture.",
+        "Formwork/falsework, propping, pour sequence, construction joints, compaction and curing.",
+        "Hold points for reinforcement inspection, cover, embedments, openings and pre-pour release.",
+        "Independent hand checks, second solver, dimensional analysis, review reports and design sign-off."
+      ],
+      "required_example": "Run a design-to-drawing consistency audit and a construction readiness check for one complete beam family.",
+      "assessment": "No drawing is released if member dimensions, reinforcement, calculation version or architectural coordination disagree."
+    }
+  ],
+  "example_programme": {
+    "dataset_id": "aster_rc_beam_learning_examples_v1",
+    "target_record_count": 10000,
+    "generated_record_count": 0,
+    "accepted_record_count": 0,
+    "status": "target_and_generation_contract_only",
+    "quota_by_lesson": [
+      {
+        "lesson_id": "BM-01-beam-role-and-load-path",
+        "target": 500
+      },
+      {
+        "lesson_id": "BM-02-beam-geometry-and-tributary-width",
+        "target": 900
+      },
+      {
+        "lesson_id": "BM-03-actions-wall-loads-and-combinations",
+        "target": 900
+      },
+      {
+        "lesson_id": "BM-04-beam-analysis-model",
+        "target": 1000
+      },
+      {
+        "lesson_id": "BM-05-preliminary-sizing-and-flexure",
+        "target": 1600
+      },
+      {
+        "lesson_id": "BM-06-shear-links-and-support-zones",
+        "target": 1500
+      },
+      {
+        "lesson_id": "BM-07-torsion-and-combined-actions",
+        "target": 500
+      },
+      {
+        "lesson_id": "BM-08-serviceability-deflection-and-cracking",
+        "target": 700
+      },
+      {
+        "lesson_id": "BM-09-reinforcement-detailing-and-anchorage",
+        "target": 1000
+      },
+      {
+        "lesson_id": "BM-10-beam-column-joints-and-seismic-detailing",
+        "target": 600
+      },
+      {
+        "lesson_id": "BM-11-transfer-deep-beams-and-special-cases",
+        "target": 300
+      },
+      {
+        "lesson_id": "BM-12-drawings-constructability-and-quality",
+        "target": 500
+      }
+    ],
+    "required_case_families": [
+      "concept_and_member_classification",
+      "normal_case_with_complete_evidence",
+      "geometry_and_load_variation",
+      "sensitivity_and_alternative_design",
+      "missing_input_and_abstention",
+      "contradictory_drawing_or_revision",
+      "wrong_unit_or_coordinate_system",
+      "boundary_case_or_model_scope_failure",
+      "independent_oracle_and_explanation"
+    ],
+    "record_contract": [
+      "Each numerical record includes immutable inputs, SI units, code family, exact edition, national parameters, solver version and reproducible solution steps.",
+      "Each design result is checked by an independent calculation oracle or qualified human reference; LLM-only answers are not accepted as numerical truth.",
+      "Each drawing record includes source sheet, revision, page/region references and rights metadata.",
+      "Vary span arrangements, support conditions, loads, sections, material grades, bar layouts and failure modes; reject near-duplicate paraphrases as new examples.",
+      "Include negative cases where ASTER must refuse, ask for missing information or escalate to a qualified engineer.",
+      "Keep generated educational cases separate from real project drawings; never present a generated problem as a real building project."
+    ]
+  },
+  "follow_on_sequence": [
+    {
+      "order": 1,
+      "course": "reinforced_concrete_beams",
+      "purpose": "Complete the next primary member in the reinforced-concrete frame after columns."
+    },
+    {
+      "order": 2,
+      "course": "reinforced_concrete_slabs",
+      "purpose": "Design floor systems supported by the verified beam/column framing, including beam-slab interaction."
+    },
+    {
+      "order": 3,
+      "course": "stairs_and_structural_walls_cores",
+      "purpose": "Complete vertical circulation and structural wall/core systems and their load paths."
+    },
+    {
+      "order": 4,
+      "course": "masonry_infill_partitions_and_lintels",
+      "purpose": "Classify blockwork as load-bearing, infill, partition or envelope; design restraint, opening lintels and frame interfaces."
+    },
+    {
+      "order": 5,
+      "course": "roof_systems_and_bungalow_completion",
+      "purpose": "Select and design roof slabs, trusses or other roof frames; distinguish roof construction from non-structural ceiling finishes."
+    }
+  ],
+  "engineering_guardrails": [
+    "A reinforced-concrete frame normally consists of columns, beams and slabs; masonry infill is not automatically part of the gravity-resisting frame.",
+    "A load-bearing masonry building is a different structural system and must be modelled and designed as such.",
+    "A lintel carries masonry or other specified loads over an opening and transfers them to its bearings; it is not a substitute for a floor beam.",
+    "A 225 mm nominal block thickness alone does not establish compressive strength, density, load-bearing capacity or out-of-plane resistance.",
+    "A column may be visually concealed or aligned within a wall only if its designed section, reinforcement, cover, fire protection and load path remain intact. ASTER must never delete, notch or reduce a column to satisfy an architectural appearance setting.",
+    "A ceiling is not a roof. ASTER must represent the roof structure and weatherproofing separately from the suspended or fixed ceiling finish.",
+    "Do not assume a fixed site sequence. Use the selected structural system, construction method statement, temporary-works design and inspection hold points."
+  ],
+  "release_gates": [
+    "All 12 lessons have teaching text, prerequisites, worked examples and mastery questions before being marked taught.",
+    "The 10,000 example quota is not reported as generated, reviewed or trained until actual unique records exist.",
+    "All code-dependent design examples name an exact standard edition, national parameters and project jurisdiction.",
+    "All numerical beam results pass a separate oracle, equilibrium checks and dimensional checks.",
+    "Beam reinforcement is constructible and reconciled across calculations, drawings, schedules and the model.",
+    "Missing or conflicting inputs trigger an explicit hold or abstention, not an invented value.",
+    "A qualified structural engineer reviews safety-critical benchmark cases before they are used as gold labels."
+  ],
+  "references": [
+    {
+      "title": "BSI Eurocode 2 product family",
+      "url": "https://knowledge.bsigroup.com/",
+      "use": "Verify currently published concrete design standards and exact edition metadata at project setup."
+    },
+    {
+      "title": "BSI Eurocode 6 product family",
+      "url": "https://cis.ihs.com/CIS/document/340351",
+      "use": "Masonry follow-on course; do not confuse the Eurocode 6 masonry route with Eurocode 2 concrete beam design."
+    },
+    {
+      "title": "BSI publication index for BS EN 1996-2:2024",
+      "url": "https://www.thenbs.com/publicationindex/documents/details?DocId=343912&Pub=BSI",
+      "use": "Masonry materials, durability, detailing, movement joints and execution."
+    }
+  ]
+}

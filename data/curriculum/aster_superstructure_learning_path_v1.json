@@ -1,0 +1,248 @@
+{
+  "path_id": "aster_superstructure_learning_path_v1",
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-07",
+  "status": "sequenced_curriculum_index_columns_predecessor_beams_authored_next",
+  "purpose": "Canonical learning and engineering-workflow map for ASTER's conventional building superstructure. Distinguishes structural design order, building-system classification, construction staging and course authoring status.",
+  "scope": "Conventional reinforced-concrete building frames, load-bearing masonry buildings, masonry infill and partitions, lintels, stairs, roofs and construction-stage interfaces.",
+  "teaching_status_legend": {
+    "existing_column_topic_references": "Column lesson identifiers already exist in the current ASTER structural topic map. This index does not claim that every lesson has complete authored teaching text, worked problems, expert review or model training.",
+    "newly_authored_course_specification": "A dedicated course JSON with lesson outcomes, content outline, required example and assessment exists; no training examples have yet been generated or model trained.",
+    "specification_only": "A topic or linked lesson reference exists in the expansion specification, but there is no evidence in this repository that the full course has been taught or its example quota generated.",
+    "queued_not_authored": "The topic is recognised as necessary but has not yet been authored as a complete ASTER course."
+  },
+  "structural_system_classifier": {
+    "required_decision": "Classify the primary vertical and lateral load-resisting system before selecting a design or construction path.",
+    "system_options": [
+      {
+        "system_id": "reinforced_concrete_frame",
+        "description": "Columns and beams form the primary frame; slabs deliver floor actions to the supporting beams, walls or columns; structural walls/cores and bracing provide additional stability as designed.",
+        "wall_roles": [
+          "infill",
+          "partition",
+          "envelope",
+          "structural_wall_if_explicitly_designed"
+        ],
+        "design_route": "RC frame member and system design, with masonry infill and lintels checked as separate or interacting elements as appropriate."
+      },
+      {
+        "system_id": "load_bearing_masonry",
+        "description": "Masonry walls carry assigned floor/roof actions and form part of the primary vertical load path. Stability, restraint, openings, supports and foundations must be designed as a masonry system.",
+        "wall_roles": [
+          "load_bearing_masonry",
+          "shear_or_stability_wall_if_designed",
+          "non_load_bearing_partition"
+        ],
+        "design_route": "Masonry design and detailing route, with lintels, ring/bond beams, ties, floor/roof bearings and foundation reactions coordinated."
+      },
+      {
+        "system_id": "hybrid_or_transfer",
+        "description": "The building combines structural systems or includes discontinuous supports, transfer members, podiums or other unusual load paths.",
+        "wall_roles": [
+          "classify_each_wall_individually"
+        ],
+        "design_route": "Explicit global load-path model and specialist review; do not force into either ordinary frame or ordinary masonry assumptions."
+      }
+    ],
+    "abstention_conditions": [
+      "Architectural drawings do not show enough evidence to identify the intended structural system.",
+      "Architectural and structural drawings conflict on column/wall positions, grids or storey levels.",
+      "A wall appears to carry floor or roof support but its structural role is not identified.",
+      "Transfer conditions, floating columns, discontinuous walls or major openings are unresolved.",
+      "Structural drawings or design basis are missing and ASTER is being asked to produce construction-ready calculations."
+    ]
+  },
+  "learning_sequence": [
+    {
+      "order": 1,
+      "module_id": "reinforced_concrete_columns",
+      "title": "Reinforced-concrete columns",
+      "course_status": "existing_column_topic_references",
+      "source_file": "data/curriculum/aster_structural_curriculum_expansion_v2.json",
+      "lesson_reference_prefixes": [
+        "CL-01",
+        "CL-02",
+        "CL-03",
+        "CL-04",
+        "CL-05",
+        "CL-06",
+        "CL-07",
+        "CL-08",
+        "CL-09",
+        "CL-10",
+        "CL-11"
+      ],
+      "learning_scope": [
+        "column geometry and section types",
+        "load path and axial actions",
+        "bracing, effective length and slenderness",
+        "eccentricity and biaxial actions",
+        "code-specific resistance and interaction",
+        "longitudinal reinforcement",
+        "links, ties and confinement",
+        "beam-column joint and wall interfaces",
+        "column schedules and storey continuity"
+      ],
+      "sequence_role": "Vertical frame member predecessor to the beam course."
+    },
+    {
+      "order": 2,
+      "module_id": "reinforced_concrete_beams",
+      "title": "Reinforced-concrete beams",
+      "course_status": "newly_authored_course_specification",
+      "source_file": "data/curriculum/aster_rc_beam_course_v1.json",
+      "lesson_count": 12,
+      "example_target": 10000,
+      "generated_examples": 0,
+      "accepted_examples": 0,
+      "sequence_role": "Next dedicated superstructure course after columns."
+    },
+    {
+      "order": 3,
+      "module_id": "reinforced_concrete_slabs",
+      "title": "Reinforced-concrete slabs and beam-slab interaction",
+      "course_status": "specification_only",
+      "source_file": "data/curriculum/aster_structural_curriculum_expansion_v2.json",
+      "topic_references": [
+        "slab-analysis",
+        "rc-slab-flexure",
+        "rc-slab-shear-punching"
+      ],
+      "sequence_role": "Design floor systems and analyse their interaction with the supporting beam/column frame."
+    },
+    {
+      "order": 4,
+      "module_id": "stairs_structural_walls_cores",
+      "title": "Stairs, structural walls, cores and lateral stability",
+      "course_status": "specification_only",
+      "source_file": "data/curriculum/aster_structural_curriculum_expansion_v2.json",
+      "topic_references": [
+        "rc-joints-seismic",
+        "rc-retaining-wall",
+        "stair-roof-geometry"
+      ],
+      "sequence_role": "Complete circulation structures, vertical stability elements and load paths."
+    },
+    {
+      "order": 5,
+      "module_id": "masonry_infill_partitions_and_lintels",
+      "title": "Masonry units, mortar, infill, partitions, openings and lintels",
+      "course_status": "specification_only",
+      "source_file": "data/curriculum/aster_structural_curriculum_expansion_v2.json",
+      "topic_references": [
+        "en1996-masonry",
+        "masonry-wall-design",
+        "masonry-lintels",
+        "masonry-unit-mortar-selection",
+        "masonry-bond-workmanship-tolerances",
+        "masonry-wall-restraint-stability",
+        "masonry-work-sequence-quality-control"
+      ],
+      "sequence_role": "Design walls according to their actual structural role and coordinate lintels, bearings, restraint, movement and frame interaction.",
+      "important_exception": "For a load-bearing masonry building, this module moves earlier and becomes part of the primary structural system before floor/roof support design is finalised."
+    },
+    {
+      "order": 6,
+      "module_id": "roof_structures_and_bungalow_completion",
+      "title": "Roof structures, drainage, weatherproofing and ceiling interfaces",
+      "course_status": "specification_only",
+      "source_file": "data/curriculum/aster_structural_curriculum_expansion_v2.json",
+      "topic_references": [
+        "roof-structural-system",
+        "long-span-roof-truss-systems",
+        "roof-actions"
+      ],
+      "sequence_role": "Complete the structural roof system and distinguish it from ceiling finishes."
+    },
+    {
+      "order": 7,
+      "module_id": "whole_project_integration",
+      "title": "Complete multi-storey and bungalow project coordination",
+      "course_status": "queued_not_authored",
+      "sequence_role": "Connect architectural drawing interpretation, structural system selection, member design, calculations, detailing, BOQ quantities, construction stages and QA into one traceable project."
+    }
+  ],
+  "construction_stage_templates": {
+    "reinforced_concrete_frame_typical_not_mandatory": [
+      "Confirm issued-for-construction drawing revisions, setting-out and survey datums.",
+      "Verify foundation/previous-lift concrete, starter bars, couplers and reinforcement continuity against approved details.",
+      "Erect column reinforcement, check laps/anchorage/links/cover, install formwork, inspect, place concrete, cure and release forms only when permitted by the specified method and evidence.",
+      "Install beam and slab formwork/falsework and temporary bracing; verify bearing, stability, levels and pour sequence.",
+      "Fix beam and slab reinforcement, links, joint reinforcement, openings, cast-ins and service coordination; complete pre-pour inspection hold point.",
+      "Place and compact beam/slab concrete according to the approved pour plan; record samples, curing and strength/conformity evidence.",
+      "Maintain props/reshoring until the approved release criteria are satisfied; do not strike solely because a fixed number of days has elapsed.",
+      "Build masonry infill/partitions in the approved sequence with specified units, mortar, bond, movement joints, restraints and lintels; maintain frame/interface requirements.",
+      "Install roof structure, covering, drainage and weatherproofing; complete ceiling/finishes as separate work packages."
+    ],
+    "load_bearing_masonry_typical_not_mandatory": [
+      "Verify foundations and wall setting-out against the designed wall load path.",
+      "Check masonry unit, mortar, wall thickness, strength, absorption/durability, bond, workmanship and support specification.",
+      "Build and inspect wall lifts, openings, movement joints, restraints and temporary stability in the approved sequence.",
+      "Install designed lintels, bond/ring beams, ties and bearings at the stated locations and stages.",
+      "Install floor and roof systems only with approved wall bearing, restraint and construction-stage stability details.",
+      "Verify final wall-to-floor/roof connections and transfer reactions to foundations."
+    ],
+    "stage_selection_rule": "These are high-level workflow templates, not universal construction instructions. ASTER must adapt them to the accepted design, local regulations, approved method statement, temporary-works design, material system, weather, access and inspection plan."
+  },
+  "code_registry": {
+    "source_file": "data/standards/aster_design_code_registry_v1.json",
+    "status": "catalogue_only",
+    "candidate_code_labels": 34,
+    "mandatory_resolution": [
+      "governing jurisdiction and approving authority",
+      "exact standard and edition",
+      "amendments and national parameters",
+      "companion loading and execution standards",
+      "licensed source access",
+      "independent calculation oracle",
+      "regression tests and qualified engineering review"
+    ],
+    "disciplines": 6,
+    "candidate_code_routes": 36,
+    "masonry_route": {
+      "design_family": "EN 1996 (Eurocode 6)",
+      "parts": [
+        "EN 1996-1-1:2022",
+        "EN 1996-1-2:2024",
+        "EN 1996-2:2024",
+        "EN 1996-3:2023"
+      ],
+      "supporting_products": [
+        "EN 771 series (part depends on masonry unit type)",
+        "BS EN 998-2:2016 with 2019 and 2025 corrigenda"
+      ],
+      "legacy_route": "BS 5628 (legacy; project acceptance and status must be resolved)"
+    }
+  },
+  "critical_system_invariants": [
+    "A beam is not automatically a lintel. A lintel is not a substitute for a floor beam.",
+    "Nominal block thickness alone does not establish masonry strength or structural capacity.",
+    "An RC-frame infill wall is not automatically a gravity-resisting or lateral-resisting member.",
+    "A load-bearing masonry wall must be represented in the global load path and foundation reactions.",
+    "A concealed-column rendering option cannot change structural geometry, reinforcement, cover, fire protection or load path.",
+    "A ceiling finish is distinct from the roof structure and weatherproofing.",
+    "Design sequence, construction sequence and 4D animation sequence are related but not interchangeable.",
+    "ASTER must preserve uncertainty and abstain when structural-system classification or essential design inputs are unresolved."
+  ],
+  "evidence_policy": {
+    "course_outline_is_not_taught": true,
+    "quota_is_not_generated_data": true,
+    "generated_example_is_not_real_project_evidence": true,
+    "numerical_design_requires_independent_oracle": true,
+    "standards_menu_label_is_not_implemented_code": true,
+    "main_branch_policy": "This path is prepared on the work branch and is not merged to main."
+  },
+  "construction_methodology_reference": {
+    "file": "data/curriculum/aster_superstructure_construction_curriculum_v1.json",
+    "detail_document": "docs/SUPERSTRUCTURE_CONSTRUCTION_METHODS_AND_STANDARDS.md",
+    "standards_registry": "data/standards/aster_construction_execution_registry_v1.json",
+    "stage_count": 19,
+    "multi_storey_stage_count": 11,
+    "bungalow_stage_count": 8,
+    "example_target_per_stage": 5000,
+    "total_example_target": 95000,
+    "generated_examples": 0,
+    "accepted_examples": 0,
+    "status": "stage_curriculum_authored_examples_not_generated"
+  }
+}
