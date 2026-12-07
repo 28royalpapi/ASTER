@@ -179,4 +179,18 @@ It does **not** claim:
 - that starter lengths, column reinforcement, stair reinforcement, lintel sizes, prop spacings or roof members can be designed without inputs;
 - that the construction work packages alone are a complete construction approval system.
 
-The next engineering implementation is a construction-stage and inspection engine that binds these stages to ASTER's drawing/BIM element IDs, design calculations, material records, site photographs, test results, responsible professionals and approval/release states.
+The evidence evaluator is now callable as `aster-stage-check`. It reads a JSON package containing a stage ID, completed predecessor stage IDs and evidence records. It returns one of four readiness states:
+- `blocked_dependency`
+- `blocked_missing_or_pending_evidence`
+- `blocked_rejected_evidence`
+- `ready_for_professional_signoff`
+
+A ready result is **not** a construction release. The command always reports `released: false`; an authorised professional and the relevant building-control authority remain responsible for actual approval/certification. A sample blocked package is provided at `examples/stage_check_starter_bars_missing_evidence.json`.
+
+Example:
+
+```bash
+aster-stage-check --input examples/stage_check_starter_bars_missing_evidence.json
+```
+
+The remaining engineering integration is to bind the evidence IDs to ASTER drawing/BIM element IDs, document storage, site photographs, material certificates, test records, professional identities and authority inspection records. The current CLI consumes a supplied JSON evidence package; it is not yet connected to a project database, document repository or regulator API.
