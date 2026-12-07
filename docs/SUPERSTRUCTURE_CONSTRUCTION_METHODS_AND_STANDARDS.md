@@ -179,7 +179,9 @@ It does **not** claim:
 - that starter lengths, column reinforcement, stair reinforcement, lintel sizes, prop spacings or roof members can be designed without inputs;
 - that the construction work packages alone are a complete construction approval system.
 
-The evidence evaluator is now callable as `aster-stage-check`. It reads a JSON package containing a stage ID, completed predecessor stage IDs and evidence records. It returns one of four readiness states:
+The evidence evaluator is now callable as `aster-stage-check`. It reads a JSON package containing a stage ID, completed predecessor stage IDs and evidence records. It requires every predecessor stage to have a traceable `released_by_responsible_professional` record with a reference, reviewer role and registration identifier; a bare stage ID is not accepted. Verified evidence items also require reviewer identity and a source reference. The evaluator checks these fields but does not authenticate the person, registration or signature—the supplied records must ultimately come from a trusted project system.
+
+It returns one of four readiness states:
 - `blocked_dependency`
 - `blocked_missing_or_pending_evidence`
 - `blocked_rejected_evidence`
