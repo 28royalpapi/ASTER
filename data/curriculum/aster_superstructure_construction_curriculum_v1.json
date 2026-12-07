@@ -1638,7 +1638,8 @@
       "depends_on_stage_ids",
       "required_evidence_ids",
       "evidence_review_status",
-      "professional_release_record"
+      "professional_release_record",
+      "predecessor_stage_professional_release_references"
     ],
     "lesson_structure": [
       "physical_construction_operation",
@@ -1653,7 +1654,7 @@
       "independent_check_and_mastery_assessment"
     ],
     "numerical_truth_policy": "Any calculated bar size, splice, cover, concrete strength, lintel, stair element, formwork/falsework capacity, wall restraint or roof member must be computed from structured inputs by a versioned calculation/verification engine and checked independently. LLM-only numeric answers are not accepted as gold data.",
-    "stage_release_rule": "The deterministic evaluator may report ready_for_professional_signoff only when dependencies are complete and every required evidence item is verified or explicitly approved not-applicable. It never issues the professional or regulatory release itself."
+    "stage_release_rule": "The evaluator requires a traceable released_by_responsible_professional sign-off record for every predecessor stage and reviewer identity/reference on accepted evidence items. It can report ready_for_professional_signoff only when dependencies are supported by those records and every required evidence item is verified or explicitly approved not-applicable by an identified reviewer. This structural validation does not authenticate the person, registration or signature and never issues the professional or regulatory release itself."
   },
   "example_programme": {
     "dataset_id": "aster_superstructure_construction_examples_v1",
