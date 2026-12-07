@@ -16,7 +16,6 @@ from typing import Any, Mapping
 CODE_ID = "BS 8110-1:1997 (including amendments listed in the 2007 reissue)"
 LOAD_COMBINATION = "1.4 Gk + 1.6 Qk"
 FLEXURE_K_LIMIT = 0.156
-RECTANGULAR_MIN_TENSION_RATIO = 0.0013
 COLUMN_MIN_COMPRESSION_RATIO = 0.004
 COLUMN_MAX_LONGITUDINAL_RATIO = 0.06
 BEAM_MAX_LONGITUDINAL_RATIO = 0.04
@@ -40,6 +39,20 @@ def _nonnegative(name: str, value: Any) -> float:
     if result < 0:
         raise ValueError(f"{name} cannot be negative")
     return result
+
+
+def _minimum_flexural_ratio(fy_N_mm2: float) -> float:
+    """Table 3.25 values; this bounded implementation accepts its tabulated grades only."""
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    if abs(fy - 250.0) < 1e-9:
+        return 0.0024
+    if abs(fy - 500.0) < 1e-9:
+        return 0.0013
+    raise ValueError(
+        "Table 3.25 minimum flexural steel is implemented only for its tabulated "
+        "fy=250 and fy=500 grades. A different grade requires a controlled project "
+        "interpretation; ASTER will not silently interpolate."
+    )
 
 
 def bar_area_mm2(diameter_mm: float, count: int = 1) -> float:
@@ -142,7 +155,7 @@ def design_rectangular_flexure(
     lever = d * (0.5 + sqrt(0.25 - K / 0.9))
     lever = min(lever, 0.95 * d)
     as_required = moment * 1_000_000.0 / (0.87 * fy * lever)
-    as_min = RECTANGULAR_MIN_TENSION_RATIO * b * h
+    as_min = _minimum_flexural_ratio(fy) * b * h
     as_max = BEAM_MAX_LONGITUDINAL_RATIO * b * h
 
     as_provided = bar_area_mm2(provided_bar_diameter_mm, provided_bar_count)
