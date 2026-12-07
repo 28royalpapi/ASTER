@@ -349,6 +349,35 @@ class FlexuralResult:
     detailing_check: str
 
 
+def _two_leg_bar_distance_estimate_mm(
+    *,
+    breadth_mm: float,
+    cover_mm: float,
+    link_diameter_mm: float,
+    longitudinal_bar_diameter_mm: float,
+) -> float:
+    """Conservative section-layout screen for a symmetric two-legged link.
+
+    This estimates the farthest inner-layer bar's distance to a side link leg
+    from the section width and assumed single-layer symmetric bar cage. It is
+    not a substitute for inspecting the actual cross-section and link shape.
+    """
+    b = _positive("breadth_mm", breadth_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    link = _positive("link_diameter_mm", link_diameter_mm)
+    bar = _positive("longitudinal_bar_diameter_mm", longitudinal_bar_diameter_mm)
+    return max(0.0, b / 2.0 - cover - link - bar / 2.0)
+
+
+def select_standard_link_pitch(maximum_pitch_mm: float) -> float:
+    """Choose the largest common 25 mm increment not exceeding the code maximum."""
+    limit = _positive("maximum_pitch_mm", maximum_pitch_mm)
+    for pitch in (300.0, 275.0, 250.0, 225.0, 200.0, 175.0, 150.0, 125.0, 100.0, 75.0, 50.0):
+        if pitch <= limit:
+            return pitch
+    raise ValueError("Maximum permitted link spacing is below 50 mm; specialist detailing is required")
+
+
 def design_rectangular_flexure(
     *,
     moment_kNm: float,
