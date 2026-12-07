@@ -440,6 +440,32 @@ def design_short_braced_column_from_architectural_loads(
     }
 
 
+def _required_transverse_link_legs(
+    *,
+    breadth_mm: float,
+    cover_mm: float,
+    link_diameter_mm: float,
+    effective_depth_mm: float,
+) -> dict[str, float | int | str]:
+    """Minimum evenly spaced vertical legs for horizontal spacing <= effective depth."""
+    b = _positive("breadth_mm", breadth_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    link = _positive("link_diameter_mm", link_diameter_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    available = b - 2.0 * cover - link
+    if available <= 0:
+        raise ValueError("section width/cover leaves no room for shear-link legs")
+    legs = max(2, int(ceil(available / d)) + 1)
+    spacing = available / (legs - 1)
+    return {
+        "required_vertical_link_legs": legs,
+        "horizontal_leg_spacing_mm": spacing,
+        "maximum_permitted_horizontal_leg_spacing_mm": d,
+        "check": "pass" if spacing <= d else "fail",
+        "note": "Geometric leg count only. Confirm link shape, bar crossings, anchorage, fit and fabrication from the section drawing.",
+    }
+
+
 def _two_leg_bar_distance_estimate_mm(
     *,
     breadth_mm: float,
@@ -802,6 +828,7 @@ def design_beam_shear_links(
     link_legs: int,
     provided_spacing_mm: float,
     maximum_tension_bar_distance_from_link_leg_mm: float | None = None,
+    horizontal_spacing_between_link_legs_mm: float | None = None,
     structural_importance: bool = True,
 ) -> dict[str, Any]:
     """Design vertical links using BS 8110-1 Table 3.7 and clauses 3.4.5.2–3.4.5.5."""
@@ -860,10 +887,19 @@ def design_beam_shear_links(
             maximum_tension_bar_distance_from_link_leg_mm,
         )
     )
+    horizontal_leg_spacing = (
+        None if horizontal_spacing_between_link_legs_mm is None
+        else _nonnegative(
+            "horizontal_spacing_between_link_legs_mm",
+            horizontal_spacing_between_link_legs_mm,
+        )
+    )
     horizontal_leg_check = (
         "not_checked_member_bar_layout_required"
-        if horizontal_distance is None
-        else "pass" if horizontal_distance <= 150.0 else "fail"
+        if horizontal_distance is None or horizontal_leg_spacing is None
+        else "pass"
+        if horizontal_distance <= 150.0 and horizontal_leg_spacing <= d
+        else "fail"
     )
     return {
         "design_shear_kN": V,
@@ -884,6 +920,8 @@ def design_beam_shear_links(
             "spacing_check": spacing_status,
             "maximum_tension_bar_distance_from_link_leg_mm": horizontal_distance,
             "maximum_allowed_distance_from_link_leg_mm": 150.0,
+            "horizontal_spacing_between_link_legs_mm": horizontal_leg_spacing,
+            "maximum_horizontal_leg_spacing_mm": d,
             "horizontal_leg_spacing_check": horizontal_leg_check,
         },
     }
