@@ -21,7 +21,33 @@
     ],
     "implementation_gate": "A code route remains catalogue_only until the exact standard and edition are mapped to versioned equations/parameters, the licensed source can be consulted, independent numerical oracles exist, regression tests pass, and a qualified engineer approves the reference set.",
     "source_text_policy": "Do not place copyrighted clauses, tables or figures into the training corpus without an express licence. Retain bibliographic metadata, clause identifiers and permitted independently written summaries.",
-    "ambiguity_policy": "Where the screenshot label is abbreviated, misspelled, undated or not uniquely resolvable, preserve the displayed label and set identity_status to requires_verification rather than guessing."
+    "ambiguity_policy": "Where the screenshot label is abbreviated, misspelled, undated or not uniquely resolvable, preserve the displayed label and set identity_status to requires_verification rather than guessing.",
+    "element_to_standard_routing": [
+      {
+        "element": "reinforced_concrete_beam_or_lintel",
+        "design_route": "project-selected concrete design standard and companion actions standard; for Eurocode route, applicable EN 1992 parts"
+      },
+      {
+        "element": "steel_beam_or_lintel",
+        "design_route": "project-selected steel design standard and companion actions standard; for Eurocode route, applicable EN 1993 parts"
+      },
+      {
+        "element": "load_bearing_masonry_wall_or_masonry_lintel_bearing",
+        "design_route": "project-selected masonry design standard; for Eurocode route, applicable EN 1996 parts"
+      },
+      {
+        "element": "masonry_unit_and_mortar",
+        "design_route": "applicable product standards for unit and mortar type, plus project execution/specification requirements; these do not replace structural design checks"
+      },
+      {
+        "element": "timber_roof_member",
+        "design_route": "project-selected timber design standard and associated product/connection/execution standards; exact route remains to be catalogued"
+      },
+      {
+        "element": "foundation_or_retaining_structure",
+        "design_route": "project-selected geotechnical and structural concrete/steel standards, with ground investigation and design situation evidence"
+      }
+    ]
   },
   "disciplines": [
     {
@@ -223,20 +249,71 @@
           "identity_status": "requires_verification"
         }
       ]
+    },
+    {
+      "discipline_id": "masonry_design",
+      "display_name": "Masonry design",
+      "candidate_routes": [
+        {
+          "display_label": "EN 1996 (Eurocode 6)",
+          "route_id": "en-1996",
+          "identity_status": "family_identified_part_and_edition_required",
+          "parts": [
+            {
+              "label": "EN 1996-1-1:2022",
+              "scope": "General rules for reinforced and unreinforced masonry structures; verify national adoption and transition for the project."
+            },
+            {
+              "label": "EN 1996-1-2:2024",
+              "scope": "Structural fire design; verify national adoption and transition for the project."
+            },
+            {
+              "label": "EN 1996-2:2024",
+              "scope": "Design considerations, selection of materials and execution."
+            },
+            {
+              "label": "EN 1996-3:2023",
+              "scope": "Simplified calculation methods for unreinforced masonry structures."
+            }
+          ]
+        },
+        {
+          "display_label": "BS 5628",
+          "route_id": "bs-5628",
+          "identity_status": "legacy_family_withdrawal_and_project_acceptance_required"
+        }
+      ],
+      "supporting_standards": [
+        {
+          "label": "EN 771 series",
+          "purpose": "Product specifications for masonry units; select the correct part for the actual unit type and confirm the adopted national edition."
+        },
+        {
+          "label": "BS EN 998-2:2016",
+          "current_publication_note": "BSI listing identifies the current publication as incorporating corrigenda July 2019 and November 2025.",
+          "purpose": "Factory-made masonry mortar product characteristics, designation, marking/labelling and assessment/verification; not a substitute for masonry structural design."
+        }
+      ],
+      "route_rules": [
+        "Masonry unit, mortar and execution product standards do not replace the structural masonry design standard.",
+        "For a Eurocode route, coordinate the applicable EN 1996 part with EN 1990/EN 1991 actions and EN 1998 where seismic design is required.",
+        "An RC lintel uses the selected concrete design route; a steel lintel uses the selected steel route; masonry bearing, restraint and support conditions still require masonry checks.",
+        "Load-bearing masonry, RC-frame infill and partitions must be classified separately."
+      ]
     }
   ],
   "discipline_gaps_to_resolve": [
     {
-      "discipline_id": "masonry",
+      "discipline_id": "masonry_local_adoption_and_execution",
       "required_scope": [
-        "load-bearing masonry",
-        "infill wall out-of-plane resistance",
-        "wall restraint and ties",
-        "lintels and bearings",
-        "movement joints",
-        "durability and fire"
+        "jurisdiction-specific adoption of EN 1996 or other masonry design standards",
+        "unit type-specific EN 771 parts and local product standards",
+        "site-made mortar and national specifications",
+        "ties/restraints and connection products",
+        "execution inspection and tolerance standards",
+        "lintel material-specific design routes"
       ],
-      "status": "not_yet_catalogued"
+      "status": "partially_catalogued_design_family_and_selected_product_standards_identified"
     },
     {
       "discipline_id": "timber",
