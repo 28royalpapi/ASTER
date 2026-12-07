@@ -61,3 +61,20 @@ def test_learning_path_does_not_claim_course_delivery_or_model_training():
     assert raw["evidence_policy"]["course_outline_is_not_taught"] is True
     assert raw["evidence_policy"]["quota_is_not_generated_data"] is True
     assert raw["evidence_policy"]["numerical_design_requires_independent_oracle"] is True
+
+
+def test_canonical_path_links_construction_stage_curriculum_and_realistic_counts():
+    raw = json.loads(
+        (ROOT / "data/curriculum/aster_superstructure_learning_path_v1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    construction = raw["construction_methodology_reference"]
+    assert construction["file"] == "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    assert construction["stage_count"] == 19
+    assert construction["multi_storey_stage_count"] == 11
+    assert construction["bungalow_stage_count"] == 8
+    assert construction["example_target_per_stage"] == 5_000
+    assert construction["total_example_target"] == 95_000
+    assert construction["generated_examples"] == 0
+    assert construction["accepted_examples"] == 0
