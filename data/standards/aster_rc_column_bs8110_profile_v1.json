@@ -21,8 +21,8 @@
       "3.8.3.2": "Design moment envelope for a braced slender column bent about a single axis: Mi = max(0.4M1 + 0.6M2, 0.4M2); select the greatest of M2, Mi + Madd, M1 + Madd/2 and N emin."
     },
     "equations": {
-      "38": "NEd = 0.40 fcu (Ag - Asc) + 0.80 fy Asc",
-      "39": "NEd = 0.35 fcu (Ag - Asc) + 0.70 fy Asc",
+      "38": "NEd = 0.40 fcu (Ag - Asc) + 0.75 fy Asc",
+      "39": "NEd = 0.35 fcu (Ag - Asc) + 0.67 fy Asc",
       "minimum_steel": "As,min = 0.004 Ag",
       "maximum_steel_vertical": "As,max = 0.06 Ag",
       "maximum_steel_horizontal": "As,max = 0.08 Ag",
@@ -72,7 +72,8 @@
       "not_supported": "Unbraced slender columns, biaxial slender columns and cases needing global sway P-Delta analysis."
     },
     "section_scope": "Rectangular columns with longer cross-section dimension no greater than four times the shorter dimension. Effective length factors and bracing status must be supplied from a verified frame model.",
-    "link_pitch_note": "Clause 3.12.7.1 specifies no more than 12 times the smallest compression-bar size. Clause 3.12.7.2 separately governs restraint layout, included angle and the 150 mm maximum distance to a restrained bar; do not silently add an unsupported code limit."
+    "link_pitch_note": "Clause 3.12.7.1 specifies no more than 12 times the smallest compression-bar size. Clause 3.12.7.2 separately governs restraint layout, included angle and the 150 mm maximum distance to a restrained bar; do not silently add an unsupported code limit.",
+    "coefficient_provenance": "Verified against BS 8110-1:1997 clauses 3.8.4.3 and 3.8.4.4. Secondary sources that transcribe 0.80/0.70 are not used; the adopted published standard text and a matching worked example show 0.75/0.67."
   },
   "reinforcement_product_standards": {
     "nigeria_candidate": {
