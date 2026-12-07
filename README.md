@@ -122,6 +122,14 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
 - src/aster_core/construction_stages.py — evidence-gated stage readiness evaluator; it never issues professional or regulatory release.
 - src/aster_core/construction_stage_cli.py — `aster-stage-check` command for evaluating stage evidence and predecessor completion.
+- src/aster_core/column_design.py — first bounded BS 8110-1:1997 rectangular reinforced-concrete column analysis/design engine.
+- src/aster_core/column_design_cli.py — `aster-column-design` calculation-report command.
+- tests/test_column_design.py and tests/test_column_design_cli.py — column-engine formula, detailing, rejection and CLI regression tests.
+- examples/column_c1_bs8110_eq39_225x225.json — short braced 225 × 225 mm axial column worked input.
+- examples/column_c2_bs8110_uniaxial_moment_300x300.json — separate uniaxial moment-controlled column input.
+- data/curriculum/aster_rc_column_analysis_course_v1.json — 15-lesson column analysis/design course; 5,000-example target, two input fixtures, no generated training examples.
+- data/standards/aster_rc_column_bs8110_profile_v1.json — bounded concrete design clauses and separate reinforcement-product/structural-steel routes.
+- docs/COLUMN_ANALYSIS_AND_DESIGN_ENGINE.md — calculation methodology, worked example, code conditions and solver limitations.
 - data/printers/ — source-backed machine profile catalogue.
 - data/research/ — metadata registry for candidate research datasets and licences.
 - data/drawings/ — source registry for real-world architectural and structural drawing candidates, including reuse-rights gates.
