@@ -54,12 +54,10 @@ def main() -> int:
         raw = _read_json(args.input)
         if "stage_id" not in raw:
             raise ValueError("Stage-evidence input must include stage_id")
-        completed = raw.get("completed_stage_ids", [])
+        completed_signoffs = raw.get("completed_stage_signoffs", {})
         evidence = raw.get("evidence", {})
-        if not isinstance(completed, list) or not all(
-            isinstance(item, str) for item in completed
-        ):
-            raise ValueError("completed_stage_ids must be a list of stage ID strings")
+        if not isinstance(completed_signoffs, dict):
+            raise ValueError("completed_stage_signoffs must be an object keyed by predecessor stage ID")
         if not isinstance(evidence, dict):
             raise ValueError("evidence must be an object keyed by evidence ID")
         curriculum = (
@@ -70,7 +68,7 @@ def main() -> int:
         result = evaluate_construction_stage_release(
             stage_id=str(raw["stage_id"]),
             evidence=evidence,
-            completed_stage_ids=set(completed),
+            completed_stage_signoffs=completed_signoffs,
             curriculum=curriculum,
         )
     except (KeyError, TypeError, ValueError) as exc:
