@@ -44,5 +44,6 @@
   ],
   "link_spacing_increment_mm": 25,
   "slenderness_k_factor_x": 1,
-  "slenderness_k_factor_y": 1
+  "slenderness_k_factor_y": 1,
+  "uniformly_distributed_imposed_loads": true
 }
