@@ -121,6 +121,7 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 
 - src/aster_core/ — deterministic geometry, site, materials, construction and process-planning modules.
 - src/aster_core/construction_stages.py — evidence-gated stage readiness evaluator; it never issues professional or regulatory release.
+- src/aster_core/construction_stage_cli.py — `aster-stage-check` command for evaluating stage evidence and predecessor completion.
 - data/printers/ — source-backed machine profile catalogue.
 - data/research/ — metadata registry for candidate research datasets and licences.
 - data/drawings/ — source registry for real-world architectural and structural drawing candidates, including reuse-rights gates.
