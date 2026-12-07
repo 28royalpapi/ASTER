@@ -225,14 +225,24 @@ def design_short_braced_column_low_moment(
     longitudinal_bar_diameter_mm: float,
     link_diameter_mm: float,
     link_spacing_mm: float,
-    short_braced_low_moment_scope_confirmed: bool,
+    effective_height_in_depth_plane_mm: float,
+    effective_height_in_breadth_plane_mm: float,
+    braced_system_confirmed: bool,
+    no_significant_applied_moment_confirmed: bool,
+    maximum_unrestrained_bar_distance_mm: float,
+    link_included_angle_degrees: float,
     bar_layout: str,
 ) -> dict[str, Any]:
-    """Use BS 8110-1 Eq. 38 only for the stated short-column low-moment case."""
-    if not short_braced_low_moment_scope_confirmed:
+    """Use BS 8110-1 Eq. 38 only for a verified short, braced, low-moment case."""
+    if not braced_system_confirmed:
         raise ValueError(
-            "Eq. 38 is refused unless the engineer confirms a short, braced column "
-            "that cannot be subjected to significant applied moments"
+            "This Eq. 38 route requires a braced column. Bracing must be provided "
+            "by designed walls, bracing or buttressing."
+        )
+    if not no_significant_applied_moment_confirmed:
+        raise ValueError(
+            "Eq. 38 is not available where significant applied moments are possible; "
+            "use a full axial-force/moment interaction design."
         )
     if not mark.strip():
         raise ValueError("column mark must not be empty")
@@ -245,6 +255,17 @@ def design_short_braced_column_low_moment(
     dia = _positive("longitudinal_bar_diameter_mm", longitudinal_bar_diameter_mm)
     link_dia = _positive("link_diameter_mm", link_diameter_mm)
     link_pitch = _positive("link_spacing_mm", link_spacing_mm)
+    le_depth = _positive("effective_height_in_depth_plane_mm", effective_height_in_depth_plane_mm)
+    le_breadth = _positive("effective_height_in_breadth_plane_mm", effective_height_in_breadth_plane_mm)
+    max_unrestrained = _nonnegative("maximum_unrestrained_bar_distance_mm", maximum_unrestrained_bar_distance_mm)
+    included_angle = _positive("link_included_angle_degrees", link_included_angle_degrees)
+    slenderness_depth = le_depth / h
+    slenderness_breadth = le_breadth / b
+    if slenderness_depth >= 15.0 or slenderness_breadth >= 15.0:
+        raise NotImplementedError(
+            "Column is not short in both braced planes (le/h and le/b must each be <15); "
+            "the slender-column moment-amplification design route is not implemented."
+        )
     if not isinstance(longitudinal_bar_count, int) or longitudinal_bar_count < 1:
         raise ValueError("longitudinal_bar_count must be a positive integer")
     if dia < 12:
@@ -286,6 +307,16 @@ def design_short_braced_column_low_moment(
         "code_route": CODE_ID,
         "code_clauses": ["3.8.2.3", "3.8.2.4", "3.8.4.3 Eq. 38", "3.12.5.3", "3.12.6.2", "3.12.7.1", "3.12.7.2"],
         "analysis_scope": "short_braced_column_without_significant_applied_moment",
+        "shortness_and_bracing": {
+            "braced_system_confirmed_by_engineer": braced_system_confirmed,
+            "effective_height_in_depth_plane_mm": le_depth,
+            "effective_height_in_breadth_plane_mm": le_breadth,
+            "le_over_depth": slenderness_depth,
+            "le_over_breadth": slenderness_breadth,
+            "short_column_limit_both_planes": 15.0,
+            "shortness_check": "pass",
+            "no_significant_applied_moment_confirmed_by_engineer": no_significant_applied_moment_confirmed,
+        },
         "section_mm": {"breadth": b, "depth": h},
         "design_axial_load_kN": N,
         "materials": {"fcu_N_mm2": fcu, "fy_N_mm2": fy},
@@ -318,11 +349,17 @@ def design_short_braced_column_low_moment(
             "maximum_link_spacing_mm": max_link_pitch,
             "diameter_check": link_dia_status,
             "spacing_check": link_pitch_status,
-            "detailing_requirement": "Every corner and alternate outer-layer bar must be laterally restrained by a link/crosstie; no compression bar may be more than 150 mm from a restrained bar. Cross-tie geometry must be verified from the section.",
+            "maximum_unrestrained_bar_distance_mm": max_unrestrained,
+            "maximum_allowed_bar_distance_mm": 150.0,
+            "link_included_angle_degrees": included_angle,
+            "maximum_allowed_included_angle_degrees": 135.0,
+            "bar_containment_check": "pass" if max_unrestrained <= 150.0 and included_angle <= 135.0 else "fail",
+            "detailing_requirement": "Every corner and alternate bar in the outer reinforcement layer must be supported by a link/crosstie with included angle no greater than 135 degrees; no compression bar may be more than 150 mm from a restrained bar.",
+            "cross_tie_or_closed_link_layout": bar_layout,
         },
         "overall_calculation_status": (
             "calculation_checks_pass_detailing_and_global_column_checks_required"
-            if longitudinal_status == "pass" and link_dia_status == "pass" and link_pitch_status == "pass"
+            if longitudinal_status == "pass" and link_dia_status == "pass" and link_pitch_status == "pass" and max_unrestrained <= 150.0 and included_angle <= 135.0
             else "fail"
         ),
         "not_checked": [
