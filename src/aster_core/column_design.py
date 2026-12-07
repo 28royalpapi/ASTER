@@ -537,14 +537,30 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
     additional_mx = 0.0
     additional_my = 0.0
 
-    # The BS 8110 nominal minimum eccentricity is checked about one axis at a time.
-    active_axis = "x" if applied_mx >= applied_my else "y"
-    if applied_mx <= 1e-9 and applied_my <= 1e-9 and (class_x == "slender" or class_y == "slender"):
-        active_axis = "x" if class_x == "slender" else "y"
+    # The simplified axial-column equations (38/39) already include their
+    # nominal-eccentricity allowance. Apply the explicit minimum-moment check
+    # for moment-designed or slender columns, but do not double-count it.
+    simplified_axial_case = (
+        class_x == "short"
+        and class_y == "short"
+        and applied_mx <= 1e-9
+        and applied_my <= 1e-9
+        and request.design_basis in {
+            "nominal_eccentricity_only",
+            "approximately_symmetric_beam_arrangement",
+        }
+    )
+    active_axis: str | None
+    if simplified_axial_case:
+        active_axis = None
+    else:
+        active_axis = "x" if applied_mx >= applied_my else "y"
+        if applied_mx <= 1e-9 and applied_my <= 1e-9 and (class_x == "slender" or class_y == "slender"):
+            active_axis = "x" if class_x == "slender" else "y"
     if active_axis == "x":
         emin_x = min(0.05 * depth, 20.0)
         minimum_mx = request.design_axial_load_kN * emin_x / 1000.0
-    else:
+    elif active_axis == "y":
         emin_y = min(0.05 * width, 20.0)
         minimum_my = request.design_axial_load_kN * emin_y / 1000.0
 
