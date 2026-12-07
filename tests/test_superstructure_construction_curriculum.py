@@ -63,7 +63,7 @@ def test_starter_bars_kickers_and_falsework_are_not_confused():
     assert "kicker" in text
     assert "does not replace" in text
     assert "falsework" in " ".join(decking["actions"]).lower()
-    assert "access scaffold is not automatically falsework" in decking["engineering_reason"].lower()
+    assert "scaffold access is not a substitute for designed falsework" in decking["engineering_reason"].lower()
 
 
 def test_bungalow_base_is_not_assumed_to_be_a_wall_bearing_slab():
