@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument(
         "--input",
         required=True,
-        help="JSON containing stage_id, completed_stage_ids and evidence records.",
+        help="JSON containing stage_id, predecessor professional sign-off records and evidence records.",
     )
     parser.add_argument(
         "--curriculum",
