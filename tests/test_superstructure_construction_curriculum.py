@@ -1,0 +1,129 @@
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def test_multi_storey_and_bungalow_paths_are_distinct_and_complete():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    multi = curriculum["multi_storey_pathway"]["stages"]
+    bungalow = curriculum["bungalow_pathway"]["stages"]
+
+    assert len(multi) == 11
+    assert len(bungalow) == 8
+    assert len({stage["id"] for stage in multi + bungalow}) == 19
+    assert [stage["order"] for stage in multi] == list(range(1, 12))
+    assert [stage["order"] for stage in bungalow] == list(range(1, 9))
+    assert all(stage["path"] == "multi_storey_rc_frame" for stage in multi)
+    assert all(stage["path"] == "bungalow_masonry_or_hybrid" for stage in bungalow)
+    assert all(stage.get("dependencies") for stage in multi + bungalow)
+    assert all(stage.get("engineering_reason") for stage in multi + bungalow)
+    assert all(stage.get("hold_points") for stage in multi + bungalow)
+
+
+def test_each_construction_stage_has_5000_examples_but_none_are_claimed_generated():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    all_stages = (
+        curriculum["multi_storey_pathway"]["stages"]
+        + curriculum["bungalow_pathway"]["stages"]
+    )
+    programme = curriculum["example_programme"]
+
+    assert len(all_stages) == 19
+    assert all(stage["target_examples"] == 5_000 for stage in all_stages)
+    assert programme["stage_count"] == 19
+    assert programme["target_records_per_stage"] == 5_000
+    assert programme["total_target_records"] == 95_000
+    assert programme["generated_records"] == 0
+    assert programme["accepted_records"] == 0
+    assert programme["trained_records"] == 0
+    assert len(programme["required_case_families"]) == 10
+    assert programme["equal_quota_per_case_family"] == 500
+
+
+def test_starter_bars_kickers_and_falsework_are_not_confused():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    multi = curriculum["multi_storey_pathway"]["stages"]
+    starter = next(stage for stage in multi if stage["id"] == "ms-01-column-starter-bars-and-kickers")
+    decking = next(stage for stage in multi if stage["id"] == "ms-03-first-floor-falsework-and-decking")
+    text = " ".join(starter["actions"] + [starter["engineering_reason"]]).lower()
+
+    assert "starter" in text
+    assert "kicker" in text
+    assert "does not replace" in text
+    assert "falsework" in " ".join(decking["actions"]).lower()
+    assert "access scaffold is not automatically falsework" in decking["engineering_reason"].lower()
+
+
+def test_bungalow_base_is_not_assumed_to_be_a_wall_bearing_slab():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    stage = curriculum["bungalow_pathway"]["stages"][0]
+    text = " ".join(stage["actions"] + [stage["engineering_reason"]]).lower()
+
+    assert "oversite" in text
+    assert "must not be assumed" in text
+    assert "wall loads" in text
+
+
+def test_stair_geometry_and_stair_structural_design_are_separate():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    stair = next(
+        stage
+        for stage in curriculum["multi_storey_pathway"]["stages"]
+        if stage["id"] == "ms-06-staircase-geometry-and-structure"
+    )
+    reference = stair["code_reference_dimensions"]
+
+    assert reference["source"] == "Nigeria National Building Code 2006, Section 7.17, interior exit stairways; use only after confirming adoption, applicable use group and current authority requirements"
+    assert reference["general_exit_stair_reference"]["minimum_riser_mm"] == 100
+    assert reference["general_exit_stair_reference"]["maximum_riser_mm"] == 180
+    assert reference["general_exit_stair_reference"]["minimum_tread_depth_mm"] == 280
+    assert reference["general_exit_stair_reference"]["minimum_headroom_mm"] == 2100
+    assert "not universal" in reference["warning"].lower()
+    assert "not a structural reinforcement calculation" in stair["engineering_reason"].lower()
+
+
+def test_construction_standards_registry_records_local_codes_and_edition_status():
+    registry = _load(
+        "data/standards/aster_construction_execution_registry_v1.json"
+    )
+    by_id = {item["id"]: item for item in registry["standards"]}
+
+    assert len(by_id) == 13
+    assert "NIS 117:2024" in by_id["NIS-117-2024"]["title"]
+    assert "NIS 978:2017" in by_id["NIS-978-2017"]["title"]
+    assert by_id["BS-EN-13670-2009"]["status"] == "current_under_review_at_bsi_as_of_2026-12-07"
+    assert by_id["BS-EN-13670-2026"]["status"] == "planned_publication_not_yet_published_as_of_2026-12-07"
+    assert by_id["BS-5975-2-2024"]["status"] == "current_bsi_publication"
+    assert by_id["BS-8666-2020"]["status"] == "current_bsi_publication"
+    stair = registry["nigeria_stair_reference"]["requirements"]
+    assert stair["minimum_riser_mm"] == 100
+    assert stair["maximum_riser_mm"] == 180
+    assert stair["minimum_tread_depth_mm"] == 280
+    assert "not universal" in registry["nigeria_stair_reference"]["safety_note"].lower()
+
+
+def test_structural_system_and_construction_hold_points_are_mandatory():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    assert curriculum["structural_system_classifier"]["required_before_path_selection"] is True
+    assert len(curriculum["structural_system_classifier"]["systems"]) >= 4
+    assert len(curriculum["structural_system_classifier"]["abstention_conditions"]) >= 5
+    assert curriculum["construction_stage_record_contract"]["required_fields"]
+    assert any("hold point" in x.lower() for x in curriculum["governing_principles"])
