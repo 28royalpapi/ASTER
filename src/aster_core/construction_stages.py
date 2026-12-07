@@ -53,6 +53,7 @@ class StageReleaseEvaluation:
     pathway_id: str
     status: str
     missing_dependency_stage_ids: tuple[str, ...]
+    dependency_signoff_issues: tuple[str, ...]
     missing_evidence_ids: tuple[str, ...]
     pending_evidence_ids: tuple[str, ...]
     rejected_evidence_ids: tuple[str, ...]
@@ -137,13 +138,10 @@ def _normalise_evidence(
         )
     if item.status in _ACCEPTED_EVIDENCE_STATUSES and not item.reference:
         raise ValueError(f"Accepted evidence {evidence_id} requires a reference")
-    if item.status in {
-        "accepted_by_responsible_professional",
-        "not_applicable_approved",
-    }:
+    if item.status in _ACCEPTED_EVIDENCE_STATUSES:
         if not item.reviewer_role or not item.reviewer_registration:
             raise ValueError(
-                f"Evidence {evidence_id} requires reviewer_role and reviewer_registration"
+                f"Accepted evidence {evidence_id} requires reviewer_role and reviewer_registration"
             )
     return item
 
@@ -152,7 +150,7 @@ def evaluate_construction_stage_release(
     *,
     stage_id: str,
     evidence: Mapping[str, StageEvidence | Mapping[str, Any]],
-    completed_stage_ids: set[str] | frozenset[str] | tuple[str, ...] = (),
+    completed_stage_signoffs: Mapping[str, Mapping[str, Any]] | None = None,
     curriculum: Mapping[str, Any] | None = None,
 ) -> StageReleaseEvaluation:
     """Evaluate evidence and predecessor completion for one construction stage.
@@ -167,11 +165,50 @@ def evaluate_construction_stage_release(
     except KeyError as exc:
         raise KeyError(f"Unknown ASTER construction stage: {stage_id}") from exc
 
-    completed = set(completed_stage_ids)
+    signoffs = completed_stage_signoffs or {}
+    if not isinstance(signoffs, Mapping):
+        raise TypeError("completed_stage_signoffs must be a mapping keyed by stage ID")
     dependencies = tuple(str(item) for item in stage["depends_on_stage_ids"])
-    missing_dependencies = tuple(
-        dependency for dependency in dependencies if dependency not in completed
-    )
+    missing_dependency_list: list[str] = []
+    dependency_signoff_issues: list[str] = []
+    for dependency in dependencies:
+        record = signoffs.get(dependency)
+        if record is None:
+            missing_dependency_list.append(dependency)
+            dependency_signoff_issues.append(
+                f"{dependency}: predecessor professional release record is missing"
+            )
+            continue
+        if not isinstance(record, Mapping):
+            raise TypeError(f"Stage sign-off {dependency} must be an object")
+        record_stage_id = str(record.get("stage_id", dependency))
+        if record_stage_id != dependency:
+            raise ValueError(
+                f"Sign-off key {dependency!r} does not match stage_id {record_stage_id!r}"
+            )
+        signoff_status = str(record.get("status", ""))
+        if signoff_status not in {
+            "released_by_responsible_professional", "pending", "rejected"
+        }:
+            raise ValueError(
+                f"Stage sign-off {dependency} has unsupported status {signoff_status!r}"
+            )
+        required_signoff_fields = ("reference", "reviewer_role", "reviewer_registration")
+        missing_signoff_fields = [
+            field for field in required_signoff_fields if not record.get(field)
+        ]
+        if signoff_status != "released_by_responsible_professional":
+            missing_dependency_list.append(dependency)
+            dependency_signoff_issues.append(
+                f"{dependency}: predecessor stage is {signoff_status}, not professionally released"
+            )
+        elif missing_signoff_fields:
+            missing_dependency_list.append(dependency)
+            dependency_signoff_issues.append(
+                f"{dependency}: professional release record is missing "
+                + ", ".join(missing_signoff_fields)
+            )
+    missing_dependencies = tuple(missing_dependency_list)
 
     required_ids = tuple(str(item) for item in stage["required_evidence_ids"])
     missing: list[str] = []
@@ -194,7 +231,7 @@ def evaluate_construction_stage_release(
             rejected.append(evidence_id)
 
     if missing_dependencies:
-        issues.append("Predecessor stages have not been recorded as completed.")
+        issues.append("Predecessor stages lack traceable professional release records.")
     if missing:
         issues.append("Required stage evidence is missing.")
     if pending:
@@ -202,17 +239,18 @@ def evaluate_construction_stage_release(
     if rejected:
         issues.append("One or more required evidence items have been rejected.")
 
-    if rejected:
-        status = "blocked_rejected_evidence"
-    elif missing_dependencies:
+    if missing_dependencies:
         status = "blocked_dependency"
+    elif rejected:
+        status = "blocked_rejected_evidence"
     elif missing or pending:
         status = "blocked_missing_or_pending_evidence"
     else:
         status = "ready_for_professional_signoff"
         issues.append(
-            "Evidence is complete for review; a responsible professional and any "
-            "required building-control authority must still make the release decision."
+            "Evidence fields are complete for review; this evaluator does not authenticate "
+            "people or signatures. A responsible professional and any required building-control "
+            "authority must still make the release decision."
         )
 
     return StageReleaseEvaluation(
@@ -220,6 +258,7 @@ def evaluate_construction_stage_release(
         pathway_id=pathway_id,
         status=status,
         missing_dependency_stage_ids=missing_dependencies,
+        dependency_signoff_issues=tuple(dependency_signoff_issues),
         missing_evidence_ids=tuple(missing),
         pending_evidence_ids=tuple(pending),
         rejected_evidence_ids=tuple(rejected),
