@@ -854,8 +854,8 @@ def design_simply_supported_beam_from_architecture(
     bottom_bar_count: int | None = None,
     bottom_bar_diameter_mm: float | None = None,
     link_diameter_mm: float,
-    support_link_spacing_mm: float,
-    span_link_spacing_mm: float,
+    support_link_spacing_mm: float | None = None,
+    span_link_spacing_mm: float | None = None,
     beta_b: float = 1.0,
 ) -> dict[str, Any]:
     """Design a simply-supported rectangular beam from explicit architecture/load inputs."""
@@ -933,6 +933,27 @@ def design_simply_supported_beam_from_architecture(
         longitudinal_bar_diameter_mm=bottom_bar_diameter_mm,
     )
 
+    support_probe = design_beam_shear_links(
+        shear_kN=V,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu_N_mm2,
+        fyv_N_mm2=fy_N_mm2,
+        tension_steel_mm2=flexure.provided_tension_steel_mm2,
+        link_diameter_mm=link_diameter_mm,
+        link_legs=2,
+        provided_spacing_mm=select_standard_link_pitch(0.75 * d),
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+    )
+    support_limit = min(
+        support_probe["link"]["required_or_maximum_spacing_mm"] or 0.0,
+        0.75 * d,
+    )
+    selected_support_pitch = (
+        _positive("support_link_spacing_mm", support_link_spacing_mm)
+        if support_link_spacing_mm is not None
+        else select_standard_link_pitch(0.9 * support_limit)
+    )
     high_zone = design_beam_shear_links(
         shear_kN=V,
         breadth_mm=b,
@@ -942,7 +963,7 @@ def design_simply_supported_beam_from_architecture(
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
         link_legs=2,
-        provided_spacing_mm=support_link_spacing_mm,
+        provided_spacing_mm=selected_support_pitch,
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
     )
     vc = high_zone["concrete_shear_stress_vc_N_mm2"]
@@ -950,6 +971,27 @@ def design_simply_supported_beam_from_architecture(
     transition_m = max(0.0, (V - threshold_shear_kN) / wu)
     support_zone_m = ceil(transition_m / 0.05) * 0.05 if transition_m else 0.0
     centre_shear_kN = max(0.0, V - wu * support_zone_m)
+    centre_probe = design_beam_shear_links(
+        shear_kN=centre_shear_kN,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu_N_mm2,
+        fyv_N_mm2=fy_N_mm2,
+        tension_steel_mm2=flexure.provided_tension_steel_mm2,
+        link_diameter_mm=link_diameter_mm,
+        link_legs=2,
+        provided_spacing_mm=select_standard_link_pitch(0.75 * d),
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+    )
+    centre_limit = min(
+        centre_probe["link"]["required_or_maximum_spacing_mm"] or 0.0,
+        0.75 * d,
+    )
+    selected_span_pitch = (
+        _positive("span_link_spacing_mm", span_link_spacing_mm)
+        if span_link_spacing_mm is not None
+        else select_standard_link_pitch(0.9 * centre_limit)
+    )
     centre_zone = design_beam_shear_links(
         shear_kN=centre_shear_kN,
         breadth_mm=b,
@@ -959,8 +1001,8 @@ def design_simply_supported_beam_from_architecture(
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
         link_legs=2,
-        provided_spacing_mm=span_link_spacing_mm,
-        maximum_tension_bar_distance_from_link_leg_mm=40.0,
+        provided_spacing_mm=selected_span_pitch,
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
     )
     deflection = _effective_span_ratio_check(
         effective_span_mm=L * 1000.0,
@@ -1009,10 +1051,12 @@ def design_simply_supported_beam_from_architecture(
             "two_leg_link_horizontal_bar_distance_screen_mm": maximum_bar_distance,
             "support_zone": {
                 "length_from_each_support_m": support_zone_m,
+                "selected_link_spacing_mm": selected_support_pitch,
                 "link_design": high_zone,
             },
             "central_zone": {
                 "length_m": max(0.0, L - 2.0 * support_zone_m),
+                "selected_link_spacing_mm": selected_span_pitch,
                 "link_design": centre_zone,
             },
             "zone_logic": "Uniform-load shear decreases linearly away from the support. The support zone is extended to the first 50 mm increment where v <= vc + 0.4; the central zone still retains minimum links because this is a structural beam.",
