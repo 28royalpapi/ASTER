@@ -41,6 +41,8 @@ Where masonry walls themselves carry floor or roof actions, the model is differe
 
 ASTER must not apply the RC-frame sequence to this system. It must establish the structural system first.
 
+The canonical machine-readable path is `data/curriculum/aster_superstructure_learning_path_v1.json`. It records the RC-frame and load-bearing-masonry branches separately, the column → beam → slab design-learning order, high-level construction-stage templates, abstention cases and status semantics. Automated tests protect these distinctions.
+
 ## 3. Corrections to the construction terminology
 
 - **Column:** a vertical structural member. Starter bars or projecting reinforcement from a foundation/previous lift are developed into the next column lift according to the detail. The cage, links, formwork, concrete placement, curing and release checks must all be represented.
