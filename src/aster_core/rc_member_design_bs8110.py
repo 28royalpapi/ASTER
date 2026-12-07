@@ -349,6 +349,97 @@ class FlexuralResult:
     detailing_check: str
 
 
+def design_short_braced_column_from_architectural_loads(
+    *,
+    mark: str,
+    tributary_area_m2: float,
+    supported_floor_count: int,
+    characteristic_floor_dead_load_kN_m2: float,
+    characteristic_floor_imposed_load_kN_m2: float,
+    additional_permanent_actions_kN: Mapping[str, float],
+    breadth_mm: float,
+    depth_mm: float,
+    column_segment_height_m: float,
+    supported_column_segments_above: int,
+    effective_height_in_depth_plane_mm: float,
+    effective_height_in_breadth_plane_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    cover_mm: float,
+    aggregate_size_mm: float,
+    braced_system_confirmed: bool,
+    no_significant_applied_moment_confirmed: bool,
+    maximum_unrestrained_bar_distance_mm: float = 0.0,
+    link_included_angle_degrees: float = 135.0,
+) -> dict[str, Any]:
+    """Connect an architectural tributary load take-down to an Eq.38 column cage."""
+    load = calculate_column_axial_load_takedown(
+        mark=mark,
+        tributary_area_m2=tributary_area_m2,
+        supported_floor_count=supported_floor_count,
+        characteristic_floor_dead_load_kN_m2=characteristic_floor_dead_load_kN_m2,
+        characteristic_floor_imposed_load_kN_m2=characteristic_floor_imposed_load_kN_m2,
+        additional_permanent_actions_kN=additional_permanent_actions_kN,
+        section_breadth_mm=breadth_mm,
+        section_depth_mm=depth_mm,
+        column_segment_height_m=column_segment_height_m,
+        supported_column_segments_above=supported_column_segments_above,
+    )
+    selection = select_column_longitudinal_bars_eq38(
+        axial_load_kN=load["ultimate_axial_load_kN"],
+        breadth_mm=breadth_mm,
+        depth_mm=depth_mm,
+        fcu_N_mm2=fcu_N_mm2,
+        fy_N_mm2=fy_N_mm2,
+    )
+    bars = selection["selected"]
+    main_dia = float(bars["bar_diameter_mm"])
+    min_link_diameter = max(6.0, main_dia / 4.0)
+    link_diameter = next(
+        candidate for candidate in (6.0, 8.0, 10.0, 12.0)
+        if candidate >= min_link_diameter
+    )
+    maximum_link_spacing = 12.0 * main_dia
+    link_spacing = select_standard_link_pitch(maximum_link_spacing)
+    link_zone_length = _positive("column_segment_height_m", column_segment_height_m) * 1000.0
+    if int(bars["bar_count"]) != 4 and maximum_unrestrained_bar_distance_mm == 0.0:
+        raise ValueError(
+            "A cage with more than four longitudinal bars needs an explicit cross-tie/link "
+            "layout and measured maximum_unrestrained_bar_distance_mm"
+        )
+    design = design_short_braced_column_low_moment(
+        mark=mark,
+        breadth_mm=breadth_mm,
+        depth_mm=depth_mm,
+        axial_load_kN=load["ultimate_axial_load_kN"],
+        fcu_N_mm2=fcu_N_mm2,
+        fy_N_mm2=fy_N_mm2,
+        longitudinal_bar_count=int(bars["bar_count"]),
+        longitudinal_bar_diameter_mm=main_dia,
+        link_diameter_mm=link_diameter,
+        link_spacing_mm=link_spacing,
+        cover_mm=cover_mm,
+        aggregate_size_mm=aggregate_size_mm,
+        link_zone_length_mm=link_zone_length,
+        effective_height_in_depth_plane_mm=effective_height_in_depth_plane_mm,
+        effective_height_in_breadth_plane_mm=effective_height_in_breadth_plane_mm,
+        braced_system_confirmed=braced_system_confirmed,
+        no_significant_applied_moment_confirmed=no_significant_applied_moment_confirmed,
+        maximum_unrestrained_bar_distance_mm=maximum_unrestrained_bar_distance_mm,
+        link_included_angle_degrees=link_included_angle_degrees,
+        bar_layout="four-corner longitudinal cage with closed rectangular links" if int(bars["bar_count"]) == 4 else "cross-tied cage; check supplied link geometry",
+    )
+    return {
+        "member_type": "reinforced_concrete_column",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "load_takedown": load,
+        "reinforcement_selection": selection,
+        "design": design,
+        "selection_note": "The cage selection optimises axial Eq.38 area among the candidate bar diameters/counts. It is valid only for the short, braced, low-applied-moment route; it is not a general frame column design.",
+    }
+
+
 def _two_leg_bar_distance_estimate_mm(
     *,
     breadth_mm: float,
