@@ -91,6 +91,14 @@ class ColumnDesignRequest:
     ]
     beam_span_imbalance_ratio: float | None = None
     approximately_symmetrical_beams: bool = False
+    uniformly_distributed_imposed_loads: bool = False
+    # For a slender braced column, provide signed end moments in each slender
+    # bending plane. M1 is signed (negative for double curvature); M2 is the
+    # larger positive magnitude, with |M1| <= M2.
+    end_moment_1_x_kNm: float | None = None
+    end_moment_2_x_kNm: float | None = None
+    end_moment_1_y_kNm: float | None = None
+    end_moment_2_y_kNm: float | None = None
     vertically_cast: bool = True
     link_available_diameters_mm: tuple[float, ...] = (8.0, 10.0, 12.0)
     longitudinal_available_diameters_mm: tuple[float, ...] = (
@@ -138,16 +146,24 @@ class ColumnDesignRequest:
             raise ValueError("analysis_combination_id is required")
         if not self.analysis_action_source.strip():
             raise ValueError("analysis_action_source is required")
+        if max(self.width_x_mm, self.depth_y_mm) / min(self.width_x_mm, self.depth_y_mm) > 4.0:
+            raise ValueError(
+                "This BS 8110 column implementation is limited to sections with the longer dimension no more than four times the shorter dimension"
+            )
         if self.design_basis == "approximately_symmetric_beam_arrangement":
             if not self.approximately_symmetrical_beams:
                 raise ValueError(
                     "Equation 39 requires the approximately symmetrical beam-arrangement condition"
                 )
+            if not self.uniformly_distributed_imposed_loads:
+                raise ValueError(
+                    "Equation 39 requires beams designed for uniformly distributed imposed loads"
+                )
             if self.beam_span_imbalance_ratio is None:
                 raise ValueError("beam_span_imbalance_ratio is required for Equation 39")
-            if self.beam_span_imbalance_ratio > 0.15:
+            if self.beam_span_imbalance_ratio < 0 or self.beam_span_imbalance_ratio > 0.15:
                 raise ValueError(
-                    "Equation 39 is not selected: framing beam spans differ by more than 15%"
+                    "Equation 39 is not selected: beam spans must differ by no more than 15% of the longer span"
                 )
         if self.design_basis == "nominal_eccentricity_only":
             if self.design_moment_x_kNm > 1e-9 or self.design_moment_y_kNm > 1e-9:
@@ -159,6 +175,25 @@ class ColumnDesignRequest:
                 raise ValueError(
                     "Analysis-moment design requires a non-zero moment envelope"
                 )
+        for axis, class_is_slender, braced, m1, m2 in (
+            ("x", False, self.braced_x, self.end_moment_1_x_kNm, self.end_moment_2_x_kNm),
+            ("y", False, self.braced_y, self.end_moment_1_y_kNm, self.end_moment_2_y_kNm),
+        ):
+            # The actual slender classification is calculated from effective
+            # length below. Here we validate any supplied end-moment pair.
+            if (m1 is None) != (m2 is None):
+                raise ValueError(f"End moments M1 and M2 must both be supplied for axis {axis}")
+            if m1 is not None and m2 is not None:
+                if m2 <= 0 or abs(m1) > m2:
+                    raise ValueError(
+                        f"Axis {axis} end moments require M2 positive and |M1| <= M2"
+                    )
+        if self.design_basis == "approximately_symmetric_beam_arrangement" and (
+            self.design_moment_x_kNm > 1e-9 or self.design_moment_y_kNm > 1e-9
+        ):
+            raise ValueError(
+                "Equation 39 is a simplified short braced axial-load route; use the analysis_moment_envelope route when significant applied moments exist"
+            )
         if not self.longitudinal_available_diameters_mm:
             raise ValueError("At least one longitudinal bar diameter must be available")
         if not self.link_available_diameters_mm:
@@ -571,23 +606,63 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
     # Braced slender member additional moment, with K=1.0 as the conservative
     # permitted simplification when no iterative axial correction is supplied.
     if class_x == "slender" and request.braced_x:
-        beta_a = (le_x / min(width, depth)) ** 2 / 2000.0
-        au = beta_a * request.slenderness_k_factor_x * depth
-        additional_mx = request.design_axial_load_kN * au / 1000.0
-        design_mx += additional_mx
-        steps.append(
-            f"Braced-slender x: beta_a=(le/b')²/2000={beta_a:.5f}; "
-            f"au=beta_a·K·h={au:.2f} mm; Madd=N·au={additional_mx:.2f} kN·m."
-        )
+        m1 = request.end_moment_1_x_kNm
+        m2 = request.end_moment_2_x_kNm
+        if m1 is None or m2 is None:
+            unsupported.append(
+                "Braced-slender x design requires signed end moments M1 and M2 to apply BS 8110 Clause 3.8.3.2."
+            )
+        else:
+            beta_a = (le_x / min(width, depth)) ** 2 / 2000.0
+            au = beta_a * request.slenderness_k_factor_x * depth
+            additional_mx = request.design_axial_load_kN * au / 1000.0
+            mi = max(0.4 * m1 + 0.6 * m2, 0.4 * m2)
+            n_e_min = request.design_axial_load_kN * min(0.05 * depth, 20.0) / 1000.0
+            candidates = {
+                "M2": m2,
+                "Mi + Madd": mi + additional_mx,
+                "M1 + Madd/2": m1 + additional_mx / 2.0,
+                "Nemin": n_e_min,
+            }
+            design_mx = max(candidates.values())
+            applied_mx = m2
+            minimum_mx = n_e_min
+            steps.append(
+                f"Braced-slender x (BS 8110 3.8.3.1–3.8.3.2): "
+                f"beta_a=(le/b')²/2000={beta_a:.5f}; au=beta_a·K·h={au:.2f} mm; "
+                f"Madd=N·au={additional_mx:.2f} kN·m; "
+                f"Mi=max(0.4M1+0.6M2,0.4M2)={mi:.2f} kN·m; "
+                f"candidate moments={candidates}; governing MEd={design_mx:.2f} kN·m."
+            )
     if class_y == "slender" and request.braced_y:
-        beta_a = (le_y / min(width, depth)) ** 2 / 2000.0
-        au = beta_a * request.slenderness_k_factor_y * width
-        additional_my = request.design_axial_load_kN * au / 1000.0
-        design_my += additional_my
-        steps.append(
-            f"Braced-slender y: beta_a=(le/b')²/2000={beta_a:.5f}; "
-            f"au=beta_a·K·h={au:.2f} mm; Madd=N·au={additional_my:.2f} kN·m."
-        )
+        m1 = request.end_moment_1_y_kNm
+        m2 = request.end_moment_2_y_kNm
+        if m1 is None or m2 is None:
+            unsupported.append(
+                "Braced-slender y design requires signed end moments M1 and M2 to apply BS 8110 Clause 3.8.3.2."
+            )
+        else:
+            beta_a = (le_y / min(width, depth)) ** 2 / 2000.0
+            au = beta_a * request.slenderness_k_factor_y * width
+            additional_my = request.design_axial_load_kN * au / 1000.0
+            mi = max(0.4 * m1 + 0.6 * m2, 0.4 * m2)
+            n_e_min = request.design_axial_load_kN * min(0.05 * width, 20.0) / 1000.0
+            candidates = {
+                "M2": m2,
+                "Mi + Madd": mi + additional_my,
+                "M1 + Madd/2": m1 + additional_my / 2.0,
+                "Nemin": n_e_min,
+            }
+            design_my = max(candidates.values())
+            applied_my = m2
+            minimum_my = n_e_min
+            steps.append(
+                f"Braced-slender y (BS 8110 3.8.3.1–3.8.3.2): "
+                f"beta_a=(le/b')²/2000={beta_a:.5f}; au=beta_a·K·h={au:.2f} mm; "
+                f"Madd=N·au={additional_my:.2f} kN·m; "
+                f"Mi=max(0.4M1+0.6M2,0.4M2)={mi:.2f} kN·m; "
+                f"candidate moments={candidates}; governing MEd={design_my:.2f} kN·m."
+            )
 
     steps.append(
         f"Minimum eccentricity moments: Mmin,x={minimum_mx:.3f} kN·m; "
