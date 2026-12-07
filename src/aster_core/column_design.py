@@ -380,9 +380,9 @@ def _axial_capacity(
 ) -> float:
     """Return BS 8110 simplified axial resistance in N."""
     if equation == "38":
-        concrete_factor, steel_factor = 0.40, 0.75
+        concrete_factor, steel_factor = 0.40, 0.80
     else:
-        concrete_factor, steel_factor = 0.35, 0.67
+        concrete_factor, steel_factor = 0.35, 0.70
     net_concrete_area = gross_area_mm2 - steel_area_mm2
     return (
         concrete_factor * fcu_mpa * net_concrete_area
@@ -765,7 +765,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
             (request.design_axial_load_kN * 1000.0 - concrete_factor * fcu * gross_area) / denom,
         )
         steps.append(
-            f"BS 8110 equation {equation}: As,req=max(As,min, "
+            f"BS 8110 equation {equation} (steel coefficient {steel_factor:.2f}): As,req=max(As,min, "
             f"(NEd-{concrete_factor:.2f}fcuAg)/({steel_factor:.2f}fy-{concrete_factor:.2f}fcu)) "
             f"= {required_area:.1f} mm²."
         )
