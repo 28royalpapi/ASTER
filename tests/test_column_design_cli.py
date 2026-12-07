@@ -57,11 +57,11 @@ def test_column_design_cli_writes_calculation_report_json(tmp_path, monkeypatch,
     assert exit_code == 0
     assert printed_path == str(output.resolve())
     assert result["status"] == "preliminary_member_check_pass_engineering_review_required"
-    assert result["longitudinal_bar_designation"] == "4T16"
-    assert result["column_links"]["designation"] == "T8"
+    assert result["longitudinal_bar_designation"] == "4Y16"
+    assert result["column_links"]["designation"] == "Y8"
     assert result["issue_for_construction"] is False
     assert result["professional_review_required"] is True
-    assert any("4T12" in step and "reject" in step for step in result["calculation_steps"])
+    assert any("4Y12" in step and "reject" in step for step in result["calculation_steps"])
 
 
 def test_column_design_cli_returns_blocked_for_biaxial_case(tmp_path, monkeypatch, capsys):
