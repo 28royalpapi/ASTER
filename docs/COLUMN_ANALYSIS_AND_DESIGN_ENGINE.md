@@ -89,15 +89,15 @@ For equation 39:
 
 As,req = max[0.004Ag, (590,000 − 0.35 × 25 × Ag)/(0.67 × 460 − 0.35 × 25)] ≈ 491 mm².
 
-- 4T12 provides about 452.4 mm², which is below the calculated requirement; the solver rejects it.
-- 4T16 provides about 804.2 mm² and passes the simplified axial resistance check.
+- 4Y12 provides about 452.4 mm², which is below the calculated requirement; the solver rejects it.
+- 4Y16 provides about 804.2 mm² and passes the simplified axial resistance check.
 - The maximum vertically-cast longitudinal steel limit is also checked.
 
-Therefore **4T16 is selected for this specific example**. It is not a universal column detail.
+Therefore **4Y16 is selected for this specific example**. It is not a universal column detail.
 
 ### 3.4 Link calculation
 
-For the 16 mm compression bars, the BS 8110 minimum link diameter is max(6 mm, 16/4) = 6 mm. From the available link products, T8 is selected.
+For the 16 mm compression bars, the BS 8110 minimum link diameter is max(6 mm, 16/4) = 6 mm. From the available link products, Y8 is selected.
 
 The clause 3.12.7.1 maximum pitch is 12 × the smallest compression bar = 192 mm. With this fixture's configured 25 mm spacing increment, the selected pitch is 175 mm c/c. The 175 mm is the chosen increment below the code maximum; it is not a universal spacing prescription.
 
@@ -129,6 +129,8 @@ Install the project with the development extra:
 python -m pip install -e ".[dev]"
 aster-column-design --input examples/column_c1_bs8110_eq39_225x225.json
 ```
+
+The CLI defaults to Y-bar notation (`4Y16`, `Y8`), which can be changed explicitly through the input prefix fields when the project's bar notation differs. The prefix is a drawing label only; the supplied product certificate and yield strength control the material properties.
 
 The CLI returns a JSON calculation record containing the assumptions, classification, method, required/provided reinforcement where available, link selection, resistance/utilisation, trial-bar explanations, warnings and unsupported conditions.
 
