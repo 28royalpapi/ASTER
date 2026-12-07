@@ -73,3 +73,25 @@ def test_beam_course_is_not_claimed_to_be_taught_or_model_trained():
     assert course["status"] == "authored_course_specification_examples_not_generated_not_trained"
     assert "not generated" in course["example_programme"]["status"]
     assert any("not reported as generated" in gate for gate in course["release_gates"])
+
+
+def test_prota_visible_code_candidates_are_catalogued_without_false_support_claims():
+    raw = json.loads(
+        (ROOT / "data/standards/aster_design_code_registry_v1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert raw["status"] == "catalogue_of_candidate_code_routes_not_implemented_support"
+    assert len(raw["disciplines"]) == 5
+    routes = [
+        route
+        for discipline in raw["disciplines"]
+        for route in discipline["candidate_routes"]
+    ]
+    assert len(routes) == 34
+    labels = {route["display_label"] for route in routes}
+    assert {"EN 1992", "ACI 318", "BS 8110", "EN 1998", "AISC 360",
+            "AISI S100", "EN 1991", "ASCE 7"} <= labels
+    assert all(route["identity_status"] != "implemented" for route in routes)
+    assert len(raw["discipline_gaps_to_resolve"]) >= 6
+    assert raw["global_policy"]["no_cross_code_formula_mixing"] is True
