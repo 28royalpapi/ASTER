@@ -196,7 +196,23 @@
       "licensed source access",
       "independent calculation oracle",
       "regression tests and qualified engineering review"
-    ]
+    ],
+    "disciplines": 6,
+    "candidate_code_routes": 36,
+    "masonry_route": {
+      "design_family": "EN 1996 (Eurocode 6)",
+      "parts": [
+        "EN 1996-1-1:2022",
+        "EN 1996-1-2:2024",
+        "EN 1996-2:2024",
+        "EN 1996-3:2023"
+      ],
+      "supporting_products": [
+        "EN 771 series (part depends on masonry unit type)",
+        "BS EN 998-2:2016 with 2019 and 2025 corrigenda"
+      ],
+      "legacy_route": "BS 5628 (legacy; project acceptance and status must be resolved)"
+    }
   },
   "critical_system_invariants": [
     "A beam is not automatically a lintel. A lintel is not a substitute for a floor beam.",
