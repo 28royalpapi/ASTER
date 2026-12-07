@@ -1030,14 +1030,22 @@ def design_continuous_beam_table35_bs8110(
     cover_mm: float,
     aggregate_size_mm: float,
     link_diameter_mm: float,
-    provided_bars_by_station: Mapping[str, tuple[int, float]],
+    provided_bars_by_station: Mapping[str, tuple[int, float]] | None = None,
+    span_variation_percent: float = 0.0,
+    udl_only_confirmed: bool = True,
+    support_link_spacing_mm: float | None = None,
 ) -> dict[str, Any]:
-    """Use BS 8110 Table 3.5 for >=3 equal UDL spans, Qk <= Gk."""
+    """Use BS 8110 Table 3.5 for >=3 near-equal spans with substantially UDL loading."""
     if not mark.strip():
         raise ValueError("beam mark must not be empty")
     L = _positive("span_m", span_m)
     if not isinstance(span_count, int) or span_count < 3:
         raise ValueError("Table 3.5 requires three or more spans")
+    variation = _nonnegative("span_variation_percent", span_variation_percent)
+    if variation > 15.0:
+        raise ValueError("Table 3.5 requires span-length variation not to exceed 15% of the longest span")
+    if not udl_only_confirmed:
+        raise ValueError("Table 3.5 route requires loads substantially uniformly distributed over the spans")
     Gk = _positive("Gk_kN_m", Gk_kN_m)
     Qk = _nonnegative("Qk_kN_m", Qk_kN_m)
     if Qk > Gk:
@@ -1060,11 +1068,47 @@ def design_continuous_beam_table35_bs8110(
         "interior_support_hogging": {"coefficient": 0.08, "face": "top", "bar_key": "interior_support_hogging"},
     }
     design_stations: dict[str, Any] = {}
+    selected_bar_map: dict[str, tuple[int, float]] = {}
+    maximum_bar_distance = 0.0
     for name, station in stations.items():
-        if station["bar_key"] not in provided_bars_by_station:
-            raise ValueError(f"Missing reinforcement selection for station {name}")
-        count, dia = provided_bars_by_station[station["bar_key"]]
         M = station["coefficient"] * F * L
+        required = required_rectangular_tension_steel(
+            moment_kNm=M,
+            breadth_mm=b,
+            overall_depth_mm=h,
+            effective_depth_mm=d,
+            fcu_N_mm2=fcu,
+            fy_N_mm2=fy,
+            redistribution_ratio=1.0,
+        )
+        selection = None
+        if provided_bars_by_station is None:
+            selection = select_single_layer_tension_bars(
+                required_area_mm2=required["required_after_minimum_mm2"],
+                breadth_mm=b,
+                overall_depth_mm=h,
+                cover_mm=cover,
+                link_diameter_mm=link_dia,
+                aggregate_size_mm=agg,
+                fy_N_mm2=fy,
+                redistribution_ratio=1.0,
+            )
+            count = int(selection["selected"]["bar_count"])
+            dia = float(selection["selected"]["bar_diameter_mm"])
+        else:
+            if station["bar_key"] not in provided_bars_by_station:
+                raise ValueError(f"Missing reinforcement selection for station {name}")
+            count, dia = provided_bars_by_station[station["bar_key"]]
+        selected_bar_map[station["bar_key"]] = (count, dia)
+        maximum_bar_distance = max(
+            maximum_bar_distance,
+            _two_leg_bar_distance_estimate_mm(
+                breadth_mm=b,
+                cover_mm=cover,
+                link_diameter_mm=link_dia,
+                longitudinal_bar_diameter_mm=dia,
+            ),
+        )
         flexure = design_rectangular_flexure(
             moment_kNm=M,
             breadth_mm=b,
@@ -1083,12 +1127,34 @@ def design_continuous_beam_table35_bs8110(
             "moment_coefficient": station["coefficient"],
             "moment_kNm": M,
             "reinforcement_face": station["face"],
+            "bar_selection": selection,
             "flexure": asdict(flexure),
         }
 
     # The first interior support governs shear for the three-span pattern.
     Vmax = 0.60 * F
     support_As = design_stations["first_interior_support_hogging"]["flexure"]["provided_tension_steel_mm2"]
+    link_pitch_probe = select_standard_link_pitch(0.75 * d)
+    shear_probe = design_beam_shear_links(
+        shear_kN=Vmax,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        fyv_N_mm2=fy,
+        tension_steel_mm2=support_As,
+        link_diameter_mm=link_dia,
+        link_legs=2,
+        provided_spacing_mm=link_pitch_probe,
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+    )
+    allowed_pitch = shear_probe["link"]["required_or_maximum_spacing_mm"]
+    if allowed_pitch is None or allowed_pitch <= 0:
+        raise ValueError("Table 3.5 governing support shear is outside the implemented link-design route")
+    selected_pitch = (
+        _positive("support_link_spacing_mm", support_link_spacing_mm)
+        if support_link_spacing_mm is not None
+        else select_standard_link_pitch(0.9 * min(allowed_pitch, 0.75 * d))
+    )
     shear = design_beam_shear_links(
         shear_kN=Vmax,
         breadth_mm=b,
@@ -1098,8 +1164,8 @@ def design_continuous_beam_table35_bs8110(
         tension_steel_mm2=support_As,
         link_diameter_mm=link_dia,
         link_legs=2,
-        provided_spacing_mm=200.0,
-        maximum_tension_bar_distance_from_link_leg_mm=40.0,
+        provided_spacing_mm=selected_pitch,
+        maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
     )
     return {
         "member_type": "reinforced_concrete_continuous_beam",
@@ -1109,18 +1175,21 @@ def design_continuous_beam_table35_bs8110(
         "analysis_scope": "three_or_more_approximately_equal_spans_substantially_uniformly_loaded",
         "eligibility": {
             "span_count": span_count,
-            "span_variation_percent": 0.0,
+            "span_variation_percent": variation,
+            "span_variation_limit_percent": 15.0,
             "Qk_not_greater_than_Gk": Qk <= Gk,
-            "UDL_only": True,
+            "UDL_only_confirmed": udl_only_confirmed,
             "table_3_5_redistribution": "No further redistribution is allowed after using Table 3.5.",
         },
         "load": {"Gk_kN_m": Gk, "Qk_kN_m": Qk, "wu_kN_m": wu, "F_total_per_span_kN": F},
         "geometry": {"span_m": L, "breadth_mm": b, "overall_depth_mm": h, "effective_depth_mm": d},
         "moment_design_stations": design_stations,
+        "selected_reinforcement_by_station": selected_bar_map,
         "shear": {
             "maximum_table_3_5_support_shear_kN": Vmax,
             "governing_link_design": shear,
-            "selected_detail": "2-legged links at 200 mm throughout as a conservative uniform schedule governed by the first interior support; further zone optimisation requires the complete shear envelope and anchorage checks.",
+            "selected_detail": f"2-legged Y{link_dia:g} links at {selected_pitch:g} mm throughout, governed by the first interior support; this uniform schedule remains subject to support anchorage, link shape and full shear-envelope review.",
+            "maximum_tension_bar_distance_from_link_leg_mm": maximum_bar_distance,
         },
         "placement_explanation": {
             "bottom_bars": "Sagging (positive) span moments put the bottom face in tension.",
@@ -1131,6 +1200,7 @@ def design_continuous_beam_table35_bs8110(
             "table_3_5_flexure_and_governing_shear_checks_pass"
             if all(item["flexure"]["flexural_check"] == "pass" and item["flexure"]["detailing_check"] == "pass" for item in design_stations.values())
             and shear["link"]["spacing_check"] == "pass"
+            and shear["link"]["horizontal_leg_spacing_check"] == "pass"
             else "fail_or_incomplete"
         ),
         "not_checked": [
