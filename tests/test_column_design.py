@@ -36,6 +36,7 @@ def _base_request(**overrides):
         design_basis="approximately_symmetric_beam_arrangement",
         beam_span_imbalance_ratio=0.0,
         approximately_symmetrical_beams=True,
+        uniformly_distributed_imposed_loads=True,
         link_available_diameters_mm=(8.0, 10.0, 12.0),
         longitudinal_available_diameters_mm=(12.0, 16.0, 20.0, 25.0, 32.0),
         allowed_longitudinal_bar_counts=(4, 8),
@@ -69,6 +70,8 @@ def test_bs8110_equation_39_axial_column_matches_independent_hand_calculation():
     assert result.provided_steel_area_mm2 == pytest.approx(provided_area)
     assert result.axial_capacity_kN == pytest.approx(expected_capacity, abs=0.1)
     assert result.axial_capacity_kN >= result.design_axial_load_kN
+    assert any("4T12" in step and "reject" in step for step in result.calculation_steps)
+    assert any("4T16" in step and "selected" in step for step in result.calculation_steps)
     assert result.column_links.designation == "T8"
     assert result.column_links.code_minimum_diameter_mm == pytest.approx(6.0)
     assert result.column_links.code_maximum_spacing_mm == pytest.approx(192.0)
@@ -97,8 +100,13 @@ def test_bs8110_equation_38_is_an_explicit_nominal_eccentricity_route():
 
 
 def test_equation_39_rejects_beam_span_imbalance_over_fifteen_percent():
-    with pytest.raises(ValueError, match="more than 15%"):
+    with pytest.raises(ValueError, match="no more than 15%"):
         _base_request(beam_span_imbalance_ratio=0.16)
+
+
+def test_equation_39_requires_uniformly_distributed_imposed_loading():
+    with pytest.raises(ValueError, match="uniformly distributed imposed loads"):
+        _base_request(uniformly_distributed_imposed_loads=False)
 
 
 def test_short_column_with_uniaxial_moment_uses_section_strain_compatibility():
@@ -138,19 +146,43 @@ def test_minimum_eccentricity_is_applied_to_moment_designed_short_column():
     assert result.design_moment_kNm >= 6.0
 
 
-def test_braced_slender_column_adds_second_order_moment_and_does_not_use_eq39():
+def test_braced_slender_column_uses_bs8110_end_moment_envelope():
     result = design_rectangular_rc_column(
         _base_request(
             column_mark="C3",
+            width_x_mm=300.0,
+            depth_y_mm=300.0,
             clear_height_x_mm=6000.0,
             effective_length_factor_x=1.0,
             design_axial_load_kN=400.0,
+            design_moment_x_kNm=20.0,
+            design_basis="analysis_moment_envelope",
+            end_moment_1_x_kNm=-5.0,
+            end_moment_2_x_kNm=20.0,
         )
     )
     assert result.classification_x == "slender"
-    assert result.additional_moment_x_kNm > 0.0
+    assert result.additional_moment_x_kNm == pytest.approx(24.0)
     assert result.method == "BS8110_uniaxial_rectangular_strain_compatibility"
-    assert result.design_moment_kNm > result.minimum_moment_x_kNm
+    assert result.design_moment_kNm == pytest.approx(34.0)
+    assert any("Mi + Madd" in step and "governing" in step
+               for step in result.calculation_steps)
+
+
+def test_braced_slender_column_abstains_without_signed_end_moments():
+    result = design_rectangular_rc_column(
+        _base_request(
+            column_mark="C4",
+            clear_height_x_mm=6000.0,
+            effective_length_factor_x=1.0,
+            design_axial_load_kN=400.0,
+            design_basis="analysis_moment_envelope",
+            design_moment_x_kNm=20.0,
+        )
+    )
+    assert result.status == "not_supported_requires_additional_engineering"
+    assert any("signed end moments M1 and M2" in item
+               for item in result.unsupported_reasons)
 
 
 def test_unbraced_slender_column_abstains_instead_of_claiming_a_design():
