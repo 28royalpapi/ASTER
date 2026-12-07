@@ -1105,6 +1105,7 @@ def design_rc_lintel_bs8110(
     link_spacing_mm: float,
     fcu_N_mm2: float,
     fy_N_mm2: float,
+    aggregate_size_mm: float,
     unit_bearing_capacity_N_mm2: float | None = None,
 ) -> dict[str, Any]:
     """Design an RC lintel member; masonry bearing capacity remains a separate check."""
@@ -1118,6 +1119,7 @@ def design_rc_lintel_bs8110(
     cover = _nonnegative("cover_mm", cover_mm)
     link_dia = _positive("link_diameter_mm", link_diameter_mm)
     link_pitch = _positive("link_spacing_mm", link_spacing_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
     fcu = _positive("fcu_N_mm2", fcu_N_mm2)
     fy = _positive("fy_N_mm2", fy_N_mm2)
 
@@ -1141,7 +1143,7 @@ def design_rc_lintel_bs8110(
         provided_bar_diameter_mm=main_bar_diameter_mm,
         cover_mm=cover,
         link_diameter_mm=link_dia,
-        aggregate_size_mm=20.0,
+        aggregate_size_mm=agg,
         redistribution_ratio=1.0,
     )
     shear = design_beam_shear_links(
