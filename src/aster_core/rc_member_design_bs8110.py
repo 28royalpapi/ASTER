@@ -1371,6 +1371,40 @@ def design_continuous_one_way_slab_table312_bs8110(
             "check": "pass" if top_As >= end_support_required else "fail",
         }
 
+    F_total_per_metre_strip = F_per_span_strip
+    outer_shear_coefficient = 0.4 if end_support_condition == "simple" else 0.46
+    shear_cases = {
+        "outer_support": outer_shear_coefficient * F_total_per_metre_strip,
+        "first_interior_support": 0.6 * F_total_per_metre_strip,
+        "interior_support": 0.5 * F_total_per_metre_strip,
+    }
+    shear_strength, shear_rho = _vc_bs8110(
+        As_mm2=main_As,
+        breadth_mm=1000.0,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        links_provide_minimum_resistance=False,
+    )
+    shear_results = {
+        name: {
+            "design_shear_kN_per_m_strip": shear_kN,
+            "design_shear_stress_N_mm2": shear_kN * 1000.0 / (1000.0 * d),
+            "concrete_shear_stress_vc_N_mm2": shear_strength,
+            "steel_ratio_for_shear_100As_over_bvd": shear_rho,
+            "check": (
+                "pass_no_shear_reinforcement_required"
+                if shear_kN * 1000.0 / (1000.0 * d) <= shear_strength
+                else "fail_shear_reinforcement_design_not_implemented"
+            ),
+        }
+        for name, shear_kN in shear_cases.items()
+    }
+    shear_screen_status = (
+        "pass"
+        if all(item["check"] == "pass_no_shear_reinforcement_required" for item in shear_results.values())
+        else "fail_or_escalate"
+    )
+
     fs = 2.0 * fy * max_bottom_required / (3.0 * main_As)
     m_over_bd2 = (
         stations["end_span_sagging"]["moment_kNm_per_m"] * 1_000_000.0
@@ -1399,6 +1433,12 @@ def design_continuous_one_way_slab_table312_bs8110(
         "loads": {"Gk_kN_m2": Gk, "Qk_kN_m2": Qk, "ultimate_load_kN_m2": wu},
         "geometry": {"span_m": L, "bay_width_m": width, "thickness_mm": h, "effective_depth_mm": d},
         "moment_design_stations": stations,
+        "shear_screen": {
+            "method": "BS 8110 Table 3.12 one-way slab support shear coefficients checked against concrete shear resistance without shear links",
+            "stations": shear_results,
+            "overall": shear_screen_status,
+            "note": "Where the screen fails, solid-slab shear-reinforcement design per clause 3.5.5/Table 3.16 is not implemented and ASTER must stop for a separate design.",
+        },
         "reinforcement": {
             "main_bars": {
                 "position": "bottom at sagging spans",
@@ -1448,6 +1488,7 @@ def design_continuous_one_way_slab_table312_bs8110(
             "table_3_12_member_flexure_minimum_steel_spacing_and_deflection_screen_pass"
             if main_check == "pass" and top_check == "pass" and dist_check == "pass"
             and actual_ratio <= permissible_ratio
+            and shear_screen_status == "pass"
             and (simple_end_support_detail is None or simple_end_support_detail["check"] == "pass")
             else "fail_or_incomplete"
         ),
