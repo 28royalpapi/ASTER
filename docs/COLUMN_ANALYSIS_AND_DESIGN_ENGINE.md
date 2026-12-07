@@ -85,14 +85,14 @@ The solver rejects the equation-39 route if the uniform-imposed-load condition i
 
 Gross area Ag = 225 × 225 = 50,625 mm².
 
-For equation 39, the standard's coefficients are 0.35 for the concrete contribution and **0.70fy** for the reinforcement contribution; equation 38 uses **0.80fy**. These have been checked against BS 8110-1:1997 equations 38 and 39.
+For equation 39, The standard's coefficients are 0.35 for the concrete contribution and **0.67fy** for the reinforcement contribution in equation 39; equation 38 uses **0.75fy**. These are verified against BS 8110-1:1997 clauses 3.8.4.3 and 3.8.4.4.
 
 For equation 39:
 
 As,req = max[0.004Ag, (590,000 − 0.35 × 25 × Ag)/(0.67 × 460 − 0.35 × 25)] ≈ 491 mm².
 
 - 4Y12 provides about 452.4 mm², which is below the calculated requirement; the solver rejects it.
-- 4Y16 provides about 804.2 mm² and gives an equation-39 axial resistance of about 694.9 kN, above the 590 kN design action.
+- 4Y16 provides about 804.2 mm² and gives an equation-39 axial resistance of about 683.8 kN, above the 590 kN design action.
 - The maximum vertically-cast longitudinal steel limit is also checked.
 
 Therefore **4Y16 is selected for this specific example**. It is not a universal column detail.
