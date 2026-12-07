@@ -1,0 +1,1157 @@
+"""Transparent BS 8110-1:1997 reinforced-concrete member calculations.
+
+This is a deliberately bounded educational calculation module. It does not
+replace a complete building analysis model, an independently checked design, or
+a registered engineer's approval. It refuses column cases outside the short,
+braced, low-applied-moment axial route and beam cases outside the implemented
+rectangular singly-reinforced route.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from math import ceil, pi, sqrt
+from typing import Any, Mapping
+
+
+CODE_ID = "BS 8110-1:1997 (including amendments listed in the 2007 reissue)"
+LOAD_COMBINATION = "1.4 Gk + 1.6 Qk"
+FLEXURE_K_LIMIT = 0.156
+RECTANGULAR_MIN_TENSION_RATIO = 0.0013
+COLUMN_MIN_COMPRESSION_RATIO = 0.004
+COLUMN_MAX_LONGITUDINAL_RATIO = 0.06
+BEAM_MAX_LONGITUDINAL_RATIO = 0.04
+
+
+def _positive(name: str, value: Any) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be numeric") from exc
+    if result <= 0:
+        raise ValueError(f"{name} must be greater than zero")
+    return result
+
+
+def _nonnegative(name: str, value: Any) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be numeric") from exc
+    if result < 0:
+        raise ValueError(f"{name} cannot be negative")
+    return result
+
+
+def bar_area_mm2(diameter_mm: float, count: int = 1) -> float:
+    diameter = _positive("bar diameter", diameter_mm)
+    if not isinstance(count, int) or count < 1:
+        raise ValueError("bar count must be a positive integer")
+    return count * pi * diameter**2 / 4.0
+
+
+def _round_dict(values: Mapping[str, Any], digits: int = 3) -> dict[str, Any]:
+    """Round floats for presentation while retaining strings, integers and lists."""
+    result: dict[str, Any] = {}
+    for key, value in values.items():
+        if isinstance(value, float):
+            result[key] = round(value, digits)
+        elif isinstance(value, dict):
+            result[key] = _round_dict(value, digits)
+        elif isinstance(value, list):
+            result[key] = [
+                _round_dict(item, digits) if isinstance(item, dict)
+                else round(item, digits) if isinstance(item, float)
+                else item
+                for item in value
+            ]
+        else:
+            result[key] = value
+    return result
+
+
+@dataclass(frozen=True)
+class FlexuralResult:
+    moment_kNm: float
+    breadth_mm: float
+    overall_depth_mm: float
+    effective_depth_mm: float
+    concrete_cube_strength_N_mm2: float
+    reinforcement_yield_strength_N_mm2: float
+    K: float
+    K_limit: float
+    lever_arm_mm: float
+    required_tension_steel_mm2: float
+    minimum_tension_steel_mm2: float
+    provided_bar_count: int
+    provided_bar_diameter_mm: float
+    provided_tension_steel_mm2: float
+    steel_utilisation_ratio: float
+    maximum_tension_steel_mm2: float
+    clear_bar_spacing_mm: float | None
+    minimum_clear_spacing_mm: float
+    maximum_clear_spacing_mm: float
+    flexural_check: str
+    detailing_check: str
+
+
+def design_rectangular_flexure(
+    *,
+    moment_kNm: float,
+    breadth_mm: float,
+    overall_depth_mm: float,
+    effective_depth_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    provided_bar_count: int,
+    provided_bar_diameter_mm: float,
+    cover_mm: float,
+    link_diameter_mm: float = 0.0,
+    aggregate_size_mm: float = 20.0,
+    redistribution_ratio: float = 1.0,
+) -> FlexuralResult:
+    """Design a rectangular singly reinforced section under BS 8110 3.4.4.4.
+
+    The code route is limited to redistribution not exceeding 10%, K <= 0.156,
+    and a single layer of provided tension bars. Compression reinforcement,
+    flanged beams with the neutral axis below the flange, axial force and
+    biaxial/flexure interaction are outside this function.
+    """
+    moment = _positive("moment_kNm", moment_kNm)
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("overall_depth_mm", overall_depth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    cover = _nonnegative("cover_mm", cover_mm)
+    link = _nonnegative("link_diameter_mm", link_diameter_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
+    beta_b = _positive("redistribution_ratio", redistribution_ratio)
+
+    if d >= h or d <= 0:
+        raise ValueError("effective depth must be positive and less than overall depth")
+    if beta_b < 0.9 or beta_b > 1.1:
+        raise ValueError("This implementation accepts only 0–10% redistribution (beta_b 0.9–1.1)")
+    if fy > 500:
+        raise ValueError("Reinforcement strength above 500 N/mm² is outside this code route")
+
+    K = moment * 1_000_000.0 / (b * d**2 * fcu)
+    if K > FLEXURE_K_LIMIT:
+        raise NotImplementedError(
+            "K exceeds 0.156: doubly reinforced/alternative section design is not yet implemented"
+        )
+    lever = d * (0.5 + sqrt(0.25 - K / 0.9))
+    lever = min(lever, 0.95 * d)
+    as_required = moment * 1_000_000.0 / (0.87 * fy * lever)
+    as_min = RECTANGULAR_MIN_TENSION_RATIO * b * h
+    as_max = BEAM_MAX_LONGITUDINAL_RATIO * b * h
+
+    as_provided = bar_area_mm2(provided_bar_diameter_mm, provided_bar_count)
+    if as_provided <= 0:
+        raise ValueError("provided tension reinforcement must be positive")
+    steel_utilisation = max(as_required, as_min) / as_provided
+
+    clear_spacing: float | None
+    if provided_bar_count > 1:
+        clear_width = b - 2.0 * (cover + link)
+        clear_spacing = (clear_width - provided_bar_count * provided_bar_diameter_mm) / (
+            provided_bar_count - 1
+        )
+    else:
+        clear_spacing = None
+
+    min_clear = agg + 5.0
+    max_clear = min(70_000.0 * beta_b / fy, 300.0)
+    if clear_spacing is None:
+        spacing_status = "single_bar_layer_spacing_not_applicable"
+    elif clear_spacing < min_clear:
+        spacing_status = "fail_minimum_clear_spacing"
+    elif clear_spacing > max_clear:
+        spacing_status = "fail_maximum_tension_bar_spacing"
+    else:
+        spacing_status = "pass"
+
+    flexure_status = (
+        "pass"
+        if as_provided >= max(as_required, as_min) and as_provided <= as_max
+        else "fail"
+    )
+    return FlexuralResult(
+        moment_kNm=moment,
+        breadth_mm=b,
+        overall_depth_mm=h,
+        effective_depth_mm=d,
+        concrete_cube_strength_N_mm2=fcu,
+        reinforcement_yield_strength_N_mm2=fy,
+        K=K,
+        K_limit=FLEXURE_K_LIMIT,
+        lever_arm_mm=lever,
+        required_tension_steel_mm2=as_required,
+        minimum_tension_steel_mm2=as_min,
+        provided_bar_count=provided_bar_count,
+        provided_bar_diameter_mm=provided_bar_diameter_mm,
+        provided_tension_steel_mm2=as_provided,
+        steel_utilisation_ratio=steel_utilisation,
+        maximum_tension_steel_mm2=as_max,
+        clear_bar_spacing_mm=clear_spacing,
+        minimum_clear_spacing_mm=min_clear,
+        maximum_clear_spacing_mm=max_clear,
+        flexural_check=flexure_status,
+        detailing_check=spacing_status,
+    )
+
+
+def design_short_braced_column_low_moment(
+    *,
+    mark: str,
+    breadth_mm: float,
+    depth_mm: float,
+    axial_load_kN: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    longitudinal_bar_count: int,
+    longitudinal_bar_diameter_mm: float,
+    link_diameter_mm: float,
+    link_spacing_mm: float,
+    short_braced_low_moment_scope_confirmed: bool,
+    bar_layout: str,
+) -> dict[str, Any]:
+    """Use BS 8110-1 Eq. 38 only for the stated short-column low-moment case."""
+    if not short_braced_low_moment_scope_confirmed:
+        raise ValueError(
+            "Eq. 38 is refused unless the engineer confirms a short, braced column "
+            "that cannot be subjected to significant applied moments"
+        )
+    if not mark.strip():
+        raise ValueError("column mark must not be empty")
+
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("depth_mm", depth_mm)
+    N = _positive("axial_load_kN", axial_load_kN)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    dia = _positive("longitudinal_bar_diameter_mm", longitudinal_bar_diameter_mm)
+    link_dia = _positive("link_diameter_mm", link_diameter_mm)
+    link_pitch = _positive("link_spacing_mm", link_spacing_mm)
+    if not isinstance(longitudinal_bar_count, int) or longitudinal_bar_count < 1:
+        raise ValueError("longitudinal_bar_count must be a positive integer")
+    if dia < 12:
+        raise ValueError("BS 8110 column longitudinal bars must be at least 12 mm")
+    if longitudinal_bar_count < 4:
+        raise ValueError("Rectangular columns require at least four longitudinal bars")
+    if max(b, h) / min(b, h) >= 3:
+        raise NotImplementedError("Sections with aspect ratio >= 3 need the applicable biaxial design route")
+
+    Ag = b * h
+    As = bar_area_mm2(dia, longitudinal_bar_count)
+    Ac = Ag - As
+    if Ac <= 0:
+        raise ValueError("reinforcement area leaves no positive concrete area")
+
+    # BS 8110-1:1997, 3.8.4.3, Equation 38.
+    N_capacity_kN = (0.4 * fcu * Ac + 0.75 * As * fy) / 1000.0
+    denominator = 0.75 * fy - 0.4 * fcu
+    as_required = max(0.0, (N * 1000.0 - 0.4 * fcu * Ag) / denominator)
+    as_min = COLUMN_MIN_COMPRESSION_RATIO * Ag
+    as_max = COLUMN_MAX_LONGITUDINAL_RATIO * Ag
+    ratio_pct = 100.0 * As / Ag
+
+    min_link_dia = max(6.0, dia / 4.0)
+    max_link_pitch = 12.0 * dia
+    link_dia_status = "pass" if link_dia >= min_link_dia else "fail"
+    link_pitch_status = "pass" if link_pitch <= max_link_pitch else "fail"
+    longitudinal_status = (
+        "pass"
+        if As >= max(as_required, as_min) and As <= as_max and N_capacity_kN >= N
+        else "fail"
+    )
+
+    e_b = min(0.05 * b, 20.0)
+    e_h = min(0.05 * h, 20.0)
+    return {
+        "member_type": "reinforced_concrete_column",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "code_clauses": ["3.8.2.3", "3.8.2.4", "3.8.4.3 Eq. 38", "3.12.5.3", "3.12.6.2", "3.12.7.1", "3.12.7.2"],
+        "analysis_scope": "short_braced_column_without_significant_applied_moment",
+        "section_mm": {"breadth": b, "depth": h},
+        "design_axial_load_kN": N,
+        "materials": {"fcu_N_mm2": fcu, "fy_N_mm2": fy},
+        "longitudinal_reinforcement": {
+            "bar_count": longitudinal_bar_count,
+            "bar_diameter_mm": dia,
+            "bar_area_mm2": As,
+            "gross_concrete_area_mm2": Ag,
+            "net_concrete_area_mm2": Ac,
+            "required_area_from_Eq38_mm2": as_required,
+            "minimum_area_mm2": as_min,
+            "maximum_area_mm2": as_max,
+            "provided_ratio_percent": ratio_pct,
+            "bar_layout": bar_layout,
+            "capacity_by_Eq38_kN": N_capacity_kN,
+            "utilisation": N / N_capacity_kN,
+            "status": longitudinal_status,
+        },
+        "minimum_eccentricity": {
+            "about_breadth_axis_mm": e_b,
+            "about_depth_axis_mm": e_h,
+            "nominal_moment_about_breadth_axis_kNm": N * e_b / 1000.0,
+            "nominal_moment_about_depth_axis_kNm": N * e_h / 1000.0,
+            "note": "Minimum eccentricity is required by 3.8.2.4. Eq. 38 is only the low-applied-moment route; this output is not a biaxial moment-interaction check.",
+        },
+        "transverse_reinforcement": {
+            "link_bar_diameter_mm": link_dia,
+            "minimum_link_diameter_mm": min_link_dia,
+            "provided_link_spacing_mm": link_pitch,
+            "maximum_link_spacing_mm": max_link_pitch,
+            "diameter_check": link_dia_status,
+            "spacing_check": link_pitch_status,
+            "detailing_requirement": "Every corner and alternate outer-layer bar must be laterally restrained by a link/crosstie; no compression bar may be more than 150 mm from a restrained bar. Cross-tie geometry must be verified from the section.",
+        },
+        "overall_calculation_status": (
+            "calculation_checks_pass_detailing_and_global_column_checks_required"
+            if longitudinal_status == "pass" and link_dia_status == "pass" and link_pitch_status == "pass"
+            else "fail"
+        ),
+        "not_checked": [
+            "frame analysis and applied end moments",
+            "slenderness/effective-height verification",
+            "second-order and deflection-induced moments",
+            "biaxial interaction",
+            "column shear where required",
+            "seismic ductility and joint detailing",
+            "fire resistance, exposure, durability and cover",
+            "starter-bar anchorage, couplers and lap-zone design",
+            "foundation/pile-cap moment and shear capacity",
+            "construction-stage column stability",
+        ],
+    }
+
+
+def _vc_bs8110(
+    *,
+    As_mm2: float,
+    breadth_mm: float,
+    effective_depth_mm: float,
+    fcu_N_mm2: float,
+    links_provide_minimum_resistance: bool,
+) -> tuple[float, float]:
+    b = _positive("breadth_mm", breadth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    rho = min(100.0 * _positive("As_mm2", As_mm2) / (b * d), 3.0)
+    depth_factor = (400.0 / d) ** 0.25
+    lower_bound = 1.0 if links_provide_minimum_resistance else 0.67
+    depth_factor = max(depth_factor, lower_bound)
+    concrete_strength_factor = (min(fcu, 40.0) / 25.0) ** (1.0 / 3.0) if fcu > 25 else 1.0
+    vc = 0.79 * rho ** (1.0 / 3.0) * depth_factor * concrete_strength_factor / 1.25
+    return vc, rho
+
+
+def design_beam_shear_links(
+    *,
+    shear_kN: float,
+    breadth_mm: float,
+    effective_depth_mm: float,
+    fcu_N_mm2: float,
+    fyv_N_mm2: float,
+    tension_steel_mm2: float,
+    link_diameter_mm: float,
+    link_legs: int,
+    provided_spacing_mm: float,
+    structural_importance: bool = True,
+) -> dict[str, Any]:
+    """Design vertical links using BS 8110-1 Table 3.7 and clauses 3.4.5.2–3.4.5.5."""
+    V = _nonnegative("shear_kN", shear_kN)
+    b = _positive("breadth_mm", breadth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fyv = min(_positive("fyv_N_mm2", fyv_N_mm2), 500.0)
+    link_dia = _positive("link_diameter_mm", link_diameter_mm)
+    pitch = _positive("provided_spacing_mm", provided_spacing_mm)
+    if not isinstance(link_legs, int) or link_legs < 2:
+        raise ValueError("link_legs must be an integer of at least two")
+
+    Asv = bar_area_mm2(link_dia, link_legs)
+    min_link_pitch_max = Asv * 0.87 * fyv / (0.4 * b)
+    min_links = Asv / pitch >= 0.4 * b / (0.87 * fyv)
+    vc, rho = _vc_bs8110(
+        As_mm2=tension_steel_mm2,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        links_provide_minimum_resistance=min_links,
+    )
+    v = V * 1000.0 / (b * d)
+    vmax = min(0.8 * sqrt(fcu), 5.0)
+    max_pitch = 0.75 * d
+    if v > vmax:
+        required_pitch = 0.0
+        regime = "fail_maximum_shear_stress"
+    elif v > vc + 0.4:
+        required_pitch = Asv * 0.87 * fyv / (b * (v - vc))
+        regime = "designed_shear_links"
+    elif v >= 0.5 * vc or structural_importance:
+        required_pitch = min(max_pitch, min_link_pitch_max)
+        regime = "minimum_links"
+    else:
+        required_pitch = None
+        regime = "links_may_be_omitted_for_minor_member_only"
+
+    if required_pitch is None:
+        spacing_status = "not_required_under_selected_minor_member_case"
+    elif regime == "fail_maximum_shear_stress":
+        spacing_status = "fail"
+    else:
+        spacing_status = (
+            "pass"
+            if pitch <= required_pitch and pitch <= max_pitch and min_links
+            else "fail"
+        )
+
+    return {
+        "design_shear_kN": V,
+        "design_shear_stress_N_mm2": v,
+        "concrete_shear_stress_vc_N_mm2": vc,
+        "reinforcement_percentage_100As_over_bvd": rho,
+        "maximum_permitted_shear_stress_N_mm2": vmax,
+        "shear_regime": regime,
+        "link": {
+            "diameter_mm": link_dia,
+            "legs": link_legs,
+            "area_per_link_mm2": Asv,
+            "provided_spacing_mm": pitch,
+            "required_or_maximum_spacing_mm": required_pitch,
+            "maximum_spacing_0_75d_mm": max_pitch,
+            "maximum_pitch_for_minimum_links_mm": min_link_pitch_max,
+            "minimum_link_resistance_check": "pass" if min_links else "fail",
+            "spacing_check": spacing_status,
+        },
+    }
+
+
+def _effective_span_ratio_check(
+    *,
+    effective_span_mm: float,
+    effective_depth_mm: float,
+    basic_ratio: float,
+    moment_kNm: float,
+    breadth_mm: float,
+    fy_N_mm2: float,
+    as_required_mm2: float,
+    as_provided_mm2: float,
+    redistribution_ratio: float,
+) -> dict[str, float | str]:
+    fs = (
+        2.0 * fy_N_mm2 * as_required_mm2
+        / (3.0 * as_provided_mm2 * redistribution_ratio)
+    )
+    m_over_bd2 = moment_kNm * 1_000_000.0 / (
+        breadth_mm * effective_depth_mm**2
+    )
+    modifier_raw = 0.55 + (477.0 - fs) / (120.0 * (0.9 + m_over_bd2))
+    modifier = min(2.0, modifier_raw)
+    allowed = basic_ratio * modifier
+    actual = effective_span_mm / effective_depth_mm
+    return {
+        "actual_L_over_d": actual,
+        "basic_L_over_d": basic_ratio,
+        "tension_steel_service_stress_N_mm2": fs,
+        "tension_steel_modification_factor": modifier,
+        "modified_permissible_L_over_d": allowed,
+        "check": "pass" if actual <= allowed else "fail",
+    }
+
+
+def design_simply_supported_beam_from_architecture(
+    *,
+    mark: str,
+    effective_span_m: float,
+    section_breadth_mm: float,
+    section_depth_mm: float,
+    effective_depth_mm: float,
+    tributary_width_m: float,
+    slab_self_weight_kN_m2: float,
+    finishes_kN_m2: float,
+    ceiling_services_kN_m2: float,
+    imposed_load_kN_m2: float,
+    wall_thickness_m: float,
+    supported_wall_height_m: float,
+    verified_wall_unit_weight_kN_m3: float,
+    beam_concrete_unit_weight_kN_m3: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    cover_mm: float,
+    aggregate_size_mm: float,
+    bottom_bar_count: int,
+    bottom_bar_diameter_mm: float,
+    link_diameter_mm: float,
+    support_link_spacing_mm: float,
+    span_link_spacing_mm: float,
+    beta_b: float = 1.0,
+) -> dict[str, Any]:
+    """Design a simply-supported rectangular beam from explicit architecture/load inputs."""
+    if not mark.strip():
+        raise ValueError("beam mark must not be empty")
+    L = _positive("effective_span_m", effective_span_m)
+    b = _positive("section_breadth_mm", section_breadth_mm)
+    h = _positive("section_depth_mm", section_depth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    tw = _positive("tributary_width_m", tributary_width_m)
+    g_slab = _nonnegative("slab_self_weight_kN_m2", slab_self_weight_kN_m2)
+    g_finish = _nonnegative("finishes_kN_m2", finishes_kN_m2)
+    g_services = _nonnegative("ceiling_services_kN_m2", ceiling_services_kN_m2)
+    q_area = _nonnegative("imposed_load_kN_m2", imposed_load_kN_m2)
+    wall_t = _nonnegative("wall_thickness_m", wall_thickness_m)
+    wall_h = _nonnegative("supported_wall_height_m", supported_wall_height_m)
+    wall_density = _positive("verified_wall_unit_weight_kN_m3", verified_wall_unit_weight_kN_m3)
+    concrete_density = _positive("beam_concrete_unit_weight_kN_m3", beam_concrete_unit_weight_kN_m3)
+    cover = _nonnegative("cover_mm", cover_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
+
+    slab_dead_line = (g_slab + g_finish + g_services) * tw
+    wall_dead_line = wall_t * wall_h * wall_density
+    beam_dead_line = (b / 1000.0) * (h / 1000.0) * concrete_density
+    Gk = slab_dead_line + wall_dead_line + beam_dead_line
+    Qk = q_area * tw
+    wu = 1.4 * Gk + 1.6 * Qk
+
+    M = wu * L**2 / 8.0
+    V = wu * L / 2.0
+    flexure = design_rectangular_flexure(
+        moment_kNm=M,
+        breadth_mm=b,
+        overall_depth_mm=h,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu_N_mm2,
+        fy_N_mm2=fy_N_mm2,
+        provided_bar_count=bottom_bar_count,
+        provided_bar_diameter_mm=bottom_bar_diameter_mm,
+        cover_mm=cover,
+        link_diameter_mm=link_diameter_mm,
+        aggregate_size_mm=agg,
+        redistribution_ratio=beta_b,
+    )
+
+    high_zone = design_beam_shear_links(
+        shear_kN=V,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu_N_mm2,
+        fyv_N_mm2=fy_N_mm2,
+        tension_steel_mm2=flexure.provided_tension_steel_mm2,
+        link_diameter_mm=link_diameter_mm,
+        link_legs=2,
+        provided_spacing_mm=support_link_spacing_mm,
+    )
+    vc = high_zone["concrete_shear_stress_vc_N_mm2"]
+    threshold_shear_kN = (vc + 0.4) * b * d / 1000.0
+    transition_m = max(0.0, (V - threshold_shear_kN) / wu)
+    support_zone_m = ceil(transition_m / 0.05) * 0.05 if transition_m else 0.0
+    centre_shear_kN = max(0.0, V - wu * support_zone_m)
+    centre_zone = design_beam_shear_links(
+        shear_kN=centre_shear_kN,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu_N_mm2,
+        fyv_N_mm2=fy_N_mm2,
+        tension_steel_mm2=flexure.provided_tension_steel_mm2,
+        link_diameter_mm=link_diameter_mm,
+        link_legs=2,
+        provided_spacing_mm=span_link_spacing_mm,
+    )
+    deflection = _effective_span_ratio_check(
+        effective_span_mm=L * 1000.0,
+        effective_depth_mm=d,
+        basic_ratio=20.0,
+        moment_kNm=M,
+        breadth_mm=b,
+        fy_N_mm2=fy_N_mm2,
+        as_required_mm2=flexure.required_tension_steel_mm2,
+        as_provided_mm2=flexure.provided_tension_steel_mm2,
+        redistribution_ratio=beta_b,
+    )
+    return {
+        "member_type": "reinforced_concrete_beam",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "code_clauses": ["2.4.3.1 Table 2.1", "3.4.4.4", "3.4.5.2–3.4.5.5", "3.4.6", "3.12.5.3", "3.12.11.1–3.12.11.2"],
+        "analysis_scope": "simply_supported_rectangular_beam_under_uniformly_distributed_load",
+        "geometry": {
+            "effective_span_m": L,
+            "breadth_mm": b,
+            "overall_depth_mm": h,
+            "effective_depth_mm": d,
+            "cover_mm": cover,
+            "link_diameter_mm": link_diameter_mm,
+        },
+        "load_takedown": {
+            "slab_dead_line_load_kN_m": slab_dead_line,
+            "masonry_wall_line_load_kN_m": wall_dead_line,
+            "beam_self_weight_kN_m": beam_dead_line,
+            "Gk_total_kN_m": Gk,
+            "Qk_total_kN_m": Qk,
+            "ultimate_udl_kN_m": wu,
+            "wall_unit_weight_is_project_evidence_not_a_default": True,
+        },
+        "analysis": {
+            "support_reaction_kN_each": V,
+            "maximum_sagging_moment_kNm": M,
+            "maximum_shear_kN_at_support_face": V,
+            "moment_model": "wL^2/8",
+            "shear_model": "wL/2",
+        },
+        "flexure": asdict(flexure),
+        "shear_detailing": {
+            "support_zone": {
+                "length_from_each_support_m": support_zone_m,
+                "link_design": high_zone,
+            },
+            "central_zone": {
+                "length_m": max(0.0, L - 2.0 * support_zone_m),
+                "link_design": centre_zone,
+            },
+            "zone_logic": "Uniform-load shear decreases linearly away from the support. The support zone is extended to the first 50 mm increment where v <= vc + 0.4; the central zone still retains minimum links because this is a structural beam.",
+        },
+        "deflection_screen": deflection,
+        "tension_face_explanation": {
+            "midspan": "Positive sagging moment places the bottom fibre in tension, so the main calculated bars are at the bottom.",
+            "supports": "This model assumes simple supports and has no calculated negative support moment. Continuous-frame top bars must be designed from the support hogging-moment envelope, not copied from this simple-span detail.",
+        },
+        "overall_calculation_status": (
+            "member_checks_pass_but_connection_global_and_durability_checks_remain"
+            if flexure.flexural_check == "pass"
+            and flexure.detailing_check == "pass"
+            and high_zone["link"]["spacing_check"] == "pass"
+            and centre_zone["link"]["spacing_check"] == "pass"
+            and deflection["check"] == "pass"
+            else "fail_or_incomplete"
+        ),
+        "not_checked": [
+            "continuous-frame moments and beam-column joint actions",
+            "torsion and eccentric support effects",
+            "lateral stability of compression flange",
+            "anchorage, laps, bar curtailment and support bearing",
+            "crack-width check under unusual exposure or spacing conditions",
+            "fire resistance and durability cover selection",
+            "vibration and floor-system interaction",
+            "construction-stage formwork and falsework",
+        ],
+    }
+
+
+def design_continuous_beam_table35_bs8110(
+    *,
+    mark: str,
+    span_m: float,
+    span_count: int,
+    Gk_kN_m: float,
+    Qk_kN_m: float,
+    breadth_mm: float,
+    overall_depth_mm: float,
+    effective_depth_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    cover_mm: float,
+    aggregate_size_mm: float,
+    link_diameter_mm: float,
+    provided_bars_by_station: Mapping[str, tuple[int, float]],
+) -> dict[str, Any]:
+    """Use BS 8110 Table 3.5 for >=3 equal UDL spans, Qk <= Gk."""
+    if not mark.strip():
+        raise ValueError("beam mark must not be empty")
+    L = _positive("span_m", span_m)
+    if not isinstance(span_count, int) or span_count < 3:
+        raise ValueError("Table 3.5 requires three or more spans")
+    Gk = _positive("Gk_kN_m", Gk_kN_m)
+    Qk = _nonnegative("Qk_kN_m", Qk_kN_m)
+    if Qk > Gk:
+        raise ValueError("Table 3.5 route requires characteristic imposed load not to exceed dead load")
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("overall_depth_mm", overall_depth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    cover = _nonnegative("cover_mm", cover_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
+    link_dia = _positive("link_diameter_mm", link_diameter_mm)
+
+    wu = 1.4 * Gk + 1.6 * Qk
+    F = wu * L
+    stations = {
+        "end_span_sagging": {"coefficient": 0.09, "face": "bottom", "bar_key": "end_span_sagging"},
+        "first_interior_support_hogging": {"coefficient": 0.11, "face": "top", "bar_key": "first_interior_support_hogging"},
+        "middle_span_sagging": {"coefficient": 0.07, "face": "bottom", "bar_key": "middle_span_sagging"},
+        "interior_support_hogging": {"coefficient": 0.08, "face": "top", "bar_key": "interior_support_hogging"},
+    }
+    design_stations: dict[str, Any] = {}
+    for name, station in stations.items():
+        if station["bar_key"] not in provided_bars_by_station:
+            raise ValueError(f"Missing reinforcement selection for station {name}")
+        count, dia = provided_bars_by_station[station["bar_key"]]
+        M = station["coefficient"] * F * L
+        flexure = design_rectangular_flexure(
+            moment_kNm=M,
+            breadth_mm=b,
+            overall_depth_mm=h,
+            effective_depth_mm=d,
+            fcu_N_mm2=fcu,
+            fy_N_mm2=fy,
+            provided_bar_count=count,
+            provided_bar_diameter_mm=dia,
+            cover_mm=cover,
+            link_diameter_mm=link_dia,
+            aggregate_size_mm=agg,
+            redistribution_ratio=1.0,
+        )
+        design_stations[name] = {
+            "moment_coefficient": station["coefficient"],
+            "moment_kNm": M,
+            "reinforcement_face": station["face"],
+            "flexure": asdict(flexure),
+        }
+
+    # The first interior support governs shear for the three-span pattern.
+    Vmax = 0.60 * F
+    support_As = design_stations["first_interior_support_hogging"]["flexure"]["provided_tension_steel_mm2"]
+    shear = design_beam_shear_links(
+        shear_kN=Vmax,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        fyv_N_mm2=fy,
+        tension_steel_mm2=support_As,
+        link_diameter_mm=link_dia,
+        link_legs=2,
+        provided_spacing_mm=200.0,
+    )
+    return {
+        "member_type": "reinforced_concrete_continuous_beam",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "code_clauses": ["3.4.3 Table 3.5", "3.4.4.4", "3.4.5.2–3.4.5.5"],
+        "analysis_scope": "three_or_more_approximately_equal_spans_substantially_uniformly_loaded",
+        "eligibility": {
+            "span_count": span_count,
+            "span_variation_percent": 0.0,
+            "Qk_not_greater_than_Gk": Qk <= Gk,
+            "UDL_only": True,
+            "table_3_5_redistribution": "No further redistribution is allowed after using Table 3.5.",
+        },
+        "load": {"Gk_kN_m": Gk, "Qk_kN_m": Qk, "wu_kN_m": wu, "F_total_per_span_kN": F},
+        "geometry": {"span_m": L, "breadth_mm": b, "overall_depth_mm": h, "effective_depth_mm": d},
+        "moment_design_stations": design_stations,
+        "shear": {
+            "maximum_table_3_5_support_shear_kN": Vmax,
+            "governing_link_design": shear,
+            "selected_detail": "2-legged links at 200 mm throughout as a conservative uniform schedule governed by the first interior support; further zone optimisation requires the complete shear envelope and anchorage checks.",
+        },
+        "placement_explanation": {
+            "bottom_bars": "Sagging (positive) span moments put the bottom face in tension.",
+            "top_bars": "Hogging (negative) support moments put the top face in tension.",
+            "why_diameters_differ": "Each station has a different design moment. Required As is calculated at each station; the selected bar count/diameter is the smallest provided arrangement chosen for that station that passes the checks, subject to practical bar layout.",
+        },
+        "overall_calculation_status": (
+            "table_3_5_flexure_and_governing_shear_checks_pass"
+            if all(item["flexure"]["flexural_check"] == "pass" and item["flexure"]["detailing_check"] == "pass" for item in design_stations.values())
+            and shear["link"]["spacing_check"] == "pass"
+            else "fail_or_incomplete"
+        ),
+        "not_checked": [
+            "non-uniform or patterned loading",
+            "unequal spans above 15%",
+            "Qk greater than Gk",
+            "torsion and support eccentricity",
+            "beam-column joint and anchorage detailing",
+            "deflection, crack width, vibration and fire resistance",
+            "lateral stability and construction-stage temporary works",
+        ],
+    }
+
+
+def design_continuous_one_way_slab_table312_bs8110(
+    *,
+    mark: str,
+    span_m: float,
+    bay_width_m: float,
+    slab_thickness_mm: float,
+    cover_mm: float,
+    aggregate_size_mm: float,
+    slab_self_weight_kN_m2: float,
+    finishes_kN_m2: float,
+    ceiling_services_kN_m2: float,
+    imposed_load_kN_m2: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    main_bar_diameter_mm: float,
+    main_bar_spacing_mm: float,
+    distribution_bar_diameter_mm: float,
+    distribution_bar_spacing_mm: float,
+) -> dict[str, Any]:
+    """Design a continuous one-way slab strip using BS 8110 Table 3.12."""
+    L = _positive("span_m", span_m)
+    width = _positive("bay_width_m", bay_width_m)
+    h = _positive("slab_thickness_mm", slab_thickness_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
+    Gk = (
+        _positive("slab_self_weight_kN_m2", slab_self_weight_kN_m2)
+        + _nonnegative("finishes_kN_m2", finishes_kN_m2)
+        + _nonnegative("ceiling_services_kN_m2", ceiling_services_kN_m2)
+    )
+    Qk = _nonnegative("imposed_load_kN_m2", imposed_load_kN_m2)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    main_dia = _positive("main_bar_diameter_mm", main_bar_diameter_mm)
+    main_s = _positive("main_bar_spacing_mm", main_bar_spacing_mm)
+    dist_dia = _positive("distribution_bar_diameter_mm", distribution_bar_diameter_mm)
+    dist_s = _positive("distribution_bar_spacing_mm", distribution_bar_spacing_mm)
+
+    bay_area = L * width
+    if bay_area <= 30.0:
+        raise ValueError("Table 3.12 simplification requires each one-way bay area to exceed 30 m²")
+    if Qk / Gk > 1.25 or Qk > 5.0:
+        raise ValueError("Table 3.12 load simplification conditions are not satisfied")
+
+    d = h - cover - main_dia / 2.0
+    wu = 1.4 * Gk + 1.6 * Qk
+    # One-metre-wide strip: the numerical line load equals the area load.
+    F_per_m_strip = wu
+    coeffs = {
+        "end_support_hogging": -0.04,
+        "end_span_sagging": 0.075,
+        "first_interior_support_hogging": -0.086,
+        "middle_span_sagging": 0.063,
+        "interior_support_hogging": -0.063,
+    }
+    main_As = bar_area_mm2(main_dia) * 1000.0 / main_s
+    dist_As = bar_area_mm2(dist_dia) * 1000.0 / dist_s
+    As_min = RECTANGULAR_MIN_TENSION_RATIO * 1000.0 * h
+    stations: dict[str, Any] = {}
+    for name, coefficient in coeffs.items():
+        M = abs(coefficient * F_per_m_strip * L)
+        flexure = design_rectangular_flexure(
+            moment_kNm=M,
+            breadth_mm=1000.0,
+            overall_depth_mm=h,
+            effective_depth_mm=d,
+            fcu_N_mm2=fcu,
+            fy_N_mm2=fy,
+            provided_bar_count=1,
+            provided_bar_diameter_mm=main_dia,
+            cover_mm=cover,
+            link_diameter_mm=0.0,
+            aggregate_size_mm=agg,
+            redistribution_ratio=1.0,
+        )
+        required_with_min = max(flexure.required_tension_steel_mm2, As_min)
+        face = "top" if coefficient < 0 else "bottom"
+        stations[name] = {
+            "moment_coefficient": coefficient,
+            "moment_kNm_per_m": M,
+            "tension_face": face,
+            "required_steel_from_flexure_mm2_per_m": flexure.required_tension_steel_mm2,
+            "minimum_steel_mm2_per_m": As_min,
+            "required_after_minimum_mm2_per_m": required_with_min,
+        }
+
+    main_spacing_clear = main_s - main_dia
+    dist_spacing_clear = dist_s - dist_dia
+    max_clear = min(3.0 * d, 750.0)
+    main_check = (
+        "pass"
+        if main_As >= As_min and main_spacing_clear >= agg + 5 and main_spacing_clear <= max_clear
+        else "fail"
+    )
+    dist_check = (
+        "pass"
+        if dist_As >= As_min and dist_spacing_clear >= agg + 5 and dist_spacing_clear <= max_clear
+        else "fail"
+    )
+    top_support_required = max(
+        0.5 * stations["end_span_sagging"]["required_after_minimum_mm2_per_m"],
+        As_min,
+    )
+    top_support_status = "pass" if main_As >= top_support_required else "fail"
+
+    fs = (2.0 * fy * stations["end_span_sagging"]["required_steel_from_flexure_mm2_per_m"] / (3.0 * main_As))
+    m_over_bd2 = (
+        stations["end_span_sagging"]["moment_kNm_per_m"] * 1_000_000.0
+        / (1000.0 * d**2)
+    )
+    modifier = min(2.0, 0.55 + (477.0 - fs) / (120.0 * (0.9 + m_over_bd2)))
+    permissible_ratio = 26.0 * modifier
+    actual_ratio = L * 1000.0 / d
+
+    top_extension = max(0.15 * L * 1000.0, 45.0 * main_dia)
+    return {
+        "member_type": "reinforced_concrete_one_way_continuous_slab",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "code_clauses": ["3.5.2.3", "3.5.2.4 Table 3.12", "3.5.4", "3.5.7", "3.12.5.3", "3.12.10.3", "3.12.11.2.7"],
+        "analysis_scope": "three_equal_or_approximately_equal_one_way_spans_under_uniform_load",
+        "eligibility": {
+            "bay_area_m2": bay_area,
+            "bay_area_exceeds_30m2": bay_area > 30.0,
+            "Qk_over_Gk": Qk / Gk,
+            "Qk_not_greater_than_5_kN_m2": Qk <= 5.0,
+            "all_spans_assumed_equally_loaded": True,
+        },
+        "loads": {"Gk_kN_m2": Gk, "Qk_kN_m2": Qk, "ultimate_load_kN_m2": wu},
+        "geometry": {"span_m": L, "bay_width_m": width, "thickness_mm": h, "effective_depth_mm": d},
+        "moment_design_stations": stations,
+        "reinforcement": {
+            "main_bars": {
+                "position": "bottom at sagging spans; top over supports for hogging moments",
+                "bar_designation": f"Y{main_dia:g}",
+                "spacing_mm": main_s,
+                "provided_area_mm2_per_m": main_As,
+                "minimum_area_mm2_per_m": As_min,
+                "clear_spacing_mm": main_spacing_clear,
+                "maximum_clear_spacing_mm": max_clear,
+                "check": main_check,
+            },
+            "support_top_bars": {
+                "bar_designation": f"Y{main_dia:g}",
+                "spacing_mm": main_s,
+                "provided_area_mm2_per_m": main_As,
+                "minimum_required_from_half_bottom_or_minimum_mm2_per_m": top_support_required,
+                "extension_into_span_mm": top_extension,
+                "extension_rule": "max(0.15l, 45 bar diameters) for the applicable simplified slab detail; full effective anchorage into the support is a separate check.",
+                "check": top_support_status,
+            },
+            "distribution_bars": {
+                "position": "transverse to the main one-way span reinforcement",
+                "bar_designation": f"Y{dist_dia:g}",
+                "spacing_mm": dist_s,
+                "provided_area_mm2_per_m": dist_As,
+                "minimum_area_mm2_per_m": As_min,
+                "clear_spacing_mm": dist_spacing_clear,
+                "maximum_clear_spacing_mm": max_clear,
+                "check": dist_check,
+                "two_way_warning": "For a two-way slab, both directions require primary flexural design; the second direction is not merely distribution steel.",
+            },
+        },
+        "deflection_screen": {
+            "actual_L_over_d": actual_ratio,
+            "basic_continuous_ratio": 26.0,
+            "tension_steel_stress_N_mm2": fs,
+            "modification_factor": modifier,
+            "modified_permissible_ratio": permissible_ratio,
+            "check": "pass" if actual_ratio <= permissible_ratio else "fail",
+        },
+        "overall_calculation_status": (
+            "table_3_12_flexure_minimum_steel_spacing_and_deflection_screen_pass"
+            if main_check == "pass" and dist_check == "pass" and top_support_status == "pass" and actual_ratio <= permissible_ratio
+            else "fail_or_incomplete"
+        ),
+        "not_checked": [
+            "two-way slab action",
+            "concentrated loads and openings",
+            "punching shear and flat-slab behaviour",
+            "support torsion and corner torsion reinforcement",
+            "effective anchorage into actual supporting beams/walls",
+            "full crack-width check for unusual exposure",
+            "fire resistance and durability cover selection",
+            "construction-stage falsework and back-propping",
+        ],
+    }
+
+
+def design_rc_lintel_bs8110(
+    *,
+    mark: str,
+    clear_opening_m: float,
+    bearing_length_each_end_m: float,
+    wall_thickness_m: float,
+    masonry_height_above_m: float,
+    verified_unit_weight_kN_m3: float,
+    lintel_breadth_mm: float,
+    lintel_depth_mm: float,
+    cover_mm: float,
+    main_bar_count: int,
+    main_bar_diameter_mm: float,
+    link_diameter_mm: float,
+    link_spacing_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    unit_bearing_capacity_N_mm2: float | None = None,
+) -> dict[str, Any]:
+    """Design an RC lintel member; masonry bearing capacity remains a separate check."""
+    clear = _positive("clear_opening_m", clear_opening_m)
+    bearing = _positive("bearing_length_each_end_m", bearing_length_each_end_m)
+    tw = _positive("wall_thickness_m", wall_thickness_m)
+    wall_h = _positive("masonry_height_above_m", masonry_height_above_m)
+    unit_weight = _positive("verified_unit_weight_kN_m3", verified_unit_weight_kN_m3)
+    b = _positive("lintel_breadth_mm", lintel_breadth_mm)
+    h = _positive("lintel_depth_mm", lintel_depth_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    link_dia = _positive("link_diameter_mm", link_diameter_mm)
+    link_pitch = _positive("link_spacing_mm", link_spacing_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+
+    effective_span = clear + bearing
+    wall_line = tw * wall_h * unit_weight
+    lintel_self_weight = (b / 1000.0) * (h / 1000.0) * 24.0
+    Gk = wall_line + lintel_self_weight
+    wu = 1.4 * Gk
+    M = wu * effective_span**2 / 8.0
+    V = wu * effective_span / 2.0
+    d = h - cover - link_dia - main_bar_diameter_mm / 2.0
+
+    flexure = design_rectangular_flexure(
+        moment_kNm=M,
+        breadth_mm=b,
+        overall_depth_mm=h,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        fy_N_mm2=fy,
+        provided_bar_count=main_bar_count,
+        provided_bar_diameter_mm=main_bar_diameter_mm,
+        cover_mm=cover,
+        link_diameter_mm=link_dia,
+        aggregate_size_mm=20.0,
+        redistribution_ratio=1.0,
+    )
+    shear = design_beam_shear_links(
+        shear_kN=V,
+        breadth_mm=b,
+        effective_depth_mm=d,
+        fcu_N_mm2=fcu,
+        fyv_N_mm2=fy,
+        tension_steel_mm2=flexure.provided_tension_steel_mm2,
+        link_diameter_mm=link_dia,
+        link_legs=2,
+        provided_spacing_mm=link_pitch,
+        structural_importance=True,
+    )
+    bearing_area_mm2 = b * bearing * 1000.0
+    bearing_stress = V * 1000.0 / bearing_area_mm2
+    bearing_check = (
+        "not_checked_missing_masonry_design_capacity"
+        if unit_bearing_capacity_N_mm2 is None
+        else "pass" if bearing_stress <= unit_bearing_capacity_N_mm2 else "fail"
+    )
+    return {
+        "member_type": "reinforced_concrete_lintel",
+        "member_mark": mark,
+        "code_route": CODE_ID,
+        "code_clauses": ["3.4.4.4", "3.4.5 Table 3.7", "3.4.5.2–3.4.5.5", "3.12.5.3", "3.12.8"],
+        "analysis_scope": "simply_supported_RC_lintel_with_uniform_masonry_line_load_only",
+        "geometry": {
+            "clear_opening_m": clear,
+            "bearing_length_each_end_m": bearing,
+            "effective_span_m": effective_span,
+            "breadth_mm": b,
+            "overall_depth_mm": h,
+            "effective_depth_mm": d,
+        },
+        "load_takedown": {
+            "wall_unit_weight_kN_m3": unit_weight,
+            "wall_line_load_kN_m": wall_line,
+            "lintel_self_weight_kN_m": lintel_self_weight,
+            "Gk_kN_m": Gk,
+            "ultimate_udl_kN_m": wu,
+            "arch_action_assumed": False,
+        },
+        "analysis": {"moment_kNm": M, "support_shear_kN": V},
+        "flexure": asdict(flexure),
+        "shear": shear,
+        "masonry_bearing": {
+            "bearing_area_mm2": bearing_area_mm2,
+            "bearing_stress_N_mm2": bearing_stress,
+            "design_capacity_input_N_mm2": unit_bearing_capacity_N_mm2,
+            "check": bearing_check,
+            "warning": "A lintel section check is not a masonry bearing check. The actual unit type, tested properties, mortar, bearing detail and wall structural role must be resolved under the selected masonry route.",
+        },
+        "overall_calculation_status": (
+            "RC_lintel_member_checks_pass_masonry_bearing_review_required"
+            if flexure.flexural_check == "pass" and flexure.detailing_check == "pass" and shear["link"]["spacing_check"] == "pass" and bearing_check.startswith("not_checked")
+            else "fail_or_incomplete"
+        ),
+        "not_checked": [
+            "masonry unit strength, density class and mortar conformity beyond supplied density input",
+            "masonry bearing resistance and local crushing",
+            "wall stability, eccentricity and out-of-plane restraint",
+            "floor/roof concentrated loads or arches above the opening",
+            "RC jamb/support design",
+            "fire resistance, exposure and cover selection",
+            "full crack-width and deflection assessment",
+            "anchorage into the actual jamb/support geometry",
+        ],
+    }
+
+
+def design_bar_anchorage_bs8110(
+    *,
+    bar_diameter_mm: float,
+    bar_count: int,
+    fy_N_mm2: float,
+    fcu_N_mm2: float,
+    bar_type: str,
+    stress_state: str = "tension",
+) -> dict[str, Any]:
+    """Calculate development length from BS 8110 clauses 3.12.8.2–3.12.8.4."""
+    dia = _positive("bar_diameter_mm", bar_diameter_mm)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    area = bar_area_mm2(dia, bar_count)
+    if bar_type not in {"type_1_deformed", "type_2_deformed", "plain"}:
+        raise ValueError("bar_type must be selected from the code bond categories")
+    if stress_state not in {"tension", "compression"}:
+        raise ValueError("stress_state must be tension or compression")
+    beta_table = {
+        ("plain", "tension"): 0.28,
+        ("plain", "compression"): 0.35,
+        ("type_1_deformed", "tension"): 0.40,
+        ("type_1_deformed", "compression"): 0.50,
+        ("type_2_deformed", "tension"): 0.50,
+        ("type_2_deformed", "compression"): 0.63,
+    }
+    beta = beta_table[(bar_type, stress_state)]
+    bond_stress = beta * sqrt(fcu)
+    steel_force_N = 0.87 * fy * area
+    equivalent_diameter = sqrt(bar_count) * dia
+    length = steel_force_N / (pi * equivalent_diameter * bond_stress)
+    minimum_lap = max(15.0 * dia, 300.0)
+    return {
+        "bar_count": bar_count,
+        "bar_diameter_mm": dia,
+        "bar_type": bar_type,
+        "stress_state": stress_state,
+        "bond_coefficient_beta": beta,
+        "design_ultimate_bond_stress_N_mm2": bond_stress,
+        "design_bar_force_N": steel_force_N,
+        "calculated_development_length_mm": length,
+        "minimum_lap_floor_mm": minimum_lap,
+        "warning": "The calculated development length is not automatically the final lap length. Lap class, stress, bar position, percentage lapped, confinement, available anchorage, member geometry and Table 3.27 conditions must also be checked.",
+    }
+
+
+def effective_hook_or_bend_anchorage_bs8110(
+    *,
+    bar_diameter_mm: float,
+    internal_bend_radius_mm: float,
+    straight_tail_mm: float,
+    bend_angle_degrees: int,
+) -> dict[str, float]:
+    """Evaluate the code's effective anchorage contribution of a 90° or 180° bend."""
+    dia = _positive("bar_diameter_mm", bar_diameter_mm)
+    radius = _positive("internal_bend_radius_mm", internal_bend_radius_mm)
+    tail = _nonnegative("straight_tail_mm", straight_tail_mm)
+    if bend_angle_degrees == 180:
+        radius_factor, cap_factor = 8.0, 24.0
+    elif bend_angle_degrees == 90:
+        radius_factor, cap_factor = 4.0, 12.0
+    else:
+        raise ValueError("Only 90° bends and 180° hooks are implemented")
+    radius_contribution = min(radius_factor * radius, cap_factor * dia)
+    centreline_radius = radius + dia / 2.0
+    arc_length = centreline_radius * bend_angle_degrees * pi / 180.0
+    actual_length = arc_length + tail
+    effective = max(radius_contribution, actual_length)
+    return {
+        "radius_based_contribution_mm": radius_contribution,
+        "actual_bar_length_in_bend_mm": actual_length,
+        "effective_anchorage_contribution_mm": effective,
+    }
