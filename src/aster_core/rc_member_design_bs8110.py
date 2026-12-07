@@ -609,6 +609,7 @@ def design_simply_supported_beam_from_architecture(
         link_diameter_mm=link_diameter_mm,
         link_legs=2,
         provided_spacing_mm=support_link_spacing_mm,
+        maximum_tension_bar_distance_from_link_leg_mm=40.0,
     )
     vc = high_zone["concrete_shear_stress_vc_N_mm2"]
     threshold_shear_kN = (vc + 0.4) * b * d / 1000.0
@@ -625,6 +626,7 @@ def design_simply_supported_beam_from_architecture(
         link_diameter_mm=link_diameter_mm,
         link_legs=2,
         provided_spacing_mm=span_link_spacing_mm,
+        maximum_tension_bar_distance_from_link_leg_mm=40.0,
     )
     deflection = _effective_span_ratio_check(
         effective_span_mm=L * 1000.0,
@@ -790,6 +792,7 @@ def design_continuous_beam_table35_bs8110(
         link_diameter_mm=link_dia,
         link_legs=2,
         provided_spacing_mm=200.0,
+        maximum_tension_bar_distance_from_link_leg_mm=40.0,
     )
     return {
         "member_type": "reinforced_concrete_continuous_beam",
@@ -1090,6 +1093,7 @@ def design_rc_lintel_bs8110(
         link_diameter_mm=link_dia,
         link_legs=2,
         provided_spacing_mm=link_pitch,
+        maximum_tension_bar_distance_from_link_leg_mm=10.0,
         structural_importance=True,
     )
     bearing_area_mm2 = b * bearing * 1000.0
