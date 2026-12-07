@@ -172,3 +172,18 @@ def test_curriculum_counts_seed_cases_separately_from_generated_training_data():
     assert programme["generated_records"] == 0
     assert programme["accepted_records"] == 0
     assert programme["trained_records"] == 0
+
+
+def test_seed_cases_have_reference_answers_and_stage_specific_validation_checks():
+    pack = _load(
+        "data/curriculum/aster_superstructure_construction_seed_cases_v1.json"
+    )
+    assert pack["records_with_expected_answer"] == 38
+    for record in pack["records"]:
+        assert record["expected_answer"]
+        assert len(record["validation_checklist"]) >= 4
+        assert record["prohibited_shortcuts"]
+        assert record["answer_status"] == "authored_reference_guidance_pending_qualified_review"
+        assert record["example_scope"] == "qualitative_process_and_evidence_case_no_project_specific_numeric_design"
+        assert record["numeric_oracle_status"] == "not_applicable_no_project_geometry_or_design_actions_supplied"
+        assert record["training_status"] == "not_accepted_not_trained"
