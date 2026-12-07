@@ -103,6 +103,42 @@ def bar_area_mm2(diameter_mm: float, count: int = 1) -> float:
     return count * pi * diameter**2 / 4.0
 
 
+def calculate_column_tributary_area_from_grid(
+    *,
+    left_bay_width_m: float | None,
+    right_bay_width_m: float | None,
+    front_bay_width_m: float | None,
+    rear_bay_width_m: float | None,
+) -> dict[str, float | str]:
+    """Calculate simple rectangular column tributary area from adjacent grid spacings.
+
+    Missing adjacent bay widths represent an exterior edge. This method is for
+    regular orthogonal grid tributary areas only; transfer structures, irregular
+    grids, cantilevers, openings and non-uniform load paths need a structural
+    analysis model.
+    """
+    def half_width(name: str, value: float | None) -> float:
+        return 0.0 if value is None else 0.5 * _positive(name, value)
+
+    x_width = (
+        half_width("left_bay_width_m", left_bay_width_m)
+        + half_width("right_bay_width_m", right_bay_width_m)
+    )
+    y_width = (
+        half_width("front_bay_width_m", front_bay_width_m)
+        + half_width("rear_bay_width_m", rear_bay_width_m)
+    )
+    if x_width <= 0 or y_width <= 0:
+        raise ValueError("At least one bay width is required in each orthogonal grid direction")
+    return {
+        "tributary_width_x_m": x_width,
+        "tributary_width_y_m": y_width,
+        "tributary_area_m2": x_width * y_width,
+        "method": "half of each adjacent bay width assigned to the column in each orthogonal direction",
+        "scope_warning": "Use only for a regular orthogonal gravity load path. Irregular geometry, cantilevers, transfer beams, offset supports, openings and frame redistribution require structural analysis.",
+    }
+
+
 def calculate_column_axial_load_takedown(
     *,
     mark: str,
