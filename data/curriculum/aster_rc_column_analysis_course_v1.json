@@ -279,7 +279,8 @@
       "fire and robustness checks",
       "construction drawing generation"
     ],
-    "release_status": "preliminary_member_check_only_engineering_review_required_issue_for_construction_false"
+    "release_status": "preliminary_member_check_only_engineering_review_required_issue_for_construction_false",
+    "standards_profile_reference": "data/standards/aster_rc_column_bs8110_profile_v1.json"
   },
   "example_programme": {
     "dataset_id": "aster_rc_column_calculation_examples_v1",
@@ -309,7 +310,7 @@
     {
       "id": "prota-bs8110-column-guide",
       "title": "ProtaStructure Design Guide — Column Design to BS 8110-1:1997, Version 4.0, 16 June 2022",
-      "url": "https://d2dpssj7o46s6b.cloudfront.net/documents/protastruc...",
+      "url": "https://d2dpssj7o46s6b.cloudfront.net/documents/protastructure-design-guide-column-design-to-bs-8110-1-1997.pdf",
       "role": "Public vendor guide used to audit the stages of a commercial column design workflow and identify the checks a column report must expose. Prota code, screenshots and copyrighted documentation are not copied into ASTER."
     },
     {
