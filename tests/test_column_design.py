@@ -66,13 +66,13 @@ def test_bs8110_equation_39_axial_column_matches_independent_hand_calculation():
     assert result.slenderness_x == pytest.approx(10.0)
     assert result.slenderness_y == pytest.approx(10.0)
     assert result.required_steel_area_mm2 == pytest.approx(required_area, abs=0.2)
-    assert result.longitudinal_bar_designation == "4T16"
+    assert result.longitudinal_bar_designation == "4Y16"
     assert result.provided_steel_area_mm2 == pytest.approx(provided_area)
     assert result.axial_capacity_kN == pytest.approx(expected_capacity, abs=0.1)
     assert result.axial_capacity_kN >= result.design_axial_load_kN
-    assert any("4T12" in step and "reject" in step for step in result.calculation_steps)
-    assert any("4T16" in step and "selected" in step for step in result.calculation_steps)
-    assert result.column_links.designation == "T8"
+    assert any("4Y12" in step and "reject" in step for step in result.calculation_steps)
+    assert any("4Y16" in step and "selected" in step for step in result.calculation_steps)
+    assert result.column_links.designation == "Y8"
     assert result.column_links.code_minimum_diameter_mm == pytest.approx(6.0)
     assert result.column_links.code_maximum_spacing_mm == pytest.approx(192.0)
     assert result.column_links.spacing_mm == pytest.approx(175.0)
