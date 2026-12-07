@@ -202,7 +202,7 @@ def select_column_longitudinal_bars_eq38(
     fcu = _positive("fcu_N_mm2", fcu_N_mm2)
     fy = _positive("fy_N_mm2", fy_N_mm2)
     Ag = b * h
-    As_min = COLUMN_MIN_COMPRESSION_RATIO * Ag
+    As_min = COLUMN_MIN_COMPRESSION_RATIO * Ag / (1.0 + COLUMN_MIN_COMPRESSION_RATIO)
     As_max = COLUMN_MAX_LONGITUDINAL_RATIO * Ag
     candidates: list[dict[str, Any]] = []
     for count in (4, 6, 8, 10, 12):
@@ -426,7 +426,8 @@ def design_rectangular_flexure(
     lever = d * (0.5 + sqrt(0.25 - K / 0.9))
     lever = min(lever, 0.95 * d)
     as_required = moment * 1_000_000.0 / (0.87 * fy * lever)
-    as_min = _minimum_flexural_ratio(fy) * b * h
+    minimum_ratio = _minimum_flexural_ratio(fy)
+    as_min = minimum_ratio * b * h / (1.0 + minimum_ratio)
     as_max = BEAM_MAX_LONGITUDINAL_RATIO * b * h
 
     as_provided = bar_area_mm2(provided_bar_diameter_mm, provided_bar_count)
@@ -556,7 +557,7 @@ def design_short_braced_column_low_moment(
     N_capacity_kN = (0.4 * fcu * Ac + 0.75 * As * fy) / 1000.0
     denominator = 0.75 * fy - 0.4 * fcu
     as_required = max(0.0, (N * 1000.0 - 0.4 * fcu * Ag) / denominator)
-    as_min = COLUMN_MIN_COMPRESSION_RATIO * Ag
+    as_min = COLUMN_MIN_COMPRESSION_RATIO * Ag / (1.0 + COLUMN_MIN_COMPRESSION_RATIO)
     as_max = COLUMN_MAX_LONGITUDINAL_RATIO * Ag
     ratio_pct = 100.0 * As / Ag
 
@@ -1299,7 +1300,7 @@ def design_continuous_one_way_slab_table312_bs8110(
     main_As = bar_area_mm2(main_dia) * 1000.0 / main_s
     top_As = bar_area_mm2(top_dia) * 1000.0 / top_s
     dist_As = bar_area_mm2(dist_dia) * 1000.0 / dist_s
-    As_min = min_ratio * 1000.0 * h
+    As_min = min_ratio * 1000.0 * h / (1.0 + min_ratio)
     stations: dict[str, Any] = {}
     max_bottom_required = 0.0
     max_top_required = 0.0
