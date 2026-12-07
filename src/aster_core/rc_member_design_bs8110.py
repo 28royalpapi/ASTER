@@ -856,8 +856,21 @@ def design_continuous_one_way_slab_table312_bs8110(
     main_bar_spacing_mm: float,
     distribution_bar_diameter_mm: float,
     distribution_bar_spacing_mm: float,
+    end_support_condition: str = "continuous",
+    top_bar_diameter_mm: float | None = None,
+    top_bar_spacing_mm: float | None = None,
 ) -> dict[str, Any]:
-    """Design a continuous one-way slab strip using BS 8110 Table 3.12."""
+    """Design a one-way continuous slab strip using BS 8110-1 Table 3.12.
+
+    The Table 3.12 load simplification is only available when each bay area is
+    >30 m², Qk/Gk <=1.25 and Qk <=5 kN/m², with approximately equal spans and
+    predominantly uniformly distributed loading. This function does not design
+    two-way, flat, ribbed, punching-shear or opening/discontinuity cases.
+    """
+    if not mark.strip():
+        raise ValueError("slab mark must not be empty")
+    if end_support_condition not in {"simple", "continuous"}:
+        raise ValueError("end_support_condition must be simple or continuous")
     L = _positive("span_m", span_m)
     width = _positive("bay_width_m", bay_width_m)
     h = _positive("slab_thickness_mm", slab_thickness_mm)
@@ -873,8 +886,17 @@ def design_continuous_one_way_slab_table312_bs8110(
     fy = _positive("fy_N_mm2", fy_N_mm2)
     main_dia = _positive("main_bar_diameter_mm", main_bar_diameter_mm)
     main_s = _positive("main_bar_spacing_mm", main_bar_spacing_mm)
+    top_dia = _positive(
+        "top_bar_diameter_mm",
+        top_bar_diameter_mm if top_bar_diameter_mm is not None else main_dia,
+    )
+    top_s = _positive(
+        "top_bar_spacing_mm",
+        top_bar_spacing_mm if top_bar_spacing_mm is not None else main_s,
+    )
     dist_dia = _positive("distribution_bar_diameter_mm", distribution_bar_diameter_mm)
     dist_s = _positive("distribution_bar_spacing_mm", distribution_bar_spacing_mm)
+    min_ratio = _minimum_flexural_ratio(fy)
 
     bay_area = L * width
     if bay_area <= 30.0:
@@ -883,67 +905,96 @@ def design_continuous_one_way_slab_table312_bs8110(
         raise ValueError("Table 3.12 load simplification conditions are not satisfied")
 
     d = h - cover - main_dia / 2.0
+    if d <= 0:
+        raise ValueError("effective slab depth must be positive")
     wu = 1.4 * Gk + 1.6 * Qk
-    # One-metre-wide strip: the numerical line load equals the area load.
-    F_per_m_strip = wu
+    F_per_m_strip = wu  # kN/m on a one-metre-wide strip
+    end_support_coefficient = -0.04 if end_support_condition == "continuous" else 0.0
+    end_span_coefficient = 0.075 if end_support_condition == "continuous" else 0.086
     coeffs = {
-        "end_support_hogging": -0.04,
-        "end_span_sagging": 0.075,
+        "end_support": end_support_coefficient,
+        "end_span_sagging": end_span_coefficient,
         "first_interior_support_hogging": -0.086,
         "middle_span_sagging": 0.063,
         "interior_support_hogging": -0.063,
     }
+
     main_As = bar_area_mm2(main_dia) * 1000.0 / main_s
+    top_As = bar_area_mm2(top_dia) * 1000.0 / top_s
     dist_As = bar_area_mm2(dist_dia) * 1000.0 / dist_s
-    As_min = RECTANGULAR_MIN_TENSION_RATIO * 1000.0 * h
+    As_min = min_ratio * 1000.0 * h
     stations: dict[str, Any] = {}
+    max_bottom_required = 0.0
+    max_top_required = 0.0
     for name, coefficient in coeffs.items():
         M = abs(coefficient * F_per_m_strip * L)
-        flexure = design_rectangular_flexure(
-            moment_kNm=M,
-            breadth_mm=1000.0,
-            overall_depth_mm=h,
-            effective_depth_mm=d,
-            fcu_N_mm2=fcu,
-            fy_N_mm2=fy,
-            provided_bar_count=1,
-            provided_bar_diameter_mm=main_dia,
-            cover_mm=cover,
-            link_diameter_mm=0.0,
-            aggregate_size_mm=agg,
-            redistribution_ratio=1.0,
-        )
-        required_with_min = max(flexure.required_tension_steel_mm2, As_min)
+        if M == 0.0:
+            K = 0.0
+            z = 0.95 * d
+            as_req = 0.0
+        else:
+            K = M * 1_000_000.0 / (1000.0 * d**2 * fcu)
+            if K > FLEXURE_K_LIMIT:
+                raise NotImplementedError(
+                    f"Slab station {name} exceeds the singly-reinforced K limit."
+                )
+            z = min(d * (0.5 + sqrt(0.25 - K / 0.9)), 0.95 * d)
+            as_req = M * 1_000_000.0 / (0.87 * fy * z)
+        required_with_min = max(as_req, As_min)
         face = "top" if coefficient < 0 else "bottom"
+        if face == "top":
+            max_top_required = max(max_top_required, required_with_min)
+            supplied_at_face = top_As
+        else:
+            max_bottom_required = max(max_bottom_required, required_with_min)
+            supplied_at_face = main_As
         stations[name] = {
             "moment_coefficient": coefficient,
             "moment_kNm_per_m": M,
             "tension_face": face,
-            "required_steel_from_flexure_mm2_per_m": flexure.required_tension_steel_mm2,
+            "K": K,
+            "lever_arm_mm": z,
+            "required_steel_from_flexure_mm2_per_m": as_req,
             "minimum_steel_mm2_per_m": As_min,
             "required_after_minimum_mm2_per_m": required_with_min,
+            "provided_steel_at_tension_face_mm2_per_m": supplied_at_face,
+            "station_check": "pass" if supplied_at_face >= required_with_min else "fail",
         }
 
     main_spacing_clear = main_s - main_dia
+    top_spacing_clear = top_s - top_dia
     dist_spacing_clear = dist_s - dist_dia
     max_clear = min(3.0 * d, 750.0)
+    min_clear = agg + 5.0
     main_check = (
         "pass"
-        if main_As >= As_min and main_spacing_clear >= agg + 5 and main_spacing_clear <= max_clear
+        if main_As >= max_bottom_required and min_clear <= main_spacing_clear <= max_clear
+        else "fail"
+    )
+    top_check = (
+        "pass"
+        if top_As >= max_top_required and min_clear <= top_spacing_clear <= max_clear
         else "fail"
     )
     dist_check = (
         "pass"
-        if dist_As >= As_min and dist_spacing_clear >= agg + 5 and dist_spacing_clear <= max_clear
+        if dist_As >= As_min and min_clear <= dist_spacing_clear <= max_clear
         else "fail"
     )
-    top_support_required = max(
-        0.5 * stations["end_span_sagging"]["required_after_minimum_mm2_per_m"],
-        As_min,
-    )
-    top_support_status = "pass" if main_As >= top_support_required else "fail"
 
-    fs = (2.0 * fy * stations["end_span_sagging"]["required_steel_from_flexure_mm2_per_m"] / (3.0 * main_As))
+    simple_end_support_detail = None
+    if end_support_condition == "simple":
+        end_support_required = max(0.5 * max_bottom_required, As_min)
+        simple_end_support_detail = {
+            "required_top_steel_mm2_per_m": end_support_required,
+            "provided_top_steel_mm2_per_m": top_As,
+            "extension_into_span_mm": max(0.15 * L * 1000.0, 45.0 * top_dia),
+            "full_effective_tensile_anchorage_into_support_required": True,
+            "code_scope": "BS 8110-1:1997 clause 3.12.10.3.2 applies where simple support was assumed in moment assessment; it is not a universal interior-support rule.",
+            "check": "pass" if top_As >= end_support_required else "fail",
+        }
+
+    fs = 2.0 * fy * max_bottom_required / (3.0 * main_As)
     m_over_bd2 = (
         stations["end_span_sagging"]["moment_kNm_per_m"] * 1_000_000.0
         / (1000.0 * d**2)
@@ -951,43 +1002,49 @@ def design_continuous_one_way_slab_table312_bs8110(
     modifier = min(2.0, 0.55 + (477.0 - fs) / (120.0 * (0.9 + m_over_bd2)))
     permissible_ratio = 26.0 * modifier
     actual_ratio = L * 1000.0 / d
-
-    top_extension = max(0.15 * L * 1000.0, 45.0 * main_dia)
     return {
         "member_type": "reinforced_concrete_one_way_continuous_slab",
         "member_mark": mark,
         "code_route": CODE_ID,
-        "code_clauses": ["3.5.2.3", "3.5.2.4 Table 3.12", "3.5.4", "3.5.7", "3.12.5.3", "3.12.10.3", "3.12.11.2.7"],
+        "code_clauses": ["3.5.2.3", "3.5.2.4 Table 3.12", "3.5.7", "3.12.5.3", "3.12.9", "3.12.10.3", "3.12.11.1", "3.12.11.2.7"],
         "analysis_scope": "three_equal_or_approximately_equal_one_way_spans_under_uniform_load",
         "eligibility": {
             "bay_area_m2": bay_area,
             "bay_area_exceeds_30m2": bay_area > 30.0,
             "Qk_over_Gk": Qk / Gk,
+            "Qk_not_greater_than_1_25_Gk": Qk / Gk <= 1.25,
             "Qk_not_greater_than_5_kN_m2": Qk <= 5.0,
+            "end_support_condition": end_support_condition,
             "all_spans_assumed_equally_loaded": True,
+            "span_equality_and_uniform_load_are_project_geometry_assumptions": True,
+            "table_3_12_includes_code_20_percent_support_moment_reduction": True,
         },
         "loads": {"Gk_kN_m2": Gk, "Qk_kN_m2": Qk, "ultimate_load_kN_m2": wu},
         "geometry": {"span_m": L, "bay_width_m": width, "thickness_mm": h, "effective_depth_mm": d},
         "moment_design_stations": stations,
         "reinforcement": {
             "main_bars": {
-                "position": "bottom at sagging spans; top over supports for hogging moments",
+                "position": "bottom at sagging spans",
                 "bar_designation": f"Y{main_dia:g}",
                 "spacing_mm": main_s,
                 "provided_area_mm2_per_m": main_As,
+                "maximum_required_steel_over_positive_moment_stations_mm2_per_m": max_bottom_required,
                 "minimum_area_mm2_per_m": As_min,
                 "clear_spacing_mm": main_spacing_clear,
+                "minimum_clear_spacing_mm": min_clear,
                 "maximum_clear_spacing_mm": max_clear,
                 "check": main_check,
             },
-            "support_top_bars": {
-                "bar_designation": f"Y{main_dia:g}",
-                "spacing_mm": main_s,
-                "provided_area_mm2_per_m": main_As,
-                "minimum_required_from_half_bottom_or_minimum_mm2_per_m": top_support_required,
-                "extension_into_span_mm": top_extension,
-                "extension_rule": "max(0.15l, 45 bar diameters) for the applicable simplified slab detail; full effective anchorage into the support is a separate check.",
-                "check": top_support_status,
+            "top_support_bars_for_negative_moment": {
+                "position": "top over supports where Table 3.12 gives hogging moment",
+                "bar_designation": f"Y{top_dia:g}",
+                "spacing_mm": top_s,
+                "provided_area_mm2_per_m": top_As,
+                "maximum_required_steel_over_negative_moment_stations_mm2_per_m": max_top_required,
+                "clear_spacing_mm": top_spacing_clear,
+                "check": top_check,
+                "curtailment_and_anchorage": "Must be detailed from the actual moment envelope, support geometry and clauses 3.12.9–3.12.10. Do not assume a universal L/4 or L/5 extension.",
+                "conditional_simple_end_support_detail": simple_end_support_detail,
             },
             "distribution_bars": {
                 "position": "transverse to the main one-way span reinforcement",
@@ -996,6 +1053,7 @@ def design_continuous_one_way_slab_table312_bs8110(
                 "provided_area_mm2_per_m": dist_As,
                 "minimum_area_mm2_per_m": As_min,
                 "clear_spacing_mm": dist_spacing_clear,
+                "minimum_clear_spacing_mm": min_clear,
                 "maximum_clear_spacing_mm": max_clear,
                 "check": dist_check,
                 "two_way_warning": "For a two-way slab, both directions require primary flexural design; the second direction is not merely distribution steel.",
@@ -1010,12 +1068,14 @@ def design_continuous_one_way_slab_table312_bs8110(
             "check": "pass" if actual_ratio <= permissible_ratio else "fail",
         },
         "overall_calculation_status": (
-            "table_3_12_flexure_minimum_steel_spacing_and_deflection_screen_pass"
-            if main_check == "pass" and dist_check == "pass" and top_support_status == "pass" and actual_ratio <= permissible_ratio
+            "table_3_12_member_flexure_minimum_steel_spacing_and_deflection_screen_pass"
+            if main_check == "pass" and top_check == "pass" and dist_check == "pass"
+            and actual_ratio <= permissible_ratio
+            and (simple_end_support_detail is None or simple_end_support_detail["check"] == "pass")
             else "fail_or_incomplete"
         ),
         "not_checked": [
-            "two-way slab action",
+            "two-way slab action and two-way moment coefficients",
             "concentrated loads and openings",
             "punching shear and flat-slab behaviour",
             "support torsion and corner torsion reinforcement",
@@ -1023,6 +1083,7 @@ def design_continuous_one_way_slab_table312_bs8110(
             "full crack-width check for unusual exposure",
             "fire resistance and durability cover selection",
             "construction-stage falsework and back-propping",
+            "final bar curtailment lengths from full moment envelope",
         ],
     }
 
