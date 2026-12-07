@@ -1690,7 +1690,9 @@
     "seed_case_file": "data/curriculum/aster_superstructure_construction_seed_cases_v1.json",
     "authored_seed_case_records": 38,
     "seed_stage_coverage": 19,
-    "seed_case_status": "authored_illustrative_cases_pending_qualified_review_not_accepted_training_data"
+    "seed_case_status": "38_authored_qualitative_scenarios_with_reference_guidance_pending_qualified_review_not_accepted_training_data",
+    "seed_records_with_reference_answers": 38,
+    "seed_case_scope": "qualitative construction reasoning and evidence-gate examples; no project-specific numerical design values; numeric solvers/oracles still required for member sizing and reinforcement cases"
   },
   "standards_framework": {
     "nigeria_lagos_route": {
