@@ -116,7 +116,16 @@
           "MS01-L03-kickers-and-construction-joints",
           "MS01-L04-pre-pour-inspection"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [],
+        "required_evidence_ids": [
+          "approved_substructure_release_and_foundation_drawings",
+          "current_column_schedule_and_bar_details",
+          "reinforcement_product_identity_and_test_certificate",
+          "starter_bar_setout_and_anchorage_inspection",
+          "kicker_or_base_interface_detail_approved"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-02-ground-floor-column-lift",
@@ -192,7 +201,18 @@
           "MS02-L04-concrete-placement-and-vibration",
           "MS02-L05-curing-and-release"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-01-column-starter-bars-and-kickers"
+        ],
+        "required_evidence_ids": [
+          "column_cage_links_and_cover_inspection",
+          "column_formwork_temporary_works_design_and_check",
+          "column_formwork_alignment_and_pre_pour_inspection",
+          "approved_concrete_specification_and_supply",
+          "column_concrete_sampling_and_curing_plan"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-03-first-floor-falsework-and-decking",
@@ -263,7 +283,17 @@
           "MS03-L03-props-bracing-and-reshoring",
           "MS03-L04-beam-and-slab-decking-inspection"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-02-ground-floor-column-lift"
+        ],
+        "required_evidence_ids": [
+          "falsework_design_and_temporary_works_check",
+          "prop_bearing_bracing_and_sole_plate_inspection",
+          "supporting_floor_capacity_and_reshoring_check",
+          "beam_and_slab_deck_level_survey"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-04-first-floor-beam-and-slab-reinforcement",
@@ -338,7 +368,18 @@
           "MS04-L05-services-and-openings",
           "MS04-L06-pre-pour-release"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-03-first-floor-falsework-and-decking"
+        ],
+        "required_evidence_ids": [
+          "approved_beam_and_slab_reinforcement_drawings_and_schedules",
+          "beam_links_support_bars_and_anchorage_inspection",
+          "slab_top_bottom_bars_cover_and_support_reinforcement_inspection",
+          "services_openings_and_cast_in_items_coordination",
+          "pre_pour_reinforcement_release"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-05-first-floor-beam-and-slab-concrete",
@@ -410,7 +451,18 @@
           "MS05-L04-sampling-and-curing",
           "MS05-L05-strength-based-striking"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-04-first-floor-beam-and-slab-reinforcement"
+        ],
+        "required_evidence_ids": [
+          "approved_concrete_delivery_and_pour_plan",
+          "batch_delivery_and_sample_traceability",
+          "concrete_placement_and_compaction_record",
+          "curing_and_protection_record",
+          "strength_based_formwork_and_reshoring_release"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-06-staircase-geometry-and-structure",
@@ -499,7 +551,18 @@
           "MS06-L04-waist-slab-and-landing-structural-design",
           "MS06-L05-stair-formwork-reinforcement-and-casting"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-03-first-floor-falsework-and-decking"
+        ],
+        "required_evidence_ids": [
+          "stair_geometry_and_egress_compliance_review",
+          "stair_structural_calculation_and_support_detail",
+          "stair_formwork_falsework_and_reinforcement_inspection",
+          "stair_concrete_curing_and_release_record",
+          "as_built_riser_tread_landing_and_headroom_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-07-upper-floor-frame-cycle",
@@ -568,7 +631,19 @@
           "MS07-L04-multi-floor-reshoring-and-stability",
           "MS07-L05-records-by-storey"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-05-first-floor-beam-and-slab-concrete",
+          "ms-06-staircase-geometry-and-structure"
+        ],
+        "required_evidence_ids": [
+          "current_upper_storey_structural_drawings_and_revision_check",
+          "upper_storey_grid_level_and_column_splice_survey",
+          "upper_storey_column_cage_and_frame_inspection",
+          "multi_floor_temporary_stability_and_reshoring_review",
+          "previous_floor_strength_and_release_records"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-08-frame-masonry-infill-and-partitions",
@@ -642,7 +717,18 @@
           "MS08-L04-wall-restraint-and-movement",
           "MS08-L05-225mm-is-not-a-strength-class"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-07-upper-floor-frame-cycle"
+        ],
+        "required_evidence_ids": [
+          "wall_role_classification_and_wall_schedule",
+          "block_unit_product_identity_and_test_results",
+          "mortar_specification_and_material_acceptance",
+          "wall_ties_restraints_and_movement_joint_inspection",
+          "frame_interface_and_wall_setout_record"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-09-lintels-and-opening-supports",
@@ -711,7 +797,17 @@
           "MS09-L03-rc-steel-and-proprietary-lintels",
           "MS09-L04-bearings-and-temporary-propping"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-08-frame-masonry-infill-and-partitions"
+        ],
+        "required_evidence_ids": [
+          "approved_lintel_design_or_proprietary_product_capacity",
+          "opening_dimensions_and_supported_load_schedule",
+          "lintel_bearing_and_installation_inspection",
+          "temporary_propping_and_release_evidence"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-10-roof-level-beams-ring-beams-and-parapets",
@@ -778,7 +874,19 @@
           "MS10-L03-parapet-stability-and-wind",
           "MS10-L04-roof-drainage-and-structural-coordination"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-07-upper-floor-frame-cycle",
+          "ms-09-lintels-and-opening-supports"
+        ],
+        "required_evidence_ids": [
+          "roof_beam_ring_beam_and_support_design",
+          "roof_gravity_and_wind_action_basis",
+          "parapet_stability_and_restraint_detail_if_present",
+          "roof_level_reinforcement_formwork_and_pre_pour_inspection",
+          "concrete_strength_and_release_record"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "ms-11-roof-carpentry-and-covering",
@@ -852,7 +960,18 @@
           "MS11-L04-wind-uplift-and-tie-down",
           "MS11-L05-roof-coverings-flashings-and-drainage"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "ms-10-roof-level-beams-ring-beams-and-parapets"
+        ],
+        "required_evidence_ids": [
+          "roof_member_product_grade_and_identity",
+          "roof_member_connection_bracing_and_tie_down_design",
+          "support_and_anchor_inspection",
+          "roof_covering_product_and_fastener_approval",
+          "roof_drainage_flashing_and_waterproofing_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       }
     ]
   },
@@ -923,7 +1042,15 @@
           "BG01-L02-grid-setting-out-and-diagonals",
           "BG01-L03-dpc-dpm-and-moisture-control"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [],
+        "required_evidence_ids": [
+          "approved_foundation_ground_beam_or_base_design",
+          "base_capacity_for_wall_line_loads",
+          "wall_setout_survey_and_dimension_check",
+          "dpc_dpm_and_moisture_interface_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-02-bungalow-blockwork-to-window-level",
@@ -991,7 +1118,17 @@
           "BG02-L03-mortar-and-joint-quality",
           "BG02-L04-sill-level-and-opening-control"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-01-bungalow-wall-setting-out"
+        ],
+        "required_evidence_ids": [
+          "wall_role_and_block_material_specification",
+          "sandcrete_block_batch_test_and_product_acceptance",
+          "mortar_specification_and_material_acceptance",
+          "first_course_bond_plumb_and_sill_level_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-03-bungalow-blockwork-to-lintel-level",
@@ -1052,7 +1189,17 @@
           "BG03-L02-jamb-and-bearing-zones",
           "BG03-L03-opening-stability-and-coordination"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-02-bungalow-blockwork-to-window-level"
+        ],
+        "required_evidence_ids": [
+          "current_door_window_and_opening_schedule",
+          "opening_jamb_sill_and_lintel_level_dimension_check",
+          "wall_bond_restraint_and_bearing_zone_inspection",
+          "lintel_design_readiness_or_approved_product_data"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-04-bungalow-lintels-and-columns",
@@ -1117,7 +1264,18 @@
           "BG04-L03-steel-precast-and-proprietary-lintels",
           "BG04-L04-when-columns-or-tie-columns-are-required"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-03-bungalow-blockwork-to-lintel-level"
+        ],
+        "required_evidence_ids": [
+          "material_specific_lintel_design_or_product_capacity",
+          "lintel_bearing_and_temporary_propping_inspection",
+          "column_or_tie_column_design_if_present",
+          "reinforcement_or_steel_product_and_pre_installation_check",
+          "strength_or_product_release_before_loading"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-05-bungalow-overhead-courses-and-headroom",
@@ -1178,7 +1336,16 @@
           "BG05-L02-headroom-vs-course-height",
           "BG05-L03-gable-eaves-and-restraint"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-04-bungalow-lintels-and-columns"
+        ],
+        "required_evidence_ids": [
+          "approved_wall_elevations_and_roof_bearing_level",
+          "clear_headroom_and_gable_geometry_check",
+          "wall_restraint_and_roof_bearing_inspection"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-06-bungalow-roof-beam-ring-beam-and-parapet",
@@ -1244,7 +1411,18 @@
           "BG06-L03-concrete-parapet-stability",
           "BG06-L04-roof-anchor-and-waterproofing-interface"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-05-bungalow-overhead-courses-and-headroom"
+        ],
+        "required_evidence_ids": [
+          "roof_beam_or_ring_beam_structural_design",
+          "roof_reaction_and_wind_action_basis",
+          "parapet_design_and_restraint_detail_if_present",
+          "reinforcement_formwork_and_pre_pour_inspection",
+          "concrete_release_and_waterproofing_interface_review"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-07-bungalow-roof-carpentry-and-covering",
@@ -1313,7 +1491,18 @@
           "BG07-L03-bracing-and-anchorage",
           "BG07-L04-coverings-and-weatherproofing"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-06-bungalow-roof-beam-ring-beam-and-parapet"
+        ],
+        "required_evidence_ids": [
+          "roof_type_and_member_design",
+          "timber_or_steel_product_grade_and_certificate",
+          "roof_bracing_connections_and_wind_tie_down_inspection",
+          "roof_covering_and_fastener_product_approval",
+          "roof_flashing_drainage_and_weatherproofing_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       },
       {
         "id": "bg-08-bungalow-ceiling-and-finish-interface",
@@ -1373,7 +1562,17 @@
           "BG08-L02-hangers-and-fixings",
           "BG08-L03-services-ventilation-and-maintenance"
         ],
-        "target_examples": 5000
+        "target_examples": 5000,
+        "depends_on_stage_ids": [
+          "bg-07-bungalow-roof-carpentry-and-covering"
+        ],
+        "required_evidence_ids": [
+          "roof_weather_tightness_and_pre_concealment_inspection",
+          "ceiling_system_and_hanger_product_specification",
+          "ceiling_services_lighting_and_ventilation_coordination",
+          "truss_bracing_and_maintenance_access_clearance_check"
+        ],
+        "evidence_release_policy": "every_required_evidence_item_must_be_verified_or_approved_not_applicable_by_an_authorised_reviewer; stage_engine_never_signs_or_releases_work"
       }
     ]
   },
@@ -1434,7 +1633,11 @@
       "failure_modes",
       "material_traceability",
       "site_photos_or_records",
-      "professional_review_status"
+      "professional_review_status",
+      "depends_on_stage_ids",
+      "required_evidence_ids",
+      "evidence_review_status",
+      "professional_release_record"
     ],
     "lesson_structure": [
       "physical_construction_operation",
@@ -1448,7 +1651,8 @@
       "common_defects_and_nonconforming_cases",
       "independent_check_and_mastery_assessment"
     ],
-    "numerical_truth_policy": "Any calculated bar size, splice, cover, concrete strength, lintel, stair element, formwork/falsework capacity, wall restraint or roof member must be computed from structured inputs by a versioned calculation/verification engine and checked independently. LLM-only numeric answers are not accepted as gold data."
+    "numerical_truth_policy": "Any calculated bar size, splice, cover, concrete strength, lintel, stair element, formwork/falsework capacity, wall restraint or roof member must be computed from structured inputs by a versioned calculation/verification engine and checked independently. LLM-only numeric answers are not accepted as gold data.",
+    "stage_release_rule": "The deterministic evaluator may report ready_for_professional_signoff only when dependencies are complete and every required evidence item is verified or explicitly approved not-applicable. It never issues the professional or regulatory release itself."
   },
   "example_programme": {
     "dataset_id": "aster_superstructure_construction_examples_v1",
