@@ -1,0 +1,348 @@
+{
+  "course_id": "aster_rc_column_analysis_design_v1",
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-07",
+  "title": "Reinforced Concrete Column Analysis, Design, Reinforcement and Detailing",
+  "status": "course_authored_first_calculation_engine_implemented_bounded_scope_numerical_training_examples_not_generated",
+  "purpose": "Teach ASTER to reason about why a column has its section, reinforcement, links and detailing, calculate the effects and resistance under a selected structural design code, and produce a traceable column design record that can drive a structural drawing.",
+  "design_route": {
+    "initial_code_profile": "BS 8110-1:1997",
+    "profile_status": "bounded_legacy_code_profile_not_default_for_all_nigerian_projects",
+    "selected_for_first_implementation": "Yes, only when the individual project design basis specifies and accepts this exact code edition.",
+    "jurisdiction_rule": "The project authority, approved design basis, contract and exact standard edition govern. Do not assume BS 8110 applies throughout Nigeria merely because one state development-control handbook lists it.",
+    "steel_rules": {
+      "reinforcement_product_standard": "The reinforcement product standard and grade are separate from the concrete member design code. SON lists NIS 117:2024 as the specification for steel bars for concrete reinforcement, Grade 420.",
+      "input_rule": "The calculation engine receives the characteristic yield strength fy and product certificate identity explicitly. It does not infer fy from a bar label or diameter.",
+      "compatibility_gate": "Using a NIS 117:2024 Grade 420 product in a BS 8110-1:1997 design is not silently declared equivalent to a Grade 460 worked example. The responsible engineer must approve the chosen material/code combination and its material model.",
+      "structural_steel_distinction": "BS 5950, BS 449, EN 1993 or AISC steel-member design rules apply to structural steel members such as steel columns, beams and roof trusses; they are not a substitute for the reinforcement product and detailing rules inside a reinforced-concrete column."
+    }
+  },
+  "learning_outcomes": [
+    "Identify column position, mark, storey, section axes and support arrangement from coordinated architectural and structural drawings.",
+    "Understand how the column receives slab, beam, wall, roof and upper-storey actions and how these actions travel to the foundation.",
+    "Distinguish analysis actions (NEd, Mx, My, Vx, Vy) from the member's resistance calculations.",
+    "Determine bracing, effective height and short/slender classification in both principal directions.",
+    "Explain and apply the scope conditions of BS 8110 simplified short-column axial equations 38 and 39.",
+    "Apply minimum eccentricity and distinguish first-order moments from slenderness-induced additional moments.",
+    "Calculate uniaxial section resistance by strain compatibility and explain the concrete and reinforcing-steel stress assumptions.",
+    "Determine required longitudinal reinforcement, select a practicable bar arrangement and check minimum/maximum steel and clear spacing.",
+    "Explain why transverse links are required, calculate their minimum diameter and pitch, and detail restraint/crossties.",
+    "Separate compression-bar containment from column shear design, seismic confinement, joint shear and robustness checks.",
+    "Calculate and detail anchorage, laps/couplers, starter bars and beam-column joint interfaces once those solvers are implemented.",
+    "Produce a calculation report, column schedule, section/elevation detail, bar marks and a verification record."
+  ],
+  "prerequisites": [
+    "SI units and reinforced-concrete material properties",
+    "Structural load paths and tributary area/load take-down",
+    "Statics and bending moment/shear force conventions",
+    "Material product identity and characteristic strength",
+    "Project design basis, load combinations and frame-analysis provenance"
+  ],
+  "lessons": [
+    {
+      "id": "COL-01",
+      "title": "What a column does: load path and structural role",
+      "topics": [
+        "gravity frame and lateral frame roles",
+        "interior, edge and corner columns",
+        "storey continuity, transfer and floating-column warnings",
+        "column orientation and local axes"
+      ],
+      "required_outputs": [
+        "column mark and level map",
+        "supported-member/load-path graph"
+      ]
+    },
+    {
+      "id": "COL-02",
+      "title": "Actions arriving at the column",
+      "topics": [
+        "slab reactions and tributary area",
+        "beam end reactions",
+        "wall and façade line loads",
+        "column self-weight and cumulative upper-storey loads",
+        "permanent, variable, wind and other actions",
+        "ULS/SLS combinations"
+      ],
+      "required_outputs": [
+        "source-separated axial load take-down",
+        "N, Mx, My, Vx and Vy action envelopes by combination"
+      ]
+    },
+    {
+      "id": "COL-03",
+      "title": "Column section, materials and design basis",
+      "topics": [
+        "rectangular and circular sections",
+        "section axes and orientation",
+        "concrete cube strength",
+        "reinforcement characteristic yield strength",
+        "cover, exposure, fire and aggregate size",
+        "design standard edition and material-product standard"
+      ],
+      "required_outputs": [
+        "section/material input schedule",
+        "code and material compatibility record"
+      ]
+    },
+    {
+      "id": "COL-04",
+      "title": "Bracing, restraints and effective height",
+      "topics": [
+        "braced versus unbraced frame direction",
+        "end restraint classification",
+        "clear height and effective length factor",
+        "effective lengths about both axes"
+      ],
+      "required_outputs": [
+        "effective-length calculation in x and y",
+        "support-condition evidence"
+      ]
+    },
+    {
+      "id": "COL-05",
+      "title": "Short versus slender column analysis",
+      "topics": [
+        "le/h and le/b ratios",
+        "BS 8110 braced and unbraced thresholds",
+        "short-column route selection",
+        "slender-column second-order effects"
+      ],
+      "required_outputs": [
+        "classification in both directions",
+        "decision record for the applicable design method"
+      ]
+    },
+    {
+      "id": "COL-06",
+      "title": "Short-column axial design: BS 8110 equations 38 and 39",
+      "topics": [
+        "equation 38 nominal-eccentricity-only scope",
+        "equation 39 approximately symmetric beam arrangement",
+        "uniformly distributed imposed load condition",
+        "beam span mismatch limit of 15 percent",
+        "net concrete area and steel contribution",
+        "required steel area and capacity verification"
+      ],
+      "required_outputs": [
+        "step-by-step axial design calculation",
+        "equation-selection validity checklist"
+      ]
+    },
+    {
+      "id": "COL-07",
+      "title": "Minimum eccentricity and first-order moments",
+      "topics": [
+        "why a nominal eccentricity is required",
+        "analysis end moments and governing envelopes",
+        "minimum moment about the critical axis",
+        "why an axial force is not a perfectly concentric physical reality"
+      ],
+      "required_outputs": [
+        "design moment envelope and eccentricity check"
+      ]
+    },
+    {
+      "id": "COL-08",
+      "title": "Slender braced columns and additional moment",
+      "topics": [
+        "deflection-induced additional moment",
+        "effective length and section dimension",
+        "beta-a factor",
+        "K factor and conservative K=1 assumption",
+        "interaction of N and M"
+      ],
+      "required_outputs": [
+        "second-order moment calculation and assumptions"
+      ]
+    },
+    {
+      "id": "COL-09",
+      "title": "Unbraced/slender columns and global sway",
+      "topics": [
+        "global P-delta analysis",
+        "sway stability and frame imperfections",
+        "end moments and curvature",
+        "why local member-only checks may be insufficient"
+      ],
+      "required_outputs": [
+        "validated global analysis or explicit abstention"
+      ]
+    },
+    {
+      "id": "COL-10",
+      "title": "Column section resistance under axial load and bending",
+      "topics": [
+        "plane-section strain compatibility",
+        "ultimate concrete compression strain",
+        "BS 8110 concrete stress block",
+        "reinforcing-steel design stress and strain",
+        "neutral-axis search",
+        "N-M interaction and uniaxial capacity"
+      ],
+      "required_outputs": [
+        "section force equilibrium",
+        "moment resistance at design axial force",
+        "independent verification record"
+      ]
+    },
+    {
+      "id": "COL-11",
+      "title": "Longitudinal reinforcement selection",
+      "topics": [
+        "required steel area",
+        "minimum 0.4 percent column steel",
+        "maximum 6 percent for vertically cast columns",
+        "minimum four bars in rectangular columns",
+        "minimum longitudinal bar diameter 12 mm",
+        "bar count and diameter selection",
+        "bar spacing and aggregate passage"
+      ],
+      "required_outputs": [
+        "bar arrangement and reinforcement schedule"
+      ]
+    },
+    {
+      "id": "COL-12",
+      "title": "Links, ties and transverse containment",
+      "topics": [
+        "why links restrain compression bars against buckling",
+        "link diameter at least max(6 mm, one-quarter largest compression bar)",
+        "BS 8110 link pitch not more than 12 times smallest compression bar",
+        "135-degree link support arrangement",
+        "no compression-zone bar more than 150 mm from a restrained bar",
+        "closed ties and crossties"
+      ],
+      "required_outputs": [
+        "link diameter/spacing calculation",
+        "link/crosstie arrangement drawing"
+      ]
+    },
+    {
+      "id": "COL-13",
+      "title": "Column shear, seismic confinement and joint checks",
+      "topics": [
+        "column shear actions and resistance",
+        "transverse reinforcement for shear",
+        "seismic confinement and ductility requirements",
+        "beam-column joint shear",
+        "robustness and integrity ties"
+      ],
+      "required_outputs": [
+        "separate shear/seismic/joint design reports; these are not claimed by the initial solver"
+      ]
+    },
+    {
+      "id": "COL-14",
+      "title": "Anchorage, laps, starter bars and floor-to-floor continuity",
+      "topics": [
+        "development and anchorage",
+        "lap splice and coupler selection",
+        "splice position and congestion",
+        "foundation starter bars",
+        "column continuation across floors",
+        "construction joints and kickers"
+      ],
+      "required_outputs": [
+        "starter bar and splice calculation",
+        "floor-to-floor column detail"
+      ]
+    },
+    {
+      "id": "COL-15",
+      "title": "Column drawings, schedules and design verification",
+      "topics": [
+        "column layout plan and orientation",
+        "column elevation and cross-sections",
+        "bar marks and link zones",
+        "storey-by-storey schedule",
+        "calculation-to-drawing reconciliation",
+        "independent design check and issue gates"
+      ],
+      "required_outputs": [
+        "coordinated column plan/elevation/sections/schedule",
+        "calculation verification pack"
+      ]
+    }
+  ],
+  "first_engine_scope": {
+    "implemented": "short braced axial equations 38/39 with full equation-selection conditions; short/slender classification; minimum eccentricity; braced slender additional moment with BS 8110 end-moment envelope using M1/M2; uniaxial rectangular-section strain compatibility; discrete 4- and 8-bar perimeter selection; reinforcement minimum/maximum and cover/aggregate clear-spacing checks; compression-bar link diameter and pitch; trial-by-trial reinforcement rejection/selection trace.",
+    "not_implemented": [
+      "global frame analysis/load take-down",
+      "unbraced slender/sway P-Delta analysis",
+      "biaxial N-Mx-My interaction",
+      "column shear design",
+      "seismic confinement and ductile detailing",
+      "beam-column joint shear",
+      "lap/development/coupler calculations",
+      "circular or irregular column sections",
+      "fire and robustness checks",
+      "construction drawing generation",
+      "signed end-moment envelope for unbraced slender columns; global sway/P-delta analysis"
+    ],
+    "release_status": "preliminary_member_check_only_engineering_review_required_issue_for_construction_false",
+    "standards_profile_reference": "data/standards/aster_rc_column_bs8110_profile_v1.json"
+  },
+  "example_programme": {
+    "dataset_id": "aster_rc_column_calculation_examples_v1",
+    "target_records": 5000,
+    "authored_input_fixtures": 2,
+    "automated_regression_tests": 15,
+    "generated_training_records": 0,
+    "accepted_training_records": 0,
+    "trained_records": 0,
+    "status": "target_only_two_input_fixtures_and_15_regression_tests_no_training_dataset",
+    "quality_requirements": [
+      "Every example includes a complete action envelope and explicit design combination.",
+      "Each numerical output is reproducible from a versioned solver and immutable structured inputs.",
+      "Each code-dependent result records exact standard, edition, clause route and any National Annex or project parameter.",
+      "Use an independent hand calculation, trusted benchmark or qualified engineer reference for the expected result; do not use the same solver as its own oracle.",
+      "Vary section geometry, material strength, axial force, end moments, bracing, effective length, bar grades, cover, aggregate size, bar counts and detailing constraints.",
+      "Include failed designs, out-of-scope designs, missing input cases and incorrect-code-selection cases.",
+      "Do not count paraphrases or small cosmetic changes as new engineering examples."
+    ]
+  },
+  "sources_and_provenance": [
+    {
+      "id": "bs8110-1-1997",
+      "title": "BS 8110-1:1997 Structural use of concrete — Part 1",
+      "role": "Initial legacy concrete member design profile; exact project acceptance and controlled standard access required."
+    },
+    {
+      "id": "prota-bs8110-column-guide",
+      "title": "ProtaStructure Design Guide — Column Design to BS 8110-1:1997, Version 4.0, 16 June 2022",
+      "url": "https://d2dpssj7o46s6b.cloudfront.net/documents/protastructure-design-guide-column-design-to-bs-8110-1-1997.pdf",
+      "role": "Public vendor guide used to audit the stages of a commercial column design workflow and identify the checks a column report must expose. Prota code, screenshots and copyrighted documentation are not copied into ASTER."
+    },
+    {
+      "id": "structura-ng-column-example",
+      "title": "Structura.ng, Column design: short and slender, updated 23 August 2026",
+      "url": "https://structura.ng/learn/column-design",
+      "role": "Published Nigerian worked example used as a secondary arithmetic regression reference for the 225×225 mm, 590 kN BS 8110 equation-39 example; not a replacement for the controlled standard or independent professional review."
+    },
+    {
+      "id": "son-nis117-2024",
+      "title": "SON Library listing: NIS 117:2024, Grade 420 reinforcing steel",
+      "url": "https://www.son.gov.ng/library/?g=civil&s=2&t=groups-opac",
+      "role": "Nigerian reinforcement product-standard listing. Product grade and certificate must be supplied separately from the RC design code."
+    },
+    {
+      "id": "nigeria-local-authority-example",
+      "title": "Nasarawa Urban Development Board Development Control Standards and Regulations, 4th edition, 2021",
+      "url": "https://naudb.ng/storage/2022/10/NUDB-Handbook-and-Regulations.pdf",
+      "role": "Example of a Nigerian subnational authority listing BS 8110 for RC and BS 449/5950 for structural steel. This is Nasarawa-specific, not a nationwide or Lagos adoption claim."
+    }
+  ],
+  "release_gates": [
+    "The exact project jurisdiction and accepted code edition are recorded.",
+    "The upstream frame-analysis action source and load combination are traceable.",
+    "Bracing and effective length factors are supported by the structural model and connection/restraint evidence.",
+    "The selected axial equation satisfies its scope conditions.",
+    "Short/slender classification is checked in both axes.",
+    "The selected longitudinal reinforcement is within minimum/maximum limits and passes spacing/cover constraints.",
+    "Link diameter, pitch and restraint arrangement are checked; column shear is checked separately.",
+    "Biaxial and unbraced-slender cases remain blocked until the corresponding solvers are implemented and independently verified.",
+    "Calculation results are reconciled with column schedule and drawings.",
+    "A qualified structural engineer independently reviews all safety-critical outputs before any real project use."
+  ]
+}

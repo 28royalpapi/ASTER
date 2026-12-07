@@ -1,3 +1,4 @@
+from .column_design import ColumnDesignRequest, ColumnDesignResult, ColumnLinkDesign, design_rectangular_rc_column
 """ASTER's deterministic 4D construction planning core."""
 
 from .engine import PlanRequest, PrintPlan, WallPath, plan_print
@@ -27,6 +28,10 @@ from .slab_sequences import SlabProcessTemplate, SLAB_PROCESS_TEMPLATES, build_s
 from .foundation_sequences import FoundationProcessTemplate, FOUNDATION_PROCESS_TEMPLATES, build_foundation_construction_sequence, select_foundation_system
 
 __all__ = [
+    "ColumnDesignRequest",
+    "ColumnDesignResult",
+    "ColumnLinkDesign",
+    "design_rectangular_rc_column",
     "PlanRequest",
     "PrintPlan",
     "PrinterProfile",
