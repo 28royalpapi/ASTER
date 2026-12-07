@@ -733,11 +733,11 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
     if not moment_axes and class_x == "short" and class_y == "short":
         if request.design_basis == "nominal_eccentricity_only":
             equation = "38"
-            concrete_factor, steel_factor = 0.40, 0.75
+            concrete_factor, steel_factor = 0.40, 0.80
             method = "BS8110_eq38_short_axial_nominal_eccentricity"
         elif request.design_basis == "approximately_symmetric_beam_arrangement":
             equation = "39"
-            concrete_factor, steel_factor = 0.35, 0.67
+            concrete_factor, steel_factor = 0.35, 0.70
             method = "BS8110_eq39_short_braced_symmetric_beam_arrangement"
         else:
             unsupported.append(
