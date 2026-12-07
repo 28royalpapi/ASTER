@@ -1150,7 +1150,7 @@ def design_continuous_one_way_slab_table312_bs8110(
     if d <= 0:
         raise ValueError("effective slab depth must be positive")
     wu = 1.4 * Gk + 1.6 * Qk
-    F_per_m_strip = wu  # kN/m on a one-metre-wide strip
+    F_per_span_strip = wu * L  # kN on a one-metre-wide strip; Table 3.12 uses F*l
     end_support_coefficient = -0.04 if end_support_condition == "continuous" else 0.0
     end_span_coefficient = 0.075 if end_support_condition == "continuous" else 0.086
     coeffs = {
@@ -1169,7 +1169,7 @@ def design_continuous_one_way_slab_table312_bs8110(
     max_bottom_required = 0.0
     max_top_required = 0.0
     for name, coefficient in coeffs.items():
-        M = abs(coefficient * F_per_m_strip * L)
+        M = abs(coefficient * F_per_span_strip * L)
         if M == 0.0:
             K = 0.0
             z = 0.95 * d
