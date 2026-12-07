@@ -1755,6 +1755,142 @@ def design_bar_anchorage_bs8110(
     }
 
 
+def design_lap_length_table327_bs8110(
+    *,
+    bar_diameter_mm: float,
+    bar_count: int,
+    fy_N_mm2: float,
+    concrete_strength_class: str,
+    bar_type: str,
+    stress_state: str,
+    top_cast_position_with_low_cover: bool = False,
+    corner_or_close_lap: bool = False,
+    clear_distance_between_adjacent_laps_mm: float | None = None,
+    section_breadth_mm: float | None = None,
+) -> dict[str, Any]:
+    """Determine BS 8110 Table 3.27 lap length for the stated grade/type/class.
+
+    The input flags represent actual detailing conditions and must be verified
+    from the reinforcement drawing. This table route is implemented for
+    Grade 250 plain bars and Grade 500 plain/deformed Type 1/Type 2 bars.
+    """
+    dia = _positive("bar_diameter_mm", bar_diameter_mm)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    if not isinstance(bar_count, int) or bar_count < 1:
+        raise ValueError("bar_count must be a positive integer")
+    if concrete_strength_class not in {"20/25", "25/30", "28/35", "32/40"}:
+        raise ValueError("Concrete strength class must be one of the Table 3.27 classes")
+    if stress_state not in {"tension", "compression"}:
+        raise ValueError("stress_state must be tension or compression")
+    if fy == 250:
+        if bar_type != "plain":
+            raise ValueError("Table 3.27 Grade 250 route is only implemented for plain bars")
+        grade_key = "grade250_plain"
+    elif fy == 500:
+        if bar_type not in {"plain", "type_1_deformed", "type_2_deformed"}:
+            raise ValueError("Unsupported Grade 500 Table 3.27 bar type")
+        grade_key = f"grade500_{bar_type}"
+    else:
+        raise ValueError("Table 3.27 is implemented only for Grade 250 plain or Grade 500 bars")
+
+    table = {
+        "20/25": {
+            "grade250_plain": {"tension": 43, "tension_1_4": 60, "tension_2_0": 85, "compression_anchorage": 34, "compression_lap": 43},
+            "grade500_plain": {"tension": 79, "tension_1_4": 110, "tension_2_0": 157, "compression_anchorage": 63, "compression_lap": 79},
+            "grade500_type_1_deformed": {"tension": 55, "tension_1_4": 77, "tension_2_0": 110, "compression_anchorage": 44, "compression_lap": 55},
+            "grade500_type_2_deformed": {"tension": 44, "tension_1_4": 62, "tension_2_0": 88, "compression_anchorage": 35, "compression_lap": 44},
+        },
+        "25/30": {
+            "grade250_plain": {"tension": 39, "tension_1_4": 55, "tension_2_0": 78, "compression_anchorage": 32, "compression_lap": 39},
+            "grade500_plain": {"tension": 72, "tension_1_4": 100, "tension_2_0": 143, "compression_anchorage": 58, "compression_lap": 72},
+            "grade500_type_1_deformed": {"tension": 50, "tension_1_4": 70, "tension_2_0": 100, "compression_anchorage": 40, "compression_lap": 50},
+            "grade500_type_2_deformed": {"tension": 40, "tension_1_4": 56, "tension_2_0": 80, "compression_anchorage": 32, "compression_lap": 40},
+        },
+        "28/35": {
+            "grade250_plain": {"tension": 36, "tension_1_4": 51, "tension_2_0": 72, "compression_anchorage": 29, "compression_lap": 36},
+            "grade500_plain": {"tension": 67, "tension_1_4": 93, "tension_2_0": 133, "compression_anchorage": 53, "compression_lap": 67},
+            "grade500_type_1_deformed": {"tension": 47, "tension_1_4": 65, "tension_2_0": 93, "compression_anchorage": 38, "compression_lap": 47},
+            "grade500_type_2_deformed": {"tension": 38, "tension_1_4": 52, "tension_2_0": 75, "compression_anchorage": 30, "compression_lap": 38},
+        },
+        "32/40": {
+            "grade250_plain": {"tension": 34, "tension_1_4": 48, "tension_2_0": 68, "compression_anchorage": 27, "compression_lap": 34},
+            "grade500_plain": {"tension": 62, "tension_1_4": 87, "tension_2_0": 124, "compression_anchorage": 50, "compression_lap": 62},
+            "grade500_type_1_deformed": {"tension": 44, "tension_1_4": 61, "tension_2_0": 81, "compression_anchorage": 35, "compression_lap": 44},
+            "grade500_type_2_deformed": {"tension": 35, "tension_1_4": 49, "tension_2_0": 70, "compression_anchorage": 28, "compression_lap": 35},
+        },
+    }
+    values = table[concrete_strength_class][grade_key]
+    if stress_state == "compression":
+        multiplier = values["compression_lap"]
+        basis = "Table 3.27 compression lap length"
+        anchorage_multiplier = values["compression_anchorage"]
+        raw_length = multiplier * dia
+        min_lap_floor = max(15.0 * dia, 300.0)
+        calculated_length = max(raw_length, min_lap_floor)
+        return {
+            "stress_state": stress_state,
+            "concrete_strength_class": concrete_strength_class,
+            "reinforcement_grade_N_mm2": fy,
+            "bar_type": bar_type,
+            "bar_count": bar_count,
+            "bar_diameter_mm": dia,
+            "table_3_27_compression_anchorage_multiple": anchorage_multiplier,
+            "table_3_27_compression_lap_multiple": multiplier,
+            "minimum_lap_floor_mm": min_lap_floor,
+            "calculated_compression_lap_mm": calculated_length,
+            "calculated_compression_lap_multiple_after_floor": calculated_length / dia,
+            "basis": basis,
+            "not_checked": ["splice location/staggering", "bar congestion and lap layer 40% breadth limit", "transverse lap links for large bars and limited cover", "mechanical coupler qualification"],
+        }
+
+    if top_cast_position_with_low_cover and corner_or_close_lap:
+        key, factor = "tension_2_0", 2.0
+    elif top_cast_position_with_low_cover or corner_or_close_lap:
+        key, factor = "tension_1_4", 1.4
+    else:
+        key, factor = "tension", 1.0
+
+    if corner_or_close_lap:
+        if clear_distance_between_adjacent_laps_mm is None or section_breadth_mm is None:
+            raise ValueError(
+                "Corner/close-lap condition requires clear_distance_between_adjacent_laps_mm "
+                "and section_breadth_mm for review"
+            )
+        clear_lap = _nonnegative("clear_distance_between_adjacent_laps_mm", clear_distance_between_adjacent_laps_mm)
+        breadth = _positive("section_breadth_mm", section_breadth_mm)
+        if clear_lap >= max(75.0, 6.0 * dia):
+            raise ValueError(
+                "The provided lap spacing does not meet the defined close-lap threshold; "
+                "set corner_or_close_lap=False only after checking the actual corner/cover clauses."
+            )
+        lap_layer_width = bar_count * dia
+        if lap_layer_width > 0.40 * breadth:
+            raise ValueError("Lap bars in one layer exceed 40% of the section breadth (3.12.8.14)")
+    elif clear_distance_between_adjacent_laps_mm is not None:
+        _nonnegative("clear_distance_between_adjacent_laps_mm", clear_distance_between_adjacent_laps_mm)
+
+    multiplier = values[key]
+    min_lap_floor = max(15.0 * dia, 300.0)
+    calculated_length = max(multiplier * dia, min_lap_floor)
+    return {
+        "stress_state": stress_state,
+        "concrete_strength_class": concrete_strength_class,
+        "reinforcement_grade_N_mm2": fy,
+        "bar_type": bar_type,
+        "bar_count": bar_count,
+        "bar_diameter_mm": dia,
+        "top_cast_position_with_low_cover": top_cast_position_with_low_cover,
+        "corner_or_close_lap": corner_or_close_lap,
+        "table_3_27_multiplier": multiplier,
+        "additional_factor": factor,
+        "minimum_lap_floor_mm": min_lap_floor,
+        "calculated_tension_lap_mm": calculated_length,
+        "calculated_tension_lap_multiple_after_floor": calculated_length / dia,
+        "basis": "BS 8110-1:1997 clauses 3.12.8.11–3.12.8.14 and Table 3.27",
+        "not_checked": ["splice location away from high-stress zones", "staggering of parallel bars", "transverse links where large bars and limited cover conditions apply", "mechanical coupler qualification", "full lap development stress distribution"],
+    }
+
+
 def effective_hook_or_bend_anchorage_bs8110(
     *,
     bar_diameter_mm: float,
@@ -1775,7 +1911,7 @@ def effective_hook_or_bend_anchorage_bs8110(
     radius_contribution = min(radius_factor * radius, cap_factor * dia)
     centreline_radius = radius + dia / 2.0
     arc_length = centreline_radius * bend_angle_degrees * pi / 180.0
-    actual_length = arc_length + tail
+    actual_length = arc_length + max(tail, 4.0 * dia)
     effective = max(radius_contribution, actual_length)
     return {
         "radius_based_contribution_mm": radius_contribution,
