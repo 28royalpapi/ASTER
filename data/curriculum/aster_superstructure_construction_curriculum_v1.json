@@ -12,7 +12,8 @@
     "Do not invent a universal dimension, reinforcement size, grade, lap, cover, lintel size, concrete mix, prop spacing, stair size, wall thickness or stripping time.",
     "Construction sequence and structural design sequence are related but not identical; some operations can occur concurrently or in a project-specific order.",
     "Every stage records why the operation is performed, what supports what, what can go wrong, what evidence is required and what allows the next stage to proceed.",
-    "Generated learning cases must be distinguishable from real project drawings and must never be presented as as-built or construction-approved evidence."
+    "Generated learning cases must be distinguishable from real project drawings and must never be presented as as-built or construction-approved evidence.",
+    "A hold point blocks the next operation until the named inspection, test, document or professional release evidence is recorded."
   ],
   "structural_system_classifier": {
     "required_before_path_selection": true,
