@@ -126,7 +126,7 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - data/curriculum/aster_drawing_intelligence_curriculum_v1.json — additional drawing, diagnosis and engineering course paths.
 - data/curriculum/aster_rc_beam_course_v1.json — authored 12-lesson reinforced-concrete beam course with a 10,000-example generation target (not yet generated or trained).
 - data/curriculum/aster_superstructure_learning_path_v1.json — canonical frame-versus-masonry classifier, column → beam → slab learning sequence, and distinct construction-stage templates.
-- data/standards/aster_design_code_registry_v1.json — 34 Prota-visible candidate code labels, all catalogue-only pending edition, jurisdiction and implementation verification.
+- data/standards/aster_design_code_registry_v1.json — 34 candidate code labels transcribed from Prota plus 2 masonry design routes, all catalogue-only pending edition, jurisdiction and implementation verification.
 - docs/SUPERSTRUCTURE_SEQUENCE_AND_RC_BEAMS.md — structural-frame versus masonry sequence, code gates and follow-on course order.
 - docs/DRAWING_INTELLIGENCE_AND_CORPUS_PLAN.md — acquisition targets, Firecrawl workflow and drawing quality gates.
 - data/sites/ — offline road/weather/geotechnical data-pack guidance.
