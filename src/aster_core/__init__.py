@@ -27,6 +27,10 @@ from .slab_sequences import SlabProcessTemplate, SLAB_PROCESS_TEMPLATES, build_s
 from .foundation_sequences import FoundationProcessTemplate, FOUNDATION_PROCESS_TEMPLATES, build_foundation_construction_sequence, select_foundation_system
 
 __all__ = [
+    "ColumnDesignRequest",
+    "ColumnDesignResult",
+    "ColumnLinkDesign",
+    "design_rectangular_rc_column",
     "PlanRequest",
     "PrintPlan",
     "PrinterProfile",
