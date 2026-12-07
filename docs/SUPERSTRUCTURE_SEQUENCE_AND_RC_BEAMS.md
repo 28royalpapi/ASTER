@@ -117,7 +117,15 @@ After the beam course, continue:
 
 The masonry course is not being skipped. It is placed after the primary RC frame members so ASTER does not confuse infill and lintels with the frame's main beams and slabs. A load-bearing masonry project will take the masonry design route earlier, because its walls are part of the primary structure.
 
-## 8. Status and release discipline
+## 8. Construction-stage curriculum now added
+
+The detailed construction work packages are in `data/curriculum/aster_superstructure_construction_curriculum_v1.json`; the standards and local-control register is in `data/standards/aster_construction_execution_registry_v1.json`; the researched stage explanation is in `docs/SUPERSTRUCTURE_CONSTRUCTION_METHODS_AND_STANDARDS.md`.
+
+This expands the superstructure path to 11 multi-storey stages and 8 bungalow stages. Each stage has a 5,000-record learning target (95,000 total planned records). None of those construction-stage examples have been generated or accepted yet. The course includes the physical reason for the operation, structural/load-path checks, code/product/execution routes, inspection hold points and abstention cases.
+
+The staircase reference dimensions are taken from Section 7.17 of the 2006 Nigerian National Building Code and are limited to the stated interior-exit-stair context and exceptions. They are not universal structural stair dimensions. The bungalow setting-out module also prevents ASTER from assuming that an oversite/floor slab can carry wall line loads without design evidence.
+
+## 9. Status and release discipline
 
 | Item | Status in this branch |
 |---|---|
