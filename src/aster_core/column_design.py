@@ -380,9 +380,9 @@ def _axial_capacity(
 ) -> float:
     """Return BS 8110 simplified axial resistance in N."""
     if equation == "38":
-        concrete_factor, steel_factor = 0.40, 0.80
+        concrete_factor, steel_factor = 0.40, 0.75
     else:
-        concrete_factor, steel_factor = 0.35, 0.70
+        concrete_factor, steel_factor = 0.35, 0.67
     net_concrete_area = gross_area_mm2 - steel_area_mm2
     return (
         concrete_factor * fcu_mpa * net_concrete_area
