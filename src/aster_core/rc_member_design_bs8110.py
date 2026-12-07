@@ -1284,8 +1284,9 @@ def design_continuous_beam_table35_bs8110(
     aggregate_size_mm: float,
     link_diameter_mm: float,
     provided_bars_by_station: Mapping[str, tuple[int, float]] | None = None,
-    span_variation_percent: float = 0.0,
-    udl_only_confirmed: bool = True,
+    span_variation_percent: float,
+    udl_only_confirmed: bool,
+    same_characteristic_loading_each_span_confirmed: bool,
     support_link_spacing_mm: float | None = None,
 ) -> dict[str, Any]:
     """Use BS 8110 Table 3.5 for >=3 near-equal spans with substantially UDL loading."""
@@ -1299,6 +1300,8 @@ def design_continuous_beam_table35_bs8110(
         raise ValueError("Table 3.5 requires span-length variation not to exceed 15% of the longest span")
     if not udl_only_confirmed:
         raise ValueError("Table 3.5 route requires loads substantially uniformly distributed over the spans")
+    if not same_characteristic_loading_each_span_confirmed:
+        raise ValueError("Table 3.5 simplified route requires confirmation of the same characteristic loading on each span")
     Gk = _positive("Gk_kN_m", Gk_kN_m)
     Qk = _nonnegative("Qk_kN_m", Qk_kN_m)
     if Qk > Gk:
@@ -1387,6 +1390,14 @@ def design_continuous_beam_table35_bs8110(
     # The first interior support governs shear for the three-span pattern.
     Vmax = 0.60 * F
     support_As = design_stations["first_interior_support_hogging"]["flexure"]["provided_tension_steel_mm2"]
+    link_geometry = _required_transverse_link_legs(
+        breadth_mm=b,
+        cover_mm=cover,
+        link_diameter_mm=link_dia,
+        effective_depth_mm=d,
+    )
+    link_legs = int(link_geometry["required_vertical_link_legs"])
+    horizontal_link_spacing = float(link_geometry["horizontal_leg_spacing_mm"])
     link_pitch_probe = select_standard_link_pitch(0.75 * d)
     shear_probe = design_beam_shear_links(
         shear_kN=Vmax,
@@ -1396,9 +1407,10 @@ def design_continuous_beam_table35_bs8110(
         fyv_N_mm2=fy,
         tension_steel_mm2=support_As,
         link_diameter_mm=link_dia,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=link_pitch_probe,
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
     )
     allowed_pitch = shear_probe["link"]["required_or_maximum_spacing_mm"]
     if allowed_pitch is None or allowed_pitch <= 0:
@@ -1416,9 +1428,22 @@ def design_continuous_beam_table35_bs8110(
         fyv_N_mm2=fy,
         tension_steel_mm2=support_As,
         link_diameter_mm=link_dia,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=selected_pitch,
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
+    )
+    end_span_flexure = design_stations["end_span_sagging"]["flexure"]
+    deflection = _effective_span_ratio_check(
+        effective_span_mm=L * 1000.0,
+        effective_depth_mm=d,
+        basic_ratio=26.0,
+        moment_kNm=design_stations["end_span_sagging"]["moment_kNm"],
+        breadth_mm=b,
+        fy_N_mm2=fy,
+        as_required_mm2=end_span_flexure["required_tension_steel_mm2"],
+        as_provided_mm2=end_span_flexure["provided_tension_steel_mm2"],
+        redistribution_ratio=1.0,
     )
     return {
         "member_type": "reinforced_concrete_continuous_beam",
@@ -1432,6 +1457,7 @@ def design_continuous_beam_table35_bs8110(
             "span_variation_limit_percent": 15.0,
             "Qk_not_greater_than_Gk": Qk <= Gk,
             "UDL_only_confirmed": udl_only_confirmed,
+            "same_characteristic_loading_each_span_confirmed": same_characteristic_loading_each_span_confirmed,
             "table_3_5_redistribution": "No further redistribution is allowed after using Table 3.5.",
         },
         "load": {"Gk_kN_m": Gk, "Qk_kN_m": Qk, "wu_kN_m": wu, "F_total_per_span_kN": F},
@@ -1440,10 +1466,12 @@ def design_continuous_beam_table35_bs8110(
         "selected_reinforcement_by_station": selected_bar_map,
         "shear": {
             "maximum_table_3_5_support_shear_kN": Vmax,
+            "link_leg_geometry": link_geometry,
             "governing_link_design": shear,
             "selected_detail": f"2-legged Y{link_dia:g} links at {selected_pitch:g} mm throughout, governed by the first interior support; this uniform schedule remains subject to support anchorage, link shape and full shear-envelope review.",
             "maximum_tension_bar_distance_from_link_leg_mm": maximum_bar_distance,
         },
+        "deflection_screen": deflection,
         "placement_explanation": {
             "bottom_bars": "Sagging (positive) span moments put the bottom face in tension.",
             "top_bars": "Hogging (negative) support moments put the top face in tension.",
@@ -1454,6 +1482,7 @@ def design_continuous_beam_table35_bs8110(
             if all(item["flexure"]["flexural_check"] == "pass" and item["flexure"]["detailing_check"] == "pass" for item in design_stations.values())
             and shear["link"]["spacing_check"] == "pass"
             and shear["link"]["horizontal_leg_spacing_check"] == "pass"
+            and deflection["check"] == "pass"
             else "fail_or_incomplete"
         ),
         "not_checked": [
