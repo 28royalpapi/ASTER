@@ -71,7 +71,8 @@ def test_beam_course_is_not_claimed_to_be_taught_or_model_trained():
     course = _course()
 
     assert course["status"] == "authored_course_specification_examples_not_generated_not_trained"
-    assert "not generated" in course["example_programme"]["status"]
+    assert course["example_programme"]["status"] == "target_and_generation_contract_only"
+    assert course["example_programme"]["generated_record_count"] == 0
     assert any("not reported as generated" in gate for gate in course["release_gates"])
 
 
