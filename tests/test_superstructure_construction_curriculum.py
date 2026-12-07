@@ -127,3 +127,48 @@ def test_structural_system_and_construction_hold_points_are_mandatory():
     assert len(curriculum["structural_system_classifier"]["abstention_conditions"]) >= 5
     assert curriculum["construction_stage_record_contract"]["required_fields"]
     assert any("hold point" in x.lower() for x in curriculum["governing_principles"])
+
+
+def test_every_stage_has_a_normal_and_hold_point_seed_case():
+    pack = _load(
+        "data/curriculum/aster_superstructure_construction_seed_cases_v1.json"
+    )
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    all_stages = (
+        curriculum["multi_storey_pathway"]["stages"]
+        + curriculum["bungalow_pathway"]["stages"]
+    )
+    stage_ids = {stage["id"] for stage in all_stages}
+    records = pack["records"]
+
+    assert pack["seed_record_count"] == 38
+    assert pack["stage_coverage_count"] == 19
+    assert pack["generated_training_records"] == 0
+    assert pack["accepted_training_records"] == 0
+    assert pack["trained_records"] == 0
+    assert {record["stage_id"] for record in records} == stage_ids
+    for stage_id in stage_ids:
+        stage_records = [record for record in records if record["stage_id"] == stage_id]
+        assert len(stage_records) == 2
+        assert {record["case_family"] for record in stage_records} == {
+            "complete_normal_case_with_drawing_and_specification_evidence",
+            "missing_information_and_safe_abstention_or_nonconforming_work",
+        }
+        assert all(record["review_status"] == "authored_seed_pending_qualified_review"
+                   for record in stage_records)
+        assert all(record["training_status"] == "not_accepted_not_trained"
+                   for record in stage_records)
+
+
+def test_curriculum_counts_seed_cases_separately_from_generated_training_data():
+    curriculum = _load(
+        "data/curriculum/aster_superstructure_construction_curriculum_v1.json"
+    )
+    programme = curriculum["example_programme"]
+    assert programme["authored_seed_case_records"] == 38
+    assert programme["seed_stage_coverage"] == 19
+    assert programme["generated_records"] == 0
+    assert programme["accepted_records"] == 0
+    assert programme["trained_records"] == 0
