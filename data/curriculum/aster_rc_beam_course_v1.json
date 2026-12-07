@@ -80,7 +80,8 @@
       }
     ],
     "loading_rule": "Actions and combinations must be taken from the companion loading standard selected for the same project. ACI 318 and ASCE 7, or Eurocode 2 and EN 1990/EN 1991 with the applicable National Annex, are examples of coordinated routes, not interchangeable fragments.",
-    "licensed_content_rule": "Store standard identifiers, edition metadata, clause references and independently written explanations. Do not reproduce licensed standard clauses, tables or diagrams in training records unless the licence expressly permits it."
+    "licensed_content_rule": "Store standard identifiers, edition metadata, clause references and independently written explanations. Do not reproduce licensed standard clauses, tables or diagrams in training records unless the licence expressly permits it.",
+    "registry_reference": "data/standards/aster_design_code_registry_v1.json"
   },
   "lessons": [
     {
