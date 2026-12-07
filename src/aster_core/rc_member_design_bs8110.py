@@ -62,6 +62,207 @@ def bar_area_mm2(diameter_mm: float, count: int = 1) -> float:
     return count * pi * diameter**2 / 4.0
 
 
+def calculate_column_axial_load_takedown(
+    *,
+    mark: str,
+    tributary_area_m2: float,
+    supported_floor_count: int,
+    characteristic_floor_dead_load_kN_m2: float,
+    characteristic_floor_imposed_load_kN_m2: float,
+    additional_permanent_actions_kN: Mapping[str, float],
+    section_breadth_mm: float,
+    section_depth_mm: float,
+    column_segment_height_m: float,
+    supported_column_segments_above: int,
+    concrete_unit_weight_kN_m3: float = 24.0,
+) -> dict[str, Any]:
+    """Calculate a transparent gravity-only tributary-area axial load take-down."""
+    if not mark.strip():
+        raise ValueError("column mark must not be empty")
+    area = _positive("tributary_area_m2", tributary_area_m2)
+    if not isinstance(supported_floor_count, int) or supported_floor_count < 1:
+        raise ValueError("supported_floor_count must be a positive integer")
+    if not isinstance(supported_column_segments_above, int) or supported_column_segments_above < 0:
+        raise ValueError("supported_column_segments_above must be a non-negative integer")
+    g_floor = _nonnegative(
+        "characteristic_floor_dead_load_kN_m2",
+        characteristic_floor_dead_load_kN_m2,
+    )
+    q_floor = _nonnegative(
+        "characteristic_floor_imposed_load_kN_m2",
+        characteristic_floor_imposed_load_kN_m2,
+    )
+    b = _positive("section_breadth_mm", section_breadth_mm)
+    h = _positive("section_depth_mm", section_depth_mm)
+    segment_height = _positive("column_segment_height_m", column_segment_height_m)
+    concrete_weight = _positive("concrete_unit_weight_kN_m3", concrete_unit_weight_kN_m3)
+    if not isinstance(additional_permanent_actions_kN, Mapping):
+        raise TypeError("additional_permanent_actions_kN must be a mapping of named Gk actions")
+    additional = {
+        str(name): _nonnegative(f"additional permanent action {name}", value)
+        for name, value in additional_permanent_actions_kN.items()
+    }
+    g_floor_total = g_floor * area * supported_floor_count
+    q_floor_total = q_floor * area * supported_floor_count
+    g_other_total = sum(additional.values())
+    column_segment_weight = (
+        b / 1000.0 * h / 1000.0 * segment_height
+        * concrete_weight * supported_column_segments_above
+    )
+    Gk = g_floor_total + g_other_total + column_segment_weight
+    Qk = q_floor_total
+    NEd = 1.4 * Gk + 1.6 * Qk
+    return {
+        "column_mark": mark,
+        "analysis_scope": "gravity_only_tributary_area_takedown",
+        "tributary_area_m2": area,
+        "supported_floor_count": supported_floor_count,
+        "characteristic_floor_dead_load_kN_m2": g_floor,
+        "characteristic_floor_imposed_load_kN_m2": q_floor,
+        "floor_dead_load_total_kN": g_floor_total,
+        "floor_imposed_load_total_kN": q_floor_total,
+        "additional_permanent_actions_kN": additional,
+        "additional_permanent_actions_total_kN": g_other_total,
+        "column_self_weight": {
+            "section_breadth_mm": b,
+            "section_depth_mm": h,
+            "segment_height_m": segment_height,
+            "segments_above_section": supported_column_segments_above,
+            "concrete_unit_weight_kN_m3": concrete_weight,
+            "total_kN": column_segment_weight,
+        },
+        "Gk_total_kN": Gk,
+        "Qk_total_kN": Qk,
+        "ultimate_axial_load_kN": NEd,
+        "load_combination": LOAD_COMBINATION,
+        "not_included": [
+            "column end moments and frame action",
+            "wind/seismic actions and load combinations",
+            "pattern loading and redistribution",
+            "foundation settlement and second-order effects",
+            "construction loads and accidental actions",
+        ],
+    }
+
+
+def select_column_longitudinal_bars_eq38(
+    *,
+    axial_load_kN: float,
+    breadth_mm: float,
+    depth_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    candidate_diameters_mm: tuple[float, ...] = (12, 16, 20, 25, 28, 32),
+) -> dict[str, Any]:
+    """Select a simple uniform-bar column cage for the bounded Eq. 38 axial route."""
+    N = _positive("axial_load_kN", axial_load_kN)
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("depth_mm", depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    Ag = b * h
+    As_min = COLUMN_MIN_COMPRESSION_RATIO * Ag
+    As_max = COLUMN_MAX_LONGITUDINAL_RATIO * Ag
+    candidates: list[dict[str, Any]] = []
+    for count in (4, 6, 8, 10, 12):
+        for diameter in candidate_diameters_mm:
+            if diameter < 12:
+                continue
+            As = bar_area_mm2(diameter, count)
+            Ac = Ag - As
+            if Ac <= 0 or As < As_min or As > As_max:
+                continue
+            capacity = (0.4 * fcu * Ac + 0.75 * As * fy) / 1000.0
+            if capacity >= N:
+                candidates.append({
+                    "bar_count": count,
+                    "bar_diameter_mm": diameter,
+                    "steel_area_mm2": As,
+                    "gross_section_area_mm2": Ag,
+                    "steel_ratio_percent": 100.0 * As / Ag,
+                    "axial_capacity_by_Eq38_kN": capacity,
+                    "utilisation": N / capacity,
+                })
+    if not candidates:
+        raise ValueError(
+            "No uniform column cage in the candidate list passes Eq. 38 and the "
+            "0.4–6% reinforcement limits. Increase the trial section or use a "
+            "different validated design route."
+        )
+    candidates.sort(key=lambda item: (item["steel_area_mm2"], item["bar_count"], item["bar_diameter_mm"]))
+    selected = candidates[0]
+    return {
+        "selection_basis": "smallest steel area among the listed uniform bar-count/diameter candidates passing BS 8110 Eq. 38 and 0.4–6% steel limits",
+        "selected": selected,
+        "next_candidates": candidates[1:6],
+        "bar_layout_geometry_check": "required_separately_from_section_detail; do not assume that area/capacity alone proves a cage can be physically detailed",
+    }
+
+
+def select_single_layer_tension_bars(
+    *,
+    required_area_mm2: float,
+    breadth_mm: float,
+    overall_depth_mm: float,
+    cover_mm: float,
+    link_diameter_mm: float,
+    aggregate_size_mm: float,
+    fy_N_mm2: float,
+    redistribution_ratio: float = 1.0,
+    candidate_diameters_mm: tuple[float, ...] = (10, 12, 16, 20, 22, 25, 28, 32),
+    minimum_count: int = 2,
+    maximum_count: int = 8,
+) -> dict[str, Any]:
+    """Choose the least-area one-layer bar group passing area, spacing and max-steel rules."""
+    required = _positive("required_area_mm2", required_area_mm2)
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("overall_depth_mm", overall_depth_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    link = _nonnegative("link_diameter_mm", link_diameter_mm)
+    agg = _positive("aggregate_size_mm", aggregate_size_mm)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    beta = _positive("redistribution_ratio", redistribution_ratio)
+    if minimum_count < 1 or maximum_count < minimum_count:
+        raise ValueError("bar count range is invalid")
+    min_clear = agg + 5.0
+    max_clear = min(70_000.0 * beta / fy, 300.0)
+    max_area = BEAM_MAX_LONGITUDINAL_RATIO * b * h
+    available_width = b - 2.0 * (cover + link)
+    if available_width <= 0:
+        raise ValueError("cover and links leave no positive reinforcement width")
+    candidates: list[dict[str, Any]] = []
+    for count in range(minimum_count, maximum_count + 1):
+        for diameter in candidate_diameters_mm:
+            As = bar_area_mm2(diameter, count)
+            clear = (available_width - count * diameter) / (count - 1) if count > 1 else None
+            if As < required or As > max_area:
+                continue
+            if clear is not None and not (min_clear <= clear <= max_clear):
+                continue
+            candidates.append({
+                "bar_count": count,
+                "bar_diameter_mm": diameter,
+                "designation": f"{count}Y{diameter:g}",
+                "provided_area_mm2": As,
+                "clear_spacing_mm": clear,
+                "required_area_mm2": required,
+                "area_surplus_mm2": As - required,
+                "steel_area_ratio_percent": 100.0 * As / (b * h),
+            })
+    if not candidates:
+        raise ValueError(
+            "No single-layer bar arrangement within the candidate set meets area, "
+            "maximum steel and clear-spacing checks. Increase the section, use more "
+            "layers with a separate detailing check, or expand the candidate set."
+        )
+    candidates.sort(key=lambda item: (item["area_surplus_mm2"], item["bar_count"], item["bar_diameter_mm"]))
+    return {
+        "selection_method": "minimum provided steel area among candidate single-layer layouts satisfying design area and spacing rules",
+        "selected": candidates[0],
+        "next_candidates": candidates[1:6],
+    }
+
+
 def _round_dict(values: Mapping[str, Any], digits: int = 3) -> dict[str, Any]:
     """Round floats for presentation while retaining strings, integers and lists."""
     result: dict[str, Any] = {}
