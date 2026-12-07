@@ -266,7 +266,7 @@
     }
   ],
   "first_engine_scope": {
-    "implemented": "short braced axial design by equations 38/39; short/slender classification; minimum eccentricity for moment-designed cases; braced-slender additional-moment estimate with K supplied or conservatively 1.0; uniaxial rectangular-section strain compatibility; discrete 4- and 8-bar selection; longitudinal steel limits; link containment diameter and pitch selection.",
+    "implemented": "short braced axial equations 38/39 with full equation-selection conditions; short/slender classification; minimum eccentricity; braced slender additional moment with BS 8110 end-moment envelope using M1/M2; uniaxial rectangular-section strain compatibility; discrete 4- and 8-bar perimeter selection; reinforcement minimum/maximum and cover/aggregate clear-spacing checks; compression-bar link diameter and pitch; trial-by-trial reinforcement rejection/selection trace.",
     "not_implemented": [
       "global frame analysis/load take-down",
       "unbraced slender/sway P-Delta analysis",
@@ -277,7 +277,8 @@
       "lap/development/coupler calculations",
       "circular or irregular column sections",
       "fire and robustness checks",
-      "construction drawing generation"
+      "construction drawing generation",
+      "signed end-moment envelope for unbraced slender columns; global sway/P-delta analysis"
     ],
     "release_status": "preliminary_member_check_only_engineering_review_required_issue_for_construction_false",
     "standards_profile_reference": "data/standards/aster_rc_column_bs8110_profile_v1.json"
@@ -285,12 +286,12 @@
   "example_programme": {
     "dataset_id": "aster_rc_column_calculation_examples_v1",
     "target_records": 5000,
-    "authored_input_fixtures": 1,
-    "automated_regression_tests": 11,
+    "authored_input_fixtures": 2,
+    "automated_regression_tests": 15,
     "generated_training_records": 0,
     "accepted_training_records": 0,
     "trained_records": 0,
-    "status": "target_only_one_regression_example_fixture_authored_not_a_training_dataset",
+    "status": "target_only_two_input_fixtures_and_15_regression_tests_no_training_dataset",
     "quality_requirements": [
       "Every example includes a complete action envelope and explicit design combination.",
       "Each numerical output is reproducible from a versioned solver and immutable structured inputs.",
