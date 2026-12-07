@@ -124,6 +124,8 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - data/research/ — metadata registry for candidate research datasets and licences.
 - data/drawings/ — source registry for real-world architectural and structural drawing candidates, including reuse-rights gates.
 - data/curriculum/aster_drawing_intelligence_curriculum_v1.json — additional drawing, diagnosis and engineering course paths.
+- data/curriculum/aster_rc_beam_course_v1.json — authored 12-lesson reinforced-concrete beam course with a 10,000-example generation target (not yet generated or trained).
+- docs/SUPERSTRUCTURE_SEQUENCE_AND_RC_BEAMS.md — structural-frame versus masonry sequence, code gates and follow-on course order.
 - docs/DRAWING_INTELLIGENCE_AND_CORPUS_PLAN.md — acquisition targets, Firecrawl workflow and drawing quality gates.
 - data/sites/ — offline road/weather/geotechnical data-pack guidance.
 - data/mixes/ — concrete-mix evidence and qualification guidance.
