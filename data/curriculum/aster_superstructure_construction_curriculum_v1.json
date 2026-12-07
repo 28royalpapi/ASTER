@@ -1571,7 +1571,10 @@
       }
     ],
     "edition_warning": "The current availability of a British or European standard does not prove adoption in Nigeria or applicability to a Lagos project. Resolve the project's authority, contract and adopted editions before numerical code rules are enabled.",
-    "known_edition_watch": "BSI currently lists BS EN 13670:2009 as current but under review. BSI's project page says BS EN 13670:2026 is scheduled for publication on 6 January 2027; as of 7 December 2026 it must not be labelled a published/current edition."
+    "known_edition_watch": "BSI currently lists BS EN 13670:2009 as current but under review. BSI's project page says BS EN 13670:2026 is scheduled for publication on 6 January 2027; as of 7 December 2026 it must not be labelled a published/current edition.",
+    "registry_reference": "data/standards/aster_construction_execution_registry_v1.json",
+    "stair_reference_section": "The 2006 Nigeria National Building Code Section 7.17 values are explicitly included as a conditional interior-exit-stair reference, not universal stair dimensions.",
+    "execution_registry_standard_count": 13
   },
   "source_register": [
     {
