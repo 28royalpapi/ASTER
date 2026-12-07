@@ -497,6 +497,9 @@ def design_short_braced_column_low_moment(
     longitudinal_bar_diameter_mm: float,
     link_diameter_mm: float,
     link_spacing_mm: float,
+    cover_mm: float,
+    aggregate_size_mm: float,
+    link_zone_length_mm: float,
     effective_height_in_depth_plane_mm: float,
     effective_height_in_breadth_plane_mm: float,
     braced_system_confirmed: bool,
@@ -527,6 +530,9 @@ def design_short_braced_column_low_moment(
     dia = _positive("longitudinal_bar_diameter_mm", longitudinal_bar_diameter_mm)
     link_dia = _positive("link_diameter_mm", link_diameter_mm)
     link_pitch = _positive("link_spacing_mm", link_spacing_mm)
+    cover = _nonnegative("cover_mm", cover_mm)
+    aggregate = _positive("aggregate_size_mm", aggregate_size_mm)
+    link_zone_length = _positive("link_zone_length_mm", link_zone_length_mm)
     le_depth = _positive("effective_height_in_depth_plane_mm", effective_height_in_depth_plane_mm)
     le_breadth = _positive("effective_height_in_breadth_plane_mm", effective_height_in_breadth_plane_mm)
     max_unrestrained = _nonnegative("maximum_unrestrained_bar_distance_mm", maximum_unrestrained_bar_distance_mm)
@@ -565,6 +571,19 @@ def design_short_braced_column_low_moment(
     max_link_pitch = 12.0 * dia
     link_dia_status = "pass" if link_dia >= min_link_dia else "fail"
     link_pitch_status = "pass" if link_pitch <= max_link_pitch else "fail"
+    clear_breadth_spacing = b - 2.0 * (cover + link_dia + dia)
+    clear_depth_spacing = h - 2.0 * (cover + link_dia + dia)
+    minimum_clear_bar_spacing = max(aggregate + 5.0, dia)
+    bar_fit_status = (
+        "pass"
+        if longitudinal_bar_count == 4
+        and clear_breadth_spacing >= minimum_clear_bar_spacing
+        and clear_depth_spacing >= minimum_clear_bar_spacing
+        else "fail_or_manual_bar_layout_check_required"
+    )
+    link_spaces = ceil(link_zone_length / link_pitch)
+    actual_link_spacing = link_zone_length / link_spaces
+    link_count = link_spaces + 1
     longitudinal_status = (
         "pass"
         if As >= max(as_required, as_min) and As <= as_max and N_capacity_kN >= N
@@ -603,6 +622,12 @@ def design_short_braced_column_low_moment(
             "maximum_area_mm2": as_max,
             "provided_ratio_percent": ratio_pct,
             "bar_layout": bar_layout,
+            "cover_mm": cover,
+            "aggregate_size_mm": aggregate,
+            "clear_bar_spacing_breadth_direction_mm": clear_breadth_spacing,
+            "clear_bar_spacing_depth_direction_mm": clear_depth_spacing,
+            "minimum_clear_bar_spacing_mm": minimum_clear_bar_spacing,
+            "bar_fit_check": bar_fit_status,
             "capacity_by_Eq38_kN": N_capacity_kN,
             "utilisation": N / N_capacity_kN,
             "status": longitudinal_status,
@@ -628,10 +653,15 @@ def design_short_braced_column_low_moment(
             "bar_containment_check": "pass" if max_unrestrained <= 150.0 and included_angle <= 135.0 else "fail",
             "detailing_requirement": "Every corner and alternate bar in the outer reinforcement layer must be supported by a link/crosstie with included angle no greater than 135 degrees; no compression bar may be more than 150 mm from a restrained bar.",
             "cross_tie_or_closed_link_layout": bar_layout,
+            "link_zone_length_mm": link_zone_length,
+            "link_spaces": link_spaces,
+            "link_count_in_zone": link_count,
+            "actual_equal_link_spacing_mm": actual_link_spacing,
+            "link_count_note": "Uniform calculated count only. Joint/end confinement zones, splice zones and seismic link spacing require their own code checks and are not covered by this low-moment column route.",
         },
         "overall_calculation_status": (
             "calculation_checks_pass_detailing_and_global_column_checks_required"
-            if longitudinal_status == "pass" and link_dia_status == "pass" and link_pitch_status == "pass" and max_unrestrained <= 150.0 and included_angle <= 135.0
+            if longitudinal_status == "pass" and link_dia_status == "pass" and link_pitch_status == "pass" and max_unrestrained <= 150.0 and included_angle <= 135.0 and bar_fit_status == "pass"
             else "fail"
         ),
         "not_checked": [
