@@ -231,5 +231,18 @@
     "numerical_design_requires_independent_oracle": true,
     "standards_menu_label_is_not_implemented_code": true,
     "main_branch_policy": "This path is prepared on the work branch and is not merged to main."
+  },
+  "construction_methodology_reference": {
+    "file": "data/curriculum/aster_superstructure_construction_curriculum_v1.json",
+    "detail_document": "docs/SUPERSTRUCTURE_CONSTRUCTION_METHODS_AND_STANDARDS.md",
+    "standards_registry": "data/standards/aster_construction_execution_registry_v1.json",
+    "stage_count": 19,
+    "multi_storey_stage_count": 11,
+    "bungalow_stage_count": 8,
+    "example_target_per_stage": 5000,
+    "total_example_target": 95000,
+    "generated_examples": 0,
+    "accepted_examples": 0,
+    "status": "stage_curriculum_authored_examples_not_generated"
   }
 }
