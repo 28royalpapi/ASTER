@@ -85,6 +85,8 @@ Important restrictions:
 - Do not mix factors, resistance equations, load combinations or detailing limits between code families.
 - BS 8110 is a legacy route; ASTER must not silently apply it to a new project.
 - The standards menu is not proof that a code implementation is complete. Every route needs source-backed parameters, verified numerical oracles, tests and independent review.
+- The candidate standards visible in the Prota screenshots have been transcribed to `data/standards/aster_design_code_registry_v1.json`: 34 labels across concrete, seismic, steel, cold-formed steel and loading. Every route is marked catalogue-only; ambiguous labels such as DPT 1302-61, NBC 2015, TS 648, TURKISH CYTHYE/TSC2016 and MS 1553 remain unresolved rather than guessed.
+- The registry also records missing discipline families: masonry, timber, geotechnical/foundations, fire/robustness, execution/temporary works, and precast/prestressed concrete.
 - Do not reproduce copyrighted standard text or tables in training examples without the necessary licence.
 
 ### Masonry and lintel follow-on code family
