@@ -408,9 +408,11 @@ def design_beam_shear_links(
     link_diameter_mm: float,
     link_legs: int,
     provided_spacing_mm: float,
+    maximum_tension_bar_distance_from_link_leg_mm: float | None = None,
     structural_importance: bool = True,
 ) -> dict[str, Any]:
     """Design vertical links using BS 8110-1 Table 3.7 and clauses 3.4.5.2–3.4.5.5."""
+
     V = _nonnegative("shear_kN", shear_kN)
     b = _positive("breadth_mm", breadth_mm)
     d = _positive("effective_depth_mm", effective_depth_mm)
@@ -458,6 +460,18 @@ def design_beam_shear_links(
             else "fail"
         )
 
+    horizontal_distance = (
+        None if maximum_tension_bar_distance_from_link_leg_mm is None
+        else _nonnegative(
+            "maximum_tension_bar_distance_from_link_leg_mm",
+            maximum_tension_bar_distance_from_link_leg_mm,
+        )
+    )
+    horizontal_leg_check = (
+        "not_checked_member_bar_layout_required"
+        if horizontal_distance is None
+        else "pass" if horizontal_distance <= 150.0 else "fail"
+    )
     return {
         "design_shear_kN": V,
         "design_shear_stress_N_mm2": v,
@@ -475,6 +489,9 @@ def design_beam_shear_links(
             "maximum_pitch_for_minimum_links_mm": min_link_pitch_max,
             "minimum_link_resistance_check": "pass" if min_links else "fail",
             "spacing_check": spacing_status,
+            "maximum_tension_bar_distance_from_link_leg_mm": horizontal_distance,
+            "maximum_allowed_distance_from_link_leg_mm": 150.0,
+            "horizontal_leg_spacing_check": horizontal_leg_check,
         },
     }
 
