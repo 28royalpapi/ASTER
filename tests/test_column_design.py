@@ -127,7 +127,7 @@ def test_short_column_with_uniaxial_moment_uses_section_strain_compatibility():
     assert result.utilisation_ratio <= 1.0
     assert result.longitudinal_bar_designation is not None
     assert result.required_steel_area_mm2 is None
-    assert any("continuous As,req interpolation is not reported" in step
+    assert any("continuous interpolated As,req is not reported" in step
                for step in result.calculation_steps)
 
 
