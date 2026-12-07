@@ -52,11 +52,11 @@ def test_bs8110_equation_39_axial_column_matches_independent_hand_calculation():
     gross_area = 225.0 * 225.0
     required_area = (
         590_000.0 - 0.35 * 25.0 * gross_area
-    ) / (0.67 * 460.0 - 0.35 * 25.0)
+    ) / (0.70 * 460.0 - 0.35 * 25.0)
     provided_area = 4.0 * math.pi * 16.0**2 / 4.0
     expected_capacity = (
         0.35 * 25.0 * (gross_area - provided_area)
-        + 0.67 * 460.0 * provided_area
+        + 0.70 * 460.0 * provided_area
     ) / 1000.0
 
     assert result.status == "preliminary_member_check_pass_engineering_review_required"
@@ -92,7 +92,7 @@ def test_bs8110_equation_38_is_an_explicit_nominal_eccentricity_route():
     gross = 225.0 * 225.0
     required = (
         400_000.0 - 0.40 * 25.0 * gross
-    ) / (0.75 * 460.0 - 0.40 * 25.0)
+    ) / (0.80 * 460.0 - 0.40 * 25.0)
     assert result.method == "BS8110_eq38_short_axial_nominal_eccentricity"
     assert result.required_steel_area_mm2 == pytest.approx(max(0.004 * gross, required))
     assert result.minimum_moment_x_kNm == 0.0
