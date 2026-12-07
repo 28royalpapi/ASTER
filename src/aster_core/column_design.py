@@ -101,6 +101,8 @@ class ColumnDesignRequest:
     end_moment_2_y_kNm: float | None = None
     vertically_cast: bool = True
     link_available_diameters_mm: tuple[float, ...] = (8.0, 10.0, 12.0)
+    longitudinal_bar_prefix: str = "Y"
+    link_bar_prefix: str = "Y"
     longitudinal_available_diameters_mm: tuple[float, ...] = (
         12.0, 16.0, 20.0, 25.0, 32.0
     )
@@ -194,6 +196,8 @@ class ColumnDesignRequest:
             raise ValueError(
                 "Equation 39 is a simplified short braced axial-load route; use the analysis_moment_envelope route when significant applied moments exist"
             )
+        if not self.longitudinal_bar_prefix.strip() or not self.link_bar_prefix.strip():
+            raise ValueError("Longitudinal and link bar notation prefixes must be non-empty")
         if not self.longitudinal_available_diameters_mm:
             raise ValueError("At least one longitudinal bar diameter must be available")
         if not self.link_available_diameters_mm:
@@ -350,7 +354,7 @@ def _link_design(
         else "closed rectangular perimeter link plus designed crossties restraining intermediate face bars; verify the 135-degree hook and 150 mm restraint rules on the cage drawing"
     )
     return ColumnLinkDesign(
-        designation=f"T{link_diameter:g}",
+        designation=f"{request.link_bar_prefix}{link_diameter:g}",
         diameter_mm=link_diameter,
         spacing_mm=spacing,
         code_minimum_diameter_mm=minimum_diameter,
@@ -767,7 +771,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
         )
         for candidate in candidates:
             area, count, diameter, bars = candidate
-            designation = f"{count}T{diameter:g}"
+            designation = f"{count}{request.longitudinal_bar_prefix}{diameter:g}"
             if area < required_area:
                 steps.append(
                     f"Trial {designation}: As,prov={area:.1f} mm² < As,req={required_area:.1f} mm²; reject."
@@ -828,7 +832,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
             demand = design_mx if depth_axis == "x" else design_my
             if capacity_kNm >= demand:
                 steps.append(
-                    f"Trial {count}T{diameter:g}: section analysis at N_Ed gives "
+                    f"Trial {count}{request.longitudinal_bar_prefix}{diameter:g}: section analysis at N_Ed gives "
                     f"M_Rd={capacity_kNm:.2f} kN·m >= M_Ed={demand:.2f} kN·m; selected."
                 )
                 selected = candidate
@@ -869,7 +873,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
     if not minimum_steel <= provided_area <= maximum_steel:
         unsupported.append("Provided longitudinal steel is outside the BS 8110 column percentage limits.")
     steps.extend([
-        f"Selected longitudinal reinforcement: {bar_count}T{bar_diameter:g}; "
+        f"Selected longitudinal reinforcement: {bar_count}{request.longitudinal_bar_prefix}{bar_diameter:g}; "
         f"As,prov={provided_area:.1f} mm² ({ratio:.3f}% Ag).",
         f"Link minimum diameter=max(6, 0.25×{bar_diameter:g})="
         f"{link_design.code_minimum_diameter_mm:.1f} mm; selected {link_design.designation}.",
@@ -933,7 +937,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
         reinforcement_ratio_percent=ratio,
         longitudinal_bar_count=bar_count,
         longitudinal_bar_diameter_mm=bar_diameter,
-        longitudinal_bar_designation=f"{bar_count}T{bar_diameter:g}",
+        longitudinal_bar_designation=f"{bar_count}{request.longitudinal_bar_prefix}{bar_diameter:g}",
         bars=bars,
         column_links=link_design,
         axial_capacity_kN=(axial_capacity_n / 1000.0) if axial_capacity_n is not None else None,
