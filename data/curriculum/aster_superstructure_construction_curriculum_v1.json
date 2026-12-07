@@ -1481,7 +1481,11 @@
       "Real drawings require usage rights, page/region annotations and source/revision provenance.",
       "Negative cases teach ASTER when to stop, request missing data, reject unsafe work or escalate to a professional.",
       "A 5,000 target is not reported as generated, accepted or trained until files exist and pass all quality gates."
-    ]
+    ],
+    "seed_case_file": "data/curriculum/aster_superstructure_construction_seed_cases_v1.json",
+    "authored_seed_case_records": 38,
+    "seed_stage_coverage": 19,
+    "seed_case_status": "authored_illustrative_cases_pending_qualified_review_not_accepted_training_data"
   },
   "standards_framework": {
     "nigeria_lagos_route": {
