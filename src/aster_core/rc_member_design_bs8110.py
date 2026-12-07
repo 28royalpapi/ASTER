@@ -1515,7 +1515,11 @@ def design_continuous_one_way_slab_table312_bs8110(
     main_bar_spacing_mm: float,
     distribution_bar_diameter_mm: float,
     distribution_bar_spacing_mm: float,
-    end_support_condition: str = "continuous",
+    span_count: int,
+    approximately_equal_spans_confirmed: bool,
+    uniformly_distributed_loading_confirmed: bool,
+    all_spans_at_maximum_ultimate_load_confirmed: bool,
+    end_support_condition: str,
     top_bar_diameter_mm: float | None = None,
     top_bar_spacing_mm: float | None = None,
 ) -> dict[str, Any]:
@@ -1530,6 +1534,14 @@ def design_continuous_one_way_slab_table312_bs8110(
         raise ValueError("slab mark must not be empty")
     if end_support_condition not in {"simple", "continuous"}:
         raise ValueError("end_support_condition must be simple or continuous")
+    if not isinstance(span_count, int) or span_count < 3:
+        raise ValueError("Table 3.12 route requires a continuous one-way system with at least three spans")
+    if not approximately_equal_spans_confirmed:
+        raise ValueError("Table 3.12 route requires confirmation that spans are approximately equal")
+    if not uniformly_distributed_loading_confirmed:
+        raise ValueError("Table 3.12 route requires substantially uniformly distributed loading")
+    if not all_spans_at_maximum_ultimate_load_confirmed:
+        raise ValueError("Table 3.12 single-load simplification requires all spans loaded with the maximum design ultimate load")
     L = _positive("span_m", span_m)
     width = _positive("bay_width_m", bay_width_m)
     h = _positive("slab_thickness_mm", slab_thickness_mm)
@@ -1584,6 +1596,7 @@ def design_continuous_one_way_slab_table312_bs8110(
     As_min = min_ratio * 1000.0 * h / (1.0 + min_ratio)
     stations: dict[str, Any] = {}
     max_bottom_required = 0.0
+    max_bottom_flexural_required = 0.0
     max_top_required = 0.0
     for name, coefficient in coeffs.items():
         M = abs(coefficient * F_per_span_strip * L)
@@ -1606,6 +1619,7 @@ def design_continuous_one_way_slab_table312_bs8110(
             supplied_at_face = top_As
         else:
             max_bottom_required = max(max_bottom_required, required_with_min)
+            max_bottom_flexural_required = max(max_bottom_flexural_required, as_req)
             supplied_at_face = main_As
         stations[name] = {
             "moment_coefficient": coefficient,
@@ -1687,7 +1701,7 @@ def design_continuous_one_way_slab_table312_bs8110(
         else "fail_or_escalate"
     )
 
-    fs = 2.0 * fy * max_bottom_required / (3.0 * main_As)
+    fs = 2.0 * fy * max_bottom_flexural_required / (3.0 * main_As)
     m_over_bd2 = (
         stations["end_span_sagging"]["moment_kNm_per_m"] * 1_000_000.0
         / (1000.0 * d**2)
@@ -1708,8 +1722,10 @@ def design_continuous_one_way_slab_table312_bs8110(
             "Qk_not_greater_than_1_25_Gk": Qk / Gk <= 1.25,
             "Qk_not_greater_than_5_kN_m2": Qk <= 5.0,
             "end_support_condition": end_support_condition,
-            "all_spans_assumed_equally_loaded": True,
-            "span_equality_and_uniform_load_are_project_geometry_assumptions": True,
+            "span_count": span_count,
+            "approximately_equal_spans_confirmed": approximately_equal_spans_confirmed,
+            "uniformly_distributed_loading_confirmed": uniformly_distributed_loading_confirmed,
+            "all_spans_at_maximum_ultimate_load_confirmed": all_spans_at_maximum_ultimate_load_confirmed,
             "table_3_12_includes_code_20_percent_support_moment_reduction": True,
         },
         "loads": {"Gk_kN_m2": Gk, "Qk_kN_m2": Qk, "ultimate_load_kN_m2": wu},
