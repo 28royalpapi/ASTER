@@ -1097,6 +1097,14 @@ def design_simply_supported_beam_from_architecture(
         link_diameter_mm=link_diameter_mm,
         longitudinal_bar_diameter_mm=bottom_bar_diameter_mm,
     )
+    link_geometry = _required_transverse_link_legs(
+        breadth_mm=b,
+        cover_mm=cover,
+        link_diameter_mm=link_diameter_mm,
+        effective_depth_mm=d,
+    )
+    link_legs = int(link_geometry["required_vertical_link_legs"])
+    horizontal_link_spacing = float(link_geometry["horizontal_leg_spacing_mm"])
 
     support_probe = design_beam_shear_links(
         shear_kN=V,
@@ -1106,9 +1114,10 @@ def design_simply_supported_beam_from_architecture(
         fyv_N_mm2=fy_N_mm2,
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=select_standard_link_pitch(0.75 * d),
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
     )
     support_limit = min(
         support_probe["link"]["required_or_maximum_spacing_mm"] or 0.0,
@@ -1127,9 +1136,10 @@ def design_simply_supported_beam_from_architecture(
         fyv_N_mm2=fy_N_mm2,
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=selected_support_pitch,
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
     )
     vc = high_zone["concrete_shear_stress_vc_N_mm2"]
     threshold_shear_kN = (vc + 0.4) * b * d / 1000.0
@@ -1144,9 +1154,10 @@ def design_simply_supported_beam_from_architecture(
         fyv_N_mm2=fy_N_mm2,
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=select_standard_link_pitch(0.75 * d),
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
     )
     centre_limit = min(
         centre_probe["link"]["required_or_maximum_spacing_mm"] or 0.0,
@@ -1165,9 +1176,10 @@ def design_simply_supported_beam_from_architecture(
         fyv_N_mm2=fy_N_mm2,
         tension_steel_mm2=flexure.provided_tension_steel_mm2,
         link_diameter_mm=link_diameter_mm,
-        link_legs=2,
+        link_legs=link_legs,
         provided_spacing_mm=selected_span_pitch,
         maximum_tension_bar_distance_from_link_leg_mm=maximum_bar_distance,
+        horizontal_spacing_between_link_legs_mm=horizontal_link_spacing,
     )
     deflection = _effective_span_ratio_check(
         effective_span_mm=L * 1000.0,
@@ -1213,7 +1225,8 @@ def design_simply_supported_beam_from_architecture(
         "reinforcement_selection": reinforcement_selection,
         "flexure": asdict(flexure),
         "shear_detailing": {
-            "two_leg_link_horizontal_bar_distance_screen_mm": maximum_bar_distance,
+            "longitudinal_tension_bar_distance_to_nearest_link_leg_mm": maximum_bar_distance,
+            "link_leg_geometry": link_geometry,
             "support_zone": {
                 "length_from_each_support_m": support_zone_m,
                 "selected_link_spacing_mm": selected_support_pitch,
