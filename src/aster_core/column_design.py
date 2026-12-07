@@ -285,6 +285,7 @@ def _link_design(
     request: ColumnDesignRequest,
     *,
     longitudinal_diameter_mm: float,
+    longitudinal_bar_count: int = 4,
 ) -> ColumnLinkDesign | None:
     minimum_diameter = max(6.0, longitudinal_diameter_mm / 4.0)
     valid_links = sorted(
@@ -310,8 +311,8 @@ def _link_design(
         return None
     arrangement = (
         "closed rectangular perimeter link restraining all four corner bars"
-        if request.allowed_longitudinal_bar_counts == (4,)
-        else "closed perimeter link; add designed crossties to restrain intermediate face bars"
+        if longitudinal_bar_count == 4
+        else "closed rectangular perimeter link plus designed crossties restraining intermediate face bars; verify the 135-degree hook and 150 mm restraint rules on the cage drawing"
     )
     return ColumnLinkDesign(
         designation=f"T{link_diameter:g}",
@@ -692,7 +693,7 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
                 break
     else:
         method = "BS8110_uniaxial_rectangular_strain_compatibility"
-        required_area = minimum_steel
+        required_area = None
         if design_moment_axis is None:
             unsupported.append("A design moment axis could not be established.")
             return _unsupported_result(
@@ -722,7 +723,6 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
             if capacity_kNm >= demand:
                 selected = candidate
                 moment_capacity_kNm = capacity_kNm
-                required_area = area
                 break
 
     if selected is None:
@@ -737,7 +737,11 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
         )
 
     provided_area, bar_count, bar_diameter, bars = selected
-    link_design = _link_design(request, longitudinal_diameter_mm=bar_diameter)
+    link_design = _link_design(
+        request,
+        longitudinal_diameter_mm=bar_diameter,
+        longitudinal_bar_count=bar_count,
+    )
     if link_design is None:
         unsupported.append("No available link product meets the BS 8110 minimum link diameter.")
         return _unsupported_result(
