@@ -1,0 +1,156 @@
+{
+  "profile_id": "aster_rc_column_bs8110_1_1997_v1",
+  "as_of": "2026-12-07",
+  "status": "initial_bounded_implementation_preliminary_not_issue_for_construction",
+  "concrete_member_design_code": {
+    "standard": "BS 8110-1:1997",
+    "use_rule": "Use only where the individual project design basis, approving authority and responsible engineer explicitly accept this standard and edition. This record is not a statement that BS 8110 applies nationwide in Nigeria.",
+    "implemented_clauses": {
+      "3.8.1.3": "Short/slender classification: braced threshold 15 and unbraced threshold 10 for effective-height-to-section-dimension ratios.",
+      "3.8.1.5": "Braced/unbraced classification is supplied from the verified global stability system; ASTER does not infer it from the architectural plan alone.",
+      "3.8.1.6": "Effective height le = beta * clear height; beta is supplied from a verified end-restraint assessment.",
+      "3.8.2.4": "Minimum eccentricity: 0.05 times the overall dimension in the plane of bending, capped at 20 mm.",
+      "3.8.3.1": "Braced slender-column additional moment from ultimate deflection. First increment uses K=1.0 unless an approved K is supplied.",
+      "3.8.4.3": "Short-column simplified axial resistance equation 38, nominal-eccentricity-only case.",
+      "3.8.4.4": "Short braced column equation 39 for approximately symmetrical beam arrangements, uniformly distributed imposed loads and beam spans differing by no more than 15 percent.",
+      "3.8.4.1_and_3.4.4": "Uniaxial rectangular-section resistance using plane-section strain compatibility and the BS 8110 design stress-block assumptions.",
+      "3.12.5": "Column longitudinal reinforcement minimum percentage and minimum number/diameter of bars.",
+      "3.12.6.2": "Maximum longitudinal reinforcement for vertically and horizontally cast columns, with higher limit at laps.",
+      "3.12.7.1": "Compression-bar link diameter and pitch.",
+      "3.12.7.2": "Link restraint arrangement for corner/alternate longitudinal bars and maximum distance to restrained bars."
+    },
+    "equations": {
+      "38": "NEd = 0.40 fcu (Ag - Asc) + 0.75 fy Asc",
+      "39": "NEd = 0.35 fcu (Ag - Asc) + 0.67 fy Asc",
+      "minimum_steel": "As,min = 0.004 Ag",
+      "maximum_steel_vertical": "As,max = 0.06 Ag",
+      "maximum_steel_horizontal": "As,max = 0.08 Ag",
+      "maximum_steel_at_laps": "As,max = 0.10 Ag",
+      "minimum_eccentricity": "emin = min(0.05 h, 20 mm)",
+      "effective_length": "le = beta l0",
+      "braced_slender_additional_moment": "Madd = N au; au = beta_a K h; beta_a = (le/b')^2 / 2000",
+      "link_diameter": "dlink >= max(6 mm, 0.25 dlong,max)",
+      "link_spacing": "slink <= 12 dlong,min"
+    },
+    "equation_39_conditions": [
+      "short column in both principal directions",
+      "braced column design route",
+      "beams on the relevant column joint are approximately symmetrically arranged",
+      "beams carry uniformly distributed imposed loading",
+      "beam spans differ by no more than 15 percent of the longer span",
+      "no significant applied design moment envelope"
+    ],
+    "equation_38_conditions": [
+      "short column in both principal directions",
+      "the column is genuinely subject only to axial load with no significant applied moment, apart from nominal eccentricity",
+      "the structure and connected members support the assumptions of the selected simplified route"
+    ],
+    "section_analysis_assumptions": {
+      "concrete": "Extreme compression strain 0.0035; rectangular design stress block 0.45 fcu with depth 0.9 x.",
+      "reinforcement": "Elastic-perfectly-plastic design response capped at 0.87 fy, with Es = 200,000 MPa.",
+      "plane_sections": "Plane sections remain plane; section equilibrium is solved for axial force and uniaxial moment.",
+      "limitations": "The implemented neutral-axis solver is a first independent implementation. It requires calibration against controlled BS 8110 examples, a separate solver and qualified engineer review before safety-critical use."
+    },
+    "detailing_rules": {
+      "minimum_rectangular_column_bars": 4,
+      "minimum_circular_column_bars": 6,
+      "minimum_longitudinal_bar_diameter_mm": 12,
+      "vertical_cast_column_maximum_reinforcement_ratio": 0.06,
+      "maximum_reinforcement_ratio_at_laps": 0.1,
+      "compression_bar_link_minimum_diameter_mm": 6,
+      "compression_bar_link_spacing_multiple": 12,
+      "link_arrangement_max_hook_included_angle_degrees": 135,
+      "maximum_distance_to_restrained_compression_bar_mm": 150,
+      "note": "These are separate detailing checks. The initial engine does not calculate column shear resistance, joint shear or seismic confinement."
+    }
+  },
+  "reinforcement_product_standards": {
+    "nigeria_candidate": {
+      "standard": "NIS 117:2024",
+      "title": "Specification for Steel Bars for the Reinforcement of Concrete (Grade 420)",
+      "publisher": "Standards Organisation of Nigeria",
+      "status": "listed_in_son_library_catalogue",
+      "source_url": "https://www.son.gov.ng/library/?g=civil&s=2&t=groups-opac",
+      "rule": "The bar grade must come from the product marking, manufacturer certificate and test evidence. The calculation engine uses fy supplied by the project; it does not infer 420 MPa from a Y/T bar label.",
+      "compatibility_gate": "A project combining Grade 420 product steel and the legacy BS 8110 design route requires documented approval of that material/code pairing by the responsible engineer."
+    },
+    "scheduling_candidate": {
+      "standard": "NIS 19:1974",
+      "title": "Specification for bending dimensions and scheduling of bars for the reinforcement of concrete",
+      "publisher": "Standards Organisation of Nigeria",
+      "status": "listed_in_son_library_catalogue_edition_and_current_application_to_be_confirmed",
+      "source_url": "https://www.son.gov.ng/library/?g=civil&s=2&t=groups-opac",
+      "rule": "This is a bar scheduling/bending reference, not the column resistance design code."
+    }
+  },
+  "structural_steel_distinction": {
+    "description": "Structural steel member design and reinforcing-bar product conformity are different engineering routes.",
+    "candidate_design_codes": [
+      "BS 5950 (where accepted by the authority/project)",
+      "BS 449 (legacy route where accepted)",
+      "EN 1993 (applicable edition and National Annex)",
+      "AISC 360 (exact edition where selected)"
+    ],
+    "note": "These codes apply to structural steel members/connections. They do not replace concrete column design or reinforcement product specifications for bars embedded in concrete."
+  },
+  "initial_engine_scope": {
+    "implemented": [
+      "short braced axial equation 38",
+      "short braced axial equation 39",
+      "short/slender classification",
+      "minimum eccentricity on moment-design route",
+      "braced-slender additional moment with K supplied or conservatively set to 1",
+      "uniaxial rectangular section strain compatibility",
+      "4- and 8-bar perimeter selection",
+      "minimum/maximum longitudinal steel",
+      "compression link diameter and spacing"
+    ],
+    "not_implemented": [
+      "global frame analysis/load takedown",
+      "unbraced slender sway/P-delta analysis",
+      "biaxial interaction",
+      "column shear design",
+      "seismic confinement",
+      "beam-column joint shear",
+      "development/lap/coupler design",
+      "circular/irregular columns",
+      "fire and robustness"
+    ],
+    "result_label": "preliminary_member_check_engineering_review_required",
+    "issue_for_construction": false
+  },
+  "implementation_references": [
+    {
+      "title": "Structura.ng — Column design: short and slender",
+      "date": "2026-08-23",
+      "url": "https://structura.ng/learn/column-design",
+      "role": "Nigerian worked-example arithmetic regression reference, not the controlled standard."
+    },
+    {
+      "title": "ProtaStructure Design Guide — Column Design to BS 8110-1:1997, Version 4.0",
+      "date": "2022-06-16",
+      "url": "https://d2dpssj7o46s6b.cloudfront.net/documents/protastructure-design-guide-column-design-to-bs-8110-1-1997.pdf",
+      "role": "Public vendor documentation used to identify the expected commercial column-design workflow; no Prota source code or protected graphics are copied."
+    },
+    {
+      "title": "SON Library Civil/Building Standards catalogue",
+      "url": "https://www.son.gov.ng/library/?g=civil&s=2&t=groups-opac",
+      "role": "Official Nigerian product-standard catalogue."
+    },
+    {
+      "title": "Nasarawa Urban Development Board Development Control Standards and Regulations, Fourth Edition, 2021",
+      "url": "https://naudb.ng/storage/2022/10/NUDB-Handbook-and-Regulations.pdf",
+      "role": "Jurisdiction-specific example of a Nigerian authority listing BS 8110 for RC and BS 449/5950 for structural steel. Not a nationwide adoption statement."
+    }
+  ],
+  "safety_and_release_gates": [
+    "The exact design code edition and local approving authority are confirmed per project.",
+    "The action envelope must be traceable to a separate frame analysis/load-take-down source.",
+    "All effective length factors and bracing assumptions require supporting structural evidence.",
+    "The equation 38/39 scope conditions must be met before those equations are enabled.",
+    "A biaxial or unbraced-slender column must not be marked passing by this engine.",
+    "Column shear, seismic confinement, joint shear, anchorage and laps remain separate required checks.",
+    "The material grade and product certificate must be consistent with the selected design route.",
+    "A qualified structural engineer must independently verify the result before real project use."
+  ]
+}
