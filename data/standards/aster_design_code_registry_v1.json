@@ -286,12 +286,22 @@
       "supporting_standards": [
         {
           "label": "EN 771 series",
-          "purpose": "Product specifications for masonry units; select the correct part for the actual unit type and confirm the adopted national edition."
+          "purpose": "Product specifications for masonry units; select the correct part for the actual unit type and confirm the adopted national edition.",
+          "source_urls": [
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=340351&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=343912&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=343905&Pub=BSI",
+            "https://www.thenbs.com/publicationindex/documents/details?DocId=341036&Pub=BSI"
+          ]
         },
         {
           "label": "BS EN 998-2:2016",
           "current_publication_note": "BSI listing identifies the current publication as incorporating corrigenda July 2019 and November 2025.",
-          "purpose": "Factory-made masonry mortar product characteristics, designation, marking/labelling and assessment/verification; not a substitute for masonry structural design."
+          "purpose": "Factory-made masonry mortar product characteristics, designation, marking/labelling and assessment/verification; not a substitute for masonry structural design.",
+          "source_urls": [
+            "https://cis.ihs.com/CIS/document/351662",
+            "https://knowledge.bsigroup.com/products/specification-for-mortar-for-masonry-masonry-mortar-4"
+          ]
         }
       ],
       "route_rules": [
@@ -299,7 +309,8 @@
         "For a Eurocode route, coordinate the applicable EN 1996 part with EN 1990/EN 1991 actions and EN 1998 where seismic design is required.",
         "An RC lintel uses the selected concrete design route; a steel lintel uses the selected steel route; masonry bearing, restraint and support conditions still require masonry checks.",
         "Load-bearing masonry, RC-frame infill and partitions must be classified separately."
-      ]
+      ],
+      "jurisdiction_note": "BSI's UK transition notes state that first-generation Eurocodes remain the applicable basis for UK construction until 30 March 2028 unless the relevant authority or project specification states otherwise. That UK transition must not be transferred to Nigeria. ASTER must resolve the actual Nigerian authority, contract and adopted edition for each project."
     }
   ],
   "discipline_gaps_to_resolve": [
