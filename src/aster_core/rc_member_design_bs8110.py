@@ -55,6 +55,47 @@ def _minimum_flexural_ratio(fy_N_mm2: float) -> float:
     )
 
 
+def required_rectangular_tension_steel(
+    *,
+    moment_kNm: float,
+    breadth_mm: float,
+    overall_depth_mm: float,
+    effective_depth_mm: float,
+    fcu_N_mm2: float,
+    fy_N_mm2: float,
+    redistribution_ratio: float = 1.0,
+) -> dict[str, float]:
+    """Return the BS 8110 3.4.4.4 singly-reinforced tension-steel requirement."""
+    moment = _positive("moment_kNm", moment_kNm)
+    b = _positive("breadth_mm", breadth_mm)
+    h = _positive("overall_depth_mm", overall_depth_mm)
+    d = _positive("effective_depth_mm", effective_depth_mm)
+    fcu = _positive("fcu_N_mm2", fcu_N_mm2)
+    fy = _positive("fy_N_mm2", fy_N_mm2)
+    beta_b = _positive("redistribution_ratio", redistribution_ratio)
+    if d >= h:
+        raise ValueError("effective depth must be less than overall depth")
+    if beta_b < 0.9 or beta_b > 1.1:
+        raise ValueError("This route accepts only 0–10% redistribution")
+    if fy > 500:
+        raise ValueError("Reinforcement strength above 500 N/mm² is outside this code route")
+    K = moment * 1_000_000.0 / (b * d**2 * fcu)
+    if K > FLEXURE_K_LIMIT:
+        raise NotImplementedError("K exceeds 0.156; doubly reinforced design is not implemented")
+    z = min(d * (0.5 + sqrt(0.25 - K / 0.9)), 0.95 * d)
+    As_req = moment * 1_000_000.0 / (0.87 * fy * z)
+    As_min = _minimum_flexural_ratio(fy) * b * h
+    As_max = BEAM_MAX_LONGITUDINAL_RATIO * b * h
+    return {
+        "K": K,
+        "lever_arm_mm": z,
+        "required_tension_steel_mm2": As_req,
+        "minimum_tension_steel_mm2": As_min,
+        "required_after_minimum_mm2": max(As_req, As_min),
+        "maximum_tension_steel_mm2": As_max,
+    }
+
+
 def bar_area_mm2(diameter_mm: float, count: int = 1) -> float:
     diameter = _positive("bar diameter", diameter_mm)
     if not isinstance(count, int) or count < 1:
