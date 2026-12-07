@@ -175,16 +175,16 @@ class ColumnDesignRequest:
                 raise ValueError(
                     "Analysis-moment design requires a non-zero moment envelope"
                 )
-        for axis, class_is_slender, braced, m1, m2 in (
-            ("x", False, self.braced_x, self.end_moment_1_x_kNm, self.end_moment_2_x_kNm),
-            ("y", False, self.braced_y, self.end_moment_1_y_kNm, self.end_moment_2_y_kNm),
+        for axis, m1, m2 in (
+            ("x", self.end_moment_1_x_kNm, self.end_moment_2_x_kNm),
+            ("y", self.end_moment_1_y_kNm, self.end_moment_2_y_kNm),
         ):
             # The actual slender classification is calculated from effective
             # length below. Here we validate any supplied end-moment pair.
             if (m1 is None) != (m2 is None):
                 raise ValueError(f"End moments M1 and M2 must both be supplied for axis {axis}")
             if m1 is not None and m2 is not None:
-                if m2 <= 0 or abs(m1) > m2:
+                if m2 < 0 or abs(m1) > m2:
                     raise ValueError(
                         f"Axis {axis} end moments require M2 positive and |M1| <= M2"
                     )
@@ -565,6 +565,20 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
             "Unbraced/slender direction y requires a validated global sway/P-Delta and BS 8110 unbraced-column design route."
         )
 
+    if (class_x == "slender" or class_y == "slender") and request.design_basis in {
+        "nominal_eccentricity_only",
+        "approximately_symmetric_beam_arrangement",
+    }:
+        unsupported.append(
+            "BS 8110 equations 38 and 39 are short-column routes. A slender column requires the analysis-moment design route and signed end moments."
+        )
+        return _unsupported_result(
+            request, gross_area, le_x, le_y, slenderness_x, slenderness_y,
+            class_x, class_y, minimum_steel, maximum_steel,
+            request.design_moment_x_kNm, request.design_moment_y_kNm,
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, steps, warnings, unsupported
+        )
+
     # Start from supplied analysis moment envelopes and impose nominal eccentricity.
     applied_mx = request.design_moment_x_kNm
     applied_my = request.design_moment_y_kNm
@@ -753,7 +767,16 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
         )
         for candidate in candidates:
             area, count, diameter, bars = candidate
-            if area < required_area or area > maximum_steel:
+            designation = f"{count}T{diameter:g}"
+            if area < required_area:
+                steps.append(
+                    f"Trial {designation}: As,prov={area:.1f} mm² < As,req={required_area:.1f} mm²; reject."
+                )
+                continue
+            if area > maximum_steel:
+                steps.append(
+                    f"Trial {designation}: As,prov={area:.1f} mm² > As,max={maximum_steel:.1f} mm²; reject."
+                )
                 continue
             capacity_n = _axial_capacity(
                 gross_area_mm2=gross_area,
@@ -763,9 +786,17 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
                 equation=equation,
             )
             if capacity_n >= request.design_axial_load_kN * 1000.0:
+                steps.append(
+                    f"Trial {designation}: N_Rd={capacity_n/1000.0:.2f} kN >= "
+                    f"N_Ed={request.design_axial_load_kN:.2f} kN; selected."
+                )
                 selected = candidate
                 axial_capacity_n = capacity_n
                 break
+            steps.append(
+                f"Trial {designation}: N_Rd={capacity_n/1000.0:.2f} kN < "
+                f"N_Ed={request.design_axial_load_kN:.2f} kN; reject."
+            )
     else:
         method = "BS8110_uniaxial_rectangular_strain_compatibility"
         required_area = None
@@ -796,9 +827,17 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
             capacity_kNm = moment_nmm / 1e6
             demand = design_mx if depth_axis == "x" else design_my
             if capacity_kNm >= demand:
+                steps.append(
+                    f"Trial {count}T{diameter:g}: section analysis at N_Ed gives "
+                    f"M_Rd={capacity_kNm:.2f} kN·m >= M_Ed={demand:.2f} kN·m; selected."
+                )
                 selected = candidate
                 moment_capacity_kNm = capacity_kNm
                 break
+            steps.append(
+                f"Trial {count}T{diameter:g}: section analysis at N_Ed gives "
+                f"M_Rd={capacity_kNm:.2f} kN·m < M_Ed={demand:.2f} kN·m; reject."
+            )
 
     if selected is None:
         unsupported.append(
@@ -851,7 +890,8 @@ def design_rectangular_rc_column(request: ColumnDesignRequest) -> ColumnDesignRe
         steps.append(
             f"Uniaxial section resistance: M_Rd={moment_capacity_kNm:.2f} kN·m "
             f"≥ M_Ed={demand:.2f} kN·m at N_Ed={request.design_axial_load_kN:.2f} kN; "
-            f"utilisation={utilisation:.3f}."
+            f"utilisation={utilisation:.3f}. Discrete bar layouts were searched; "
+            f"a continuous interpolated As,req is not reported by this solver version."
         )
 
     warnings.extend([
