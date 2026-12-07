@@ -127,6 +127,7 @@ print(len(mapped.wall_paths), mapped.unmapped_layers)
 - data/curriculum/aster_rc_beam_course_v1.json — authored 12-lesson reinforced-concrete beam course with a 10,000-example generation target (not yet generated or trained).
 - data/curriculum/aster_superstructure_learning_path_v1.json — canonical frame-versus-masonry classifier, column → beam → slab learning sequence, and distinct construction-stage templates.
 - data/curriculum/aster_superstructure_construction_curriculum_v1.json — 11 multi-storey and 8 bungalow work packages, each with a 5,000-example target (95,000 total target; none generated yet).
+- data/curriculum/aster_superstructure_construction_seed_cases_v1.json — 38 authored scenario seeds (one normal and one hold-point case per stage), pending qualified review and not counted as training data.
 - data/standards/aster_construction_execution_registry_v1.json — Nigerian/Lagos controls, reinforcement/block products, concrete execution, falsework, stairs and roof standard edition records.
 - docs/SUPERSTRUCTURE_CONSTRUCTION_METHODS_AND_STANDARDS.md — researched construction sequence, engineering reasons, hold points, dimensions and standards boundaries.
 - data/standards/aster_design_code_registry_v1.json — 34 candidate code labels transcribed from Prota plus 2 masonry design routes, all catalogue-only pending edition, jurisdiction and implementation verification.
