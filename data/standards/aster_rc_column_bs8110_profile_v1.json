@@ -21,8 +21,8 @@
       "3.8.3.2": "Design moment envelope for a braced slender column bent about a single axis: Mi = max(0.4M1 + 0.6M2, 0.4M2); select the greatest of M2, Mi + Madd, M1 + Madd/2 and N emin."
     },
     "equations": {
-      "38": "NEd = 0.40 fcu (Ag - Asc) + 0.75 fy Asc",
-      "39": "NEd = 0.35 fcu (Ag - Asc) + 0.67 fy Asc",
+      "38": "NEd = 0.40 fcu (Ag - Asc) + 0.80 fy Asc",
+      "39": "NEd = 0.35 fcu (Ag - Asc) + 0.70 fy Asc",
       "minimum_steel": "As,min = 0.004 Ag",
       "maximum_steel_vertical": "As,max = 0.06 Ag",
       "maximum_steel_horizontal": "As,max = 0.08 Ag",
