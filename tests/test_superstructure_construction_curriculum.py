@@ -61,7 +61,7 @@ def test_starter_bars_kickers_and_falsework_are_not_confused():
 
     assert "starter" in text
     assert "kicker" in text
-    assert "does not replace" in text
+    assert "not a substitute" in text
     assert "falsework" in " ".join(decking["actions"]).lower()
     assert "scaffold access is not a substitute for designed falsework" in decking["engineering_reason"].lower()
 
@@ -74,7 +74,7 @@ def test_bungalow_base_is_not_assumed_to_be_a_wall_bearing_slab():
     text = " ".join(stage["actions"] + [stage["engineering_reason"]]).lower()
 
     assert "oversite" in text
-    assert "must not be assumed" in text
+    assert "do not assume" in text
     assert "wall loads" in text
 
 
@@ -95,7 +95,7 @@ def test_stair_geometry_and_stair_structural_design_are_separate():
     assert reference["general_exit_stair_reference"]["minimum_tread_depth_mm"] == 280
     assert reference["general_exit_stair_reference"]["minimum_headroom_mm"] == 2100
     assert "not universal" in reference["warning"].lower()
-    assert "not a structural reinforcement calculation" in stair["engineering_reason"].lower()
+    assert "does not prove structural adequacy" in stair["engineering_reason"].lower()
 
 
 def test_construction_standards_registry_records_local_codes_and_edition_status():
@@ -115,7 +115,7 @@ def test_construction_standards_registry_records_local_codes_and_edition_status(
     assert stair["minimum_riser_mm"] == 100
     assert stair["maximum_riser_mm"] == 180
     assert stair["minimum_tread_depth_mm"] == 280
-    assert "not universal" in registry["nigeria_stair_reference"]["safety_note"].lower()
+    assert "universal residential-stair dimensions" in registry["nigeria_stair_reference"]["safety_note"].lower()
 
 
 def test_structural_system_and_construction_hold_points_are_mandatory():
