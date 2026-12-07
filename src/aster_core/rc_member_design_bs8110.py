@@ -1468,7 +1468,7 @@ def design_continuous_beam_table35_bs8110(
             "maximum_table_3_5_support_shear_kN": Vmax,
             "link_leg_geometry": link_geometry,
             "governing_link_design": shear,
-            "selected_detail": f"2-legged Y{link_dia:g} links at {selected_pitch:g} mm throughout, governed by the first interior support; this uniform schedule remains subject to support anchorage, link shape and full shear-envelope review.",
+            "selected_detail": f"{link_legs}-legged Y{link_dia:g} links at {selected_pitch:g} mm throughout, governed by the first interior support; this uniform schedule remains subject to support anchorage, link shape and full shear-envelope review.",
             "maximum_tension_bar_distance_from_link_leg_mm": maximum_bar_distance,
         },
         "deflection_screen": deflection,
@@ -1534,8 +1534,8 @@ def design_continuous_one_way_slab_table312_bs8110(
         raise ValueError("slab mark must not be empty")
     if end_support_condition not in {"simple", "continuous"}:
         raise ValueError("end_support_condition must be simple or continuous")
-    if not isinstance(span_count, int) or span_count < 3:
-        raise ValueError("Table 3.12 route requires a continuous one-way system with at least three spans")
+    if not isinstance(span_count, int) or span_count < 2:
+        raise ValueError("Table 3.12 route requires a continuous one-way slab with at least two spans")
     if not approximately_equal_spans_confirmed:
         raise ValueError("Table 3.12 route requires confirmation that spans are approximately equal")
     if not uniformly_distributed_loading_confirmed:
