@@ -152,7 +152,7 @@ The complete candidate record and source links are in `data/standards/aster_cons
 
 The new curriculum contains **19 work packages**, each with a **5,000-record target**, giving **95,000 planned construction-stage teaching records** across both pathways.
 
-A first set of **38 authored seed scenarios** has now been added at `data/curriculum/aster_superstructure_construction_seed_cases_v1.json`: one complete/normal case and one missing-evidence/hold-point case for each of the 19 work packages. These are educational case prompts, not real projects or independently checked numeric solutions.
+A first set of **38 authored seed scenarios** has now been added at `data/curriculum/aster_superstructure_construction_seed_cases_v1.json`: one complete/normal case and one missing-evidence/hold-point case for each of the 19 work packages. Each seed now includes an authored reference explanation, stage-specific validation checklist and prohibited-shortcut list. They are qualitative construction/evidence exercises, not real projects or independently checked numeric design solutions.
 
 Current record counts:
 - authored seed scenarios: **38** (pending qualified review);
