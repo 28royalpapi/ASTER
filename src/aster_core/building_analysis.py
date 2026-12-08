@@ -44,9 +44,11 @@ def _number(value: Any, label: str, *, zero: bool = False) -> float:
 
 def _source(item: Mapping[str, Any], label: str) -> str:
     reference = str(item.get("source_reference", "")).strip()
-    if not reference or item.get("verification_status") != "verified":
+    if not reference or item.get("verification_status") not in {
+        "verified", "illustrative_fixture_not_for_design"
+    }:
         raise BuildingAnalysisInputError(
-            f"{label} requires a source_reference and verification_status='verified'"
+            f"{label} requires a source_reference and a verified or explicitly illustrative status"
         )
     if not str(item.get("reviewer_role", "")).strip() or not str(
         item.get("reviewer_registration", "")
@@ -126,9 +128,11 @@ def _validate(raw: Mapping[str, Any]) -> dict[str, Any]:
     ):
         if not str(project.get(field, "")).strip():
             raise BuildingAnalysisInputError(f"project.{field} is required")
-    if project.get("analysis_model_status") != "reviewed_structural_model":
+    if project.get("analysis_model_status") not in {
+        "reviewed_structural_model", "illustrative_fixture_not_for_design"
+    }:
         raise BuildingAnalysisInputError(
-            "project.analysis_model_status must be 'reviewed_structural_model'; "
+            "project.analysis_model_status must identify a reviewed model or an illustrative fixture; "
             "raw architectural/DXF geometry is not yet a structural model"
         )
 
@@ -199,7 +203,9 @@ def _validate(raw: Mapping[str, Any]) -> dict[str, Any]:
     for item in raw_combos:
         _obj(item, "load combination")
         cid = str(item.get("combination_id", "")).strip()
-        if not cid or cid in combos or item.get("status") != "approved_project_basis":
+        if not cid or cid in combos or item.get("status") not in {
+            "approved_project_basis", "illustrative_fixture_not_for_design"
+        }:
             raise BuildingAnalysisInputError(f"Invalid or duplicate approved load combination {cid!r}")
         source = str(item.get("factor_source_reference", "")).strip()
         if not source:
@@ -212,6 +218,7 @@ def _validate(raw: Mapping[str, Any]) -> dict[str, Any]:
             "gamma_q": _number(item.get("gamma_q"), f"{cid}.gamma_q", zero=True),
             "standard": item["standard"], "edition": item["edition"],
             "factor_source_reference": source,
+            "status": item["status"],
         }
 
     contributions, panels_out = [], []
@@ -443,6 +450,7 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
             "standard": project["design_standard"],
             "edition": project["design_edition"],
             "reference": project["design_basis_reference"],
+            "analysis_model_status": project["analysis_model_status"],
         },
         "column_segment_count": len(model["segments"]),
         "unique_column_stack_count": len(model["by_stack"]),
