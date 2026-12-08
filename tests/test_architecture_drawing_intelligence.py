@@ -295,3 +295,21 @@ def test_private_training_registry_retains_licence_boundary_without_raw_assets()
     assert registry["acceptance_status"]["accepted_training_examples"] == 0
     assert registry["acceptance_status"]["model_weights_updated"] is False
     assert "wall" in registry["datasets"][2]["metadata_discrepancy"]["index_csv_descriptions"].lower()
+
+
+def test_drawing_object_ontology_separates_architectural_and_structural_roles():
+    ontology_path = ROOT / "data/curriculum/aster_drawing_object_ontology_v1.json"
+    ontology = json.loads(ontology_path.read_text(encoding="utf-8"))
+    classes = {item["id"]: item for item in ontology["classes"]}
+
+    assert len(classes) == 16
+    assert classes["architectural_wall"]["discipline"] == "architectural"
+    assert classes["structural_wall_or_core"]["discipline"] == "structural"
+    assert classes["architectural_floor_extent"]["prohibited_inference"].startswith(
+        "Do not infer slab thickness"
+    )
+    assert "porch posts" in classes["structural_column"]["prohibited_inference"]
+    assert classes["support_boundary_condition"]["structural_role_confirmation_required"] is True
+    assert ontology["annotation_record_schema"]["acceptance_rule"].startswith(
+        "Accept training labels only after licence verification"
+    )
