@@ -20,6 +20,7 @@ aster-inspect-drawings = "aster_core.drawing_cli:main"
 aster-stage-check = "aster_core.construction_stage_cli:main"
 aster-column-design = "aster_core.column_design_cli:main"
 aster-building-analysis = "aster_core.building_analysis_cli:main"
+aster-space-frame = "aster_core.space_frame_cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
