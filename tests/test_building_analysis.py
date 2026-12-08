@@ -153,3 +153,61 @@ def test_unimplemented_code_route_is_not_silently_run_through_bs8110_solver():
     raw["load_combinations"][0]["edition"] = "2023"
     with pytest.raises(BuildingAnalysisInputError, match="only BS 8110-1:1997"):
         analyse_building_structural_model(raw)
+
+
+def test_frame_axial_action_takes_precedence_without_applying_load_factors_twice():
+    raw = _model()
+    raw["frame_actions"][0]["axial_compression_kN"] = 1234.5
+    result = analyse_building_structural_model(raw)
+    c1 = _column(result, "C1-GF")
+    combo = _combination(c1)
+
+    assert combo["design_axial_load_kN"] == pytest.approx(1234.5)
+    assert combo["design_axial_load_source"] == "space_frame_member_end_action"
+    assert combo["frame_axial_action_kN"] == pytest.approx(1234.5)
+    assert combo["gravity_takedown_axial_load_kN"] != pytest.approx(1234.5)
+    assert combo["frame_vs_takedown_axial_difference_kN"] == pytest.approx(
+        1234.5 - combo["gravity_takedown_axial_load_kN"]
+    )
+
+
+def test_absent_frame_axial_action_uses_explicit_load_takedown_result():
+    result = analyse_building_structural_model(_model())
+    combo = _combination(_column(result, "C1-GF"))
+    assert combo["design_axial_load_source"] == "panel_and_line_load_take_down"
+    assert combo["frame_axial_action_kN"] is None
+    assert combo["design_axial_load_kN"] == pytest.approx(
+        combo["gravity_takedown_axial_load_kN"]
+    )
+
+
+def test_frame_member_end_moments_are_passed_to_braced_slender_column_design():
+    raw = _model()
+    lower = next(
+        item for item in raw["column_segments"]
+        if item["segment_id"] == "C1-GF"
+    )
+    upper = next(
+        item for item in raw["column_segments"]
+        if item["segment_id"] == "C1-FF"
+    )
+    lower["top_elevation_mm"] = 6000
+    lower["design_parameters"]["effective_length_factor_x"] = 1.0
+    lower["design_parameters"]["effective_length_factor_y"] = 0.5
+    upper["bottom_elevation_mm"] = 6000
+    upper["top_elevation_mm"] = 9000
+    raw["frame_actions"][0].update({
+        "axial_compression_kN": 500.0,
+        "moment_x_kNm": 20.0,
+        "end_moment_1_x_kNm": -5.0,
+        "end_moment_2_x_kNm": 20.0,
+    })
+    result = analyse_building_structural_model(raw)
+    combo = _combination(_column(result, "C1-GF"))
+
+    assert combo["end_moment_1_x_kNm"] == pytest.approx(-5.0)
+    assert combo["end_moment_2_x_kNm"] == pytest.approx(20.0)
+    assert combo["design_axial_load_kN"] == pytest.approx(500.0)
+    assert combo["design_axial_load_source"] == "space_frame_member_end_action"
+    assert combo["design_result"]["classification_x"] == "slender"
+    assert combo["design_result"]["additional_moment_x_kNm"] > 0.0

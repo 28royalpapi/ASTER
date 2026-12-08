@@ -19,6 +19,8 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **PDF drawing-set intake:** optional PyMuPDF-based multi-page PDF indexing, searchable text extraction, cautious architectural/structural sheet classification, explicit floor-level labels and optional page-by-page PNG previews. Image-only pages are flagged for visual review.
 - **DXF floor-plan intake:** local ASCII DXF LINE and LWPOLYLINE import, layer preservation and unit conversion; explicit layer mapping can turn selected centreline layers into wall paths.
 - **Building-level column orchestration (bounded first increment):** a reviewed multi-storey structural model can carry individually identified column stacks and storey segments, calculate floor-panel and line-load totals from geometry/intensities, allocate those loads by explicit reviewed support-reaction shares, add cumulative column self-weight, apply project-supplied load combinations and invoke the selected bounded column solver separately for every segment/combination.
+- **Linear 3D space-frame analysis (first increment):** assembles beam/column Euler–Bernoulli element stiffness, solves explicit load combinations and reports nodal displacements, support reactions and local member-end actions. Supports nodal loads, uniform member loads and explicit member self-weight.
+- **Frame-to-column action mapping:** a reviewed axis/sign binding maps both local member ends into each column's design axes, retaining compression, shear envelopes and signed M1/M2 end moments; the building-level column orchestrator can use the already-combined frame axial action without applying load factors twice.
 - **End-to-end local building workflow:** `aster-build` loads a local JSON job, imports DXF floor plans, builds the multi-storey project, selects one slab alternative per floor, generates printer-layer events and emits a dependency/resource-aware 4D schedule.
 - **Slab-specific sequencing:** conventional cast-in-place, precast, steel/concrete hybrid and printed permanent-formwork slabs use distinct process templates. Direct-print research concepts remain behind a validation gate.
 - **Foundation-specific sequencing:** shallow footings/rafts, deep piles, piled rafts and ground-improvement systems have different 4D process stages. An unselected foundation stays behind an explicit design gate.
@@ -38,7 +40,7 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
 - PDF sheet classification is an initial text-cue indexer, not a trained vision model; scanned pages are not OCR'd, and geometry alignment between architectural and structural PDFs is not yet implemented.
 - DWG, IFC and Revit/BIM ingestion is not implemented.
-- **Building-level structural analysis remains partial:** the new aggregator does not infer column identities from raw architectural drawings, solve slab/beam reactions or perform global frame stiffness analysis. Column positions, support-reaction shares, load combinations and per-column moments/shears must be supplied in a reviewed normalized model. The current column member solver is only BS 8110-1:1997, with biaxial, sway and column-shear design still blocked. Its BIM output is a parametric element record, not native IFC. The building-level column aggregator requires reviewed column identities/positions, explicit load-reaction shares and verified frame-analysis moments/shears; it does not yet infer columns from architectural drawings or calculate slab/beam reactions/global frame actions.
+- **Building-level structural analysis remains partial:** the new aggregator does not infer column identities from raw architectural drawings, solve slab/beam reactions or perform global frame stiffness analysis. Column positions, support-reaction shares, load combinations and per-column moments/shears must be supplied in a reviewed normalized model. The current column member solver is only BS 8110-1:1997, with biaxial, sway and column-shear design still blocked. Its BIM output is a parametric element record, not native IFC. The building-level column aggregator requires reviewed column identities/positions, explicit load-reaction shares and verified frame-analysis moments/shears; it does not yet infer columns from architectural drawings or calculate slab/beam reactions/global frame actions. The 3D space-frame solver is linear first-order beam/column elements only. It does not include slab/shell/wall/core/foundation elements, diaphragm constraints, member releases, semi-rigid joints, P-Delta, geometric nonlinearity, imperfections, cracked stiffness or material nonlinearity. Its member-end actions are local-axis values; the separate mapping utility requires explicit reviewed column axes and sign conventions before passing actions into member design.
 - Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
 - Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable. Foundation process templates are sequence aids, not geotechnical calculations, pile design, load-test approval or ground-improvement acceptance.
@@ -85,6 +87,22 @@ Local OBJ/STL mesh-to-4D preview (the mesh example is authored in millimetres):
 aster-mesh-plan --mesh examples/massing_block.obj --profile cobod-bod2-standard --unit-scale-to-mm 1 --layer-height-mm 25 --bead-width-mm 100 --deposition-speed-mm-s 200
 ```
 
+
+Map frame member actions into a reviewed building's column design axes:
+
+```bash
+aster-map-frame-actions --frame-result /tmp/aster-space-frame-result.json --bindings /path/to/column-axis-bindings.json --output /tmp/aster-frame-actions.json
+```
+
+Bindings must identify the column segment, frame element, global design axes, axial-compression sign and signed end-moment conventions. The mapper does not infer these values.
+
+First-order 3D frame analysis (illustrative cantilever mechanics benchmark):
+
+```bash
+aster-space-frame --input examples/space_frame_cantilever_benchmark_illustrative.json --output /tmp/aster-space-frame-result.json
+```
+
+The fixture checks a 3,000 mm cantilever against hand-calculated tip deflection and support reactions. It is illustrative and not for design. See [the space-frame solver notes](docs/SPACE_FRAME_ANALYSIS_ENGINE.md) for assumptions, local-axis conventions, limitations and next validation steps.
 
 Building-level column analysis from a reviewed structural model:
 
