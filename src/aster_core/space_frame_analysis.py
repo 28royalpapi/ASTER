@@ -355,7 +355,7 @@ def _validate(raw: Mapping[str, Any]):
     ]
     free = [i for i in range(len(nodes)*6) if i not in set(supports)]
     if not supports:
-        raise SpaceFrameInputError("At least one restrained DOF is required")
+        raise SpaceFrameInputError("Unstable structure: at least one restrained DOF is required")
     if len(free) > 600:
         raise SpaceFrameInputError("This dense first-order solver is limited to 600 free DOFs")
 
