@@ -24,7 +24,8 @@
         "ry": true,
         "rz": true
       },
-      "source_reference": "fixture://node/A"
+      "source_reference": "fixture://node/A",
+      "verification_status": "illustrative_fixture_not_for_design"
     },
     {
       "node_id": "B",
@@ -41,7 +42,8 @@
         "ry": false,
         "rz": false
       },
-      "source_reference": "fixture://node/B"
+      "source_reference": "fixture://node/B",
+      "verification_status": "illustrative_fixture_not_for_design"
     }
   ],
   "load_cases": [
@@ -62,7 +64,8 @@
         "Q": 1
       },
       "factor_source_reference": "fixture://combo/SLS",
-      "status": "illustrative_fixture_not_for_design"
+      "status": "illustrative_fixture_not_for_design",
+      "verification_status": "illustrative_fixture_not_for_design"
     },
     {
       "combination_id": "ULS",
@@ -71,7 +74,8 @@
         "Q": 1.6
       },
       "factor_source_reference": "fixture://combo/ULS",
-      "status": "illustrative_fixture_not_for_design"
+      "status": "illustrative_fixture_not_for_design",
+      "verification_status": "illustrative_fixture_not_for_design"
     }
   ],
   "elements": [
@@ -94,7 +98,8 @@
       "self_weight_enabled": false,
       "section_source_reference": "fixture://section/B1",
       "material_source_reference": "fixture://material/B1",
-      "source_reference": "fixture://element/B1"
+      "source_reference": "fixture://element/B1",
+      "verification_status": "illustrative_fixture_not_for_design"
     }
   ],
   "nodal_loads": [
@@ -111,7 +116,8 @@
         0,
         0
       ],
-      "source_reference": "fixture://load/tip-y"
+      "source_reference": "fixture://load/tip-y",
+      "verification_status": "illustrative_fixture_not_for_design"
     }
   ],
   "element_loads": []
