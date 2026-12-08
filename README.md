@@ -18,6 +18,7 @@ ASTER is not a chat window attached to a 3D viewer. Its model must operate the e
 - **Mesh-to-4D preview:** compiles mesh sections into timestamped perimeter-deposition events and checks known printer constraints.
 - **PDF drawing-set intake:** optional PyMuPDF-based multi-page PDF indexing, searchable text extraction, cautious architectural/structural sheet classification, explicit floor-level labels and optional page-by-page PNG previews. Image-only pages are flagged for visual review.
 - **DXF floor-plan intake:** local ASCII DXF LINE and LWPOLYLINE import, layer preservation and unit conversion; explicit layer mapping can turn selected centreline layers into wall paths.
+- **Building-level column orchestration (bounded first increment):** a reviewed multi-storey structural model can carry individually identified column stacks and storey segments, calculate floor-panel and line-load totals from geometry/intensities, allocate those loads by explicit reviewed support-reaction shares, add cumulative column self-weight, apply project-supplied load combinations and invoke the selected bounded column solver separately for every segment/combination.
 - **End-to-end local building workflow:** `aster-build` loads a local JSON job, imports DXF floor plans, builds the multi-storey project, selects one slab alternative per floor, generates printer-layer events and emits a dependency/resource-aware 4D schedule.
 - **Slab-specific sequencing:** conventional cast-in-place, precast, steel/concrete hybrid and printed permanent-formwork slabs use distinct process templates. Direct-print research concepts remain behind a validation gate.
 - **Foundation-specific sequencing:** shallow footings/rafts, deep piles, piled rafts and ground-improvement systems have different 4D process stages. An unselected foundation stays behind an explicit design gate.
@@ -37,6 +38,7 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
 - PDF sheet classification is an initial text-cue indexer, not a trained vision model; scanned pages are not OCR'd, and geometry alignment between architectural and structural PDFs is not yet implemented.
 - DWG, IFC and Revit/BIM ingestion is not implemented.
+- **Building-level structural analysis remains partial:** the new aggregator does not infer column identities from raw architectural drawings, solve slab/beam reactions or perform global frame stiffness analysis. Column positions, support-reaction shares, load combinations and per-column moments/shears must be supplied in a reviewed normalized model. The current column member solver is only BS 8110-1:1997, with biaxial, sway and column-shear design still blocked. Its BIM output is a parametric element record, not native IFC.
 - Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
 - Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable. Foundation process templates are sequence aids, not geotechnical calculations, pile design, load-test approval or ground-improvement acceptance.
@@ -83,6 +85,14 @@ Local OBJ/STL mesh-to-4D preview (the mesh example is authored in millimetres):
 aster-mesh-plan --mesh examples/massing_block.obj --profile cobod-bod2-standard --unit-scale-to-mm 1 --layer-height-mm 25 --bead-width-mm 100 --deposition-speed-mm-s 200
 ```
 
+
+Building-level column analysis from a reviewed structural model:
+
+```bash
+aster-building-analysis --input examples/building_analysis_six_columns_two_storeys_illustrative.json --output /tmp/aster-building-analysis.json
+```
+
+This illustrative fixture has six column stacks, twelve storey-specific column segments and four loaded slab panels. It demonstrates different column demands within one building and different reinforcement between storeys in the same stack. The fixture is explicitly marked **not for design**; its load factors, frame actions and material inputs are not an approved real-project design basis. Read [docs/BUILDING_LEVEL_STRUCTURAL_ANALYSIS.md](docs/BUILDING_LEVEL_STRUCTURAL_ANALYSIS.md) before preparing any project input.
 
 PDF drawing-set intake (install the optional PDF extra first):
 
