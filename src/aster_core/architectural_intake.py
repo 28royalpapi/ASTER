@@ -12,30 +12,30 @@ from typing import Any
 
 
 FLOOR_PATTERNS = [
-    ("basement", re.compile(r"\\b(basement|cellar|lower ground)\\b", re.I)),
-    ("ground", re.compile(r"\\b(ground floor|ground level|gf|g\\.?f\\.?)\\b", re.I)),
-    ("mezzanine", re.compile(r"\\b(mezzanine|mezz)\\b", re.I)),
-    ("first", re.compile(r"\\b(first floor|1st floor|upper ground|level 1|ff)\\b", re.I)),
-    ("second", re.compile(r"\\b(second floor|2nd floor|level 2|sf)\\b", re.I)),
-    ("third", re.compile(r"\\b(third floor|3rd floor|level 3)\\b", re.I)),
-    ("roof", re.compile(r"\\b(roof plan|roof level|roof)\\b", re.I)),
+    ("basement", re.compile(r"\b(basement|cellar|lower ground)\b", re.I)),
+    ("ground", re.compile(r"\b(ground floor|ground level|gf|g\.?f\.?)\b", re.I)),
+    ("mezzanine", re.compile(r"\b(mezzanine|mezz)\b", re.I)),
+    ("first", re.compile(r"\b(first floor|1st floor|upper ground|level 1|ff)\b", re.I)),
+    ("second", re.compile(r"\b(second floor|2nd floor|level 2|sf)\b", re.I)),
+    ("third", re.compile(r"\b(third floor|3rd floor|level 3)\b", re.I)),
+    ("roof", re.compile(r"\b(roof plan|roof level|roof)\b", re.I)),
 ]
 VIEW_PATTERNS = [
-    ("floor_plan", re.compile(r"\\b(floor plan|floor layout|plan view|ground floor|first floor)\\b", re.I)),
-    ("elevation", re.compile(r"\\b(elevation|front view|side view|rear view)\\b", re.I)),
-    ("section", re.compile(r"\\b(section|sectional|cut[ -]?section)\\b", re.I)),
-    ("roof_plan", re.compile(r"\\b(roof plan|roof layout)\\b", re.I)),
-    ("foundation_plan", re.compile(r"\\b(foundation|footing|pile cap)\\b", re.I)),
-    ("structural_plan", re.compile(r"\\b(column layout|beam layout|framing plan|slab reinforcement)\\b", re.I)),
+    ("floor_plan", re.compile(r"\b(floor plan|floor layout|plan view|ground floor|first floor)\b", re.I)),
+    ("elevation", re.compile(r"\b(elevation|front view|side view|rear view)\b", re.I)),
+    ("section", re.compile(r"\b(section|sectional|cut[ -]?section)\b", re.I)),
+    ("roof_plan", re.compile(r"\b(roof plan|roof layout)\b", re.I)),
+    ("foundation_plan", re.compile(r"\b(foundation|footing|pile cap)\b", re.I)),
+    ("structural_plan", re.compile(r"\b(column layout|beam layout|framing plan|slab reinforcement)\b", re.I)),
 ]
 STRUCTURAL_CANDIDATE_TERMS = {
-    "column": re.compile(r"\\b(column|col\\.?|rc\\s*col)\\b", re.I),
-    "beam": re.compile(r"\\b(beam|b[0-9]+|lintel)\\b", re.I),
-    "slab": re.compile(r"\\b(slab|floor plate|suspended floor)\\b", re.I),
-    "structural_wall": re.compile(r"\\b(shear wall|core wall|structural wall)\\b", re.I),
-    "opening": re.compile(r"\\b(door|window|opening|void|shaft)\\b", re.I),
-    "grid": re.compile(r"\\b(grid|gridline|axis)\\b", re.I),
-    "level": re.compile(r"\\b(level|elevation|datum|ffl|ssl)\\b", re.I),
+    "column": re.compile(r"\b(column|col\.?|rc\s*col)\b", re.I),
+    "beam": re.compile(r"\b(beam|b[0-9]+|lintel)\b", re.I),
+    "slab": re.compile(r"\b(slab|floor plate|suspended floor)\b", re.I),
+    "structural_wall": re.compile(r"\b(shear wall|core wall|structural wall)\b", re.I),
+    "opening": re.compile(r"\b(door|window|opening|void|shaft)\b", re.I),
+    "grid": re.compile(r"\b(grid|gridline|axis)\b", re.I),
+    "level": re.compile(r"\b(level|elevation|datum|ffl|ssl)\b", re.I),
 }
 
 
