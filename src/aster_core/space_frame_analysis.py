@@ -199,6 +199,28 @@ def _uniform_local_load_vector(qx, qy, qz, length):
     return f
 
 
+def _check_provenance(item: Mapping[str, Any], label: str, model_status: str) -> str:
+    expected = (
+        "verified" if model_status == "reviewed_structural_model"
+        else "illustrative_fixture_not_for_design"
+    )
+    if item.get("verification_status") != expected:
+        raise SpaceFrameInputError(
+            f"{label} verification_status must be {expected!r} for this model type"
+        )
+    reference = str(item.get("source_reference", "")).strip()
+    if not reference:
+        raise SpaceFrameInputError(f"{label} requires source_reference")
+    if expected == "verified":
+        if not str(item.get("reviewer_role", "")).strip() or not str(
+            item.get("reviewer_registration", "")
+        ).strip():
+            raise SpaceFrameInputError(
+                f"{label} requires reviewer_role and reviewer_registration"
+            )
+    return reference
+
+
 def _validate(raw: Mapping[str, Any]):
     if raw.get("schema_id") != SCHEMA_ID:
         raise SpaceFrameInputError(f"schema_id must be {SCHEMA_ID!r}")
@@ -237,7 +259,7 @@ def _validate(raw: Mapping[str, Any]):
         nodes[nid] = {
             "coordinates_mm": xyz,
             "restraints": {d: restraints[d] for d in DOF_NAMES},
-            "source_reference": str(node.get("source_reference", "")),
+            "source_reference": _check_provenance(node, f"node {nid}", model_status),
         }
         dof_index[nid] = list(range(index*6, index*6+6))
 
@@ -276,6 +298,7 @@ def _validate(raw: Mapping[str, Any]):
             )
         if not combo.get("factor_source_reference"):
             raise SpaceFrameInputError(f"Combination {cid} requires factor_source_reference")
+        _check_provenance(combo, f"load combination {cid}", model_status)
         if combo.get("status") not in {"approved_project_basis", "illustrative_fixture_not_for_design"}:
             raise SpaceFrameInputError(f"Combination {cid} needs an approved or illustrative status")
         combinations[cid] = {
@@ -321,9 +344,10 @@ def _validate(raw: Mapping[str, Any]):
         }
         if any(not isfinite(v) or v <= 0 for v in props.values()):
             raise SpaceFrameInputError(f"Element {eid} section/material properties must be positive and finite")
-        for ref_field in ("section_source_reference", "material_source_reference", "source_reference"):
+        for ref_field in ("section_source_reference", "material_source_reference"):
             if not str(element.get(ref_field, "")).strip():
                 raise SpaceFrameInputError(f"Element {eid} requires {ref_field}")
+        _check_provenance(element, f"element {eid}", model_status)
         self_weight = bool(element.get("self_weight_enabled", False))
         density = element.get("self_weight_unit_weight_kN_m3")
         if self_weight and (self_weight_case is None or density is None or float(density) <= 0):
@@ -369,8 +393,7 @@ def _validate(raw: Mapping[str, Any]):
             raise SpaceFrameInputError("Nodal load references an unknown node or load case")
         _vec3(load.get("force_kN"), "nodal force")
         _vec3(load.get("moment_kNm"), "nodal moment")
-        if not load.get("source_reference"):
-            raise SpaceFrameInputError("Nodal load requires source_reference")
+        _check_provenance(load, "nodal load", model_status)
 
     element_loads = raw.get("element_loads", [])
     if not isinstance(element_loads, list):
@@ -381,8 +404,7 @@ def _validate(raw: Mapping[str, Any]):
         if load.get("element_id") not in elements or load.get("load_case_id") not in cases:
             raise SpaceFrameInputError("Element load references an unknown element or load case")
         _vec3(load.get("uniform_global_kN_m"), "uniform_global_kN_m")
-        if not load.get("source_reference"):
-            raise SpaceFrameInputError("Element load requires source_reference")
+        _check_provenance(load, "element load", model_status)
 
     return {
         "project": project, "nodes": nodes, "dof_index": dof_index,
