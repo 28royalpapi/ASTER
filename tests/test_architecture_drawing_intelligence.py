@@ -177,6 +177,7 @@ def test_structural_column_layout_recovers_grid_marks_and_column_schedule():
     marks = [x["mark"] for x in view["member_mark_candidates"] if x["candidate_type"] == "column_mark_candidate"]
     assert marks.count("C1") == 4
     assert marks.count("C2") == 8
+    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"]}
     column_schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "column")
     schedule = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
                 for row in column_schedule["rows"]}
@@ -195,6 +196,7 @@ def test_structural_beam_layout_reads_beam_schedule_without_assuming_identical_s
 
     assert any(view["view_type"] == "beam_layout" and view["storey"] == "first"
                for view in report["views"])
+    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"]}
     schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "beam")
     rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
             for row in schedule["rows"]}
@@ -236,6 +238,7 @@ def test_structural_foundation_and_typical_details_sheets_are_classified():
         _structural_sheet_paths()[5],
         project_group="rc-house-storey-count-unknown",
     )
+    assert foundation["schedule_tables"], {"schedule_tables": foundation["schedule_tables"], "text_samples": foundation["text_samples"]}
     footing_schedule = next(item for item in foundation["schedule_tables"]
                             if item["schedule_kind"] == "footing")
     footing_rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
