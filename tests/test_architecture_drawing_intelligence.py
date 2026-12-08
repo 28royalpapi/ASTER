@@ -138,7 +138,7 @@ def test_side_by_side_ground_and_first_floor_plans_are_split_by_geometry_and_tit
         [view for view in report["views"] if view["view_type"] == "floor_plan"],
         key=lambda item: item["view_bounds_mm"][0],
     )
-    assert len(floors) == 2, {"text_record_count": report["text_record_count"], "text_samples": report["text_samples"], "view_titles": report["views"]}
+    assert len(floors) == 2, {"text_record_count": report["text_record_count"], "text_samples": report["text_samples"], "schedule_text_evidence": report["schedule_text_evidence"], "view_titles": report["views"]}
     assert [item["storey"] for item in floors] == ["ground", "first"]
     assert floors[0]["view_bounds_mm"][2] < floors[1]["view_bounds_mm"][0]
 
@@ -177,7 +177,7 @@ def test_structural_column_layout_recovers_grid_marks_and_column_schedule():
     marks = [x["mark"] for x in view["member_mark_candidates"] if x["candidate_type"] == "column_mark_candidate"]
     assert marks.count("C1") == 4
     assert marks.count("C2") == 8
-    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"]}
+    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"], "schedule_text_evidence": report["schedule_text_evidence"]}
     column_schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "column")
     schedule = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
                 for row in column_schedule["rows"]}
@@ -196,7 +196,7 @@ def test_structural_beam_layout_reads_beam_schedule_without_assuming_identical_s
 
     assert any(view["view_type"] == "beam_layout" and view["storey"] == "first"
                for view in report["views"])
-    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"]}
+    assert report["schedule_tables"], {"schedule_tables": report["schedule_tables"], "text_samples": report["text_samples"], "schedule_text_evidence": report["schedule_text_evidence"]}
     schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "beam")
     rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
             for row in schedule["rows"]}
@@ -238,7 +238,7 @@ def test_structural_foundation_and_typical_details_sheets_are_classified():
         _structural_sheet_paths()[5],
         project_group="rc-house-storey-count-unknown",
     )
-    assert foundation["schedule_tables"], {"schedule_tables": foundation["schedule_tables"], "text_samples": foundation["text_samples"]}
+    assert foundation["schedule_tables"], {"schedule_tables": foundation["schedule_tables"], "text_samples": foundation["text_samples"], "schedule_text_evidence": foundation["schedule_text_evidence"]}
     footing_schedule = next(item for item in foundation["schedule_tables"]
                             if item["schedule_kind"] == "footing")
     footing_rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
