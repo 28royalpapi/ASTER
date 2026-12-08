@@ -190,3 +190,35 @@ def test_missing_factor_for_a_load_case_is_rejected():
     raw["load_combinations"][0]["factors"].pop("Q")
     with pytest.raises(SpaceFrameInputError, match="factor for every load case"):
         analyse_space_frame(raw)
+
+
+def test_vertical_column_axial_shortening_matches_ea_hand_solution():
+    raw = _cantilever_model()
+    raw["project"]["project_id"] = "VERTICAL-COLUMN-AXIAL-BENCHMARK"
+    raw["project"]["analysis_model_id"] = "vertical-column-axial-v1"
+    raw["nodes"][1]["coordinates_mm"] = [0, 0, 3000]
+    raw["nodes"][1]["restraints"] = {
+        "ux": True, "uy": True, "uz": False,
+        "rx": True, "ry": True, "rz": True,
+    }
+    raw["nodal_loads"] = [{
+        "node_id": "B",
+        "load_case_id": "Q",
+        "force_kN": [0.0, 0.0, -100.0],
+        "moment_kNm": [0.0, 0.0, 0.0],
+        "source_reference": "fixture://column/axial-load",
+        "verification_status": "illustrative_fixture_not_for_design",
+    }]
+    result = analyse_space_frame(raw)
+    top = next(
+        item for item in _combo(result, "SLS")["node_results"]
+        if item["node_id"] == "B"
+    )
+    base = next(
+        item for item in _combo(result, "SLS")["node_results"]
+        if item["node_id"] == "A"
+    )
+
+    # delta = N L / (E A) = 100,000 x 3,000 / (200,000 x 1,000) = 1.5 mm.
+    assert top["translation_mm"][2] == pytest.approx(-1.5, rel=1e-8)
+    assert base["support_reaction_kN"][2] == pytest.approx(100.0, abs=1e-8)
