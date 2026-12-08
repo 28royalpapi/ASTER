@@ -38,6 +38,7 @@ class EntityRecord:
     text: str | None = None
     position_mm: tuple[float, float] | None = None
     block_name: str | None = None
+    source_instance_handle: str | None = None
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class TextRecord:
     text: str
     x_mm: float
     y_mm: float
+    source_instance_handle: str | None = None
 
 
 @dataclass(frozen=True)
@@ -179,20 +181,48 @@ def _layer_role(layer: str) -> str:
     return "unclassified_cad_geometry"
 
 
-def _read_text_records(modelspace: Iterable[Any]) -> list[TextRecord]:
+def _iter_visible_entities(modelspace: Iterable[Any], *, maximum_block_depth: int = 8):
+    """Yield modelspace entities plus transformed virtual entities from inserted blocks.
+
+    A large number of architectural DXFs store the actual drawing inside one
+    or more named block definitions. Reading modelspace alone then returns
+    only an INSERT and misses the floor plan. Virtual entities are transformed
+    into the insertion's world coordinates while the original handles and
+    parent INSERT handle are retained for traceability.
+    """
+    def walk(entities: Iterable[Any], parent_instance_handle: str | None, depth: int):
+        for entity in entities:
+            yield entity, parent_instance_handle
+            if entity.dxftype() != "INSERT" or depth >= maximum_block_depth:
+                continue
+            insert_handle = str(entity.dxf.get("handle", "")) or None
+            context = (
+                f"{parent_instance_handle}/{insert_handle}"
+                if parent_instance_handle and insert_handle
+                else insert_handle or parent_instance_handle
+            )
+            try:
+                virtual = list(entity.virtual_entities())
+            except Exception:
+                continue
+            yield from walk(virtual, context, depth + 1)
+    yield from walk(modelspace, None, 0)
+
+
+def _read_text_records(visible_entities) -> list[TextRecord]:
     records: list[TextRecord] = []
-    for entity in modelspace:
+    for entity, source_instance_handle in visible_entities:
         text = _entity_text(entity)
         position = _entity_position(entity)
-        if not text or position is None:
-            continue
-        records.append(TextRecord(
-            handle=str(entity.dxf.get("handle", "")),
-            layer=str(entity.dxf.get("layer", "0")),
-            text=text,
-            x_mm=position[0],
-            y_mm=position[1],
-        ))
+        if text and position is not None:
+            records.append(TextRecord(
+                handle=str(entity.dxf.get("handle", "")),
+                layer=str(entity.dxf.get("layer", "0")),
+                text=text,
+                x_mm=position[0],
+                y_mm=position[1],
+                source_instance_handle=source_instance_handle,
+            ))
         if entity.dxftype() == "INSERT":
             try:
                 for attrib in entity.attribs:
@@ -205,6 +235,7 @@ def _read_text_records(modelspace: Iterable[Any]) -> list[TextRecord]:
                             text=attrib_text,
                             x_mm=attrib_pos[0],
                             y_mm=attrib_pos[1],
+                            source_instance_handle=source_instance_handle,
                         ))
             except Exception:
                 pass
@@ -563,6 +594,7 @@ def inspect_architecture_dxf(
         )
 
     records: list[EntityRecord] = []
+    visible_entities = list(_iter_visible_entities(modelspace))
     texts = [
         TextRecord(
             handle=item.handle,
@@ -570,10 +602,11 @@ def inspect_architecture_dxf(
             text=item.text,
             x_mm=item.x_mm * scale_to_mm,
             y_mm=item.y_mm * scale_to_mm,
+            source_instance_handle=item.source_instance_handle,
         )
-        for item in _read_text_records(modelspace)
+        for item in _read_text_records(visible_entities)
     ]
-    for entity in modelspace:
+    for entity, source_instance_handle in visible_entities:
         kind = entity.dxftype()
         layer = str(entity.dxf.get("layer", "0"))
         role = _layer_role(layer)
@@ -594,6 +627,7 @@ def inspect_architecture_dxf(
             text=text,
             position_mm=position,
             block_name=block_name,
+            source_instance_handle=source_instance_handle,
         ))
 
     titles = _view_titles(texts)
@@ -634,7 +668,8 @@ def inspect_architecture_dxf(
         "file_format": "DXF",
         "source_units_code": units_code,
         "unit_scale_to_mm": scale_to_mm,
-        "modelspace_entity_count": len(records),
+        "modelspace_entity_count": len(list(modelspace)),
+        "expanded_visible_entity_count": len(records),
         "view_title_count": len(titles),
         "view_count": len(views),
         "candidate_floor_plan_count": len(floor_levels),
