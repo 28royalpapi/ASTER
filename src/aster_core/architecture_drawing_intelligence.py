@@ -316,9 +316,9 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
     numbers: dict[str, list[TextRecord]] = defaultdict(list)
     for item in candidates:
         token = item.text.strip().upper()
-        # Grid bubbles commonly repeat at both ends of an axis. Section
-        # markers can use the same letters, so multiple candidate positions
-        # are retained until a monotonic axis sequence is selected.
+        # Axis lettering can run in either global direction. Some structural
+        # plans use A-D vertically and 1-3 horizontally; architectural plans
+        # often use the reverse. ASTER tests both axes instead of assuming it.
         if _ALPHA_GRID.fullmatch(token):
             letters[token].append(item)
         elif _NUMERIC_GRID.fullmatch(token):
@@ -330,53 +330,55 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
         groups: list[list[TextRecord]] = []
         for item in ordered:
             coordinate = getattr(item, key)
-            group_centre = (
+            centre = (
                 sum(getattr(previous, key) for previous in groups[-1])/len(groups[-1])
                 if groups else None
             )
-            if not groups or abs(coordinate-group_centre) > 100.0:
+            if not groups or abs(coordinate-centre) > 100.0:
                 groups.append([item])
             else:
                 groups[-1].append(item)
         return [
             {
-                "position_mm": round(
-                    sum(getattr(item, key) for item in group)/len(group), 3
-                ),
+                "position_mm": round(sum(getattr(item, key) for item in group)/len(group), 3),
                 "observations": len(group),
                 "source_entity_handles": sorted({item.handle for item in group if item.handle}),
                 "source_instance_handles": sorted({
-                    item.source_instance_handle for item in group
-                    if item.source_instance_handle
+                    item.source_instance_handle for item in group if item.source_instance_handle
                 }),
             }
             for group in groups
         ]
 
-    def choose_monotonic(source: dict[str, list[TextRecord]], label: str) -> tuple[list[dict[str, Any]], str]:
-        if label == "letters":
-            tokens = sorted(source, key=lambda token: ord(token))
-        else:
-            tokens = sorted(source, key=lambda token: int(token))
-        axis = "x" if label == "letters" else "y"
+    def choose_monotonic(
+        source: dict[str, list[TextRecord]], label: str, axis: str
+    ) -> tuple[list[dict[str, Any]], str, tuple[int, int, float]]:
+        tokens = (
+            sorted(source, key=lambda token: ord(token))
+            if label == "letters"
+            else sorted(source, key=lambda token: int(token))
+        )
         options = {token: coordinate_groups(source[token], axis) for token in tokens}
         best: list[dict[str, Any]] = []
-        best_score = (-1, -1)
+        best_score = (-1, -1, -1.0)
         best_direction = "increasing"
 
         def search(direction: int, index: int, last_position: float | None,
                    selected: list[dict[str, Any]], observation_total: int) -> None:
             nonlocal best, best_score, best_direction
             if index >= len(tokens):
-                score = (len(selected), observation_total)
+                spread = (
+                    abs(selected[-1]["position_mm"]-selected[0]["position_mm"])
+                    if len(selected) > 1 else 0.0
+                )
+                score = (len(selected), observation_total, spread)
                 if score > best_score:
                     best = list(selected)
                     best_score = score
                     best_direction = "increasing" if direction == 1 else "decreasing"
                 return
             token = tokens[index]
-            # Permit a missing/ambiguous axis label without forcing an
-            # incorrect coordinate into the recovered grid.
+            # Skip an ambiguous label rather than forcing the wrong axis.
             search(direction, index+1, last_position, selected, observation_total)
             for candidate in options[token]:
                 position = candidate["position_mm"]
@@ -399,24 +401,53 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
         ascending = list(best)
         ascending_score = best_score
         best = []
-        best_score = (-1, -1)
+        best_score = (-1, -1, -1.0)
         search(-1, 0, None, [], 0)
         if ascending_score >= best_score:
-            return ascending, "increasing"
-        return best, "decreasing"
+            return ascending, "increasing", ascending_score
+        return best, "decreasing", best_score
 
-    letter_axes, letter_direction = choose_monotonic(letters, "letters")
-    number_axes, number_direction = choose_monotonic(numbers, "numbers")
+    letter_x, letter_x_dir, letter_x_score = choose_monotonic(letters, "letters", "x")
+    letter_y, letter_y_dir, letter_y_score = choose_monotonic(letters, "letters", "y")
+    number_x, number_x_dir, number_x_score = choose_monotonic(numbers, "numbers", "x")
+    number_y, number_y_dir, number_y_score = choose_monotonic(numbers, "numbers", "y")
+
+    # Compare the two orthogonal grid interpretations: letters-X/numbers-Y
+    # or letters-Y/numbers-X. Prefer coverage, repeated observations, then
+    # physical span. Ties default to the conventional X-letter/Y-number case.
+    conventional_score = (
+        letter_x_score[0]+number_y_score[0],
+        letter_x_score[1]+number_y_score[1],
+        letter_x_score[2]+number_y_score[2],
+    )
+    transposed_score = (
+        letter_y_score[0]+number_x_score[0],
+        letter_y_score[1]+number_x_score[1],
+        letter_y_score[2]+number_x_score[2],
+    )
+    if transposed_score > conventional_score:
+        letter_axes, number_axes = letter_y, number_x
+        letter_direction, number_direction = letter_y_dir, number_x_dir
+        letter_dimension, number_dimension = "y", "x"
+        x_axes, y_axes = number_axes, letter_axes
+    else:
+        letter_axes, number_axes = letter_x, number_y
+        letter_direction, number_direction = letter_x_dir, number_y_dir
+        letter_dimension, number_dimension = "x", "y"
+        x_axes, y_axes = letter_axes, number_axes
+
     return {
         "letter_axes": letter_axes,
         "number_axes": number_axes,
+        "letter_axis_dimension": letter_dimension,
+        "number_axis_dimension": number_dimension,
         "x_spacing_mm": [
-            round(abs(letter_axes[i+1]["position_mm"]-letter_axes[i]["position_mm"]), 3)
-            for i in range(len(letter_axes)-1)
+            round(abs(x_axes[i+1]["position_mm"]-x_axes[i]["position_mm"]), 3)
+            for i in range(len(x_axes)-1)
         ],
         "y_spacing_mm": [
-            round(abs(number_axes[i+1]["position_mm"]-number_axes[i]["position_mm"]), 3)
-            for i in range(len(number_axes)-1)
+            round(abs(y_axes[i+1]["position_mm"]-y_axes[i]["position_mm"]), 3)
+            for i in range(len(y_axes)-1)
         ],
         "letter_axis_coordinate_direction": letter_direction,
         "number_axis_coordinate_direction": number_direction,
