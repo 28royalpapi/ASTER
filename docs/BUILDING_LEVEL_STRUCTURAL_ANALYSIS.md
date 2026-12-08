@@ -60,27 +60,29 @@ Dimensions are converted from millimetres to metres. Steel weight is not separat
 
 ### 2.5 Project-supplied load combinations
 
-The design axial action for each segment and combination is:
+The building module independently calculates a gravity load-take-down estimate:
 
 ```
-NEd = γG × (Gk from supported elements + column self-weight)
-    + γQ × Qk from supported elements
+NEd,takedown = γG × (Gk from supported elements + column self-weight)
+             + γQ × Qk from supported elements
 ```
+
+When a mapped frame action supplies `axial_compression_kN`, the column member design uses that already-combined frame action directly; it does **not** apply the combination factors a second time. The separately calculated gravity take-down remains in the output as a reconciliation value, including the difference between the frame action and the simplified load take-down. If no frame axial action is supplied, the module uses the explicit panel/line-load take-down result.
 
 The factors are inputs with a source reference. No load-combination factor is hard-coded as a universal Nigerian, BS, Eurocode or ACI rule. The combination's code family and edition must match the project's selected design basis. An illustrative fixture is separately labelled not-for-design.
 
 ### 2.6 Moments and shears
 
-For every column segment and load combination, the input requires a frame-action record with:
-- Mx and My;
-- Vx and Vy;
-- analysis model ID;
-- source reference;
-- reviewer identity/status.
+For every column segment and load combination, the building model consumes a frame-action record with:
+- axial compression action where available from the frame member;
+- Mx and My mapped onto the column's design axes;
+- Vx and Vy mapped onto the column's design axes;
+- signed M1/M2 end-moment pairs for the supported braced-slender column route;
+- analysis model ID, source reference and reviewer identity/status.
 
-Even a zero moment must be an explicit record. An absent moment is not treated as zero.
+The 3D space-frame solver now produces local member-end actions. The adapter `src/aster_core/frame_action_mapping.py` maps both column ends into explicit global column design axes and preserves signed M1/M2. It requires an explicit compression sign and explicit end-moment sign conventions; it never guesses them. Run `aster-map-frame-actions` and use its `frame_actions` array in the building model.
 
-The current module does **not** calculate these frame actions. They must come from an upstream verified frame-analysis result until ASTER's global frame solver is implemented and independently validated.
+Even a zero moment must be an explicit record. An absent moment is not treated as zero. The frame model's local axes and the column's design axes must be reviewed and documented before use.
 
 ## 3. Correct column action terminology
 
@@ -95,7 +97,7 @@ The current column engine supports its bounded axial and uniaxial routes. It del
 
 ## 4. Per-column and per-storey calculation
 
-The module loops over every column segment and every explicit load combination. It creates a `ColumnDesignRequest` using that segment's dimensions/design inputs and the corresponding calculated axial action and supplied moment record.
+The module loops over every column segment and every explicit load combination. It creates a `ColumnDesignRequest` using that segment's dimensions/design inputs and the corresponding frame action record. When signed end moments are supplied, they are passed through to the braced-slender column moment-envelope calculation.
 
 The solver is called only when the selected project concrete-design route is exactly **BS 8110-1:1997**, the only connected member-design implementation in this increment. If the project selects EN 1992, ACI 318, IS 456 or another route, the module refuses to run the BS 8110 solver under that other code label.
 
