@@ -17,6 +17,7 @@ aster-plan = "aster_core.cli:main"
 aster-mesh-plan = "aster_core.mesh_cli:main"
 aster-build = "aster_core.building_cli:main"
 aster-inspect-drawings = "aster_core.drawing_cli:main"
+aster-index-drawings = "aster_core.architectural_intake_cli:main"
 aster-stage-check = "aster_core.construction_stage_cli:main"
 aster-column-design = "aster_core.column_design_cli:main"
 aster-building-analysis = "aster_core.building_analysis_cli:main"
@@ -25,7 +26,7 @@ aster-map-frame-actions = "aster_core.frame_action_mapping_cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-drawings = ["PyMuPDF>=1.24"]
+drawings = ["PyMuPDF>=1.24", "ezdxf>=1.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
