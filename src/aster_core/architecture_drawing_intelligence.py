@@ -60,6 +60,7 @@ class ViewTitle:
     storey: str | None
     x_mm: float
     y_mm: float
+    source_layout: str = "Model"
 
 
 _ALPHA_GRID = re.compile(r"^[A-Z]$", re.I)
@@ -412,6 +413,8 @@ def _member_mark_candidates(
     """Identify explicit member marks in text without assigning design roles by geometry."""
     output = []
     for item in texts:
+        if item.source_layout.casefold() not in {"model", "*model_space"}:
+            continue
         text = item.text.strip().upper()
         patterns = (
             ("column_mark_candidate", r"^C\d+[A-Z]?$"),
@@ -435,6 +438,7 @@ def _member_mark_candidates(
                     "source_entity_handle": item.handle,
                     "source_instance_handle": item.source_instance_handle,
                     "source_layer": item.layer,
+                    "source_layout": item.source_layout,
                     "position_mm": [item.x_mm, item.y_mm],
                     "status": "explicit_source_text_mark_requires_schedule_or_engineer_confirmation",
                 })
@@ -474,6 +478,7 @@ def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
                     storey=storey,
                     x_mm=item.x_mm,
                     y_mm=item.y_mm,
+                    source_layout=item.source_layout,
                 ))
                 seen_titles.add(key)
             break
@@ -996,9 +1001,29 @@ def inspect_architecture_dxf(
             source_instance_handle=source_instance_handle,
         ))
 
-    titles = _view_titles(texts)
     schedule_tables = _extract_schedule_tables(texts)
     clusters = _clusters(records)
+    raw_titles = _view_titles(texts)
+    # Modelspace and paper-space can both contain the same view title. Assign
+    # titles to their nearest geometric cluster, then collapse duplicate labels
+    # for that same cluster. Two side-by-side plans remain separate because
+    # they belong to different clusters.
+    chosen_titles: dict[tuple[str, str, str | None, int | None], tuple[float, ViewTitle]] = {}
+    for title in raw_titles:
+        if clusters:
+            distances = [
+                _distance_to_bbox(title.x_mm, title.y_mm, cluster["bounds_mm"])
+                for cluster in clusters
+            ]
+            cluster_index = min(range(len(distances)), key=lambda index: distances[index])
+            distance = distances[cluster_index]
+        else:
+            cluster_index = None
+            distance = 0.0
+        key = (title.view_type, title.title.upper(), title.storey, cluster_index)
+        if key not in chosen_titles or distance < chosen_titles[key][0]:
+            chosen_titles[key] = (distance, title)
+    titles = [value[1] for value in chosen_titles.values()]
     views = [
         _view_record(title, clusters, records, texts)
         for title in titles
@@ -1143,7 +1168,7 @@ def inspect_architecture_project(
         # tolerance group, while preserving every underlying raw text marker
         # in the report's source list. This only collapses sub-centimetre
         # rounding noise; material cross-sheet differences remain conflicts.
-        unique_values = sorted(round(max(group), 4) for group in value_groups)
+        unique_values = sorted(round(max(group), 3) for group in value_groups)
         if len(unique_values) > 1 and max(unique_values)-min(unique_values) > 0.01:
             conflicts.append({
                 "marker": name,
