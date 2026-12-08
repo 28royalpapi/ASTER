@@ -208,7 +208,7 @@ def _check_provenance(item: Mapping[str, Any], label: str, model_status: str) ->
         raise SpaceFrameInputError(
             f"{label} verification_status must be {expected!r} for this model type"
         )
-    reference = str(item.get("source_reference", "")).strip()
+    reference = str(item.get("source_reference", item.get("factor_source_reference", ""))).strip()
     if not reference:
         raise SpaceFrameInputError(f"{label} requires source_reference")
     if expected == "verified":
@@ -379,7 +379,7 @@ def _validate(raw: Mapping[str, Any]):
     ]
     free = [i for i in range(len(nodes)*6) if i not in set(supports)]
     if not supports:
-        raise SpaceFrameInputError("Unstable structure: at least one restrained DOF is required")
+        raise SpaceFrameInputError("Unstable structure: singular or unstable model with no restrained DOF")
     if len(free) > 600:
         raise SpaceFrameInputError("This dense first-order solver is limited to 600 free DOFs")
 
