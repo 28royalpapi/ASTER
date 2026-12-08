@@ -143,3 +143,13 @@ def test_offset_column_stack_is_rejected_until_transfer_analysis_exists():
     raw["column_segments"][1]["x_mm"] += 150
     with pytest.raises(BuildingAnalysisInputError, match="shifts horizontally"):
         analyse_building_structural_model(raw)
+
+
+def test_unimplemented_code_route_is_not_silently_run_through_bs8110_solver():
+    raw = _model()
+    raw["project"]["design_standard"] = "EN 1992-1-1"
+    raw["project"]["design_edition"] = "2023"
+    raw["load_combinations"][0]["standard"] = "EN 1992-1-1"
+    raw["load_combinations"][0]["edition"] = "2023"
+    with pytest.raises(BuildingAnalysisInputError, match="only BS 8110-1:1997"):
+        analyse_building_structural_model(raw)
