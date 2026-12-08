@@ -28,6 +28,7 @@ def _cantilever_model():
                     "rx": True, "ry": True, "rz": True,
                 },
                 "source_reference": "fixture://node/A",
+                "verification_status": "illustrative_fixture_not_for_design",
             },
             {
                 "node_id": "B",
@@ -37,6 +38,7 @@ def _cantilever_model():
                     "rx": True, "ry": False, "rz": False,
                 },
                 "source_reference": "fixture://node/B",
+                "verification_status": "illustrative_fixture_not_for_design",
             },
         ],
         "load_cases": [
@@ -49,12 +51,14 @@ def _cantilever_model():
                 "factors": {"G": 1.0, "Q": 1.0},
                 "factor_source_reference": "fixture://combination/SLS",
                 "status": "illustrative_fixture_not_for_design",
+                "verification_status": "illustrative_fixture_not_for_design",
             },
             {
                 "combination_id": "ULS",
                 "factors": {"G": 1.4, "Q": 1.6},
                 "factor_source_reference": "fixture://combination/ULS",
                 "status": "illustrative_fixture_not_for_design",
+                "verification_status": "illustrative_fixture_not_for_design",
             },
         ],
         "elements": [
@@ -75,6 +79,7 @@ def _cantilever_model():
                 "section_source_reference": "fixture://section/B1",
                 "material_source_reference": "fixture://material/B1",
                 "source_reference": "fixture://element/B1",
+                "verification_status": "illustrative_fixture_not_for_design",
             }
         ],
         "nodal_loads": [
@@ -84,6 +89,7 @@ def _cantilever_model():
                 "force_kN": [0.0, -10.0, 0.0],
                 "moment_kNm": [0.0, 0.0, 0.0],
                 "source_reference": "fixture://load/tip-y",
+                "verification_status": "illustrative_fixture_not_for_design",
             }
         ],
         "element_loads": [],
