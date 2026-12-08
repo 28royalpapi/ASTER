@@ -38,7 +38,7 @@ This is an engineering foundation, not a finished CAD/BIM application or a const
 - DXF import currently supports ASCII LINE and LWPOLYLINE entities. It does not yet parse blocks, arcs, dimensions, hatches or automatically recognise doors, windows, columns, beams, stairs or wall thickness.
 - PDF sheet classification is an initial text-cue indexer, not a trained vision model; scanned pages are not OCR'd, and geometry alignment between architectural and structural PDFs is not yet implemented.
 - DWG, IFC and Revit/BIM ingestion is not implemented.
-- **Building-level structural analysis remains partial:** the new aggregator does not infer column identities from raw architectural drawings, solve slab/beam reactions or perform global frame stiffness analysis. Column positions, support-reaction shares, load combinations and per-column moments/shears must be supplied in a reviewed normalized model. The current column member solver is only BS 8110-1:1997, with biaxial, sway and column-shear design still blocked. Its BIM output is a parametric element record, not native IFC.
+- **Building-level structural analysis remains partial:** the new aggregator does not infer column identities from raw architectural drawings, solve slab/beam reactions or perform global frame stiffness analysis. Column positions, support-reaction shares, load combinations and per-column moments/shears must be supplied in a reviewed normalized model. The current column member solver is only BS 8110-1:1997, with biaxial, sway and column-shear design still blocked. Its BIM output is a parametric element record, not native IFC. The building-level column aggregator requires reviewed column identities/positions, explicit load-reaction shares and verified frame-analysis moments/shears; it does not yet infer columns from architectural drawings or calculate slab/beam reactions/global frame actions.
 - Foundation process templates are sequencing aids only; they do not replace pile installation design, load testing, ground-improvement acceptance, or geotechnical/structural calculations.
 - A printed slab or wall is not assumed to be reinforced or load-bearing. Design alternatives remain conceptual until structural design inputs and qualified review exist.
 - Foundation bearing capacity and settlement are not inferred from soil labels, regional maps or addresses. Missing site investigation data remains not assessable. Foundation process templates are sequence aids, not geotechnical calculations, pile design, load-test approval or ground-improvement acceptance.
@@ -93,6 +93,14 @@ aster-building-analysis --input examples/building_analysis_six_columns_two_store
 ```
 
 This illustrative fixture has six column stacks, twelve storey-specific column segments and four loaded slab panels. It demonstrates different column demands within one building and different reinforcement between storeys in the same stack. The fixture is explicitly marked **not for design**; its load factors, frame actions and material inputs are not an approved real-project design basis. Read [docs/BUILDING_LEVEL_STRUCTURAL_ANALYSIS.md](docs/BUILDING_LEVEL_STRUCTURAL_ANALYSIS.md) before preparing any project input.
+
+Building-level column analysis from a reviewed structural model:
+
+```bash
+aster-building-analysis --input examples/building_analysis_six_columns_two_storeys_illustrative.json --output /tmp/aster-building-analysis.json
+```
+
+The fixture represents six column stacks, twelve storey-specific segments and four loaded floor panels. It demonstrates per-column load differences and changing reinforcement between storeys in one stack. It is an illustrative test fixture, **not for design**: the factors, loads, actions and materials are not an approved project basis. See [the building-level analysis notes](docs/BUILDING_LEVEL_STRUCTURAL_ANALYSIS.md) before supplying real project data.
 
 PDF drawing-set intake (install the optional PDF extra first):
 
