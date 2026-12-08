@@ -1,0 +1,63 @@
+{
+  "schema_id": "aster_architectural_teaching_set_v1",
+  "status": "source_registered_human_review_pending",
+  "examples": [
+    {
+      "asset_id": "three-bedroom-bungalow-120-m2-d049de51",
+      "building": "single-storey bungalow",
+      "floor": "ground/single floor",
+      "path": "data/drawings/acquired/innerscene_cc0/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-120-m2-d049de51.dxf",
+      "preview": "data/drawings/acquired/innerscene_cc0/previews/architectural/bungalow_single_storey_residential/three-bedroom-bungalow-120-m2-d049de51.png",
+      "rights": "CC0 1.0 Universal",
+      "role": "single-storey baseline"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-ground-floor-plan-55275fdc",
+      "building": "two-storey duplex",
+      "floor": "ground",
+      "path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.dxf",
+      "preview": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.png",
+      "project_group": "4bed-duplex-house-12x13m",
+      "rights": "CC0 1.0 Universal",
+      "role": "multi-storey lower level"
+    },
+    {
+      "asset_id": "4-bedroom-duplex-house-first-floor-plan-92d6f74b",
+      "building": "two-storey duplex",
+      "floor": "first",
+      "path": "data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.dxf",
+      "preview": "data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.png",
+      "project_group": "4bed-duplex-house-12x13m",
+      "rights": "CC0 1.0 Universal",
+      "role": "multi-storey upper level"
+    }
+  ],
+  "annotation_policy": "No example is considered taught or training-ready until sheet identity, floor label, view type, geometry and all visible target elements have been human-reviewed and source-anchored.",
+  "classes": [
+    "grid",
+    "level",
+    "architectural_wall",
+    "door",
+    "window",
+    "opening",
+    "stair",
+    "shaft",
+    "candidate_column",
+    "candidate_beam",
+    "candidate_slab",
+    "candidate_structural_wall",
+    "support_reference",
+    "dimension",
+    "room"
+  ],
+  "labels_must_include": [
+    "source_sheet",
+    "source_entity_handle_or_pixel_region",
+    "floor_id",
+    "class",
+    "geometry",
+    "confidence",
+    "evidence_type",
+    "review_status"
+  ]
+}
