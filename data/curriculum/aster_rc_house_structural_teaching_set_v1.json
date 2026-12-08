@@ -1,0 +1,300 @@
+{
+  "schema_id": "aster_structural_teaching_set_v1",
+  "teaching_set_id": "aster-rc-house-structural-project-v1",
+  "project_group": "rc-house-storey-count-unknown",
+  "title": "Generic RC house — six-sheet structural project package",
+  "source": "Innerscene Drawing Library",
+  "rights": {
+    "status": "CC0 1.0 Universal",
+    "evidence": "Item-level CC0-1.0 licence evidence is recorded in data/drawings/acquired/innerscene_cc0/manifest.jsonl and in each DXF title block."
+  },
+  "engineering_use": {
+    "status": "structural_reference_and_learning_only",
+    "construction_approval": false,
+    "drawing_notice": "Every source sheet says 'Generic example; not a structural design, not for construction.'",
+    "training_acceptance_status": "candidate_teaching_annotations_engineer_review_pending",
+    "fine_tuned_model_weights_updated": false
+  },
+  "sheet_paths": [
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-foundation-plan-s-r01-c350cb75.dxf",
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-column-layout-and-schedule-s-r02-c467ee5a.dxf",
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-first-floor-beam-layout-s-r03-d7d72b1d.dxf",
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-first-floor-slab-reinforcement-s-r04-35d82b05.dxf",
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-roof-slab-plan-s-r05-dd8b4c05.dxf",
+    "../drawings/acquired/innerscene_cc0/structural/rc_house_storey_count_unknown/rc-house-typical-beam-column-slab-details-s-r06-1ed742dd.dxf"
+  ],
+  "sheets": [
+    {
+      "sheet": "S-R01",
+      "source_item_id": "rc-house-foundation-plan-s-r01-c350cb75",
+      "view_type": "foundation_plan",
+      "source_sha256": "00244c2065c17dc86f04e56fb036f667bba62dd3cc18f1b388bbf8ccc11e8e32",
+      "observed_classes": [
+        "grid_axis",
+        "isolated_footing_marks",
+        "foundation_schedule",
+        "tie_beam_mark"
+      ],
+      "explicitly_unconfirmed": [
+        "soil_capacity",
+        "foundation_design_adequacy",
+        "geotechnical_support_conditions"
+      ]
+    },
+    {
+      "sheet": "S-R02",
+      "source_item_id": "rc-house-column-layout-and-schedule-s-r02-c467ee5a",
+      "view_type": "column_layout",
+      "source_sha256": "bb42c918200d484695b82e1d7db35f20bff64113dc475ed31294edeef3797899",
+      "observed_classes": [
+        "column_grid_positions",
+        "column_marks_C1_C2",
+        "column_schedule",
+        "rectangular_RC_column_sections",
+        "longitudinal_bar_schedule",
+        "link_schedule"
+      ],
+      "explicitly_unconfirmed": [
+        "engineering_approval",
+        "member_action_inputs",
+        "load_combinations",
+        "structural_design_adequacy"
+      ]
+    },
+    {
+      "sheet": "S-R03",
+      "source_item_id": "rc-house-first-floor-beam-layout-s-r03-d7d72b1d",
+      "view_type": "beam_layout",
+      "storey": "first",
+      "source_sha256": "b5209b91eb5fa54b15c58f17c84b81859f8db75b671c481877549c78a00acd70",
+      "observed_classes": [
+        "beam_layout_grid",
+        "beam_marks_B1_B2_TB1_RB",
+        "beam_schedule",
+        "top_bottom_bar_notes",
+        "stirrup_spacing_notes"
+      ],
+      "explicitly_unconfirmed": [
+        "frame_analysis_actions",
+        "deflection_checks",
+        "beam_design_adequacy"
+      ]
+    },
+    {
+      "sheet": "S-R04",
+      "source_item_id": "rc-house-first-floor-slab-reinforcement-s-r04-35d82b05",
+      "view_type": "slab_reinforcement_plan",
+      "storey": "first",
+      "source_sha256": "3dcfd58221767bbd7ff72579f93d2275447efd02116cfd2323e563927548dc92",
+      "observed_classes": [
+        "slab_boundary_candidate",
+        "slab_thickness_note_150mm",
+        "bottom_reinforcement_B1_B2",
+        "top_support_reinforcement_T1_T2",
+        "reinforcement_spacing_notes"
+      ],
+      "explicitly_unconfirmed": [
+        "slab_load_analysis",
+        "slab_moment_envelopes",
+        "deflection_and_punching_checks",
+        "design_adequacy"
+      ]
+    },
+    {
+      "sheet": "S-R05",
+      "source_item_id": "rc-house-roof-slab-plan-s-r05-dd8b4c05",
+      "view_type": "roof_slab_plan",
+      "source_sha256": "622e9ee1f95d87ecd4aa83d5983607302b5ccafb12ac70957a24dc3c18e8409c",
+      "observed_classes": [
+        "roof_slab_outline",
+        "roof_beam_note",
+        "slab_thickness_note_125mm",
+        "top_bottom_reinforcement_notes",
+        "falls_and_drainage_notes",
+        "parapet_note"
+      ],
+      "explicitly_unconfirmed": [
+        "roof_load_analysis",
+        "weather_action_basis",
+        "structural_design_adequacy"
+      ]
+    },
+    {
+      "sheet": "S-R06",
+      "source_item_id": "rc-house-typical-beam-column-slab-details-s-r06-1ed742dd",
+      "view_type": "structural_details",
+      "source_sha256": "5644e3e018ec73410d4fb7bb8a3667dd869e9d8d04bd8c26565e63dd6882c90e",
+      "observed_classes": [
+        "beam_B1_section_and_bar_detail",
+        "column_C2_section_and_link_detail",
+        "slab_beam_junction_detail",
+        "pad_footing_F2_and_starter_bars_detail"
+      ],
+      "explicitly_unconfirmed": [
+        "site_project_identity",
+        "engineering_approval",
+        "design_adequacy"
+      ]
+    }
+  ],
+  "observed_member_schedule_facts": {
+    "column_schedule": {
+      "C1": {
+        "section_mm": [
+          300,
+          300
+        ],
+        "levels": "F - roof",
+        "longitudinal_bars": "4 T16",
+        "links": "T8 @ 150"
+      },
+      "C2": {
+        "section_mm": [
+          300,
+          300
+        ],
+        "levels": "F - roof",
+        "longitudinal_bars": "8 T16",
+        "links": "T8 @ 150"
+      },
+      "layout_mark_text_counts": {
+        "C1": 4,
+        "C2": 8,
+        "total_column_mark_labels": 12
+      },
+      "status": "source_label_and_schedule_extraction_candidate_not_checked_by_engineer"
+    },
+    "beam_schedule": {
+      "B1": {
+        "section_mm": [
+          250,
+          500
+        ],
+        "top_bars": "3 T16",
+        "bottom_bars": "3 T16",
+        "stirrups": "T8 @ 150"
+      },
+      "B2": {
+        "section_mm": [
+          250,
+          450
+        ],
+        "top_bars": "2 T16",
+        "bottom_bars": "3 T16",
+        "stirrups": "T8 @ 150"
+      },
+      "TB1": {
+        "section_mm": [
+          250,
+          400
+        ],
+        "top_bars": "3 T16",
+        "bottom_bars": "3 T16",
+        "stirrups": "T8 @ 200"
+      },
+      "RB": {
+        "section_mm": [
+          250,
+          450
+        ],
+        "top_bars": "2 T12",
+        "bottom_bars": "3 T16",
+        "stirrups": "T8 @ 200"
+      }
+    },
+    "first_floor_slab": {
+      "thickness_mm": 150,
+      "bottom_bars": "T10 @ 200 each way",
+      "top_support_bars": "T12 @ 150 over supports, 1250 mm each side",
+      "cover_mm": 25
+    },
+    "roof_slab": {
+      "thickness_mm": 125,
+      "bottom_bars": "T10 @ 200",
+      "top_support_bars": "T10 @ 200 over supports",
+      "falls": "1:80 to outlets",
+      "parapet_mm": [
+        150,
+        600
+      ]
+    },
+    "foundation_schedule": {
+      "F1": {
+        "size_mm": [
+          1200,
+          1200
+        ],
+        "depth_mm": 500,
+        "bottom_bars": "T12 @ 200 each way"
+      },
+      "F2": {
+        "size_mm": [
+          1500,
+          1500
+        ],
+        "depth_mm": 500,
+        "bottom_bars": "T12 @ 175 each way"
+      },
+      "F3": {
+        "size_mm": [
+          1800,
+          1800
+        ],
+        "depth_mm": 500,
+        "bottom_bars": "T16 @ 200 each way"
+      },
+      "TB1": {
+        "size_mm": [
+          250,
+          400
+        ],
+        "reinforcement": "3 T16 top and bottom"
+      }
+    },
+    "grid": {
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "numbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "letter_axis_dimension": "y",
+      "number_axis_dimension": "x",
+      "number_axis_positions_mm": [
+        0,
+        5000,
+        10000
+      ],
+      "letter_axis_positions_mm": [
+        0,
+        4000,
+        8000,
+        12000
+      ],
+      "overall_extent_mm": [
+        10000,
+        12000
+      ]
+    }
+  },
+  "learning_objectives": [
+    "Read a structural column layout and schedule, distinguish C1 and C2 and preserve their different bar counts.",
+    "Read beam marks and schedules without assuming every beam section or reinforcement arrangement is identical.",
+    "Identify slab boundary candidates, thickness notes, bottom bars, top support bars and directions.",
+    "Distinguish roof slab from first-floor slab and preserve distinct slab thickness and reinforcement notes.",
+    "Read footing marks and schedules without inferring soil capacity or design adequacy.",
+    "Recognise section/detail views for beam, column, slab-beam junction and footing starter bars.",
+    "Derive the grid axis orientation from the drawing rather than assuming letters always run along X.",
+    "Keep all observed dimensions/reinforcement as source statements, not approved design outputs."
+  ],
+  "acceptance_policy": {
+    "accepted_training_examples": 0,
+    "reason": "The CC0 source drawings are generic and marked not for construction. Extracted schedule facts are candidates pending entity-level verification and independent engineer review.",
+    "no_synthetic_substitutes": true
+  }
+}
