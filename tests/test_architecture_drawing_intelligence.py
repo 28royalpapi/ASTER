@@ -148,3 +148,114 @@ def test_non_dxf_input_is_rejected_instead_of_treated_as_vector_cad(tmp_path):
     path.write_bytes(b"%PDF-FAKE")
     with pytest.raises(ArchitectureDrawingError, match="accepts DXF only"):
         inspect_architecture_dxf(path)
+
+
+STRUCTURAL_TEACHING_SET = ROOT / "data/curriculum/aster_rc_house_structural_teaching_set_v1.json"
+
+
+def _structural_manifest():
+    return json.loads(STRUCTURAL_TEACHING_SET.read_text(encoding="utf-8"))
+
+
+def _structural_sheet_paths():
+    manifest = _structural_manifest()
+    return [(STRUCTURAL_TEACHING_SET.parent / path).resolve() for path in manifest["sheet_paths"]]
+
+
+def test_structural_column_layout_recovers_grid_marks_and_column_schedule():
+    report = inspect_architecture_dxf(
+        _structural_sheet_paths()[1],
+        project_group="rc-house-storey-count-unknown",
+    )
+
+    assert any(view["view_type"] == "column_layout" for view in report["views"])
+    view = next(view for view in report["views"] if view["view_type"] == "column_layout")
+    assert view["grid"]["letter_axis_dimension"] == "y"
+    assert view["grid"]["number_axis_dimension"] == "x"
+    assert [x["label"] for x in view["grid"]["letter_axes"]] == ["A", "B", "C", "D"]
+    assert [x["label"] for x in view["grid"]["number_axes"]] == ["1", "2", "3"]
+    marks = [x["mark"] for x in view["member_mark_candidates"] if x["candidate_type"] == "column_mark_candidate"]
+    assert marks.count("C1") == 4
+    assert marks.count("C2") == 8
+    column_schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "column")
+    schedule = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
+                for row in column_schedule["rows"]}
+    assert schedule["C1"]["SIZE"] == "300 x 300"
+    assert schedule["C1"]["MAIN BARS"] == "4 T16"
+    assert schedule["C2"]["MAIN BARS"] == "8 T16"
+    assert schedule["C2"]["LINKS"] == "T8 @ 150"
+    assert column_schedule["status"].endswith("requires_engineer_verification")
+
+
+def test_structural_beam_layout_reads_beam_schedule_without_assuming_identical_sections():
+    report = inspect_architecture_dxf(
+        _structural_sheet_paths()[2],
+        project_group="rc-house-storey-count-unknown",
+    )
+
+    assert any(view["view_type"] == "beam_layout" and view["storey"] == "first"
+               for view in report["views"])
+    schedule = next(item for item in report["schedule_tables"] if item["schedule_kind"] == "beam")
+    rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
+            for row in schedule["rows"]}
+    assert rows["B1"]["SIZE"] == "250 x 500"
+    assert rows["B1"]["TOP"] == "3 T16"
+    assert rows["B2"]["SIZE"] == "250 x 450"
+    assert rows["B2"]["BOTTOM"] == "3 T16"
+    assert rows["TB1"]["STIRRUPS"] == "T8 @ 200"
+
+
+def test_structural_slab_and_roof_slab_sheets_keep_thickness_and_reinforcement_annotations():
+    slab = inspect_architecture_dxf(
+        _structural_sheet_paths()[3],
+        project_group="rc-house-storey-count-unknown",
+    )
+    roof = inspect_architecture_dxf(
+        _structural_sheet_paths()[4],
+        project_group="rc-house-storey-count-unknown",
+    )
+    slab_text = " ".join(item["text"] for item in slab["text_samples"]).upper()
+    roof_text = " ".join(item["text"] for item in roof["text_samples"]).upper()
+
+    assert any(view["view_type"] == "slab_reinforcement_plan" and view["storey"] == "first"
+               for view in slab["views"])
+    assert any(view["view_type"] == "roof_slab_plan" for view in roof["views"])
+    assert "SLAB 150" in slab_text
+    assert "T10 @ 200" in slab_text
+    assert "T12 @ 150" in slab_text
+    assert "ROOF SLAB 125" in roof_text
+    assert "FALLS 1:80" in roof_text
+
+
+def test_structural_foundation_and_typical_details_sheets_are_classified():
+    foundation = inspect_architecture_dxf(
+        _structural_sheet_paths()[0],
+        project_group="rc-house-storey-count-unknown",
+    )
+    details = inspect_architecture_dxf(
+        _structural_sheet_paths()[5],
+        project_group="rc-house-storey-count-unknown",
+    )
+    footing_schedule = next(item for item in foundation["schedule_tables"]
+                            if item["schedule_kind"] == "footing")
+    footing_rows = {row["mark_or_layer"]: {cell["column"].upper(): cell["value"] for cell in row["cells"]}
+                    for row in footing_schedule["rows"]}
+
+    assert any(view["view_type"] == "foundation_plan" for view in foundation["views"])
+    assert footing_rows["F1"]["SIZE (MM)"] == "1200 x 1200"
+    assert footing_rows["F3"]["BOTTOM BARS"] == "T16 @ 200 e.w."
+    assert any(view["view_type"] == "structural_details" for view in details["views"])
+    all_details = " ".join(item["text"] for item in details["text_samples"]).upper()
+    assert "COLUMN C2 300 X 300" in all_details
+    assert "8 T16" in all_details
+    assert "PAD FOOTING F2" in all_details
+
+
+def test_structural_teaching_manifest_is_separate_cc0_non_construction_candidate():
+    manifest = _structural_manifest()
+    assert len(manifest["sheet_paths"]) == 6
+    assert manifest["project_group"] == "rc-house-storey-count-unknown"
+    assert manifest["rights"]["status"] == "CC0 1.0 Universal"
+    assert manifest["engineering_use"]["construction_approval"] is False
+    assert manifest["acceptance_policy"]["accepted_training_examples"] == 0
+    assert manifest["fine_tuned_model_weights_updated"] if "fine_tuned_model_weights_updated" in manifest else True
