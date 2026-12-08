@@ -26,7 +26,7 @@ def main() -> int:
         if args.output:
             target = Path(args.output).expanduser().resolve()
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(rendered + "\\n", encoding="utf-8")
+            target.write_text(rendered + "\n", encoding="utf-8")
             print(target)
         else:
             print(rendered)
