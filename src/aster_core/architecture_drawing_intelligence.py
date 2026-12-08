@@ -71,22 +71,28 @@ _ROOM_EXCLUSIONS = {
 }
 _LEVELS = [
     ("basement", re.compile(r"\b(?:basement|lower ground|sub[- ]?basement)\b", re.I)),
-    ("ground", re.compile(r"\b(?:ground floor|ground level|ground floor plan|GF)\b", re.I)),
+    ("ground", re.compile(r"\b(?:ground[- ]floor|ground level|GF)\b", re.I)),
     ("mezzanine", re.compile(r"\b(?:mezzanine|mezz)\b", re.I)),
-    ("first", re.compile(r"\b(?:first floor|1st floor|first floor plan|FF)\b", re.I)),
-    ("second", re.compile(r"\b(?:second floor|2nd floor|second floor plan)\b", re.I)),
-    ("third", re.compile(r"\b(?:third floor|3rd floor|third floor plan)\b", re.I)),
-    ("fourth", re.compile(r"\b(?:fourth floor|4th floor)\b", re.I)),
-    ("fifth", re.compile(r"\b(?:fifth floor|5th floor)\b", re.I)),
-    ("sixth", re.compile(r"\b(?:sixth floor|6th floor)\b", re.I)),
-    ("seventh", re.compile(r"\b(?:seventh floor|7th floor)\b", re.I)),
-    ("eighth", re.compile(r"\b(?:eighth floor|8th floor)\b", re.I)),
-    ("ninth", re.compile(r"\b(?:ninth floor|9th floor)\b", re.I)),
-    ("tenth", re.compile(r"\b(?:tenth floor|10th floor)\b", re.I)),
+    ("first", re.compile(r"\b(?:first[- ]floor|1st floor|FF)\b", re.I)),
+    ("second", re.compile(r"\b(?:second[- ]floor|2nd floor)\b", re.I)),
+    ("third", re.compile(r"\b(?:third[- ]floor|3rd floor)\b", re.I)),
+    ("fourth", re.compile(r"\b(?:fourth[- ]floor|4th floor)\b", re.I)),
+    ("fifth", re.compile(r"\b(?:fifth[- ]floor|5th floor)\b", re.I)),
+    ("sixth", re.compile(r"\b(?:sixth[- ]floor|6th floor)\b", re.I)),
+    ("seventh", re.compile(r"\b(?:seventh[- ]floor|7th floor)\b", re.I)),
+    ("eighth", re.compile(r"\b(?:eighth[- ]floor|8th floor)\b", re.I)),
+    ("ninth", re.compile(r"\b(?:ninth[- ]floor|9th floor)\b", re.I)),
+    ("tenth", re.compile(r"\b(?:tenth[- ]floor|10th floor)\b", re.I)),
 ]
 _LEVEL_ORDER = {name: i for i, (name, _) in enumerate(_LEVELS)}
 _VIEW_PATTERNS = (
-    ("floor_plan", re.compile(r"\b(?:GROUND|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|1ST|2ND|3RD|4TH|5TH)\s+FLOOR\s+PLAN\b", re.I)),
+    ("roof_slab_plan", re.compile(r"\bROOF\s+SLAB\s+PLAN\b", re.I)),
+    ("slab_reinforcement_plan", re.compile(r"\b(?:FIRST[- ]FLOOR\s+)?SLAB\s+REINFORCEMENT(?:\s+PLAN)?\b", re.I)),
+    ("column_layout", re.compile(r"\bCOLUMN\s+LAYOUT\b", re.I)),
+    ("beam_layout", re.compile(r"\b(?:FIRST[- ]FLOOR\s+)?BEAM\s+LAYOUT\b", re.I)),
+    ("foundation_plan", re.compile(r"\bFOUNDATION\s+PLAN\b", re.I)),
+    ("structural_details", re.compile(r"\bTYPICAL\s+DETAILS\b", re.I)),
+    ("floor_plan", re.compile(r"\b(?:GROUND|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|1ST|2ND|3RD|4TH|5TH)[- ]+FLOOR\s+PLAN\b", re.I)),
     ("roof_plan", re.compile(r"\bROOF\s+(?:FLOOR\s+)?PLAN\b", re.I)),
     ("elevation", re.compile(r"\b(?:FRONT|REAR|SIDE|NORTH|SOUTH|EAST|WEST)?\s*\(?[A-Z ]*\)?\s*ELEVATION\b", re.I)),
     ("section", re.compile(r"\bSECTION\s*[A-Z0-9-]*(?:\s*\([^)]*\))?\b", re.I)),
@@ -254,11 +260,10 @@ def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
                 continue
             title = match.group(0).strip()
             storey = None
-            if view_type == "floor_plan":
-                for name, level_pattern in _LEVELS:
-                    if level_pattern.search(title):
-                        storey = name
-                        break
+            for name, level_pattern in _LEVELS:
+                if level_pattern.search(upper):
+                    storey = name
+                    break
             titles.append(ViewTitle(
                 handle=item.handle,
                 title=title,
