@@ -123,3 +123,64 @@ Not implemented:
 - **IfcOpenShell** — IFC reading/writing and geometry engine. Its library components use LGPL-3.0-or-later; the Bonsai add-on has a GPL-3.0-or-later licence. This should be considered when packaging/distributing the desktop application.
 
 The model should learn visual/semantic interpretation, but the CAD parser, geometry engine, evidence tracker and engineering solver must remain deterministic and separately testable.
+
+
+## 9. Separate structural teaching candidate — six-sheet RC house
+
+A second, independent CC0 project is registered at `data/curriculum/aster_rc_house_structural_teaching_set_v1.json`. It is a generic reinforced-concrete house package, **not** the structural companion to the four-bedroom duplex above.
+
+The six DXF sheets are:
+1. S-R01 foundation plan and footing schedule.
+2. S-R02 column layout and column schedule.
+3. S-R03 first-floor beam layout and beam schedule.
+4. S-R04 first-floor slab reinforcement plan.
+5. S-R05 roof slab plan.
+6. S-R06 typical beam, column, slab-beam junction and pad-footing details.
+
+The source drawing text contains several useful teaching distinctions:
+- Column mark C1: 300×300 mm, 4 T16 longitudinal bars and T8 links at 150 mm.
+- Column mark C2: 300×300 mm, 8 T16 longitudinal bars and T8 links at 150 mm.
+- Column layout shows four C1 marks and eight C2 marks. These are observed schedule/plan marks, not independently checked member-design results.
+- Beam B1: 250×500 mm; B2: 250×450 mm; TB1: 250×400 mm; RB: 250×450 mm. Reinforcement and link notes differ by mark.
+- First-floor slab note: 150 mm thick, bottom T10 at 200 mm each way and top support reinforcement T12 at 150 mm over supports.
+- Roof slab note: 125 mm thick, with separate top/bottom reinforcement notes, 1:80 falls and drainage annotations.
+- Footing marks F1/F2/F3 have different stated plan dimensions, depths and bottom reinforcement.
+- Typical details show a column section, beam section, slab-beam junction and footing starter bars.
+
+The grid orientation is different from the duplex architecture set: this structural sheet uses letter axes A–D along global Y and numerical axes 1–3 along global X. ASTER now evaluates both possible axis pairings instead of always assuming that lettered grid lines run along X.
+
+These schedules teach ASTER that a real project can have multiple column marks and that C1 and C2 can have different bar arrangements even where their stated concrete section sizes are the same. The design engine must still calculate actions and verify whether those source details are adequate. It must not copy the drawing's reinforcement as a new design result.
+
+Every S-R sheet identifies itself as a generic example, not a structural design and not for construction. The six sheets are therefore a CC0 software-learning candidate, not a gold standard design. Entity-level labels still require qualified review. The manifest keeps `accepted_training_examples=0` and `fine_tuned_model_weights_updated=false`.
+
+### Reading the sheet and schedule separately
+
+These sheets store plan geometry in modelspace but place the schedules and title annotations in paper-space layout entities. ASTER now reads both:
+- modelspace entities and inserted block contents for grid/plan geometry;
+- paper-space layout text and table rows for sheet titles, schedules, reinforcement notes and dimensions.
+
+Paper-space records retain their source layout name, entity handle and coordinates. They are evidence for the sheet/schedule and are not added as physical building-member geometry.
+
+The schedule extractor is targeted at the explicit table formats in this six-sheet candidate. It is not a universal OCR/table reader. Each schedule cell keeps source handles and remains marked for engineer verification.
+
+## 10. Private structural drawing sources
+
+Four additional private Hugging Face repositories are registered in `data/curriculum/aster_private_structural_training_sources_v1.json`:
+- 50 column drawing PNG/PDF pairs;
+- 25 beam drawing PNG/PDF pairs;
+- 25 wall drawing PNG/PDF pairs;
+- 25 foundation drawing PNG/PDF pairs.
+
+Their CEDL Extended licence allows internal commercial/non-commercial AI training and derived annotations/models, while prohibiting redistribution or public upload of the raw drawings. ASTER therefore stores metadata and private file references only. The raw images have not been downloaded into this GitHub branch, and the repository records that they were not visually reviewed in this task.
+
+A metadata conflict was also found in the private wall repository: its README/data dictionary describe the element type as columns, while the item-level INDEX descriptions identify wall-detail drawings. ASTER's registry flags that inconsistency instead of silently assigning all records to one class. No private source has been accepted as training gold data yet.
+
+## 11. Open-source projects considered
+
+- **Floorplan2IFC** is a close research reference for raster floor-plan segmentation, topology reconstruction and IFC wall/door/window creation, but its repository has no detected licence; it is not copied into ASTER.
+- **FloorplanTransformation** is MIT-licensed and offers raster-to-vector floor-plan research code; it is a possible vision baseline, not a complete structural design system.
+- **CubiCasa5K** provides 5,000 annotated floor-plan images and 80+ categories, but the dataset is CC BY-NC 4.0 and is not accepted for ASTER's commercial model weights.
+- **ezdxf** is the MIT-licensed DXF parser used by ASTER.
+- **IfcOpenShell** offers IFC reading/writing and geometry functionality; the library uses LGPL-3.0-or-later and the Bonsai add-on is GPL-3.0-or-later. Packaging/distribution implications need separate review.
+
+The missing core is still the image-only PDF/raster perception path, full wall/opening topology reconstruction, cross-storey entity association and creation of a reviewed native structural BIM element graph. The current work is the source-aware vector and paper-space CAD interpretation foundation.
