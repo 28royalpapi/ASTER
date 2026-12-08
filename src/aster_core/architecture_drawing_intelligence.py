@@ -307,36 +307,54 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
         if min_x-margin <= item.x_mm <= max_x+margin
         and min_y-margin <= item.y_mm <= max_y+margin
     ]
-    letters: dict[str, list[float]] = defaultdict(list)
-    numbers: dict[str, list[float]] = defaultdict(list)
+    letters: dict[str, list[TextRecord]] = defaultdict(list)
+    numbers: dict[str, list[TextRecord]] = defaultdict(list)
     for item in candidates:
         token = item.text.strip().upper()
         # Grid bubbles commonly repeat at both ends of an axis. Section
         # markers can use the same letters, so multiple candidate positions
         # are retained until a monotonic axis sequence is selected.
         if _ALPHA_GRID.fullmatch(token):
-            letters[token].append(item.x_mm)
+            letters[token].append(item)
         elif _NUMERIC_GRID.fullmatch(token):
-            numbers[token].append(item.y_mm)
+            numbers[token].append(item)
 
-    def coordinate_groups(values: list[float]) -> list[dict[str, Any]]:
-        groups: list[list[float]] = []
-        for value in sorted(values):
-            if not groups or abs(value - sum(groups[-1])/len(groups[-1])) > 100.0:
-                groups.append([value])
+    def coordinate_groups(values: list[TextRecord], axis: str) -> list[dict[str, Any]]:
+        key = "x_mm" if axis == "x" else "y_mm"
+        ordered = sorted(values, key=lambda item: getattr(item, key))
+        groups: list[list[TextRecord]] = []
+        for item in ordered:
+            coordinate = getattr(item, key)
+            group_centre = (
+                sum(getattr(previous, key) for previous in groups[-1])/len(groups[-1])
+                if groups else None
+            )
+            if not groups or abs(coordinate-group_centre) > 100.0:
+                groups.append([item])
             else:
-                groups[-1].append(value)
+                groups[-1].append(item)
         return [
-            {"position_mm": round(sum(group)/len(group), 3), "observations": len(group)}
+            {
+                "position_mm": round(
+                    sum(getattr(item, key) for item in group)/len(group), 3
+                ),
+                "observations": len(group),
+                "source_entity_handles": sorted({item.handle for item in group if item.handle}),
+                "source_instance_handles": sorted({
+                    item.source_instance_handle for item in group
+                    if item.source_instance_handle
+                }),
+            }
             for group in groups
         ]
 
-    def choose_monotonic(source: dict[str, list[float]], label: str) -> tuple[list[dict[str, Any]], str]:
+    def choose_monotonic(source: dict[str, list[TextRecord]], label: str) -> tuple[list[dict[str, Any]], str]:
         if label == "letters":
             tokens = sorted(source, key=lambda token: ord(token))
         else:
             tokens = sorted(source, key=lambda token: int(token))
-        options = {token: coordinate_groups(source[token]) for token in tokens}
+        axis = "x" if label == "letters" else "y"
+        options = {token: coordinate_groups(source[token], axis) for token in tokens}
         best: list[dict[str, Any]] = []
         best_score = (-1, -1)
         best_direction = "increasing"
@@ -362,6 +380,8 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
                         "label": token,
                         "position_mm": position,
                         "observed_bubbles": candidate["observations"],
+                        "source_entity_handles": candidate["source_entity_handles"],
+                        "source_instance_handles": candidate["source_instance_handles"],
                         "source": "repeated_axis_label_candidates_resolved_by_monotonic_coordinate_sequence",
                     })
                     search(
@@ -594,6 +614,27 @@ def _view_record(
             "supports": "not_assessed_without_structural_support_or_foundation_information",
         },
         "attached_geometry_entity_count": len(attached),
+        "candidate_entities": [
+            {
+                "source_entity_handle": item.handle,
+                "source_instance_handle": item.source_instance_handle,
+                "entity_type": item.entity_type,
+                "source_layer": item.layer,
+                "candidate_role": item.role,
+                "bounds_mm": list(item.bbox_mm) if item.bbox_mm else None,
+                "position_mm": list(item.position_mm) if item.position_mm else None,
+                "block_name": item.block_name,
+                "text": item.text,
+            }
+            for item in attached
+            if item.role in {
+                "grid_axis_geometry", "architectural_wall_candidate",
+                "architectural_wall_hatch", "door_opening_candidate",
+                "window_or_glazing_candidate", "architectural_floor_extent_candidate",
+                "structural_column_candidate", "structural_beam_candidate",
+                "structural_wall_candidate", "structural_slab_candidate",
+            }
+        ],
         "source_evidence": {
             "grid_label_count": len(grid["letter_axes"])+len(grid["number_axes"]),
             "room_label_count": len(room_labels),
