@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .frame_action_mapping import map_space_frame_actions_to_column_segments
+from .frame_action_mapping import map_space_frame_column_end_pairs
 
 
 def _read(path: str) -> dict:
@@ -32,7 +32,7 @@ def main() -> int:
         bindings = binding_data.get("bindings")
         if not isinstance(bindings, list):
             raise ValueError("Bindings JSON must contain a bindings array")
-        actions = map_space_frame_actions_to_column_segments(
+        actions = map_space_frame_column_end_pairs(
             space_frame_result=result,
             bindings=bindings,
         )
