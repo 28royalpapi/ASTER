@@ -1,0 +1,312 @@
+{
+  "schema_id": "aster_drawing_object_ontology_v1",
+  "ontology_version": "1.0.0",
+  "purpose": "Shared evidence-aware vocabulary for ASTER architectural and structural drawing interpretation. Architectural appearances and structural engineering roles are separate classes.",
+  "coordinate_basis": {
+    "canonical_geometry_units": "mm",
+    "elevation_units": "m",
+    "preserve_source_axes_and_units": true,
+    "source_traceability_required": true
+  },
+  "evidence_states": [
+    {
+      "id": "raw_observation",
+      "meaning": "A text, CAD entity, image region or dimension was observed; no semantic role is claimed."
+    },
+    {
+      "id": "layer_or_visual_candidate",
+      "meaning": "A layer or visual pattern suggests a class but does not confirm it."
+    },
+    {
+      "id": "text_mark_or_schedule_candidate",
+      "meaning": "A mark or schedule row names an item; design adequacy is not implied."
+    },
+    {
+      "id": "cross_sheet_correlated_candidate",
+      "meaning": "Evidence on multiple sheets from the same project is consistent."
+    },
+    {
+      "id": "engineer_verified",
+      "meaning": "A qualified reviewer confirms the class, identity, geometry and structural role."
+    },
+    {
+      "id": "conflicted_or_blocked",
+      "meaning": "Sources conflict or evidence is missing; no design-ready model element may be created."
+    }
+  ],
+  "classes": [
+    {
+      "id": "grid_axis",
+      "discipline": "shared_reference",
+      "description": "A labelled building coordinate axis and its geometric centreline.",
+      "cues": [
+        "grid layer",
+        "axis letter or number",
+        "grid bubble",
+        "dimension between adjacent axes"
+      ],
+      "evidence": "Repeated labels plus consistent coordinates/dimensions.",
+      "confirmation": "Review axis orientation, datum, coordinates and spacing.",
+      "structural_role_confirmation_required": false
+    },
+    {
+      "id": "storey_plan_view",
+      "discipline": "drawing_view",
+      "description": "A plan view assigned to an explicit floor/storey.",
+      "cues": [
+        "GROUND FLOOR PLAN",
+        "FIRST-FLOOR BEAM LAYOUT",
+        "SLAB REINFORCEMENT PLAN",
+        "ROOF SLAB PLAN"
+      ],
+      "evidence": "Sheet title, geometry region and storey labels.",
+      "confirmation": "Associate with the same project and reconcile against elevations/sections.",
+      "structural_role_confirmation_required": false
+    },
+    {
+      "id": "storey_elevation_marker",
+      "discipline": "shared_reference",
+      "description": "A vertical elevation callout tied to a datum.",
+      "cues": [
+        "GF ±0.000",
+        "FF +3.300",
+        "EAVES +6.600",
+        "RIDGE +10.411"
+      ],
+      "evidence": "Explicit level text and datum marker.",
+      "confirmation": "Cross-check section/elevation sheets and preserve conflicts.",
+      "structural_role_confirmation_required": false
+    },
+    {
+      "id": "architectural_wall",
+      "discipline": "architectural",
+      "description": "A wall or partition shown on an architectural plan.",
+      "cues": [
+        "A-WALL layer",
+        "wall hatch",
+        "parallel wall lines",
+        "room separation"
+      ],
+      "evidence": "Wall graphics and architectural layer names.",
+      "confirmation": "Verify wall geometry/thickness in the architectural set.",
+      "structural_role_confirmation_required": false,
+      "prohibited_inference": "Never promote an architectural wall automatically to a load-bearing or shear wall."
+    },
+    {
+      "id": "door_opening",
+      "discipline": "architectural",
+      "description": "Door opening with leaf, frame and swing representation.",
+      "cues": [
+        "A-DOOR",
+        "door swing arc",
+        "door leaf",
+        "gap in wall lines"
+      ],
+      "evidence": "Door block/arc/frame and host-wall discontinuity.",
+      "confirmation": "Verify rough opening width, position and host wall."
+    },
+    {
+      "id": "window_opening",
+      "discipline": "architectural",
+      "description": "Window or glazing opening in an architectural wall.",
+      "cues": [
+        "A-GLAZ",
+        "A-WINDOW",
+        "window block",
+        "glazing lines"
+      ],
+      "evidence": "Window symbol and wall interruption.",
+      "confirmation": "Verify rough opening, sill/head and frame where shown."
+    },
+    {
+      "id": "stair_and_stairwell",
+      "discipline": "architectural_or_structural",
+      "description": "Stair flight, landing and associated floor void.",
+      "cues": [
+        "tread/riser lines",
+        "UP/DN",
+        "stairwell boundary",
+        "section cut"
+      ],
+      "evidence": "Plan geometry correlated with section and storey levels.",
+      "confirmation": "Check stair continuity, landing elevations and slab opening on each affected floor.",
+      "structural_role_confirmation_required": true
+    },
+    {
+      "id": "architectural_floor_extent",
+      "discipline": "architectural",
+      "description": "Architectural floor outline or room area, not a designed slab.",
+      "cues": [
+        "A-FLOR layer",
+        "floor finish boundary",
+        "room polygon"
+      ],
+      "evidence": "Architectural floor graphics.",
+      "confirmation": "Correlate with the structural slab boundary and openings.",
+      "structural_role_confirmation_required": true,
+      "prohibited_inference": "Do not infer slab thickness, reinforcement, span direction or capacity."
+    },
+    {
+      "id": "structural_column",
+      "discipline": "structural",
+      "description": "A vertical load-bearing member explicitly identified in structural layout/schedule or reviewed model.",
+      "cues": [
+        "column layout",
+        "C1/C2 mark",
+        "column schedule",
+        "section and reinforcement detail"
+      ],
+      "evidence": "Column mark, plan position, section/schedule and storey continuity.",
+      "confirmation": "Verify each column position/mark per storey, section, material, bars, links, restraint, actions and continuity.",
+      "structural_role_confirmation_required": true,
+      "prohibited_inference": "Do not count porch posts, furniture circles, wall junctions or architectural symbols as designed columns."
+    },
+    {
+      "id": "structural_beam",
+      "discipline": "structural",
+      "description": "Beam element shown in structural framing layout and schedule.",
+      "cues": [
+        "beam layout",
+        "B1/B2/TB1/RB marks",
+        "beam schedule",
+        "sections/reinforcement details"
+      ],
+      "evidence": "Beam mark, node connections, section and reinforcement schedule.",
+      "confirmation": "Verify endpoints, supports, loads, continuity, actions and detailing.",
+      "structural_role_confirmation_required": true
+    },
+    {
+      "id": "structural_slab",
+      "discipline": "structural",
+      "description": "Designed slab panel with boundary, support conditions, thickness and reinforcement/analysis information.",
+      "cues": [
+        "slab plan",
+        "slab reinforcement",
+        "panel mark",
+        "thickness and bar direction"
+      ],
+      "evidence": "Structural slab boundaries, openings, thickness and reinforcement callouts.",
+      "confirmation": "Verify slab system, support, loads, analysis, flexure, shear/punching, deflection and reinforcement.",
+      "structural_role_confirmation_required": true
+    },
+    {
+      "id": "structural_wall_or_core",
+      "discipline": "structural",
+      "description": "Load-bearing wall, shear wall or core element.",
+      "cues": [
+        "structural wall/core mark",
+        "wall elevation/section",
+        "wall reinforcement",
+        "boundary element details"
+      ],
+      "evidence": "Structural drawing or reviewed model explicitly assigns structural role.",
+      "confirmation": "Verify geometry, continuity, openings, boundary elements, reinforcement and foundation transfer.",
+      "structural_role_confirmation_required": true,
+      "prohibited_inference": "Thick architectural wall or hatch is not sufficient evidence."
+    },
+    {
+      "id": "foundation_element",
+      "discipline": "structural_geotechnical",
+      "description": "Footing, raft, pile cap, pile, ground beam or other foundation element.",
+      "cues": [
+        "foundation plan",
+        "F1/F2/F3 mark",
+        "footing schedule",
+        "starter bars",
+        "foundation section"
+      ],
+      "evidence": "Foundation layout/schedule correlated with column or wall supports.",
+      "confirmation": "Verify actions, geotechnical report, founding level, bearing, settlement, sliding, overturning, punching and reinforcement.",
+      "structural_role_confirmation_required": true,
+      "prohibited_inference": "A footing mark or size alone does not establish soil capacity or adequacy."
+    },
+    {
+      "id": "support_boundary_condition",
+      "discipline": "structural_analysis",
+      "description": "Physical/model restraint, connection or spring condition used in structural analysis.",
+      "cues": [
+        "support symbol",
+        "base/connection detail",
+        "foundation connection",
+        "explicit restraint schedule"
+      ],
+      "evidence": "Structural connection or analysis documentation.",
+      "confirmation": "Engineer defines restrained DOFs, rotational releases, stiffness/springs and foundation interaction.",
+      "structural_role_confirmation_required": true,
+      "prohibited_inference": "Do not assume fixed, pinned or roller support from a column touching a footing."
+    },
+    {
+      "id": "reinforcement_annotation",
+      "discipline": "structural",
+      "description": "Bar mark, diameter, spacing, layer, location or reinforcement callout.",
+      "cues": [
+        "T/Y bar notation",
+        "B1/B2/T1/T2 layer keys",
+        "link/stirrup spacing",
+        "cover note"
+      ],
+      "evidence": "Text/leader and associated geometry/section.",
+      "confirmation": "Check direction, face, location, anchorage, laps, cover, spacing and member schedule.",
+      "structural_role_confirmation_required": true
+    },
+    {
+      "id": "dimension_annotation",
+      "discipline": "shared_reference",
+      "description": "Linear, radial or elevation dimension constraining drawing geometry.",
+      "cues": [
+        "dimension entity",
+        "extension lines",
+        "dimension text",
+        "scale/unit note"
+      ],
+      "evidence": "Dimension value, endpoints and source units.",
+      "confirmation": "Reconcile with coordinates and other views; prefer explicit dimensions over pixel-scale estimates.",
+      "structural_role_confirmation_required": false
+    }
+  ],
+  "annotation_record_schema": {
+    "required": [
+      "project_group",
+      "source_file",
+      "source_sha256",
+      "sheet_id",
+      "source_layout",
+      "source_entity_handles",
+      "class_id",
+      "evidence_state",
+      "geometry",
+      "coordinate_units",
+      "review_status"
+    ],
+    "optional": [
+      "view_id",
+      "storey_id",
+      "grid_reference",
+      "member_mark",
+      "schedule_row_id",
+      "confidence",
+      "reviewer_role",
+      "reviewer_registration",
+      "notes"
+    ],
+    "geometry_types": [
+      "point",
+      "line",
+      "polyline",
+      "polygon",
+      "bbox",
+      "text_anchor",
+      "raster_bbox"
+    ],
+    "acceptance_rule": "Accept training labels only after licence verification, hash verification, geometry/label audit and independent qualified review. Structural roles require engineer_verified evidence."
+  },
+  "engineering_guardrails": [
+    "Architectural and structural layers are separate semantic evidence.",
+    "A model may propose an element, but numerical analysis requires a reviewed normalized structural model.",
+    "Conflicting storey elevations and dimensions remain visible conflicts; never silently choose one.",
+    "Each floor has its own element inventory and source references. Do not assume columns, beams or slab thickness repeat between floors.",
+    "A repeated mark such as C1 is only a candidate column stack; verify coordinates, section changes and continuity across storeys.",
+    "Openings must be represented as voids in host wall/slab topology and checked across affected sheets.",
+    "Registering a drawing does not imply training, fine-tuning or design approval."
+  ]
+}

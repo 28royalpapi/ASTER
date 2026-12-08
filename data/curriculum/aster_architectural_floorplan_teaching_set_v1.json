@@ -1,0 +1,210 @@
+{
+  "schema_id": "aster_architectural_teaching_set_v1",
+  "teaching_set_id": "aster-4bed-duplex-architectural-project-v1",
+  "project_group": "4bed-duplex-house-12x13m",
+  "title": "Four-bedroom duplex — five-sheet architectural project",
+  "source": "Innerscene Drawing Library",
+  "rights": {
+    "status": "CC0 1.0 Universal",
+    "evidence": "The source acquisition records that each raw DXF header contains an explicit CC0 1.0 dedication; item-level source records and SHA-256 values are preserved in data/drawings/acquired/innerscene_cc0/manifest.jsonl.",
+    "raw_files_publicly_stored": true
+  },
+  "engineering_use": {
+    "status": "reference_and_learning_only",
+    "construction_approval": false,
+    "drawing_notice": "The source sheets explicitly state 'Example only, not for construction.'",
+    "training_acceptance_status": "candidate_teaching_annotations_engineer_review_pending",
+    "fine_tuned_model_weights_updated": false
+  },
+  "sheet_paths": [
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.dxf"
+  ],
+  "sheets": [
+    {
+      "source_item_id": "4-bedroom-duplex-house-ground-floor-plan-55275fdc",
+      "view_type": "floor_plan",
+      "storey": "ground",
+      "source_sha256": "5b6111da88c5a612e7ba0764b36bec242a3effcab63447f2d9c34552d9cbdfde",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.png",
+      "observed_classes": [
+        "grid_axis",
+        "architectural_wall_candidate",
+        "wall_hatch",
+        "door_opening_candidate",
+        "window_glazing_candidate",
+        "room_space_label",
+        "dimension_annotation",
+        "stair_candidate"
+      ],
+      "explicitly_unconfirmed": [
+        "structural_column",
+        "structural_beam",
+        "structural_wall",
+        "designed_slab",
+        "foundation_support"
+      ]
+    },
+    {
+      "source_item_id": "4-bedroom-duplex-house-first-floor-plan-92d6f74b",
+      "view_type": "floor_plan",
+      "storey": "first",
+      "source_sha256": "97f3579ecdc8577d0eabf754c8c514aabe81d10e00ce67afb87c1b101b29cc85",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.png",
+      "observed_classes": [
+        "grid_axis",
+        "architectural_wall_candidate",
+        "wall_hatch",
+        "door_opening_candidate",
+        "window_glazing_candidate",
+        "room_space_label",
+        "dimension_annotation",
+        "stair_candidate",
+        "balcony_candidate"
+      ],
+      "explicitly_unconfirmed": [
+        "structural_column",
+        "structural_beam",
+        "structural_wall",
+        "designed_slab",
+        "foundation_support"
+      ]
+    },
+    {
+      "source_item_id": "4-bedroom-duplex-house-roof-plan-16f2909c",
+      "view_type": "roof_plan",
+      "storey": "roof",
+      "source_sha256": "d9a04acd67472e132f1d3d25a8e41c38671eb3ed1272d1a58232948ec0237df1",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.png",
+      "observed_classes": [
+        "grid_axis",
+        "roof_outline_candidate",
+        "roof_ridge_annotation",
+        "roof_fall_annotation",
+        "dimension_annotation"
+      ],
+      "explicitly_unconfirmed": [
+        "structural_roof_truss_design",
+        "structural_column",
+        "structural_beam",
+        "roof_support_condition"
+      ]
+    },
+    {
+      "source_item_id": "4-bedroom-duplex-house-front-and-side-elevations-da18d9f4",
+      "view_type": "elevation",
+      "storey": "multiple",
+      "source_sha256": "f7ac6c12c8581a13822a048a80e817ce29067f8237e596c507f0264c8e5cadeb",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.png",
+      "observed_classes": [
+        "storey_elevation_marker",
+        "window_opening_candidate",
+        "door_opening_candidate",
+        "roof_eaves_line",
+        "ridge_line",
+        "dimension_annotation"
+      ],
+      "explicitly_unconfirmed": [
+        "structural_column_sizes",
+        "structural_beam_sizes",
+        "structural_wall_roles"
+      ]
+    },
+    {
+      "source_item_id": "4-bedroom-duplex-house-section-a-a-705d889e",
+      "view_type": "section",
+      "storey": "multiple",
+      "source_sha256": "d51957779fd77eed9f17f3e0e30ee2c69da729323a9c15ad4a0f31ec34706c46",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.png",
+      "observed_classes": [
+        "storey_elevation_marker",
+        "stair_candidate",
+        "ground_slab_representation_candidate",
+        "roof_truss_note",
+        "strip_footing_note",
+        "dimension_annotation"
+      ],
+      "explicitly_unconfirmed": [
+        "structural_design_of_slab",
+        "structural_column_schedule",
+        "beam_reinforcement",
+        "footing_size_and_capacity",
+        "soil_support_conditions"
+      ]
+    }
+  ],
+  "observed_project_facts": {
+    "grid_letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "grid_numbers": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "horizontal_grid_spacing_mm": [
+      3000,
+      3000,
+      2500,
+      1500,
+      2000
+    ],
+    "vertical_grid_spacing_mm": [
+      4200,
+      2300,
+      3000,
+      3500
+    ],
+    "overall_grid_extent_mm": {
+      "x": 12000,
+      "y": 13000
+    },
+    "elevation_markers_from_elevation_sheet_m": {
+      "ground": 0,
+      "first": 3.3,
+      "eaves": 6.6,
+      "ridge": 10.411
+    },
+    "elevation_markers_from_section_sheet_m": {
+      "ground": 0,
+      "first": 3.3,
+      "eaves": 6.6,
+      "ridge": 9.833
+    },
+    "elevation_conflicts": [
+      {
+        "marker": "ridge",
+        "values_m": [
+          9.833,
+          10.411
+        ],
+        "difference_m": 0.578,
+        "status": "requires_source_resolution"
+      }
+    ]
+  },
+  "learning_objectives": [
+    "Recognise separate ground-floor and first-floor views and never equate the count of images with the number of storeys.",
+    "Recover a labelled two-direction grid from repeated axis labels, line geometry and dimension annotations.",
+    "Relate floor-plan views to elevation and section markers within one project group.",
+    "Distinguish architectural wall, glazing and door candidates from confirmed structural elements.",
+    "Recognise the stair opening and balcony/car-porch relationship across levels.",
+    "Preserve conflicting elevation evidence and ask for review rather than silently selecting a value.",
+    "Retain source file, sheet, entity handle, layer, coordinates and evidence for every detected object."
+  ],
+  "acceptance_policy": {
+    "accepted_training_examples": 0,
+    "reason": "The set is acquired and licensed CC0, and has been visually inspected for this initial engineering intake. Formal teaching labels still require a second qualified reviewer and entity-level annotation verification.",
+    "no_synthetic_substitutes": true
+  }
+}
