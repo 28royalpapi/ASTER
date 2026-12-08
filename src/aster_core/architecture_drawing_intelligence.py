@@ -563,7 +563,16 @@ def inspect_architecture_dxf(
         )
 
     records: list[EntityRecord] = []
-    texts = _read_text_records(modelspace)
+    texts = [
+        TextRecord(
+            handle=item.handle,
+            layer=item.layer,
+            text=item.text,
+            x_mm=item.x_mm * scale_to_mm,
+            y_mm=item.y_mm * scale_to_mm,
+        )
+        for item in _read_text_records(modelspace)
+    ]
     for entity in modelspace:
         kind = entity.dxftype()
         layer = str(entity.dxf.get("layer", "0"))
