@@ -1139,9 +1139,11 @@ def inspect_architecture_project(
                 value_groups.append([value])
             else:
                 value_groups[-1].append(value)
-        unique_values = sorted(
-            round(sum(group)/len(group), 4) for group in value_groups
-        )
+        # Keep a source-observed endpoint as the representative for a
+        # tolerance group, while preserving every underlying raw text marker
+        # in the report's source list. This only collapses sub-centimetre
+        # rounding noise; material cross-sheet differences remain conflicts.
+        unique_values = sorted(round(max(group), 4) for group in value_groups)
         if len(unique_values) > 1 and max(unique_values)-min(unique_values) > 0.01:
             conflicts.append({
                 "marker": name,
