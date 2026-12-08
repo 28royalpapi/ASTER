@@ -57,6 +57,28 @@ For every combination the solver reports:
 
 The local end actions are deliberately reported in the member's local axes. The downstream design engine must map those actions to the code/design axes using verified section orientation and sign conventions. It must not guess which local moment corresponds to a column's major/minor axis or to the building X/Y axis.
 
+## 4.1 Mapping frame results to column design axes
+
+The adapter `src/aster_core/frame_action_mapping.py` converts the i- and j-end member actions into column-segment action records. The user/project model must provide:
+- the frame element ID and matching building column segment ID;
+- the global direction of the column's design X and Y axes;
+- an explicit axial compression sign (+1 or -1);
+- explicit end-moment sign conventions about each design axis;
+- source reference and review status for the axis/sign mapping.
+
+The adapter checks that the supplied design axes are orthogonal and perpendicular to the member's longitudinal axis. It does not infer those axes from the column mark or section dimensions.
+
+For the current braced-slender column route, the adapter retains the signed smaller absolute end moment as M1 and the larger absolute end moment as positive M2, separately about both design axes. It also returns the maximum compression action and shear envelopes. The building-level column orchestrator now accepts a mapped frame axial compression action directly and does not multiply it by load factors again. Its independently calculated gravity load take-down remains in the report for reconciliation.
+
+Run the mapping command:
+
+```bash
+aster-map-frame-actions --frame-result /path/to/space-frame-result.json --bindings /path/to/column-axis-bindings.json --output /path/to/frame-actions.json
+```
+
+The generated `frame_actions` array can be inserted into the reviewed building structural model consumed by `aster-building-analysis`. For a real reviewed model, the axis/sign binding itself requires a verified review record. The illustrative fixture status must not be used for a live project. A mapped action does not automatically prove the frame model, load combinations or support conditions are correct.
+
+
 ## 5. Hand-checkable mechanics benchmarks
 
 The cantilever fixture is 3,000 mm long, with a 10 kN tip load, E = 200,000 MPa and the appropriate second moment of area of 8.0×10⁶ mm⁴. The theoretical deflection is:
