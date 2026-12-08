@@ -296,7 +296,13 @@ def _validate(raw: Mapping[str, Any]) -> dict[str, Any]:
         model_id = str(action.get("analysis_model_id", "")).strip()
         if not model_id:
             raise BuildingAnalysisInputError(f"Frame action {sid}/{cid} requires analysis_model_id")
+        frame_axial = action.get("axial_compression_kN")
+        if frame_axial is not None:
+            frame_axial = _number(
+                frame_axial, f"{sid}/{cid}.axial_compression_kN", zero=True
+            )
         actions[key] = {
+            "axial_compression_kN": frame_axial,
             "moment_x_kNm": float(action["moment_x_kNm"]),
             "moment_y_kNm": float(action["moment_y_kNm"]),
             "shear_x_kN": float(action.get("shear_x_kN", 0.0)),
@@ -345,7 +351,16 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
         combo_results = []
         for cid, combo in model["combinations"].items():
             action = model["actions"][(seg["segment_id"], cid)]
-            nd = combo["gamma_g"]*(g+self_weight)+combo["gamma_q"]*q
+            nd_takedown = combo["gamma_g"]*(g+self_weight)+combo["gamma_q"]*q
+            nd_frame = action["axial_compression_kN"]
+            # A mapped frame-member action already includes the selected
+            # combination. Never factor it again. The independent gravity
+            # take-down remains available as a reconciliation quantity.
+            nd = nd_frame if nd_frame is not None else nd_takedown
+            nd_source = (
+                "space_frame_member_end_action" if nd_frame is not None
+                else "panel_and_line_load_take_down"
+            )
             mx, my = action["moment_x_kNm"], action["moment_y_kNm"]
             classification = classify_column_action(mx, my)
             design_basis = (
@@ -387,6 +402,12 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
                 "characteristic_variable_load_kN": q,
                 "column_self_weight_including_above_segments_kN": self_weight,
                 "design_axial_load_kN": nd,
+                "design_axial_load_source": nd_source,
+                "gravity_takedown_axial_load_kN": nd_takedown,
+                "frame_axial_action_kN": nd_frame,
+                "frame_vs_takedown_axial_difference_kN": (
+                    nd_frame - nd_takedown if nd_frame is not None else None
+                ),
                 "design_moment_x_kNm": mx,
                 "design_moment_y_kNm": my,
                 "design_shear_x_kN": action["shear_x_kN"],
