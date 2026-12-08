@@ -164,6 +164,10 @@ def _layer_role(layer: str) -> str:
         return "structural_wall_candidate"
     if any(token in compact for token in ("SLAB", "STRUCTFLOOR", "SSLAB")):
         return "structural_slab_candidate"
+    if any(token in compact for token in ("RBAR", "REBAR", "REINFORCEMENT")):
+        return "reinforcement_bar_geometry"
+    if any(token in compact for token in ("FOOTING", "FOUNDATION", "PADBASE")):
+        return "foundation_element_candidate"
     if "GRID" in compact or "AXIS" in compact:
         return "grid_axis_geometry"
     if "GLAZ" in compact or "WINDOW" in compact:
@@ -246,6 +250,151 @@ def _read_text_records(visible_entities) -> list[TextRecord]:
             except Exception:
                 pass
     return records
+
+
+def _text_rows(
+    texts: list[TextRecord],
+    *,
+    y_tolerance_mm: float = 35.0,
+) -> list[list[TextRecord]]:
+    """Group text labels into drawing-table rows by their CAD Y coordinate."""
+    ordered = sorted(texts, key=lambda item: (-item.y_mm, item.x_mm))
+    rows: list[list[TextRecord]] = []
+    for item in ordered:
+        if not rows:
+            rows.append([item])
+            continue
+        centre = sum(value.y_mm for value in rows[-1]) / len(rows[-1])
+        if abs(item.y_mm-centre) <= y_tolerance_mm:
+            rows[-1].append(item)
+        else:
+            rows.append([item])
+    for row in rows:
+        row.sort(key=lambda item: item.x_mm)
+    return rows
+
+
+def _extract_schedule_tables(texts: list[TextRecord]) -> list[dict[str, Any]]:
+    """Extract simple CAD text schedules while retaining every source entity.
+
+    This handles the explicit row/column schedules used by the current CC0
+    structural teaching set. It does not infer missing cells or create a
+    design schedule from line geometry.
+    """
+    rows = _text_rows(texts)
+    output: list[dict[str, Any]] = []
+    headings = [
+        item for item in texts
+        if re.search(r"\b(?:COLUMN|BEAM|FOOTING|SLAB\s+REINFORCEMENT)\s+SCHEDULE\b|\bSLAB\s+REINFORCEMENT\s+KEY\b", item.text, re.I)
+    ]
+    for heading in headings:
+        heading_upper = heading.text.upper()
+        schedule_kind = (
+            "column" if "COLUMN" in heading_upper else
+            "beam" if "BEAM" in heading_upper else
+            "footing" if "FOOTING" in heading_upper else
+            "slab_reinforcement"
+        )
+        candidate_headers = []
+        for row_index, row in enumerate(rows):
+            if not row or row[0].y_mm >= heading.y_mm:
+                continue
+            labels = [item.text.strip().upper() for item in row]
+            if ("MARK" in labels or "LAYER" in labels) and len(row) >= 3:
+                candidate_headers.append((row_index, row))
+        if not candidate_headers:
+            continue
+        header_index, header_row = min(
+            candidate_headers,
+            key=lambda pair: heading.y_mm-pair[1][0].y_mm,
+        )
+        headers = [item.text.strip() for item in header_row]
+        header_x = [item.x_mm for item in header_row]
+        first_column_x = header_x[0]
+        table_rows = []
+        for row in rows[header_index+1:]:
+            if not row:
+                continue
+            if header_row[0].y_mm-row[0].y_mm > 6500.0:
+                break
+            if abs(row[0].x_mm-first_column_x) > 350.0:
+                continue
+            cells = []
+            row_by_col = {index: [] for index in range(len(headers))}
+            for item in row:
+                col = min(range(len(header_x)), key=lambda index: abs(item.x_mm-header_x[index]))
+                if abs(item.x_mm-header_x[col]) <= 1200.0:
+                    row_by_col[col].append(item)
+            for index, label in enumerate(headers):
+                values = row_by_col[index]
+                if not values:
+                    continue
+                cells.append({
+                    "column": label,
+                    "value": " ".join(item.text.strip() for item in values),
+                    "source_entity_handles": [item.handle for item in values],
+                    "source_layers": sorted({item.layer for item in values}),
+                })
+            first_value = cells[0]["value"].strip() if cells else ""
+            if not first_value or first_value.upper() in {"MARK", "LAYER"}:
+                continue
+            table_rows.append({
+                "mark_or_layer": first_value,
+                "cells": cells,
+                "source_entity_handles": [
+                    handle for cell in cells for handle in cell["source_entity_handles"]
+                ],
+                "source_y_mm": round(sum(item.y_mm for item in row)/len(row), 3),
+            })
+        output.append({
+            "schedule_kind": schedule_kind,
+            "heading": heading.text,
+            "source_heading_handle": heading.handle,
+            "source_layer": heading.layer,
+            "header_columns": headers,
+            "header_entity_handles": [item.handle for item in header_row],
+            "rows": table_rows,
+            "status": "text_schedule_extracted_from_dxf_requires_engineer_verification",
+        })
+    return output
+
+
+def _member_mark_candidates(
+    texts: list[TextRecord],
+    *,
+    view_type: str,
+) -> list[dict[str, Any]]:
+    """Identify explicit member marks in text without assigning design roles by geometry."""
+    output = []
+    for item in texts:
+        text = item.text.strip().upper()
+        patterns = (
+            ("column_mark_candidate", r"^C\d+[A-Z]?$"),
+            ("beam_mark_candidate", r"^(?:B\d+|TB\d+|RB\d+|RB)$"),
+            ("footing_mark_candidate", r"^F\d+[A-Z]?$"),
+            ("slab_reinforcement_layer_candidate", r"^(?:B1|B2|T1|T2|T\d+)$"),
+        )
+        for candidate_type, pattern in patterns:
+            if re.fullmatch(pattern, text):
+                if candidate_type == "slab_reinforcement_layer_candidate" and view_type not in {
+                    "slab_reinforcement_plan", "roof_slab_plan", "structural_details"
+                }:
+                    continue
+                if candidate_type == "footing_mark_candidate" and view_type not in {
+                    "foundation_plan", "structural_details"
+                }:
+                    continue
+                output.append({
+                    "mark": text,
+                    "candidate_type": candidate_type,
+                    "source_entity_handle": item.handle,
+                    "source_instance_handle": item.source_instance_handle,
+                    "source_layer": item.layer,
+                    "position_mm": [item.x_mm, item.y_mm],
+                    "status": "explicit_source_text_mark_requires_schedule_or_engineer_confirmation",
+                })
+                break
+    return output
 
 
 def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
