@@ -773,6 +773,7 @@ def _view_record(
             "explicit_structural_wall_entities": explicit_structural_walls,
             "explicit_structural_slab_entities": explicit_structural_slabs,
         },
+        "member_mark_candidates": _member_mark_candidates(nearby_text, view_type=title.view_type),
         "interpretation_status": {
             "walls": "architectural_wall_candidates_not_structural_confirmation",
             "openings": "door_and_glazing_layer_candidates",
@@ -818,6 +819,7 @@ def _view_record(
                 "window_or_glazing_candidate", "architectural_floor_extent_candidate",
                 "structural_column_candidate", "structural_beam_candidate",
                 "structural_wall_candidate", "structural_slab_candidate",
+                "reinforcement_bar_geometry", "foundation_element_candidate",
             }
         ],
         "source_evidence": {
@@ -905,6 +907,7 @@ def inspect_architecture_dxf(
         ))
 
     titles = _view_titles(texts)
+    schedule_tables = _extract_schedule_tables(texts)
     clusters = _clusters(records)
     views = [
         _view_record(title, clusters, records, texts)
@@ -960,6 +963,13 @@ def inspect_architecture_dxf(
         "candidate_floor_plan_count": len(floor_levels),
         "detected_floor_levels": floor_levels,
         "views": views,
+        "schedule_tables": schedule_tables,
+        "schedule_table_count": len(schedule_tables),
+        "member_mark_candidates": [
+            candidate
+            for view in views
+            for candidate in view["member_mark_candidates"]
+        ],
         "elevation_markers": elevation_markers,
         "layer_and_entity_inventory": layers,
         "warnings": warnings,
