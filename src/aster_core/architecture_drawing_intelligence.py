@@ -119,14 +119,14 @@ def _clean_text(value: str) -> str:
 def _entity_text(entity: Any) -> str | None:
     kind = entity.dxftype()
     if kind == "TEXT":
-        return _clean_text(str(entity.dxf.get("text", "")))
+        return _clean_text(str(entity.dxf.text))
     if kind == "MTEXT":
         try:
             return _clean_text(entity.plain_text())
         except Exception:
             return _clean_text(str(entity.text))
     if kind == "ATTRIB":
-        return _clean_text(str(entity.dxf.get("text", "")))
+        return _clean_text(str(entity.dxf.text))
     if kind == "DIMENSION":
         value = entity.dxf.get("text", "")
         return _clean_text(str(value)) if value else None
@@ -311,42 +311,90 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
     numbers: dict[str, list[float]] = defaultdict(list)
     for item in candidates:
         token = item.text.strip().upper()
+        # Grid bubbles commonly repeat at both ends of an axis. Section
+        # markers can use the same letters, so multiple candidate positions
+        # are retained until a monotonic axis sequence is selected.
         if _ALPHA_GRID.fullmatch(token):
             letters[token].append(item.x_mm)
         elif _NUMERIC_GRID.fullmatch(token):
             numbers[token].append(item.y_mm)
 
-    def collapse(source: dict[str, list[float]], label: str) -> list[dict[str, Any]]:
-        axis_list = []
-        for token, coordinates in source.items():
-            unique = []
-            for coordinate in sorted(coordinates):
-                if not unique or abs(coordinate-unique[-1]) > 100.0:
-                    unique.append(coordinate)
-            if unique:
-                axis_list.append({
-                    "label": token,
-                    "position_mm": round(sum(unique)/len(unique), 3),
-                    "observed_bubbles": len(coordinates),
-                    "source": "repeated_single_character_or_number_labels_near_plan_geometry",
-                })
-        if label == "letters":
-            return sorted(axis_list, key=lambda item: item["position_mm"])
-        return sorted(axis_list, key=lambda item: item["position_mm"])
+    def coordinate_groups(values: list[float]) -> list[dict[str, Any]]:
+        groups: list[list[float]] = []
+        for value in sorted(values):
+            if not groups or abs(value - sum(groups[-1])/len(groups[-1])) > 100.0:
+                groups.append([value])
+            else:
+                groups[-1].append(value)
+        return [
+            {"position_mm": round(sum(group)/len(group), 3), "observations": len(group)}
+            for group in groups
+        ]
 
-    letter_axes = collapse(letters, "letters")
-    number_axes = collapse(numbers, "numbers")
+    def choose_monotonic(source: dict[str, list[float]], label: str) -> tuple[list[dict[str, Any]], str]:
+        if label == "letters":
+            tokens = sorted(source, key=lambda token: ord(token))
+        else:
+            tokens = sorted(source, key=lambda token: int(token))
+        options = {token: coordinate_groups(source[token]) for token in tokens}
+        best: list[dict[str, Any]] = []
+        best_score = (-1, -1)
+        best_direction = "increasing"
+
+        def search(direction: int, index: int, last_position: float | None,
+                   selected: list[dict[str, Any]], observation_total: int) -> None:
+            nonlocal best, best_score, best_direction
+            if index >= len(tokens):
+                score = (len(selected), observation_total)
+                if score > best_score:
+                    best = list(selected)
+                    best_score = score
+                    best_direction = "increasing" if direction == 1 else "decreasing"
+                return
+            token = tokens[index]
+            # Permit a missing/ambiguous axis label without forcing an
+            # incorrect coordinate into the recovered grid.
+            search(direction, index+1, last_position, selected, observation_total)
+            for candidate in options[token]:
+                position = candidate["position_mm"]
+                if last_position is None or direction*(position-last_position) > 100.0:
+                    selected.append({
+                        "label": token,
+                        "position_mm": position,
+                        "observed_bubbles": candidate["observations"],
+                        "source": "repeated_axis_label_candidates_resolved_by_monotonic_coordinate_sequence",
+                    })
+                    search(
+                        direction, index+1, position, selected,
+                        observation_total+candidate["observations"],
+                    )
+                    selected.pop()
+
+        search(1, 0, None, [], 0)
+        ascending = list(best)
+        ascending_score = best_score
+        best = []
+        best_score = (-1, -1)
+        search(-1, 0, None, [], 0)
+        if ascending_score >= best_score:
+            return ascending, "increasing"
+        return best, "decreasing"
+
+    letter_axes, letter_direction = choose_monotonic(letters, "letters")
+    number_axes, number_direction = choose_monotonic(numbers, "numbers")
     return {
         "letter_axes": letter_axes,
         "number_axes": number_axes,
         "x_spacing_mm": [
-            round(letter_axes[i+1]["position_mm"]-letter_axes[i]["position_mm"], 3)
+            round(abs(letter_axes[i+1]["position_mm"]-letter_axes[i]["position_mm"]), 3)
             for i in range(len(letter_axes)-1)
         ],
         "y_spacing_mm": [
-            round(number_axes[i+1]["position_mm"]-number_axes[i]["position_mm"], 3)
+            round(abs(number_axes[i+1]["position_mm"]-number_axes[i]["position_mm"]), 3)
             for i in range(len(number_axes)-1)
         ],
+        "letter_axis_coordinate_direction": letter_direction,
+        "number_axis_coordinate_direction": number_direction,
         "status": "candidate_grid_extracted_from_text_positions_not_verified_grid_design",
     }
 
@@ -671,6 +719,17 @@ def inspect_architecture_dxf(
         "modelspace_entity_count": len(list(modelspace)),
         "expanded_visible_entity_count": len(records),
         "view_title_count": len(titles),
+        "text_record_count": len(texts),
+        "text_samples": [
+            {
+                "text": item.text,
+                "layer": item.layer,
+                "position_mm": [item.x_mm, item.y_mm],
+                "source_entity_handle": item.handle,
+                "source_instance_handle": item.source_instance_handle,
+            }
+            for item in texts[:100]
+        ],
         "view_count": len(views),
         "candidate_floor_plan_count": len(floor_levels),
         "detected_floor_levels": floor_levels,
@@ -718,6 +777,7 @@ def inspect_architecture_project(
             conflicts.append({
                 "marker": name,
                 "values_m": unique_values,
+                "difference_m": round(max(unique_values)-min(unique_values), 4),
                 "sources": [
                     {"source_file": report["source_file"], "raw_text": marker["raw_text"]}
                     for report in reports for marker in report["elevation_markers"]
