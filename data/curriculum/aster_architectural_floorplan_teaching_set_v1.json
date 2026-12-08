@@ -17,11 +17,11 @@
     "fine_tuned_model_weights_updated": false
   },
   "sheet_paths": [
-    "../data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.dxf",
-    "../data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.dxf",
-    "../data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.dxf",
-    "../data/drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.dxf",
-    "../data/drawings/acquired/innerscene_cc0/architectural/two_storey-duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.dxf"
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.dxf",
+    "../drawings/acquired/innerscene_cc0/architectural/two_storey-duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.dxf"
   ],
   "sheets": [
     {
@@ -29,7 +29,7 @@
       "view_type": "floor_plan",
       "storey": "ground",
       "source_sha256": "5b6111da88c5a612e7ba0764b36bec242a3effcab63447f2d9c34552d9cbdfde",
-      "preview_path": "../data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.png",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-ground-floor-plan-55275fdc.png",
       "observed_classes": [
         "grid_axis",
         "architectural_wall_candidate",
@@ -53,7 +53,7 @@
       "view_type": "floor_plan",
       "storey": "first",
       "source_sha256": "97f3579ecdc8577d0eabf754c8c514aabe81d10e00ce67afb87c1b101b29cc85",
-      "preview_path": "../data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.png",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-first-floor-plan-92d6f74b.png",
       "observed_classes": [
         "grid_axis",
         "architectural_wall_candidate",
@@ -78,7 +78,7 @@
       "view_type": "roof_plan",
       "storey": "roof",
       "source_sha256": "d9a04acd67472e132f1d3d25a8e41c38671eb3ed1272d1a58232948ec0237df1",
-      "preview_path": "../data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.png",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-roof-plan-16f2909c.png",
       "observed_classes": [
         "grid_axis",
         "roof_outline_candidate",
@@ -98,7 +98,7 @@
       "view_type": "elevation",
       "storey": "multiple",
       "source_sha256": "f7ac6c12c8581a13822a048a80e817ce29067f8237e596c507f0264c8e5cadeb",
-      "preview_path": "../data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.png",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-front-and-side-elevations-da18d9f4.png",
       "observed_classes": [
         "storey_elevation_marker",
         "window_opening_candidate",
@@ -118,7 +118,7 @@
       "view_type": "section",
       "storey": "multiple",
       "source_sha256": "d51957779fd77eed9f17f3e0e30ee2c69da729323a9c15ad4a0f31ec34706c46",
-      "preview_path": "../data/drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.png",
+      "preview_path": "../drawings/acquired/innerscene_cc0/previews/architectural/two_storey_duplex_residential/4-bedroom-duplex-house-section-a-a-705d889e.png",
       "observed_classes": [
         "storey_elevation_marker",
         "stair_candidate",
