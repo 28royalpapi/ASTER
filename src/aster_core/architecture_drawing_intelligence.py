@@ -49,6 +49,7 @@ class TextRecord:
     x_mm: float
     y_mm: float
     source_instance_handle: str | None = None
+    source_layout: str = "Model"
 
 
 @dataclass(frozen=True)
@@ -219,7 +220,11 @@ def _iter_visible_entities(modelspace: Iterable[Any], *, maximum_block_depth: in
     yield from walk(modelspace, None, 0)
 
 
-def _read_text_records(visible_entities) -> list[TextRecord]:
+def _read_text_records(
+    visible_entities,
+    *,
+    source_layout: str = "Model",
+) -> list[TextRecord]:
     records: list[TextRecord] = []
     for entity, source_instance_handle in visible_entities:
         text = _entity_text(entity)
@@ -232,6 +237,7 @@ def _read_text_records(visible_entities) -> list[TextRecord]:
                 x_mm=position[0],
                 y_mm=position[1],
                 source_instance_handle=source_instance_handle,
+                source_layout=source_layout,
             ))
         if entity.dxftype() == "INSERT":
             try:
@@ -246,6 +252,7 @@ def _read_text_records(visible_entities) -> list[TextRecord]:
                             x_mm=attrib_pos[0],
                             y_mm=attrib_pos[1],
                             source_instance_handle=source_instance_handle,
+                            source_layout=source_layout,
                         ))
             except Exception:
                 pass
@@ -917,9 +924,43 @@ def inspect_architecture_dxf(
             x_mm=item.x_mm * scale_to_mm,
             y_mm=item.y_mm * scale_to_mm,
             source_instance_handle=item.source_instance_handle,
+            source_layout=item.source_layout,
         )
-        for item in _read_text_records(visible_entities)
+        for item in _read_text_records(visible_entities, source_layout="Model")
     ]
+    # CAD sheets often store schedules, notes and title blocks in paper-space
+    # layouts while the floor-plan geometry itself lives in modelspace. Read
+    # every non-Model layout for text evidence; keep the layout provenance so
+    # paper annotations do not become model geometry or structural members.
+    paper_layout_names = []
+    try:
+        paper_layout_names = [
+            name for name in document.layouts.names()
+            if str(name).casefold() not in {"model", "*model_space"}
+        ]
+    except Exception:
+        paper_layout_names = []
+    for layout_name in paper_layout_names:
+        try:
+            paper_layout = document.layouts.get(layout_name)
+            paper_visible_entities = list(_iter_visible_entities(paper_layout))
+            texts.extend(
+                TextRecord(
+                    handle=item.handle,
+                    layer=item.layer,
+                    text=item.text,
+                    x_mm=item.x_mm * scale_to_mm,
+                    y_mm=item.y_mm * scale_to_mm,
+                    source_instance_handle=item.source_instance_handle,
+                    source_layout=str(layout_name),
+                )
+                for item in _read_text_records(
+                    paper_visible_entities,
+                    source_layout=str(layout_name),
+                )
+            )
+        except Exception:
+            continue
     for entity, source_instance_handle in visible_entities:
         kind = entity.dxftype()
         layer = str(entity.dxf.get("layer", "0"))
@@ -994,6 +1035,7 @@ def inspect_architecture_dxf(
                 "position_mm": [item.x_mm, item.y_mm],
                 "source_entity_handle": item.handle,
                 "source_instance_handle": item.source_instance_handle,
+                "source_layout": item.source_layout,
             }
             for item in texts[:100]
         ],
@@ -1010,6 +1052,7 @@ def inspect_architecture_dxf(
                 "y_mm": item.y_mm,
                 "source_entity_handle": item.handle,
                 "source_layer": item.layer,
+                "source_layout": item.source_layout,
             }
             for item in texts
             if re.search(
