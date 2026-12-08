@@ -1041,6 +1041,23 @@ def inspect_architecture_project(
         key=lambda name: _LEVEL_ORDER.get(name, 999),
     )
     markers = [marker for report in reports for marker in report["elevation_markers"]]
+    structural_view_types = {
+        "foundation_plan", "column_layout", "beam_layout",
+        "slab_reinforcement_plan", "roof_slab_plan", "structural_details",
+    }
+    observed_view_types = {
+        view["view_type"] for report in reports for view in report["views"]
+    }
+    has_structural_views = bool(observed_view_types & structural_view_types)
+    has_architectural_views = bool(observed_view_types & {
+        "floor_plan", "roof_plan", "elevation", "section"
+    })
+    source_discipline_candidate = (
+        "mixed_architectural_and_structural_drawing_set"
+        if has_structural_views and has_architectural_views else
+        "structural_drawing_set" if has_structural_views else
+        "architectural_drawing_set"
+    )
     marker_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for marker in markers:
         marker_groups[marker["name"]].append(marker)
@@ -1076,17 +1093,55 @@ def inspect_architecture_project(
         "above_ground_floor_levels_detected": floors,
         "above_ground_storey_count_candidate": len(floors),
         "views": view_summaries,
+        "observed_view_types": sorted(observed_view_types),
+        "source_discipline_candidate": source_discipline_candidate,
+        "schedule_table_count": sum(report["schedule_table_count"] for report in reports),
+        "schedule_tables": [
+            {
+                "source_file": report["source_file"],
+                **schedule,
+            }
+            for report in reports for schedule in report["schedule_tables"]
+        ],
+        "member_mark_candidates": [
+            {
+                "source_file": report["source_file"],
+                **candidate,
+            }
+            for report in reports for view in report["views"]
+            for candidate in view["member_mark_candidates"]
+        ],
         "elevation_markers": markers,
         "elevation_conflicts": conflicts,
         "per_sheet_reports": reports,
         "structural_readiness": {
             "normalized_structural_model_created": False,
-            "column_inventory": "not_created_architectural_layers_do_not_confirm_structural_columns",
-            "beam_inventory": "not_created_structural_beam_drawings_or_verified_frame_model_required",
-            "slab_design": "not_created_architectural_floor_plans_do_not_provide_slab_design",
-            "structural_wall_inventory": "not_created_requires_structural_wall_core_confirmation",
+            "column_inventory": (
+                "structural_member_mark_candidates_and_schedule_text_extracted_requires_engineer_review"
+                if has_structural_views else
+                "not_created_architectural_layers_do_not_confirm_structural_columns"
+            ),
+            "beam_inventory": (
+                "structural_beam_mark_candidates_and_schedule_text_extracted_requires_engineer_review"
+                if has_structural_views else
+                "not_created_structural_beam_drawings_or_verified_frame_model_required"
+            ),
+            "slab_design": (
+                "slab_reinforcement_annotations_extracted_not_reanalysed_or_design_verified"
+                if has_structural_views else
+                "not_created_architectural_floor_plans_do_not_provide_slab_design"
+            ),
+            "structural_wall_inventory": (
+                "structural_wall_evidence_may_be_present_but_requires_member_level_review"
+                if has_structural_views else
+                "not_created_requires_structural_wall_core_confirmation"
+            ),
             "support_conditions": "not_created_requires_structural_and_geotechnical_evidence",
-            "status": "architectural_interpretation_only_structural_design_blocked_pending_structural_evidence",
+            "status": (
+                "structural_drawing_evidence_indexed_not_design_ready_requires_engineer_review"
+                if has_structural_views else
+                "architectural_interpretation_only_structural_design_blocked_pending_structural_evidence"
+            ),
         },
         "warnings": [
             "A floor plan is not a structural design drawing.",
