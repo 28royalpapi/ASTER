@@ -1,0 +1,201 @@
+{
+  "schema_id": "aster_private_structural_training_source_registry_v1",
+  "purpose": "Private, licence-aware references to structural drawing datasets owned in the connected Hugging Face account. Metadata and example file identifiers only; no raw private drawing files are copied or redistributed.",
+  "owner": "Justin75685",
+  "access_status": "private_hugging_face_repositories_readable_through_connected_account",
+  "raw_assets_copied_to_github": false,
+  "raw_assets_downloaded_into_aster_workspace": false,
+  "fine_tuning_performed": false,
+  "license_summary": {
+    "name": "PN Engineering Datasets — CEDL Commercial Engineering Dataset License (Extended)",
+    "evidence": "LICENSE.txt files inspected from each listed Hugging Face repository.",
+    "internal_commercial_ai_training_permitted": true,
+    "transformations_and_annotations_permitted": true,
+    "derived_models_annotations_masks_ocr_and_vectorisations_may_be_published": true,
+    "raw_png_pdf_redistribution_or_public_upload_prohibited": true,
+    "no_construction_warranty": true,
+    "conditions": [
+      "Keep raw PNG/PDF files private; do not put them in ASTER's public GitHub repository, Kaggle or another public dataset.",
+      "Do not claim authorship of the original drawings.",
+      "Retain source dataset IDs and original file identifiers in ASTER's private data provenance ledger.",
+      "Do not treat these drawings as construction-approved design examples; the licence says as-is and not suitable for real-world construction use."
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "Justin75685/aster-structural-columns-v1",
+      "uri": "hf://datasets/Justin75685/aster-structural-columns-v1",
+      "visibility": "private",
+      "source_revision": "231eb28c43a5abdcd7aea2d15c787468bbd9ed7b",
+      "discipline": "reinforced_concrete_columns",
+      "documented_pairs": {
+        "png": 50,
+        "pdf": 50
+      },
+      "documented_image_resolution": "1200 DPI",
+      "repository_bytes": 10709551,
+      "example_files": [
+        {
+          "path": "RC_Column_V1-C001-2451_1.png",
+          "hub_blob_oid": "5514bb97476548c5eeefc65f929d4157a58525a6",
+          "bytes": 4221478
+        },
+        {
+          "path": "RC_Column_V1-C005-2451_1.png",
+          "hub_blob_oid": "6a62c05179e4d7fc75524cdf454f1c1d3bea5c3a",
+          "bytes": 456403
+        },
+        {
+          "path": "RC_Column_V1-C020-2414_1.png",
+          "hub_blob_oid": "6bcf29eda0a13f2f3ce8ebe2b58c54d8150cc053",
+          "bytes": 657034
+        }
+      ],
+      "learning_targets": [
+        "column section views",
+        "longitudinal bars",
+        "stirrups and ties",
+        "dimensions",
+        "cover notes",
+        "reinforcement callouts",
+        "column schedule recognition"
+      ],
+      "source_content_visually_inspected_in_this_workflow": false
+    },
+    {
+      "dataset_id": "Justin75685/aster-structural-beams-v1",
+      "uri": "hf://datasets/Justin75685/aster-structural-beams-v1",
+      "visibility": "private",
+      "source_revision": "442699b9b0739cad3349b37bf4639bef74a90bb5",
+      "discipline": "reinforced_concrete_beams",
+      "documented_pairs": {
+        "png": 25,
+        "pdf": 25
+      },
+      "repository_bytes": 22641430,
+      "example_files": [
+        {
+          "path": "RC_Beams_V1-B001-2414_1.png",
+          "hub_blob_oid": "7b022063f51f971baada22feb33d71ddf958a76b",
+          "bytes": 2998781
+        },
+        {
+          "path": "RC_Beams_V1-B005-2414_1.png",
+          "hub_blob_oid": "a54dd65d7a73faabbfd81612abe20f61fece1cd0",
+          "bytes": 4687629
+        },
+        {
+          "path": "RC_Beams_V1-B009-2414_1.png",
+          "hub_blob_oid": "fdb0bb2c4d2a593554d107c9de886f7b3eda3e4a",
+          "bytes": 2565262
+        }
+      ],
+      "learning_targets": [
+        "beam elevations and sections",
+        "top and bottom reinforcement",
+        "stirrups",
+        "support and span callouts",
+        "beam schedule recognition"
+      ],
+      "source_content_visually_inspected_in_this_workflow": false
+    },
+    {
+      "dataset_id": "Justin75685/aster-structural-walls-v2",
+      "uri": "hf://datasets/Justin75685/aster-structural-walls-v2",
+      "visibility": "private",
+      "source_revision": "7fa87b29d250a5f4664dbad0087ed80472f1fe53",
+      "discipline": "reinforced_concrete_walls",
+      "documented_pairs": {
+        "png": 25,
+        "pdf": 25
+      },
+      "repository_bytes": 19243602,
+      "example_files": [
+        {
+          "path": "RC_Wall_V2-W001-2414_1.png",
+          "hub_blob_oid": "608604a0f805854236ceb7d03573cb46943e2441",
+          "bytes": 7753470
+        },
+        {
+          "path": "RC_Wall_V2-W005-2414_1.png",
+          "hub_blob_oid": "5049bb09d9dc319521cfd8c083cdc1b6d3c6a2de",
+          "bytes": 4502694
+        },
+        {
+          "path": "RC_Wall_V2-W010-2414_1.png",
+          "hub_blob_oid": "0d3157d4b5365977f96e05768d7782d869a7a0db",
+          "bytes": 1916658
+        }
+      ],
+      "metadata_discrepancy": {
+        "readme_and_data_dictionary_element_type": "Reinforced concrete columns",
+        "index_csv_descriptions": "Reinforced concrete walls detailing drawing",
+        "handling": "Classify by the item-level INDEX.csv and flag dataset-level metadata inconsistency for correction."
+      },
+      "learning_targets": [
+        "structural wall elevations",
+        "wall reinforcement",
+        "boundary elements where shown",
+        "wall sections and dimensions"
+      ],
+      "source_content_visually_inspected_in_this_workflow": false
+    },
+    {
+      "dataset_id": "Justin75685/aster-structural-foundations-v1",
+      "uri": "hf://datasets/Justin75685/aster-structural-foundations-v1",
+      "visibility": "private",
+      "source_revision": "1ae4595552d5857dd8954bd5f39262672c8c6f82",
+      "discipline": "reinforced_concrete_foundations",
+      "documented_pairs": {
+        "png": 25,
+        "pdf": 25
+      },
+      "repository_bytes": 18107518,
+      "example_files": [
+        {
+          "path": "RC_Foundation_V1-F001-2451_1.png",
+          "hub_blob_oid": "a8d3c569503c6592091a3299079e00454758dd8d",
+          "bytes": 2223140
+        },
+        {
+          "path": "RC_Foundation_V1-F005-2409_1.png",
+          "hub_blob_oid": "7b4dd966913b1df98dce9968511df328fcb8a8bf",
+          "bytes": 4191008
+        },
+        {
+          "path": "RC_Foundation_V1-F010-2409_1.png",
+          "hub_blob_oid": "9da4bf70058131743e3d5dac67157cd4028f8071",
+          "bytes": 4492227
+        }
+      ],
+      "learning_targets": [
+        "footing geometry",
+        "base reinforcement",
+        "starter bars",
+        "pedestals and foundation sections",
+        "foundation schedule reading"
+      ],
+      "source_content_visually_inspected_in_this_workflow": false
+    }
+  ],
+  "missing_dataset_classes": [
+    {
+      "discipline": "reinforced_concrete_slabs",
+      "status": "no private owner dataset found in current account listing",
+      "available_cc0_reference": "S-R04 first-floor slab reinforcement and S-R05 roof slab plan in the separate RC house teaching set"
+    },
+    {
+      "discipline": "architectural_structural_matched_project_sets",
+      "status": "not present in these four private element-only collections"
+    }
+  ],
+  "acceptance_status": {
+    "private_source_registry_entries": 4,
+    "raw_drawing_files_ingested_into_aster": 0,
+    "source_images_visually_reviewed_in_this_workflow": 0,
+    "engineer_verified_training_labels": 0,
+    "accepted_training_examples": 0,
+    "model_weights_updated": false,
+    "reason": "Private sources are accessible by account reference and licence metadata, but no binary asset download, visual quality review, entity annotation, or training job has been performed in this implementation increment."
+  }
+}
