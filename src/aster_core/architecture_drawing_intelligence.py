@@ -444,6 +444,7 @@ def _member_mark_candidates(
 
 def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
     titles: list[ViewTitle] = []
+    seen_titles: set[tuple[str, str, str | None, int, int]] = set()
     for item in texts:
         upper = item.text.upper()
         # Recognise sheet/view titles before applying any room-label exclusions.
@@ -458,14 +459,23 @@ def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
                 if level_pattern.search(upper):
                     storey = name
                     break
-            titles.append(ViewTitle(
-                handle=item.handle,
-                title=title,
-                view_type=view_type,
-                storey=storey,
-                x_mm=item.x_mm,
-                y_mm=item.y_mm,
-            ))
+            key = (
+                view_type,
+                re.sub(r"\s+", " ", title.upper()).strip(),
+                storey,
+                round(item.x_mm/25.0),
+                round(item.y_mm/25.0),
+            )
+            if key not in seen_titles:
+                titles.append(ViewTitle(
+                    handle=item.handle,
+                    title=title,
+                    view_type=view_type,
+                    storey=storey,
+                    x_mm=item.x_mm,
+                    y_mm=item.y_mm,
+                ))
+                seen_titles.add(key)
             break
     return titles
 
@@ -503,7 +513,8 @@ def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, flo
     margin = max(1500.0, span * 0.55)
     candidates = [
         item for item in texts
-        if min_x-margin <= item.x_mm <= max_x+margin
+        if item.source_layout.casefold() in {"model", "*model_space"}
+        and min_x-margin <= item.x_mm <= max_x+margin
         and min_y-margin <= item.y_mm <= max_y+margin
     ]
     letters: dict[str, list[TextRecord]] = defaultdict(list)
@@ -1121,7 +1132,16 @@ def inspect_architecture_project(
         marker_groups[marker["name"]].append(marker)
     conflicts = []
     for name, values in marker_groups.items():
-        unique_values = sorted({round(item["elevation_m"], 4) for item in values})
+        sorted_values = sorted(item["elevation_m"] for item in values)
+        value_groups: list[list[float]] = []
+        for value in sorted_values:
+            if not value_groups or value-value_groups[-1][-1] > 0.01:
+                value_groups.append([value])
+            else:
+                value_groups[-1].append(value)
+        unique_values = sorted(
+            round(sum(group)/len(group), 4) for group in value_groups
+        )
         if len(unique_values) > 1 and max(unique_values)-min(unique_values) > 0.01:
             conflicts.append({
                 "marker": name,
