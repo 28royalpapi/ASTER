@@ -29,6 +29,7 @@ def test_ground_floor_dxf_recovers_floor_title_grid_and_architectural_layers():
     path = _sheet_paths()[0]
     report = inspect_architecture_dxf(path, project_group="4bed-duplex-house-12x13m")
 
+    assert report["text_record_count"] > 0, report["text_samples"]
     assert report["view_count"] >= 1
     ground = next(view for view in report["views"] if view["view_type"] == "floor_plan")
     assert ground["storey"] == "ground"
@@ -137,7 +138,7 @@ def test_side_by_side_ground_and_first_floor_plans_are_split_by_geometry_and_tit
         [view for view in report["views"] if view["view_type"] == "floor_plan"],
         key=lambda item: item["view_bounds_mm"][0],
     )
-    assert len(floors) == 2
+    assert len(floors) == 2, {"text_record_count": report["text_record_count"], "text_samples": report["text_samples"], "view_titles": report["views"]}
     assert [item["storey"] for item in floors] == ["ground", "first"]
     assert floors[0]["view_bounds_mm"][2] < floors[1]["view_bounds_mm"][0]
 
