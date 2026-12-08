@@ -246,8 +246,8 @@ def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
     titles: list[ViewTitle] = []
     for item in texts:
         upper = item.text.upper()
-        if upper in _ROOM_EXCLUSIONS:
-            continue
+        # Recognise sheet/view titles before applying any room-label exclusions.
+        # A clean standalone "GROUND FLOOR PLAN" is a valid title, not a room name.
         for view_type, pattern in _VIEW_PATTERNS:
             match = pattern.search(upper)
             if not match:
