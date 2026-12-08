@@ -1,0 +1,725 @@
+"""Source-aware architectural CAD interpretation for ASTER.
+
+This first increment reads editable DXF modelspace using ezdxf. It extracts
+view titles, storey labels, grid-bubble coordinates, elevation callouts, room
+labels and layer-derived architectural/structural candidates. It intentionally
+does not convert an architectural wall into a structural wall, infer columns
+from decorative symbols, or produce a design-ready structural model.
+
+The layer and geometry evidence is retained so a later vision/agent layer can
+explain why a candidate was proposed and where it came from.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+from math import hypot
+from pathlib import Path
+import re
+from typing import Any, Iterable, Mapping
+
+
+SCHEMA_ID = "aster_architecture_drawing_report_v1"
+PROJECT_SCHEMA_ID = "aster_architecture_project_report_v1"
+
+
+class ArchitectureDrawingError(ValueError):
+    """Invalid or unsupported architectural drawing input."""
+
+
+@dataclass(frozen=True)
+class EntityRecord:
+    handle: str
+    entity_type: str
+    layer: str
+    role: str
+    bbox_mm: tuple[float, float, float, float] | None
+    text: str | None = None
+    position_mm: tuple[float, float] | None = None
+    block_name: str | None = None
+
+
+@dataclass(frozen=True)
+class TextRecord:
+    handle: str
+    layer: str
+    text: str
+    x_mm: float
+    y_mm: float
+
+
+@dataclass(frozen=True)
+class ViewTitle:
+    handle: str
+    title: str
+    view_type: str
+    storey: str | None
+    x_mm: float
+    y_mm: float
+
+
+_ALPHA_GRID = re.compile(r"^[A-Z]$", re.I)
+_NUMERIC_GRID = re.compile(r"^\d{1,2}$")
+_ROOM_EXCLUSIONS = {
+    "GROUND FLOOR PLAN", "FIRST FLOOR PLAN", "SECOND FLOOR PLAN",
+    "THIRD FLOOR PLAN", "ROOF PLAN", "FRONT ELEVATION",
+    "SIDE ELEVATION", "SECTION A-A", "SECTION B-B", "SECTION C-C",
+    "NOTES", "SCALE 1:100", "N", "UP", "DN",
+}
+_LEVELS = [
+    ("basement", re.compile(r"\b(?:basement|lower ground|sub[- ]?basement)\b", re.I)),
+    ("ground", re.compile(r"\b(?:ground floor|ground level|ground floor plan|GF)\b", re.I)),
+    ("mezzanine", re.compile(r"\b(?:mezzanine|mezz)\b", re.I)),
+    ("first", re.compile(r"\b(?:first floor|1st floor|first floor plan|FF)\b", re.I)),
+    ("second", re.compile(r"\b(?:second floor|2nd floor|second floor plan)\b", re.I)),
+    ("third", re.compile(r"\b(?:third floor|3rd floor|third floor plan)\b", re.I)),
+    ("fourth", re.compile(r"\b(?:fourth floor|4th floor)\b", re.I)),
+    ("fifth", re.compile(r"\b(?:fifth floor|5th floor)\b", re.I)),
+    ("sixth", re.compile(r"\b(?:sixth floor|6th floor)\b", re.I)),
+    ("seventh", re.compile(r"\b(?:seventh floor|7th floor)\b", re.I)),
+    ("eighth", re.compile(r"\b(?:eighth floor|8th floor)\b", re.I)),
+    ("ninth", re.compile(r"\b(?:ninth floor|9th floor)\b", re.I)),
+    ("tenth", re.compile(r"\b(?:tenth floor|10th floor)\b", re.I)),
+]
+_LEVEL_ORDER = {name: i for i, (name, _) in enumerate(_LEVELS)}
+_VIEW_PATTERNS = (
+    ("floor_plan", re.compile(r"\b(?:GROUND|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|1ST|2ND|3RD|4TH|5TH)\s+FLOOR\s+PLAN\b", re.I)),
+    ("roof_plan", re.compile(r"\bROOF\s+(?:FLOOR\s+)?PLAN\b", re.I)),
+    ("elevation", re.compile(r"\b(?:FRONT|REAR|SIDE|NORTH|SOUTH|EAST|WEST)?\s*\(?[A-Z ]*\)?\s*ELEVATION\b", re.I)),
+    ("section", re.compile(r"\bSECTION\s*[A-Z0-9-]*(?:\s*\([^)]*\))?\b", re.I)),
+)
+_ELEVATION_PATTERNS = (
+    ("ground", re.compile(r"\b(?:GF|GROUND\s+FLOOR|GROUND\s+LEVEL)\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+    ("first", re.compile(r"\b(?:FF|FIRST\s+FLOOR|FIRST\s+FLOOR\s+LEVEL)\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+    ("second", re.compile(r"\b(?:SF|SECOND\s+FLOOR)\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+    ("eaves", re.compile(r"\bEAVES?\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+    ("ridge", re.compile(r"\bRIDGE\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+    ("parapet", re.compile(r"\bPARAPET\s*(?:±|\+|=)?\s*(-?\d+(?:\.\d+)?)\b", re.I)),
+)
+
+
+def _sha256(path: Path) -> str:
+    digest = sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _clean_text(value: str) -> str:
+    value = value.replace("\\P", " ").replace("\\~", " ")
+    value = re.sub(r"\\[A-Za-z][^;]*;", " ", value)
+    value = re.sub(r"\s+", " ", value)
+    return value.strip()
+
+
+def _entity_text(entity: Any) -> str | None:
+    kind = entity.dxftype()
+    if kind == "TEXT":
+        return _clean_text(str(entity.dxf.get("text", "")))
+    if kind == "MTEXT":
+        try:
+            return _clean_text(entity.plain_text())
+        except Exception:
+            return _clean_text(str(entity.text))
+    if kind == "ATTRIB":
+        return _clean_text(str(entity.dxf.get("text", "")))
+    if kind == "DIMENSION":
+        value = entity.dxf.get("text", "")
+        return _clean_text(str(value)) if value else None
+    return None
+
+
+def _entity_position(entity: Any) -> tuple[float, float] | None:
+    kind = entity.dxftype()
+    try:
+        if kind in {"TEXT", "MTEXT", "ATTRIB", "INSERT"}:
+            point = entity.dxf.insert
+        elif kind == "DIMENSION":
+            point = entity.dxf.get("text_midpoint") or entity.dxf.get("defpoint")
+        else:
+            return None
+        return (float(point.x), float(point.y))
+    except Exception:
+        return None
+
+
+def _layer_role(layer: str) -> str:
+    name = layer.upper().replace("_", "-")
+    compact = re.sub(r"[^A-Z0-9]", "", name)
+    if any(token in compact for token in ("COLUMN", "COLS", "STRUCTCOLUMN", "SCOL", "SUPPORT", "POST")):
+        return "structural_column_candidate"
+    if any(token in compact for token in ("BEAM", "STRUCTBEAM", "SBEAM")):
+        return "structural_beam_candidate"
+    if any(token in compact for token in ("STRUCTWALL", "SWALL", "SHEARWALL", "COREWALL")):
+        return "structural_wall_candidate"
+    if any(token in compact for token in ("SLAB", "STRUCTFLOOR", "SSLAB")):
+        return "structural_slab_candidate"
+    if "GRID" in compact or "AXIS" in compact:
+        return "grid_axis_geometry"
+    if "GLAZ" in compact or "WINDOW" in compact:
+        return "window_or_glazing_candidate"
+    if "DOOR" in compact:
+        return "door_opening_candidate"
+    if "WALLPATT" in compact or "WALLHATCH" in compact:
+        return "architectural_wall_hatch"
+    if "WALL" in compact or "PARTITION" in compact:
+        return "architectural_wall_candidate"
+    if "FURN" in compact or "FURNITURE" in compact:
+        return "furniture_symbol"
+    if "DIM" in compact:
+        return "dimension_annotation"
+    if "FLOOR" in compact or "FLOR" in compact:
+        return "architectural_floor_extent_candidate"
+    if "TEXT" in compact or "NOTE" in compact or "AREA" in compact:
+        return "annotation"
+    if "BORDER" in compact or "TITLE" in compact:
+        return "sheet_border_or_title"
+    return "unclassified_cad_geometry"
+
+
+def _read_text_records(modelspace: Iterable[Any]) -> list[TextRecord]:
+    records: list[TextRecord] = []
+    for entity in modelspace:
+        text = _entity_text(entity)
+        position = _entity_position(entity)
+        if not text or position is None:
+            continue
+        records.append(TextRecord(
+            handle=str(entity.dxf.get("handle", "")),
+            layer=str(entity.dxf.get("layer", "0")),
+            text=text,
+            x_mm=position[0],
+            y_mm=position[1],
+        ))
+        if entity.dxftype() == "INSERT":
+            try:
+                for attrib in entity.attribs:
+                    attrib_text = _entity_text(attrib)
+                    attrib_pos = _entity_position(attrib)
+                    if attrib_text and attrib_pos:
+                        records.append(TextRecord(
+                            handle=str(attrib.dxf.get("handle", "")),
+                            layer=str(attrib.dxf.get("layer", entity.dxf.get("layer", "0"))),
+                            text=attrib_text,
+                            x_mm=attrib_pos[0],
+                            y_mm=attrib_pos[1],
+                        ))
+            except Exception:
+                pass
+    return records
+
+
+def _view_titles(texts: list[TextRecord]) -> list[ViewTitle]:
+    titles: list[ViewTitle] = []
+    for item in texts:
+        upper = item.text.upper()
+        if upper in _ROOM_EXCLUSIONS:
+            continue
+        for view_type, pattern in _VIEW_PATTERNS:
+            match = pattern.search(upper)
+            if not match:
+                continue
+            title = match.group(0).strip()
+            storey = None
+            if view_type == "floor_plan":
+                for name, level_pattern in _LEVELS:
+                    if level_pattern.search(title):
+                        storey = name
+                        break
+            titles.append(ViewTitle(
+                handle=item.handle,
+                title=title,
+                view_type=view_type,
+                storey=storey,
+                x_mm=item.x_mm,
+                y_mm=item.y_mm,
+            ))
+            break
+    return titles
+
+
+def _elevation_markers(texts: list[TextRecord]) -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    seen = set()
+    for item in texts:
+        for name, pattern in _ELEVATION_PATTERNS:
+            match = pattern.search(item.text)
+            if not match:
+                continue
+            value = float(match.group(1))
+            # Explicit level notation in these drawing sets is metres; dimensions
+            # labelled as whole millimetres are intentionally not normalised here.
+            marker = {
+                "name": name,
+                "elevation_m": value,
+                "raw_text": item.text,
+                "source_entity_handle": item.handle,
+                "source_layer": item.layer,
+            }
+            key = (name, round(value, 4), item.handle)
+            if key not in seen:
+                results.append(marker)
+                seen.add(key)
+    return results
+
+
+def _grid_labels(texts: list[TextRecord], bounds: tuple[float, float, float, float] | None) -> dict[str, Any]:
+    if bounds is None:
+        return {"letter_axes": [], "number_axes": [], "status": "no_geometry_bounds"}
+    min_x, min_y, max_x, max_y = bounds
+    span = max(max_x-min_x, max_y-min_y)
+    margin = max(1500.0, span * 0.55)
+    candidates = [
+        item for item in texts
+        if min_x-margin <= item.x_mm <= max_x+margin
+        and min_y-margin <= item.y_mm <= max_y+margin
+    ]
+    letters: dict[str, list[float]] = defaultdict(list)
+    numbers: dict[str, list[float]] = defaultdict(list)
+    for item in candidates:
+        token = item.text.strip().upper()
+        if _ALPHA_GRID.fullmatch(token):
+            letters[token].append(item.x_mm)
+        elif _NUMERIC_GRID.fullmatch(token):
+            numbers[token].append(item.y_mm)
+
+    def collapse(source: dict[str, list[float]], label: str) -> list[dict[str, Any]]:
+        axis_list = []
+        for token, coordinates in source.items():
+            unique = []
+            for coordinate in sorted(coordinates):
+                if not unique or abs(coordinate-unique[-1]) > 100.0:
+                    unique.append(coordinate)
+            if unique:
+                axis_list.append({
+                    "label": token,
+                    "position_mm": round(sum(unique)/len(unique), 3),
+                    "observed_bubbles": len(coordinates),
+                    "source": "repeated_single_character_or_number_labels_near_plan_geometry",
+                })
+        if label == "letters":
+            return sorted(axis_list, key=lambda item: item["position_mm"])
+        return sorted(axis_list, key=lambda item: item["position_mm"])
+
+    letter_axes = collapse(letters, "letters")
+    number_axes = collapse(numbers, "numbers")
+    return {
+        "letter_axes": letter_axes,
+        "number_axes": number_axes,
+        "x_spacing_mm": [
+            round(letter_axes[i+1]["position_mm"]-letter_axes[i]["position_mm"], 3)
+            for i in range(len(letter_axes)-1)
+        ],
+        "y_spacing_mm": [
+            round(number_axes[i+1]["position_mm"]-number_axes[i]["position_mm"], 3)
+            for i in range(len(number_axes)-1)
+        ],
+        "status": "candidate_grid_extracted_from_text_positions_not_verified_grid_design",
+    }
+
+
+def _bbox_for(entity: Any, bbox_module: Any) -> tuple[float, float, float, float] | None:
+    try:
+        box = bbox_module.extents([entity], fast=True)
+        if not box.has_data:
+            return None
+        return (
+            float(box.extmin.x), float(box.extmin.y),
+            float(box.extmax.x), float(box.extmax.y),
+        )
+    except Exception:
+        return None
+
+
+def _distance_to_bbox(x: float, y: float, bounds: tuple[float, float, float, float]) -> float:
+    min_x, min_y, max_x, max_y = bounds
+    dx = max(min_x-x, 0.0, x-max_x)
+    dy = max(min_y-y, 0.0, y-max_y)
+    return hypot(dx, dy)
+
+
+def _clusters(
+    records: list[EntityRecord],
+    *,
+    gap_mm: float = 500.0,
+) -> list[dict[str, Any]]:
+    """Find spatially separate geometry groups; helps split side-by-side floor plans."""
+    geometry = [r for r in records if r.bbox_mm is not None and r.role not in {
+        "annotation", "dimension_annotation", "sheet_border_or_title", "furniture_symbol"
+    }]
+    if not geometry:
+        return []
+    n = len(geometry)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    order = sorted(range(n), key=lambda index: geometry[index].bbox_mm[0])
+    active: list[int] = []
+    for index in order:
+        current = geometry[index].bbox_mm
+        active = [
+            j for j in active
+            if geometry[j].bbox_mm[2] >= current[0]-gap_mm
+        ]
+        for j in active:
+            other = geometry[j].bbox_mm
+            y_gap = max(other[1]-current[3], current[1]-other[3], 0.0)
+            if y_gap <= gap_mm:
+                union(index, j)
+        active.append(index)
+
+    groups: dict[int, list[EntityRecord]] = defaultdict(list)
+    for i, record in enumerate(geometry):
+        groups[find(i)].append(record)
+    results = []
+    for items in groups.values():
+        bounds = (
+            min(item.bbox_mm[0] for item in items),
+            min(item.bbox_mm[1] for item in items),
+            max(item.bbox_mm[2] for item in items),
+            max(item.bbox_mm[3] for item in items),
+        )
+        results.append({"bounds_mm": bounds, "entities": items})
+    return sorted(results, key=lambda item: (item["bounds_mm"][0], item["bounds_mm"][1]))
+
+
+def _layer_inventory(records: list[EntityRecord]) -> dict[str, Any]:
+    entity_counts = Counter(record.entity_type for record in records)
+    layer_counts = Counter(record.layer for record in records)
+    role_counts = Counter(record.role for record in records)
+    return {
+        "entity_type_counts": dict(sorted(entity_counts.items())),
+        "layer_entity_counts": dict(sorted(layer_counts.items())),
+        "candidate_role_entity_counts": dict(sorted(role_counts.items())),
+    }
+
+
+def _view_record(
+    title: ViewTitle,
+    clusters: list[dict[str, Any]],
+    records: list[EntityRecord],
+    texts: list[TextRecord],
+) -> dict[str, Any]:
+    if clusters:
+        cluster = min(
+            clusters,
+            key=lambda item: _distance_to_bbox(title.x_mm, title.y_mm, item["bounds_mm"]),
+        )
+        bounds = cluster["bounds_mm"]
+        span = max(bounds[2]-bounds[0], bounds[3]-bounds[1])
+        margin = max(2500.0, span * 0.55)
+        attached = [
+            record for record in records
+            if record.bbox_mm is not None and
+            _distance_to_bbox(
+                (record.bbox_mm[0]+record.bbox_mm[2])/2,
+                (record.bbox_mm[1]+record.bbox_mm[3])/2,
+                bounds,
+            ) <= margin
+        ]
+        nearby_text = [
+            item for item in texts
+            if _distance_to_bbox(item.x_mm, item.y_mm, bounds) <= margin
+        ]
+        region = list(bounds)
+    else:
+        attached = records
+        nearby_text = texts
+        region = None
+
+    grid = _grid_labels(nearby_text, tuple(region) if region else None)
+    room_labels = []
+    for item in nearby_text:
+        text = item.text.strip()
+        upper = text.upper()
+        if (
+            item.layer.upper() in {"A-TEXT", "A-AREA", "A-ROOM", "A-FLOR"}
+            and len(text) > 2
+            and upper not in _ROOM_EXCLUSIONS
+            and not re.fullmatch(r"[A-F]|[1-5]", upper)
+            and not re.fullmatch(r"\d+(?:\.\d+)?\s*(?:M²|M2|MM|M)?", upper)
+        ):
+            if not any(token in upper for token in (
+                "PLAN", "ELEVATION", "SECTION", "SCALE", "SHEET", "LICENSE", "NOTES",
+                "RIDGE", "EAVES", "±0.000", "+3.300", "+6.600",
+            )):
+                room_labels.append({
+                    "text": text,
+                    "source_entity_handle": item.handle,
+                    "source_layer": item.layer,
+                })
+
+    roles = Counter(record.role for record in attached)
+    explicit_structural_columns = roles.get("structural_column_candidate", 0)
+    explicit_structural_beams = roles.get("structural_beam_candidate", 0)
+    explicit_structural_walls = roles.get("structural_wall_candidate", 0)
+    explicit_structural_slabs = roles.get("structural_slab_candidate", 0)
+    wall_candidates = roles.get("architectural_wall_candidate", 0)
+    window_candidates = roles.get("window_or_glazing_candidate", 0)
+    door_candidates = roles.get("door_opening_candidate", 0)
+    return {
+        "title": title.title,
+        "view_type": title.view_type,
+        "storey": title.storey,
+        "title_entity_handle": title.handle,
+        "view_bounds_mm": region,
+        "grid": grid,
+        "room_or_space_labels": room_labels,
+        "candidate_geometry": {
+            "architectural_wall_entities": wall_candidates,
+            "wall_hatch_entities": roles.get("architectural_wall_hatch", 0),
+            "door_layer_entities": door_candidates,
+            "glazing_layer_entities": window_candidates,
+            "furniture_entities": roles.get("furniture_symbol", 0),
+            "architectural_floor_entities": roles.get("architectural_floor_extent_candidate", 0),
+            "explicit_structural_column_entities": explicit_structural_columns,
+            "explicit_structural_beam_entities": explicit_structural_beams,
+            "explicit_structural_wall_entities": explicit_structural_walls,
+            "explicit_structural_slab_entities": explicit_structural_slabs,
+        },
+        "interpretation_status": {
+            "walls": "architectural_wall_candidates_not_structural_confirmation",
+            "openings": "door_and_glazing_layer_candidates",
+            "slab": (
+                "structural_slab_layer_candidate_present"
+                if explicit_structural_slabs else
+                "architectural_floor_extent_only_structural_slab_unconfirmed"
+            ),
+            "columns": (
+                "structural_column_layer_candidate_present_requires_review"
+                if explicit_structural_columns else
+                "no_explicit_structural_column_layer_found"
+            ),
+            "beams": (
+                "structural_beam_layer_candidate_present_requires_review"
+                if explicit_structural_beams else
+                "no_explicit_structural_beam_layer_found"
+            ),
+            "structural_walls": (
+                "structural_wall_layer_candidate_present_requires_review"
+                if explicit_structural_walls else
+                "not_confirmed_from_architectural_drawing"
+            ),
+            "supports": "not_assessed_without_structural_support_or_foundation_information",
+        },
+        "attached_geometry_entity_count": len(attached),
+        "source_evidence": {
+            "grid_label_count": len(grid["letter_axes"])+len(grid["number_axes"]),
+            "room_label_count": len(room_labels),
+        },
+    }
+
+
+def inspect_architecture_dxf(
+    path: str | Path,
+    *,
+    project_group: str | None = None,
+    unit_scale_to_mm: float | None = None,
+) -> dict[str, Any]:
+    """Inspect one editable DXF sheet and return a traceable architectural model draft."""
+    source = Path(path)
+    if not source.is_file():
+        raise ArchitectureDrawingError(f"Drawing does not exist: {source}")
+    if source.suffix.lower() != ".dxf":
+        raise ArchitectureDrawingError("This first CAD recogniser currently accepts DXF only.")
+    try:
+        import ezdxf
+        from ezdxf import bbox as ezbbox
+    except ImportError as exc:
+        raise ArchitectureDrawingError(
+            "DXF semantic intake is optional. Install ASTER with: pip install -e '.[cad]'"
+        ) from exc
+
+    try:
+        document = ezdxf.readfile(source)
+    except Exception as exc:
+        raise ArchitectureDrawingError(f"Could not read DXF: {exc}") from exc
+
+    modelspace = document.modelspace()
+    units_code = int(document.header.get("$INSUNITS", 0) or 0)
+    if unit_scale_to_mm is None:
+        try:
+            from .dxf_io import INSUNITS_TO_MM
+            scale_to_mm = INSUNITS_TO_MM.get(units_code)
+        except Exception:
+            scale_to_mm = None
+    else:
+        scale_to_mm = float(unit_scale_to_mm)
+    if scale_to_mm is None or scale_to_mm <= 0:
+        raise ArchitectureDrawingError(
+            "DXF units are unitless/unsupported; provide unit_scale_to_mm explicitly"
+        )
+
+    records: list[EntityRecord] = []
+    texts = _read_text_records(modelspace)
+    for entity in modelspace:
+        kind = entity.dxftype()
+        layer = str(entity.dxf.get("layer", "0"))
+        role = _layer_role(layer)
+        bounds = _bbox_for(entity, ezbbox)
+        position = _entity_position(entity)
+        text = _entity_text(entity)
+        block_name = str(entity.dxf.get("name", "")) if kind == "INSERT" else None
+        if bounds is not None:
+            bounds = tuple(value*scale_to_mm for value in bounds)
+        if position is not None:
+            position = (position[0]*scale_to_mm, position[1]*scale_to_mm)
+        records.append(EntityRecord(
+            handle=str(entity.dxf.get("handle", "")),
+            entity_type=kind,
+            layer=layer,
+            role=role,
+            bbox_mm=bounds,
+            text=text,
+            position_mm=position,
+            block_name=block_name,
+        ))
+
+    titles = _view_titles(texts)
+    clusters = _clusters(records)
+    views = [
+        _view_record(title, clusters, records, texts)
+        for title in titles
+    ]
+    elevation_markers = _elevation_markers(texts)
+    layers = _layer_inventory(records)
+    all_roles = Counter(record.role for record in records)
+    floor_levels = sorted(
+        {view["storey"] for view in views if view["view_type"] == "floor_plan" and view["storey"]},
+        key=lambda name: _LEVEL_ORDER.get(name, 999),
+    )
+    if not titles:
+        warnings = [
+            "No explicit view title was identified. ASTER has not guessed the drawing type or storey."
+        ]
+    else:
+        warnings = []
+    if not any(view["view_type"] == "floor_plan" for view in views):
+        warnings.append("No explicitly labelled floor-plan view was identified.")
+    if not any(view["view_type"] in {"elevation", "section"} for view in views):
+        warnings.append("No elevation or section view was identified; storey elevations may be incomplete.")
+    if all_roles.get("structural_column_candidate", 0) == 0:
+        warnings.append("No explicit structural column layer was found; architectural supports/posts must not be counted as designed columns.")
+    if all_roles.get("structural_beam_candidate", 0) == 0:
+        warnings.append("No explicit structural beam layer was found.")
+    if all_roles.get("structural_wall_candidate", 0) == 0:
+        warnings.append("No explicit structural wall/core layer was found; architectural wall lines are not structural wall confirmation.")
+    return {
+        "schema_id": SCHEMA_ID,
+        "project_group": project_group,
+        "source_file": source.name,
+        "source_path": str(source),
+        "source_sha256": _sha256(source),
+        "file_format": "DXF",
+        "source_units_code": units_code,
+        "unit_scale_to_mm": scale_to_mm,
+        "modelspace_entity_count": len(records),
+        "view_title_count": len(titles),
+        "view_count": len(views),
+        "candidate_floor_plan_count": len(floor_levels),
+        "detected_floor_levels": floor_levels,
+        "views": views,
+        "elevation_markers": elevation_markers,
+        "layer_and_entity_inventory": layers,
+        "warnings": warnings,
+        "structural_readiness": {
+            "normalized_structural_model_created": False,
+            "requires_structural_drawing_or_engineer_confirmation": True,
+            "design_ready": False,
+            "reason": "This module reads architectural CAD evidence. It does not assume architectural posts or walls are structural members."
+        },
+    }
+
+
+def inspect_architecture_project(
+    sheet_paths: Iterable[str | Path],
+    *,
+    project_group: str,
+    unit_scale_to_mm: float | None = None,
+) -> dict[str, Any]:
+    """Read multiple sheets belonging to one documented building project."""
+    paths = list(sheet_paths)
+    if not paths:
+        raise ArchitectureDrawingError("At least one project drawing sheet is required.")
+    reports = [
+        inspect_architecture_dxf(
+            path, project_group=project_group, unit_scale_to_mm=unit_scale_to_mm
+        )
+        for path in paths
+    ]
+    floors = sorted(
+        {level for report in reports for level in report["detected_floor_levels"]},
+        key=lambda name: _LEVEL_ORDER.get(name, 999),
+    )
+    markers = [marker for report in reports for marker in report["elevation_markers"]]
+    marker_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for marker in markers:
+        marker_groups[marker["name"]].append(marker)
+    conflicts = []
+    for name, values in marker_groups.items():
+        unique_values = sorted({round(item["elevation_m"], 4) for item in values})
+        if len(unique_values) > 1 and max(unique_values)-min(unique_values) > 0.01:
+            conflicts.append({
+                "marker": name,
+                "values_m": unique_values,
+                "sources": [
+                    {"source_file": report["source_file"], "raw_text": marker["raw_text"]}
+                    for report in reports for marker in report["elevation_markers"]
+                    if marker["name"] == name
+                ],
+                "status": "conflicting_drawing_evidence_requires_review",
+            })
+    view_summaries = [
+        {
+            "source_file": report["source_file"],
+            "source_sha256": report["source_sha256"],
+            "view_type": view["view_type"],
+            "title": view["title"],
+            "storey": view["storey"],
+        }
+        for report in reports for view in report["views"]
+    ]
+    return {
+        "schema_id": PROJECT_SCHEMA_ID,
+        "project_group": project_group,
+        "source_sheet_count": len(reports),
+        "above_ground_floor_levels_detected": floors,
+        "above_ground_storey_count_candidate": len(floors),
+        "views": view_summaries,
+        "elevation_markers": markers,
+        "elevation_conflicts": conflicts,
+        "per_sheet_reports": reports,
+        "structural_readiness": {
+            "normalized_structural_model_created": False,
+            "column_inventory": "not_created_architectural_layers_do_not_confirm_structural_columns",
+            "beam_inventory": "not_created_structural_beam_drawings_or_verified_frame_model_required",
+            "slab_design": "not_created_architectural_floor_plans_do_not_provide_slab_design",
+            "structural_wall_inventory": "not_created_requires_structural_wall_core_confirmation",
+            "support_conditions": "not_created_requires_structural_and_geotechnical_evidence",
+            "status": "architectural_interpretation_only_structural_design_blocked_pending_structural_evidence",
+        },
+        "warnings": [
+            "A floor plan is not a structural design drawing.",
+            "Room walls, external walls and porch posts are architectural candidates until structurally classified.",
+            "An opening in an architectural wall does not establish the wall's structural function.",
+            "Elevation conflicts must be resolved from the original project source before frame or member design.",
+            "This report is not a structural analysis, code check, BIM model or construction approval.",
+        ],
+    }
+
+
+def report_to_dict(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Make a report a plain JSON-safe dictionary."""
+    return dict(report)
