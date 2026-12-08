@@ -320,6 +320,11 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
     """Calculate gravity take-down and run the bounded column solver per member."""
     model = _validate(raw)
     project = model["project"]
+    if project["design_standard"] != "BS 8110-1:1997" or project["design_edition"] != "1997":
+        raise BuildingAnalysisInputError(
+            "The connected column member solver currently implements only BS 8110-1:1997; "
+            "do not run it under a different selected concrete design code"
+        )
     results = []
     for seg in model["segments"]:
         stack = model["by_stack"][seg["stack_id"]]
