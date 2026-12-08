@@ -547,6 +547,7 @@ def analyse_space_frame(raw: Mapping[str, Any]) -> dict[str, Any]:
         "schema_id": "aster_space_frame_result_v1",
         "project_id": model["project"]["project_id"],
         "analysis_model_id": model["project"]["analysis_model_id"],
+        "model_status": model["project"]["model_status"],
         "status": "linear_first_order_space_frame_analysis_complete_for_supplied_model",
         "node_count": len(model["nodes"]),
         "element_count": len(model["elements"]),
