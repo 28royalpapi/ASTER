@@ -183,6 +183,8 @@ def map_space_frame_actions_to_column_segments(
             "segment_id": segment_id,
             "combination_id": combo_id,
             "axial_compression_kN": max(0.0, axial),
+            "signed_moment_x_kNm": _dot(moment_global, axis_x),
+            "signed_moment_y_kNm": _dot(moment_global, axis_y),
             "moment_x_kNm": mx,
             "moment_y_kNm": my,
             "shear_x_kN": vx,
@@ -200,5 +202,98 @@ def map_space_frame_actions_to_column_segments(
             "verification_status": required_status,
             "reviewer_role": reviewer_role or "illustrative_fixture_author",
             "reviewer_registration": reviewer_registration or "NOT_A_REAL_REGISTRATION",
+        })
+    return output
+
+
+def map_space_frame_column_end_pairs(
+    *,
+    space_frame_result: Mapping[str, Any],
+    bindings: list[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Map both column ends and preserve signed M1/M2 envelopes per design axis.
+
+    Each binding uses the fields documented by map_space_frame_actions_to_column_segments,
+    except member_end is supplied internally for both i and j ends. It must
+    additionally supply end_moment_sign_x and end_moment_sign_y (+1 or -1),
+    which resolve the project's sign convention for the mapped column axes.
+
+    The smaller absolute end moment is returned as signed M1; the larger
+    absolute end moment is returned as positive M2, matching the signed-end-
+    moment input convention used by the current BS 8110 braced-slender check.
+    """
+    if not isinstance(bindings, list) or not bindings:
+        raise FrameActionMappingError("At least one paired column binding is required")
+    output = []
+    seen = set()
+    for binding in bindings:
+        if not isinstance(binding, Mapping):
+            raise FrameActionMappingError("Each paired binding must be an object")
+        segment_id = str(binding.get("segment_id", "")).strip()
+        combo_id = str(binding.get("combination_id", "")).strip()
+        key = (segment_id, combo_id)
+        if not segment_id or not combo_id or key in seen:
+            raise FrameActionMappingError("Paired bindings require unique segment_id/combination_id")
+        seen.add(key)
+        sign_x = binding.get("end_moment_sign_x")
+        sign_y = binding.get("end_moment_sign_y")
+        if sign_x not in (-1, 1) or sign_y not in (-1, 1):
+            raise FrameActionMappingError(
+                f"{segment_id} requires explicit end_moment_sign_x and end_moment_sign_y of +1 or -1"
+            )
+        left_binding = dict(binding)
+        right_binding = dict(binding)
+        left_binding["member_end"] = "i"
+        right_binding["member_end"] = "j"
+        left = map_space_frame_actions_to_column_segments(
+            space_frame_result=space_frame_result, bindings=[left_binding]
+        )[0]
+        right = map_space_frame_actions_to_column_segments(
+            space_frame_result=space_frame_result, bindings=[right_binding]
+        )[0]
+
+        def ordered_pair(a: float, b: float, sign: int) -> tuple[float, float]:
+            a *= sign
+            b *= sign
+            if abs(a) <= abs(b):
+                return a, abs(b)
+            return b, abs(a)
+
+        m1x, m2x = ordered_pair(
+            left["signed_moment_x_kNm"], right["signed_moment_x_kNm"], sign_x
+        )
+        m1y, m2y = ordered_pair(
+            left["signed_moment_y_kNm"], right["signed_moment_y_kNm"], sign_y
+        )
+        mx = max(abs(m1x), m2x)
+        my = max(abs(m1y), m2y)
+        output.append({
+            **left,
+            "member_end": "both",
+            "axial_compression_kN": max(
+                left["axial_compression_kN"], right["axial_compression_kN"]
+            ),
+            "moment_x_kNm": mx,
+            "moment_y_kNm": my,
+            "end_moment_1_x_kNm": m1x,
+            "end_moment_2_x_kNm": m2x,
+            "end_moment_1_y_kNm": m1y,
+            "end_moment_2_y_kNm": m2y,
+            "shear_x_kN": max(left["shear_x_kN"], right["shear_x_kN"]),
+            "shear_y_kN": max(left["shear_y_kN"], right["shear_y_kN"]),
+            "loading_classification": (
+                "biaxial_bending_about_both_principal_axes" if mx > 1e-8 and my > 1e-8
+                else "uniaxial_bending_about_one_principal_axis" if mx > 1e-8 or my > 1e-8
+                else "axial_action_no_applied_frame_moment_recorded"
+            ),
+            "member_end_action_sources": {
+                "i": left["frame_member_source_reference"],
+                "j": right["frame_member_source_reference"],
+            },
+            "end_moment_sign_conventions": {
+                "design_axis_x_sign": sign_x,
+                "design_axis_y_sign": sign_y,
+                "rule": "M1 is the smaller absolute end moment and remains signed; M2 is the larger absolute end moment and is positive"
+            },
         })
     return output
