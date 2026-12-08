@@ -1,0 +1,118 @@
+{
+  "schema_id": "aster_space_frame_model_v1",
+  "project": {
+    "project_id": "ASTER-SPACE-FRAME-CANTILEVER-DEMO",
+    "analysis_model_id": "cantilever-benchmark-fixture-v1",
+    "model_status": "illustrative_fixture_not_for_design",
+    "self_weight_load_case_id": null,
+    "geometric_nonlinear": false,
+    "diaphragm_constraints": false
+  },
+  "nodes": [
+    {
+      "node_id": "A",
+      "coordinates_mm": [
+        0,
+        0,
+        0
+      ],
+      "restraints": {
+        "ux": true,
+        "uy": true,
+        "uz": true,
+        "rx": true,
+        "ry": true,
+        "rz": true
+      },
+      "source_reference": "fixture://node/A"
+    },
+    {
+      "node_id": "B",
+      "coordinates_mm": [
+        3000,
+        0,
+        0
+      ],
+      "restraints": {
+        "ux": true,
+        "uy": false,
+        "uz": false,
+        "rx": true,
+        "ry": false,
+        "rz": false
+      },
+      "source_reference": "fixture://node/B"
+    }
+  ],
+  "load_cases": [
+    {
+      "case_id": "G",
+      "category": "permanent"
+    },
+    {
+      "case_id": "Q",
+      "category": "variable"
+    }
+  ],
+  "load_combinations": [
+    {
+      "combination_id": "SLS",
+      "factors": {
+        "G": 1,
+        "Q": 1
+      },
+      "factor_source_reference": "fixture://combo/SLS",
+      "status": "illustrative_fixture_not_for_design"
+    },
+    {
+      "combination_id": "ULS",
+      "factors": {
+        "G": 1.4,
+        "Q": 1.6
+      },
+      "factor_source_reference": "fixture://combo/ULS",
+      "status": "illustrative_fixture_not_for_design"
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "B1",
+      "element_kind": "beam",
+      "i_node": "A",
+      "j_node": "B",
+      "joint_behavior": "rigid",
+      "section": {
+        "A_mm2": 1000,
+        "Iy_mm4": 4000000,
+        "Iz_mm4": 8000000,
+        "J_mm4": 2000000
+      },
+      "material": {
+        "E_mpa": 200000,
+        "G_mpa": 80000
+      },
+      "self_weight_enabled": false,
+      "section_source_reference": "fixture://section/B1",
+      "material_source_reference": "fixture://material/B1",
+      "source_reference": "fixture://element/B1"
+    }
+  ],
+  "nodal_loads": [
+    {
+      "node_id": "B",
+      "load_case_id": "Q",
+      "force_kN": [
+        0,
+        -10,
+        0
+      ],
+      "moment_kNm": [
+        0,
+        0,
+        0
+      ],
+      "source_reference": "fixture://load/tip-y"
+    }
+  ],
+  "element_loads": []
+}
