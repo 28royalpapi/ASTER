@@ -22,10 +22,12 @@ aster-column-design = "aster_core.column_design_cli:main"
 aster-building-analysis = "aster_core.building_analysis_cli:main"
 aster-space-frame = "aster_core.space_frame_cli:main"
 aster-map-frame-actions = "aster_core.frame_action_mapping_cli:main"
+aster-inspect-architecture = "aster_core.architecture_drawing_cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 drawings = ["PyMuPDF>=1.24"]
+cad = ["ezdxf>=1.4.5"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
