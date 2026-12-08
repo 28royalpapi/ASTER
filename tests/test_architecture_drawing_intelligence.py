@@ -262,3 +262,36 @@ def test_structural_teaching_manifest_is_separate_cc0_non_construction_candidate
     assert manifest["engineering_use"]["construction_approval"] is False
     assert manifest["acceptance_policy"]["accepted_training_examples"] == 0
     assert manifest["fine_tuned_model_weights_updated"] if "fine_tuned_model_weights_updated" in manifest else True
+
+
+def test_structural_project_report_groups_six_sheets_as_structural_not_architectural_only():
+    report = inspect_architecture_project(
+        _structural_sheet_paths(),
+        project_group="rc-house-storey-count-unknown",
+    )
+
+    assert report["source_sheet_count"] == 6
+    assert report["source_discipline_candidate"] == "structural_drawing_set"
+    assert report["schedule_table_count"] >= 3
+    assert {"column_layout", "beam_layout", "foundation_plan",
+            "slab_reinforcement_plan", "roof_slab_plan", "structural_details"}.issubset(
+        set(report["observed_view_types"])
+    )
+    assert report["structural_readiness"]["normalized_structural_model_created"] is False
+    assert report["structural_readiness"]["status"].startswith(
+        "structural_drawing_evidence_indexed_not_design_ready"
+    )
+
+
+def test_private_training_registry_retains_licence_boundary_without_raw_assets():
+    registry_path = ROOT / "data/curriculum/aster_private_structural_training_sources_v1.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+
+    assert len(registry["datasets"]) == 4
+    assert registry["license_summary"]["internal_commercial_ai_training_permitted"] is True
+    assert registry["license_summary"]["raw_png_pdf_redistribution_or_public_upload_prohibited"] is True
+    assert registry["raw_assets_copied_to_github"] is False
+    assert registry["acceptance_status"]["raw_drawing_files_ingested_into_aster"] == 0
+    assert registry["acceptance_status"]["accepted_training_examples"] == 0
+    assert registry["acceptance_status"]["model_weights_updated"] is False
+    assert "wall" in registry["datasets"][2]["metadata_discrepancy"]["index_csv_descriptions"].lower()
