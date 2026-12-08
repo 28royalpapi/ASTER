@@ -303,6 +303,22 @@ def _validate(raw: Mapping[str, Any]) -> dict[str, Any]:
             )
         actions[key] = {
             "axial_compression_kN": frame_axial,
+            "end_moment_1_x_kNm": (
+                float(action["end_moment_1_x_kNm"])
+                if action.get("end_moment_1_x_kNm") is not None else None
+            ),
+            "end_moment_2_x_kNm": (
+                float(action["end_moment_2_x_kNm"])
+                if action.get("end_moment_2_x_kNm") is not None else None
+            ),
+            "end_moment_1_y_kNm": (
+                float(action["end_moment_1_y_kNm"])
+                if action.get("end_moment_1_y_kNm") is not None else None
+            ),
+            "end_moment_2_y_kNm": (
+                float(action["end_moment_2_y_kNm"])
+                if action.get("end_moment_2_y_kNm") is not None else None
+            ),
             "moment_x_kNm": float(action["moment_x_kNm"]),
             "moment_y_kNm": float(action["moment_y_kNm"]),
             "shear_x_kN": float(action.get("shear_x_kN", 0.0)),
@@ -387,6 +403,12 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
                     "analysis_action_source": action["source_reference"],
                     "design_basis": design_basis,
                 }
+                for end_moment_field in (
+                    "end_moment_1_x_kNm", "end_moment_2_x_kNm",
+                    "end_moment_1_y_kNm", "end_moment_2_y_kNm",
+                ):
+                    if action[end_moment_field] is not None:
+                        request_values[end_moment_field] = action[end_moment_field]
                 request = ColumnDesignRequest(**request_values)
                 design = design_rectangular_rc_column(request).to_dict()
             except (TypeError, ValueError, BuildingAnalysisInputError) as exc:
@@ -405,6 +427,10 @@ def analyse_building_structural_model(raw: Mapping[str, Any]) -> dict[str, Any]:
                 "design_axial_load_source": nd_source,
                 "gravity_takedown_axial_load_kN": nd_takedown,
                 "frame_axial_action_kN": nd_frame,
+                "end_moment_1_x_kNm": action["end_moment_1_x_kNm"],
+                "end_moment_2_x_kNm": action["end_moment_2_x_kNm"],
+                "end_moment_1_y_kNm": action["end_moment_1_y_kNm"],
+                "end_moment_2_y_kNm": action["end_moment_2_y_kNm"],
                 "frame_vs_takedown_axial_difference_kN": (
                     nd_frame - nd_takedown if nd_frame is not None else None
                 ),
