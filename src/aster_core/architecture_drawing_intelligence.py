@@ -275,79 +275,117 @@ def _text_rows(
 
 
 def _extract_schedule_tables(texts: list[TextRecord]) -> list[dict[str, Any]]:
-    """Extract simple CAD text schedules while retaining every source entity.
+    """Extract explicit text schedules using their native CAD coordinates.
 
-    This handles the explicit row/column schedules used by the current CC0
-    structural teaching set. It does not infer missing cells or create a
-    design schedule from line geometry.
+    Schedules are found from heading/header positions, then rows are associated
+    with the table's first column. The extractor does not infer missing values,
+    create design schedules from graphics, or turn source text into approved
+    engineering design.
     """
-    rows = _text_rows(texts)
-    output: list[dict[str, Any]] = []
-    headings = [
-        item for item in texts
-        if re.search(r"\b(?:COLUMN|BEAM|FOOTING|SLAB\s+REINFORCEMENT)\s+SCHEDULE\b|\bSLAB\s+REINFORCEMENT\s+KEY\b", item.text, re.I)
-    ]
+    heading_pattern = re.compile(
+        r"\b(?:COLUMN|BEAM|FOOTING|SLAB\s+REINFORCEMENT)\s+SCHEDULE\b|"
+        r"\bSLAB\s+REINFORCEMENT\s+KEY\b",
+        re.I,
+    )
+    headings = [item for item in texts if heading_pattern.search(item.text)]
+    results: list[dict[str, Any]] = []
+    mark_pattern = re.compile(r"^(?:C\d+[A-Z]?|B\d+|TB\d+|RB|F\d+[A-Z]?|T\d+)$", re.I)
+
     for heading in headings:
-        heading_upper = heading.text.upper()
-        schedule_kind = (
-            "column" if "COLUMN" in heading_upper else
-            "beam" if "BEAM" in heading_upper else
-            "footing" if "FOOTING" in heading_upper else
+        upper = heading.text.upper()
+        kind = (
+            "column" if "COLUMN" in upper else
+            "beam" if "BEAM" in upper else
+            "footing" if "FOOTING" in upper else
             "slab_reinforcement"
         )
-        candidate_headers = []
-        for row_index, row in enumerate(rows):
-            if not row or row[0].y_mm >= heading.y_mm:
-                continue
-            labels = [item.text.strip().upper() for item in row]
-            if ("MARK" in labels or "LAYER" in labels) and len(row) >= 3:
-                candidate_headers.append((row_index, row))
-        if not candidate_headers:
+        header_candidates = [
+            item for item in texts
+            if item.text.strip().upper() in {"MARK", "LAYER"}
+            and item.y_mm < heading.y_mm
+            and abs(item.x_mm-heading.x_mm) <= 2500.0
+            and heading.y_mm-item.y_mm <= 3000.0
+        ]
+        if not header_candidates:
             continue
-        header_index, header_row = min(
-            candidate_headers,
-            key=lambda pair: heading.y_mm-pair[1][0].y_mm,
+        header_anchor = min(
+            header_candidates,
+            key=lambda item: heading.y_mm-item.y_mm,
         )
-        headers = [item.text.strip() for item in header_row]
-        header_x = [item.x_mm for item in header_row]
-        first_column_x = header_x[0]
+        header_row = [
+            item for item in texts
+            if abs(item.y_mm-header_anchor.y_mm) <= 35.0
+            and item.x_mm >= header_anchor.x_mm-100.0
+            and item.x_mm <= header_anchor.x_mm+12000.0
+        ]
+        header_row.sort(key=lambda item: item.x_mm)
+        # De-duplicate by column position and normalised label. Some CAD
+        # exports duplicate display and attribute text at almost identical X.
+        headers, header_x, seen_headers = [], [], set()
+        for item in header_row:
+            label = item.text.strip()
+            key = (label.upper(), round(item.x_mm/50.0))
+            if key in seen_headers:
+                continue
+            seen_headers.add(key)
+            headers.append(label)
+            header_x.append(item.x_mm)
+        if len(headers) < 3:
+            continue
+
+        data_mark_items = [
+            item for item in texts
+            if mark_pattern.fullmatch(item.text.strip())
+            and item.x_mm >= header_anchor.x_mm-100.0
+            and item.x_mm <= header_anchor.x_mm+350.0
+            and item.y_mm < header_anchor.y_mm-100.0
+            and header_anchor.y_mm-item.y_mm <= 6500.0
+        ]
         table_rows = []
-        for row in rows[header_index+1:]:
-            if not row:
+        consumed_y: list[float] = []
+        for mark_item in sorted(data_mark_items, key=lambda item: -item.y_mm):
+            if any(abs(mark_item.y_mm-value) <= 35.0 for value in consumed_y):
                 continue
-            if header_row[0].y_mm-row[0].y_mm > 6500.0:
-                break
-            if abs(row[0].x_mm-first_column_x) > 350.0:
-                continue
+            consumed_y.append(mark_item.y_mm)
+            row_items = [
+                item for item in texts
+                if abs(item.y_mm-mark_item.y_mm) <= 35.0
+                and item.x_mm >= header_anchor.x_mm-100.0
+                and item.x_mm <= (header_x[-1]+1200.0)
+            ]
+            row_items.sort(key=lambda item: item.x_mm)
+            by_column = {index: [] for index in range(len(headers))}
+            for item in row_items:
+                column_index = min(
+                    range(len(header_x)),
+                    key=lambda index: abs(item.x_mm-header_x[index]),
+                )
+                if abs(item.x_mm-header_x[column_index]) <= 1200.0:
+                    by_column[column_index].append(item)
             cells = []
-            row_by_col = {index: [] for index in range(len(headers))}
-            for item in row:
-                col = min(range(len(header_x)), key=lambda index: abs(item.x_mm-header_x[index]))
-                if abs(item.x_mm-header_x[col]) <= 1200.0:
-                    row_by_col[col].append(item)
             for index, label in enumerate(headers):
-                values = row_by_col[index]
+                values = by_column[index]
                 if not values:
                     continue
                 cells.append({
                     "column": label,
-                    "value": " ".join(item.text.strip() for item in values),
-                    "source_entity_handles": [item.handle for item in values],
-                    "source_layers": sorted({item.layer for item in values}),
+                    "value": " ".join(value.text.strip() for value in values),
+                    "source_entity_handles": [value.handle for value in values],
+                    "source_layers": sorted({value.layer for value in values}),
                 })
-            first_value = cells[0]["value"].strip() if cells else ""
-            if not first_value or first_value.upper() in {"MARK", "LAYER"}:
+            first = cells[0]["value"].strip() if cells else ""
+            if not first:
                 continue
             table_rows.append({
-                "mark_or_layer": first_value,
+                "mark_or_layer": first,
                 "cells": cells,
                 "source_entity_handles": [
                     handle for cell in cells for handle in cell["source_entity_handles"]
                 ],
-                "source_y_mm": round(sum(item.y_mm for item in row)/len(row), 3),
+                "source_y_mm": round(mark_item.y_mm, 3),
             })
-        output.append({
-            "schedule_kind": schedule_kind,
+        results.append({
+            "schedule_kind": kind,
             "heading": heading.text,
             "source_heading_handle": heading.handle,
             "source_layer": heading.layer,
@@ -356,7 +394,7 @@ def _extract_schedule_tables(texts: list[TextRecord]) -> list[dict[str, Any]]:
             "rows": table_rows,
             "status": "text_schedule_extracted_from_dxf_requires_engineer_verification",
         })
-    return output
+    return results
 
 
 def _member_mark_candidates(
