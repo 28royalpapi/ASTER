@@ -1003,6 +1003,21 @@ def inspect_architecture_dxf(
         "views": views,
         "schedule_tables": schedule_tables,
         "schedule_table_count": len(schedule_tables),
+        "schedule_text_evidence": [
+            {
+                "text": item.text,
+                "x_mm": item.x_mm,
+                "y_mm": item.y_mm,
+                "source_entity_handle": item.handle,
+                "source_layer": item.layer,
+            }
+            for item in texts
+            if re.search(
+                r"SCHEDULE|\bMARK\b|\bLAYER\b|MAIN BARS|STIRRUPS|BOTTOM BARS",
+                item.text,
+                re.I,
+            )
+        ],
         "member_mark_candidates": [
             candidate
             for view in views
