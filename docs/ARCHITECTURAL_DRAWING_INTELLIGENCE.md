@@ -184,3 +184,18 @@ A metadata conflict was also found in the private wall repository: its README/da
 - **IfcOpenShell** offers IFC reading/writing and geometry functionality; the library uses LGPL-3.0-or-later and the Bonsai add-on is GPL-3.0-or-later. Packaging/distribution implications need separate review.
 
 The missing core is still the image-only PDF/raster perception path, full wall/opening topology reconstruction, cross-storey entity association and creation of a reviewed native structural BIM element graph. The current work is the source-aware vector and paper-space CAD interpretation foundation.
+
+
+## 12. Shared object ontology and annotation contract
+
+ASTER's shared class vocabulary is registered in `data/curriculum/aster_drawing_object_ontology_v1.json`. It defines 16 object classes and six evidence states. The important distinctions include:
+- architectural wall versus structural wall/core;
+- architectural floor extent versus designed structural slab;
+- door/window opening versus a load-bearing wall opening;
+- a column or beam mark versus a verified structural member;
+- footing geometry versus a verified foundation/support condition;
+- reinforcement text versus checked reinforcement design.
+
+Each object has expected source cues, the evidence needed to propose it and a confirmation rule. The annotation contract requires project and file identity, SHA-256, sheet, paper/model layout, source entity handles, class ID, evidence state, geometry and review status. Structural labels require qualified engineer verification before they can be accepted as training gold labels.
+
+The ontology does not assert that all 16 classes have been automatically recognized. It is ASTER's target vocabulary and review contract. The current parser extracts a useful subset from the two CC0 teaching packages; raster vision, full topology, native IFC and reviewed element graph creation remain future steps.
