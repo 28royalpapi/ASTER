@@ -148,3 +148,48 @@ def test_mapping_preserves_model_and_source_traceability():
     assert row["frame_element_id"] == "COL-C1-GF"
     assert row["frame_member_source_reference"] == "fixture://frame-element/C1"
     assert row["verification_status"] == "illustrative_fixture_not_for_design"
+
+
+def test_paired_column_end_mapping_preserves_signed_m1_and_positive_m2():
+    from aster_core.frame_action_mapping import map_space_frame_column_end_pairs
+
+    frame = _frame_result()
+    member = frame["results_by_combination"][0]["member_end_actions"][0]
+    member["local_end_actions_i"].update({
+        "moment_y_kNm": -5.0, "moment_z_kNm": 30.0,
+        "shear_y_kN": 4.0, "shear_z_kN": 3.0,
+    })
+    member["local_end_actions_j"].update({
+        "moment_y_kNm": 20.0, "moment_z_kNm": -25.0,
+        "shear_y_kN": -6.0, "shear_z_kN": 2.0,
+    })
+    binding = _binding(end_moment_sign_x=1, end_moment_sign_y=1)
+    result = map_space_frame_column_end_pairs(
+        space_frame_result=frame,
+        bindings=[binding],
+    )[0]
+
+    assert result["member_end"] == "both"
+    assert result["moment_x_kNm"] == pytest.approx(20.0)
+    assert result["end_moment_1_x_kNm"] == pytest.approx(-5.0)
+    assert result["end_moment_2_x_kNm"] == pytest.approx(20.0)
+    assert result["moment_y_kNm"] == pytest.approx(30.0)
+    assert result["end_moment_1_y_kNm"] == pytest.approx(-25.0)
+    assert result["end_moment_2_y_kNm"] == pytest.approx(30.0)
+    assert result["shear_x_kN"] == pytest.approx(6.0)
+    assert result["shear_y_kN"] == pytest.approx(3.0)
+    assert result["member_end_action_sources"] == {
+        "i": "fixture://frame-element/C1",
+        "j": "fixture://frame-element/C1",
+    }
+
+
+def test_paired_column_end_mapping_requires_explicit_moment_sign_conventions():
+    from aster_core.frame_action_mapping import map_space_frame_column_end_pairs
+
+    binding = _binding()
+    with pytest.raises(FrameActionMappingError, match="end_moment_sign_x"):
+        map_space_frame_column_end_pairs(
+            space_frame_result=_frame_result(),
+            bindings=[binding],
+        )
